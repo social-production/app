@@ -26,8 +26,9 @@
     name: string;
     /** The viewer's space: the manager, or the borrowing project. */
     space: string;
-    /** `me`: borrowed for yourself, so you sign it in the manager, with no vote. */
-    side: 'manager' | 'borrower' | 'me';
+    /** `me`: borrowed for yourself, so you sign it in the manager, with no vote. `none`: you
+     * only read it. */
+    side: 'manager' | 'borrower' | 'me' | 'none';
     onClose: () => void;
     onDone: () => void;
   }
@@ -54,7 +55,7 @@
 
   const rows = $derived(request ? timeline(request) : []);
   const next = $derived<HandOverSide | null>(
-    request ? nextFor(request, side === 'me' ? 'borrower' : side) : null,
+    request && side !== 'none' ? nextFor(request, side === 'me' ? 'borrower' : side) : null,
   );
   const late = $derived(
     side === 'manager' && !!request && request.daysOverdue >= WRITE_OFF_AFTER_DAYS && !!next,

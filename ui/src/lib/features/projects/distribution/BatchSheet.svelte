@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import BatchPic from './BatchPic.svelte';
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
@@ -58,7 +59,8 @@
 
   $effect(() => {
     if (open) {
-      form = emptyBatchForm(methods);
+      // Only on opening: the page re-reads its stock every 30 s, which emptied a half-filled form.
+      form = emptyBatchForm(untrack(() => methods));
       error = undefined;
     }
   });

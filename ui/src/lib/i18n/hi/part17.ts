@@ -72,8 +72,6 @@ export const part17: Record<string, Entry> = {
     'इस कार्यक्रम के लिए आयोजक साझा संपत्ति से उधार लेते हैं।',
   Borrow: 'उधार लें',
   'Start a fund': 'कोष शुरू करें',
-  'Look for what the network already has first. Requests open in Take part.':
-    'पहले देखें कि नेटवर्क के पास क्या पहले से है। अनुरोध “हिस्सा लें” में खुलते हैं।',
   'With us · {n}': 'हमारे पास · {n}',
   'Nothing borrowed yet.': 'अभी कुछ उधार नहीं लिया।',
   'Requests · {n}': 'अनुरोध · {n}',
@@ -137,15 +135,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'लौटाने की तारीख शुरू की तारीख के बाद होनी चाहिए।',
   'Tick the borrowing waiver to send it.': 'इसे भेजने के लिए उधार की शर्तों वाला बॉक्स चुनें।',
   'an asset': 'एक चीज़',
-  'Request {n} items': '{n} चीज़ों का अनुरोध करें',
-  'Request it': 'अनुरोध करें',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     '{title} के लिए। आयोजक होने के नाते आप इसे यहाँ मंज़ूरी देते हैं; इसे रखने वाला समूह वोट देता है।',
   'For {title}. Your members and the group that keeps it both vote.':
     '{title} के लिए। आपके सदस्य और इसे रखने वाला समूह, दोनों वोट देते हैं।',
   'You’ll be the custodian.': 'इसकी देखभाल की ज़िम्मेदारी आपकी होगी।',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'अनुरोध पर आपका नाम रहता है और लौटने तक इसकी जवाबदेही आपकी है। उधार देने वाले समूह को सिर्फ़ “एक निजी कार्यक्रम” दिखता है।',
   'No commons management project is open yet: an approved holding body opens one.':
     'अभी कोई साझा संपत्ति प्रबंधन प्रोजेक्ट नहीं खुला है: इसे कोई मंज़ूर धारक संस्था खोलती है।',
   'How to find it': 'कैसे खोजें',

@@ -41,6 +41,7 @@ export const linksCommons: Record<string, Entry> = {
   'Your donations': 'Suas doações',
   'Borrow {name}': 'Pegar emprestado: {name}',
   'Asked for {name}': 'Você pediu: {name}',
+  'Asked for {n} items': 'Você pediu {n} itens',
   'Who is it for?': 'Para quem é?',
   'Just me': 'Só para mim',
   'My project': 'Meu projeto',

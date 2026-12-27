@@ -3,7 +3,6 @@ import type { Entry } from '../languages.ts';
 export const part2: Record<string, Entry> = {
   'Filter its commons': 'इसकी साझा संपत्ति में छाँटें',
   'Loading its commons…': 'इसकी साझा संपत्ति लोड हो रही है…',
-  'Nothing here can be requested yet.': 'यहाँ अभी ऐसा कुछ नहीं जिसका अनुरोध किया जा सके।',
   'How many {name}': 'कितने चाहिए: {name}',
   Item: 'आइटम',
   Quantity: 'मात्रा',

@@ -50,6 +50,24 @@ pub(super) async fn forget(pool: &SqlitePool, person: &str, device: &str) -> any
     Ok(())
 }
 
+/// Everyone with a device registered here.
+pub(super) async fn people(pool: &SqlitePool) -> anyhow::Result<Vec<String>> {
+    Ok(
+        sqlx::query_scalar("select distinct person from relay_devices")
+            .fetch_all(pool)
+            .await?,
+    )
+}
+
+/// All of a person's devices, once their account is closed (ADR 0186).
+pub(super) async fn forget_all(pool: &SqlitePool, person: &str) -> anyhow::Result<u64> {
+    let gone = sqlx::query("delete from relay_devices where person = ?")
+        .bind(person)
+        .execute(pool)
+        .await?;
+    Ok(gone.rows_affected())
+}
+
 pub(super) async fn find(
     pool: &SqlitePool,
     person: &str,

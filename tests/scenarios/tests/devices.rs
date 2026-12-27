@@ -154,13 +154,12 @@ async fn two_devices_are_one_member_with_one_vote() {
         choice: "Yes".into(),
     };
     // She joined on the phone and votes on the desktop.
-    let _: ActionHash = net.call(2, "governance", "vote", yes()).await;
+    let voted: ActionHash = net.call(2, "governance", "vote", yes()).await;
     net.settle().await;
     at("voted");
-    let again = net
-        .try_call::<_, ActionHash>(1, "governance", "vote", yes())
-        .await;
-    assert!(again.expect_err("one vote").contains("already voted"));
+    // Saying the same on the phone writes nothing.
+    let again: ActionHash = net.call(1, "governance", "vote", yes()).await;
+    assert_eq!(again, voted, "one vote");
     for i in 0..3 {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");

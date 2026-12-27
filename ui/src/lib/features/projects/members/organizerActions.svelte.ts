@@ -3,7 +3,7 @@ import { addOrganizer, removeOrganizer } from '#lib/services/events.ts';
 
 import type { DetailState } from '../detail/detailState.svelte.ts';
 
-/** Make organiser / Remove on a private event (ADR 0061, 0073), with grants written here kept
+/** Make organizer / Remove as organizer on a private event (ADR 0061, 0073), with grants written here kept
  * until the network read catches up (a write lags its own reads). */
 export class OrganizerActions {
   promoted = $state<string[]>([]);

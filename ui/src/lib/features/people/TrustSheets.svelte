@@ -31,6 +31,5 @@
     'One mark only flags the account. When three full members mark it, a public review opens and anyone can vote on whether it is a bot. You can clear your mark any time.',
   )}
   confirmLabel={t('Mark as bot')}
-  danger
   onSettle={(ok) => (ok ? void trust.setMark(true) : (trust.confirming = false))}
 />

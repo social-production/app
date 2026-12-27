@@ -1,0 +1,145 @@
+<title>Moderator Powers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: phone frames that wrap, in the order things happen, then rules and questions. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:640px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:24px}
+.half{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.half h2{font-size:19px}.half p{margin:0;color:var(--soft)}
+.half svg.pic2{width:100%;height:auto;margin:14px 0;stroke-width:2}
+.pic2 text{fill:var(--fg);stroke:none;font:600 15px var(--ui);text-anchor:middle}.pic2 .s{fill:var(--soft);font-weight:400;font-size:13px}
+.pic2 .ok{stroke:var(--accent)}.pic2 .bad{stroke:#c0392b}.pic2 .dev{fill:var(--bg);stroke:var(--fg)}.pic2 .me{fill:var(--accent);stroke:none}
+.qr{width:150px;height:150px;margin:auto;background:#fff;color:#18181b;border-radius:14px;padding:11px}.qr svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.words{text-align:center;font-weight:800;font-size:21px}.mid{text-align:center;color:var(--sf);font-size:14px}
+.tag{font-size:12px;font-weight:700;color:var(--bs);background:var(--bg2);border-radius:99px;padding:3px 9px;flex:none}
+.rm{color:var(--dg);font-weight:700;flex:none}
+.btn.d{background:var(--dg);color:#fff}.ph.dk .btn.d{color:#2a0f0b}
+
+.opt{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.opt.on{border-color:var(--br);background:var(--bg2)}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--sf);flex:none;margin-top:1px}
+.opt.on .dot{border:6px solid var(--br)}
+.opt b,.act b{display:block}.opt small,.act small{display:block;color:var(--sf);font-size:13px}
+.act{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--bd)}
+.act:first-child{border-top:0}.act>div{min-width:0;flex:1}
+.act .k{width:36px;height:36px;border-radius:11px;background:var(--hover);display:grid;place-items:center;flex:none}
+.act .k.dg{color:var(--dg)}.act .k.gd{color:var(--bs);background:var(--bg2)}
+.act em{font-style:normal;color:var(--bs);font-weight:700;font-size:13px}
+.shead{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:19px}
+.tall{top:54px;grid-template-rows:auto auto 1fr;align-content:start;overflow:hidden}
+.tall .tabs{padding:0;margin-top:-4px}
+.gone{border:1px dashed var(--bd);border-radius:16px;padding:18px 16px;display:flex;gap:12px;color:var(--sf)}
+.gone svg{flex:none;margin-top:1px}.gone b{display:block;color:var(--tx)}
+.push{background:var(--panel);border:1px solid var(--bd);border-radius:22px;padding:13px 15px;display:flex;gap:12px}
+.push small{display:block;color:var(--sf);font-size:13px}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs><symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2"/></symbol><symbol id="lap" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2.500 19h19"/></symbol><symbol id="globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol><symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="14" r="2"/><path d="M6 7v10M6 7c0 5 5 7 10 7"/></symbol><symbol id="undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12"/></symbol></defs></svg>
+<div class="page">
+<header><h1>Moderators can remove child abuse material, and everyone sees what they do</h1><p class="lead">A proposal, 24 December 2026. Nothing here is built yet. Names and numbers are made up.</p></header>
+<section><h2>What you would see</h2><p class="lead">In the order it happens. The last screen is dark mode.</p><div class="frames">
+<figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Platform</div><div class="body"></div><div class="scrim"></div><div class="sheet"><div class="shead">Report post<span class="ic"><svg aria-hidden="true"><use href="#x"/></svg></span></div><b>Why are you reporting it?</b>
+<div class="opt"><span class="dot"></span><div><b>Spam</b><small>Adverts, scams, or the same thing again and again.</small></div></div>
+<div class="opt"><span class="dot"></span><div><b>Serious harm</b><small>Threats, harassment, or anything that puts someone in danger.</small></div></div>
+<div class="opt on"><span class="dot"></span><div><b>Child abuse</b><small>Sexual or abusive material involving a child. A moderator is told straight away.</small></div></div>
+<p>If a child is in danger now, call the police first.</p><div class="btn">Send report</div></div></div><figcaption><b>1. Someone reports it</b>“Child abuse” is new. Today there is only Spam and Serious harm.</figcaption></figure>
+<figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Urgent report</div><div class="body">
+<div class="push"><span class="av"><svg aria-hidden="true"><use href="#shield"/></svg></span><div><b>Child abuse reported</b><small>A post needs a moderator now</small></div></div>
+<div class="fact"><div><b>Post by river_w</b><small>Reported by 2 people · 4 minutes ago</small></div></div>
+<div class="note">The picture stays covered. You can decide from the report, or uncover it yourself.</div>
+<div class="fact"><div><b>What they said</b><small>“This shows a child being abused.”</small></div></div>
+<div class="link">Uncover the post</div></div>
+<div class="dock" style="display:grid;gap:10px"><div class="btn d">Remove now</div><div class="btn q">It isn’t child abuse</div></div></div><figcaption><b>2. Every moderator is told</b>The notification never shows the picture. One moderator can remove it alone.</figcaption></figure>
+<figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Coburg North</div><div class="body"><div class="gone"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Removed by a moderator</b>Reason: child abuse. Members can see who removed it and when under Platform › Moderators › Activity.</div></div></div></div><figcaption><b>3. It is gone for everyone</b>The post is replaced by this note, also in search, on the map and in the app’s feed.</figcaption></figure>
+<figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Platform</div><div class="body"></div><div class="scrim"></div><div class="sheet tall"><div class="shead">Moderators<span class="ic"><svg aria-hidden="true"><use href="#x"/></svg></span></div><div class="tabs"><span class="">People</span><span class="on">Activity</span></div><div><div class="act"><span class="k dg"><svg aria-hidden="true"><use href="#bin"/></svg></span><div><b>mara_k removed a post</b><small>Reason: child abuse · Today, 2:14 pm</small><em>See the decision</em></div></div><div class="act"><span class="k gd"><svg aria-hidden="true"><use href="#merge"/></svg></span><div><b>theo merged “Bigger map pins”</b><small>Members voted 41 yes, 3 no · Yesterday</small><em>See the vote</em></div></div><div class="act"><span class="k "><svg aria-hidden="true"><use href="#undo"/></svg></span><div><b>Moderators put a post back</b><small>4 of 5 agreed it was a mistake · 21 Dec</small><em>See the decision</em></div></div><div class="act"><span class="k gd"><svg aria-hidden="true"><use href="#merge"/></svg></span><div><b>mara_k merged “Faster chat search”</b><small>Members voted 38 yes, 6 no · 19 Dec</small><em>See the vote</em></div></div></div></div></div><figcaption><b>4. The new Activity tab</b>Removals with their reason, and pull requests merged after a vote. Anyone can read it.</figcaption></figure>
+<figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Platform</div><div class="body"></div><div class="scrim"></div><div class="sheet tall"><div class="shead">Moderators<span class="ic"><svg aria-hidden="true"><use href="#x"/></svg></span></div><div class="tabs"><span class="">People</span><span class="on">Activity</span></div><div><div class="act"><span class="k dg"><svg aria-hidden="true"><use href="#bin"/></svg></span><div><b>mara_k removed a post</b><small>Reason: child abuse · Today, 2:14 pm</small><em>See the decision</em></div></div><div class="act"><span class="k gd"><svg aria-hidden="true"><use href="#merge"/></svg></span><div><b>theo merged “Bigger map pins”</b><small>Members voted 41 yes, 3 no · Yesterday</small><em>See the vote</em></div></div><div class="act"><span class="k "><svg aria-hidden="true"><use href="#undo"/></svg></span><div><b>Moderators put a post back</b><small>4 of 5 agreed it was a mistake · 21 Dec</small><em>See the decision</em></div></div><div class="act"><span class="k gd"><svg aria-hidden="true"><use href="#merge"/></svg></span><div><b>mara_k merged “Faster chat search”</b><small>Members voted 38 yes, 6 no · 19 Dec</small><em>See the vote</em></div></div></div></div></div><figcaption><b>The same tab, dark</b>People keeps today’s list of moderators, candidates and votes.</figcaption></figure>
+</div></section>
+<section><h2>The rules</h2><ul class="ask">
+<li><b>Only this one reason</b><span>Spam and serious harm are still decided by members’ votes. A moderator can’t remove a post for any other reason.</span></li>
+<li><b>Every removal is on the list</b><span>It is written at the same moment as the removal, so nobody can remove something quietly. The list never shows or links to the material.</span></li>
+<li><b>Mistakes can be undone</b><span>If more than half of the moderators agree, the post comes back. That is listed too.</span></li>
+<li><b>Members can vote a moderator out</b><span>As today: support below 66% ends the role at once.</span></li>
+<li><b>Copies can’t all be called back</b><span>Our server deletes its copy and the app stops showing it. A phone that already had it may keep it, hidden.</span></li>
+</ul></section>
+<section><h2>To decide</h2><ul class="ask">
+<li><b>Are these screens and words right?</b><span>Anything can still change.</span></li>
+<li><b>Should a moderator need real votes before getting this power?</b><span><em>Suggested: yes.</em> While nobody votes yet, a volunteer is seated straight away. Without this rule, a stranger could join on day one and remove posts. Founders would have the power from the start.</span></li>
+</ul></section>
+</div>

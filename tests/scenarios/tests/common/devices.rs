@@ -43,6 +43,7 @@ pub fn proof_with(
         }),
         admission: None,
         letterbox,
+        network: None,
     };
     Arc::new(joining.try_into().expect("encode"))
 }

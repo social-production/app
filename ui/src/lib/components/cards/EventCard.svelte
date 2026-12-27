@@ -45,6 +45,7 @@
     {href}
     accent={modeAccent(card.mode)}
     contentRestricted={card.moderation === 'hidden'}
+    covered={card.moderation === 'covered'}
   >
     <FeedCardTop
       picture={card.picture ?? null}

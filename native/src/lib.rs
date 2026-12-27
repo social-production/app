@@ -8,9 +8,14 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod carrying;
+mod charging;
+mod clones;
+mod compiling;
 mod coordinators;
 mod devices;
 mod downloads;
+mod engine;
 mod feed;
 mod helping;
 mod keystore;
@@ -18,6 +23,7 @@ mod leaving;
 mod migrating;
 mod network;
 mod nodes;
+mod opening;
 mod pay;
 mod places;
 mod push_relay;
@@ -37,7 +43,9 @@ use tauri_plugin_hc::{
 };
 
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
-const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
+// A static, not a const: a const is copied into each part of the program that uses it, and the
+// Android app grew by 16 MB a copy (three of them on 26 Dec 2026).
+static HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 
 /// Warnings from everything, and this app's own notes.
 fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
@@ -63,6 +71,8 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            charging::charging_help,
+            charging::remove_network_copy,
             downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
@@ -71,6 +81,7 @@ pub fn run() {
             leaving::sign_out,
             nodes::device_storage,
             nodes::set_device_storage,
+            opening::account_shown,
             pay::open_payment,
             places::locations,
             push_relay::apply_push_relay,
@@ -96,8 +107,9 @@ pub fn run() {
         .run(|app, event| {
             #[cfg(desktop)]
             background::on_event(app, &event);
-            #[cfg(mobile)]
-            let _ = (app, event);
+            if matches!(event, tauri::RunEvent::Exit) {
+                network::leave(app);
+            }
         });
 }
 
@@ -111,6 +123,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let handle = app.clone();
     app.listen(EVENT_READY, move |_| {
         network::log_stats(handle.clone());
+        compiling::start(handle.clone());
         if index {
             feed::start(handle.clone());
         } else {
@@ -129,7 +142,13 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
     let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-    app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    // On Android a job may have started the node already (ADR 0183).
+    if cfg!(target_os = "android") {
+        app.plugin(tauri_plugin_hc::init_deferred(config.clone()))?;
+        engine::start_for_window(app, passphrase, config);
+    } else {
+        app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    }
     Ok(())
 }
 

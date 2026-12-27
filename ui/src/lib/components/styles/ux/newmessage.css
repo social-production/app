@@ -1,5 +1,5 @@
 /* New message and New group, as Telegram's (owner, 2026-11-14): a full page with a round
-   back button, a pill search, people as rows and a round button to go on. */
+   back button, a pill search, people as rows; a new group has a × and Next (ADR 0192). */
 .shell .messages-page .new-message {
   display: grid;
   align-content: start;
@@ -35,6 +35,12 @@
   background: var(--panel-hover);
   color: var(--text-main);
   cursor: pointer;
+}
+
+.shell .messages-page .new-message .round-back > span {
+  color: var(--text-main);
+  font-size: 22px;
+  line-height: 1;
 }
 
 .shell .messages-page .new-message svg {

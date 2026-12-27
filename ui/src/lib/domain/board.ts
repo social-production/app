@@ -18,6 +18,8 @@ export interface BoardMember {
   weeklyActive: number;
   /** The viewer's counted vote: 1 yes, -1 no, 0 none (web's `confidenceActiveVote`). */
   myVote: 1 | -1 | 0;
+  /** A founder, or voted in: may remove child abuse material (ADR 0184). */
+  mayRemove: boolean;
 }
 
 export interface Board {

@@ -5,43 +5,19 @@
 //! the new network which records already moved (their proof links answer, the person's own
 //! included), and imports only the rest. What still waits on someone else's migration is
 //! counted and tried again next time.
+//!
+//! A person's records are on each of their devices' chains (ADR 0175), and a lost one never comes
+//! back for its own. So a device also moves what the others wrote, unless they are here already,
+//! and notes which of its person's records are on other chains now (ADR 0188).
 
 use holochain_types::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use crate::carry::{chain_of, devices_of};
+use crate::importing::{import_export, resolve, Done, Export, ExportPage, Moving, RESOLVE_CHUNK};
 use crate::Calls;
 
 const EXPORT_PAGE: u32 = 100;
-const RESOLVE_CHUNK: usize = 100;
-const IMPORT_CHUNK: usize = 25;
-
-#[derive(Serialize, Debug)]
-struct ExportPage {
-    from: u32,
-    limit: u32,
-}
-
-#[derive(Deserialize, Debug)]
-pub(crate) struct Export {
-    pub(crate) dna: DnaHash,
-    pub(crate) zomes: Vec<String>,
-    pub(crate) records: Vec<Record>,
-    pub(crate) next: Option<u32>,
-}
-
-#[derive(Serialize, Debug)]
-struct ImportBatch<'a> {
-    zomes: &'a [String],
-    records: &'a [Record],
-    known: &'a [(Vec<u8>, Vec<u8>)],
-}
-
-#[derive(Deserialize, Debug)]
-struct ImportReport {
-    moved: Vec<(ActionHash, ActionHash)>,
-    waiting: Vec<ActionHash>,
-    dropped: u32,
-}
 
 /// What one run did for one cell.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
@@ -54,83 +30,145 @@ pub struct CellReport {
     pub waiting: usize,
     /// Records with nothing to carry over (genesis, capability grants).
     pub dropped: usize,
-    /// Records the new network refused (until the launch integrity, ADR 0131: time rules).
+    /// Records the new network refused.
     pub refused: usize,
+    /// Why it refused the first of them.
+    pub why: Option<String>,
+}
+
+impl CellReport {
+    pub fn add(&mut self, one: &Self) {
+        self.moved += one.moved;
+        self.already += one.already;
+        self.waiting += one.waiting;
+        self.dropped += one.dropped;
+        self.refused += one.refused;
+        self.why = self.why.take().or_else(|| one.why.clone());
+    }
+
+    /// Nothing is left to move.
+    #[must_use]
+    pub fn finished(&self) -> bool {
+        self.waiting == 0 && self.refused == 0
+    }
 }
 
 /// Move the own records of `old` (on the old network, through `from`) into `new` (through
-/// `to`; the same agent). Safe to repeat.
+/// `to`; the same agent), and those of the person's devices that aren't in `new`. Safe to repeat.
 pub async fn migrate_cell(
     from: &impl Calls,
     old: &CellId,
     to: &impl Calls,
     new: &CellId,
+    moving: &mut Moving,
 ) -> anyhow::Result<CellReport> {
-    let export = export_all(from, old).await?;
-    import_export(to, new, &export).await
-}
-
-/// Write `export`'s records into `new`, skipping what already moved there. The records are
-/// one person's chain, their own or someone else's being carried (ADR 0146).
-pub(crate) async fn import_export(
-    to: &impl Calls,
-    new: &CellId,
-    export: &Export,
-) -> anyhow::Result<CellReport> {
+    let mut chains = vec![export_all(from, old).await?];
+    let me = person_of(from, old).await?;
+    let here = devices_of(to, new, &me).await;
+    for device in devices_of(from, old, &me).await {
+        if &device != old.agent_pubkey() && !here.contains(&device) {
+            chains.push(chain_of(from, old, &device).await?);
+        }
+    }
     let mut report = CellReport::default();
-    let mut left = Vec::new();
-    for chunk in export.records.chunks(RESOLVE_CHUNK) {
-        let hashes: Vec<ActionHash> = chunk.iter().map(|r| r.action_address().clone()).collect();
-        let moved: Vec<Option<ActionHash>> = to.call(new, "migrate", "resolve", hashes).await?;
-        for (record, moved) in chunk.iter().zip(moved) {
-            match moved {
-                Some(_) => report.already += 1,
-                None => left.push(record.clone()),
+    moving.fresh.clear();
+    let mut elsewhere = Vec::new();
+    let mut first = true;
+    loop {
+        let mut round = CellReport::default();
+        for (i, chain) in chains.iter().enumerate() {
+            let done = import_export(to, new, chain, moving).await?;
+            round.add(&done.report);
+            // This device's own are on its own chain, unless somebody carried them first.
+            elsewhere.extend(done.already.iter().map(|(_, n)| n.clone()));
+            if i > 0 {
+                elsewhere.extend(done.moved.iter().map(|(_, n)| n.clone()));
             }
+            learn(moving, done);
+        }
+        let progress = round.moved > 0;
+        report.moved += round.moved;
+        if first {
+            report.already = round.already;
+        }
+        (report.waiting, report.dropped) = (round.waiting, round.dropped);
+        (report.refused, report.why) = (round.refused, round.why);
+        first = false;
+        // One device's records point at another's.
+        if !progress || round.waiting == 0 || chains.len() == 1 {
+            break;
         }
     }
-    let known = vec![(
-        export.dna.get_raw_39().to_vec(),
-        new.dna_hash().get_raw_39().to_vec(),
-    )];
-    let groups = keep_proofs_with_records(left, &export.zomes);
-    let mut chunk: Vec<Vec<Record>> = Vec::new();
-    for group in groups {
-        chunk.push(group);
-        if chunk.iter().map(Vec::len).sum::<usize>() >= IMPORT_CHUNK {
-            import_chunk(to, new, &export.zomes, &chunk, &known, &mut report).await;
-            chunk.clear();
-        }
-    }
-    if !chunk.is_empty() {
-        import_chunk(to, new, &export.zomes, &chunk, &known, &mut report).await;
-    }
+    let noted: Vec<ActionHash> = from.call(old, "health", "carried_here", ()).await?;
+    let noted = resolve(to, new, noted).await?;
+    elsewhere.extend(noted.into_iter().map(|(_, n)| n));
+    note(to, new, elsewhere).await?;
+    report.waiting += move_notes(from, old, to, new, moving).await?;
     Ok(report)
 }
 
-/// `MigratedFrom` is the health zome's second entry type (`migrate_proof::ENTRY_INDEX`).
-const PROOF_ENTRY_INDEX: u8 = 1;
-
-/// Records in groups that are never split between imports: a record that came from an even
-/// older network travels with the proof right before it on its chain (ADR 0131).
-fn keep_proofs_with_records(records: Vec<Record>, zomes: &[String]) -> Vec<Vec<Record>> {
-    let is_proof = |r: &Record| match &r.action().data {
-        ActionData::Create(c) => matches!(&c.entry_type, EntryType::App(d)
-            if zomes.get(usize::from(d.zome_index.0)).is_some_and(|z| z == "health")
-                && d.entry_index.0 == PROOF_ENTRY_INDEX),
-        _ => false,
-    };
-    let mut groups: Vec<Vec<Record>> = Vec::new();
-    let mut open_proof: Option<u32> = None;
-    for record in records {
-        let seq = record.action().action_seq();
-        match (open_proof, groups.last_mut()) {
-            (Some(at), Some(last)) if at + 1 == seq => last.push(record.clone()),
-            _ => groups.push(vec![record.clone()]),
-        }
-        open_proof = is_proof(&record).then_some(seq);
+/// Remember what one chain's move told, for the networks that can't ask this one.
+pub(crate) fn learn(moving: &mut Moving, done: Done) {
+    moving
+        .fresh
+        .extend(done.moved.iter().map(|(_, n)| n.clone()));
+    if moving.private {
+        moving.known.extend(done.already);
+        moving.known.extend(done.moved);
     }
-    groups
+}
+
+async fn person_of(from: &impl Calls, old: &CellId) -> anyhow::Result<AgentPubKey> {
+    let device = old.agent_pubkey().clone();
+    from.call(old, "health", "person_of", device).await
+}
+
+/// Note which of the person's records are on other chains here (`health::note_carried`).
+async fn note(to: &impl Calls, new: &CellId, mut records: Vec<ActionHash>) -> anyhow::Result<()> {
+    records.sort();
+    records.dedup();
+    for chunk in records.chunks(RESOLVE_CHUNK) {
+        let _: usize = to
+            .call(new, "health", "note_carried", chunk.to_vec())
+            .await?;
+    }
+    Ok(())
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+struct Note {
+    kind: String,
+    scope: Vec<u8>,
+    value: Vec<u8>,
+    at: Option<Timestamp>,
+}
+
+#[derive(Serialize, Debug)]
+struct NoteBatch<'a> {
+    notes: Vec<Note>,
+    known: &'a [(ActionHash, ActionHash)],
+    unmoved: crate::Unmoved,
+}
+
+/// The person's sealed notes, which only their own device can write again. Returns how many name
+/// something nobody has moved.
+async fn move_notes(
+    from: &impl Calls,
+    old: &CellId,
+    to: &impl Calls,
+    new: &CellId,
+    moving: &Moving,
+) -> anyhow::Result<usize> {
+    let notes: Vec<Note> = from.call(old, "health", "own_notes", ()).await?;
+    if notes.is_empty() {
+        return Ok(0);
+    }
+    let batch = NoteBatch {
+        notes,
+        known: &moving.known(),
+        unmoved: moving.unmoved,
+    };
+    to.call(new, "migrate", "import_notes", batch).await
 }
 
 async fn export_all(from: &impl Calls, old: &CellId) -> anyhow::Result<Export> {
@@ -145,42 +183,4 @@ async fn export_all(from: &impl Calls, old: &CellId) -> anyhow::Result<Export> {
         export.next = more.next;
     }
     Ok(export)
-}
-
-/// Import `groups` in one call; if the new network refuses one of them the whole call is
-/// undone, so try them one group at a time and count the refused.
-async fn import_chunk(
-    to: &impl Calls,
-    new: &CellId,
-    zomes: &[String],
-    groups: &[Vec<Record>],
-    known: &[(Vec<u8>, Vec<u8>)],
-    report: &mut CellReport,
-) {
-    let batch = |records| ImportBatch {
-        zomes,
-        records,
-        known,
-    };
-    let records: Vec<Record> = groups.concat();
-    let all: anyhow::Result<ImportReport> =
-        to.call(new, "migrate", "import_own", batch(&records)).await;
-    if let Ok(done) = all {
-        add(report, &done);
-        return;
-    }
-    for one in groups.iter().map(Vec::as_slice) {
-        let single: anyhow::Result<ImportReport> =
-            to.call(new, "migrate", "import_own", batch(one)).await;
-        match single {
-            Ok(done) => add(report, &done),
-            Err(_) => report.refused += 1,
-        }
-    }
-}
-
-fn add(report: &mut CellReport, done: &ImportReport) {
-    report.moved += done.moved.len();
-    report.waiting += done.waiting.len();
-    report.dropped += usize::try_from(done.dropped).unwrap_or(usize::MAX);
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { spokenCode } from '#lib/domain/linkCode.ts';
   import { t } from '#lib/i18n/index.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -50,14 +51,10 @@
   {#if done && target}
     <p class="link-confirm-lead">{t('{device} is signed in.', { device: target.device })}</p>
     <p class="link-confirm-note">{t('This one stays signed in too.')}</p>
-    <div class="sheet-actions">
-      <button class="sheet-submit" type="button" onclick={onDone}>{t('Done')}</button>
-    </div>
+    <StepButtons back={t('Close')} onBack={onDone} />
   {:else if error}
     <p class="status-note" role="alert">{error}</p>
-    <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={onCancel}>{t('Try another code')}</button>
-    </div>
+    <StepButtons back={t('Try another code')} onBack={onCancel} />
   {:else if !target}
     <p class="link-confirm-lead">{t('Checking the code…')}</p>
   {:else}
@@ -69,11 +66,11 @@
         'It will act as you: post, vote and read your private chats. Only add a device that’s yours.',
       )}
     </p>
-    <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={onCancel}>{t('Cancel')}</button>
-      <button class="sheet-submit" type="button" disabled={busy} onclick={() => void confirm()}>
-        {busy ? t('Adding…') : t('Add device')}
-      </button>
-    </div>
+    <StepButtons
+      next={busy ? t('Adding…') : t('Add device')}
+      disabled={busy}
+      onNext={() => void confirm()}
+      onBack={onCancel}
+    />
   {/if}
 </section>

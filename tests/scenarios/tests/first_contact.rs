@@ -50,6 +50,7 @@ async fn a_new_device_is_answered_in_every_network_at_once() {
     tokio::time::sleep(SEED_RUNS_FOR).await;
 
     let mut device = SweetConductor::from_config_rendezvous(config(300_000), rendezvous).await;
+    common::compile_ahead(&device, &dnas).await;
     let started = Instant::now();
     let cells = device
         .setup_app("sp", &dnas)

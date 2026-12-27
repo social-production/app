@@ -327,6 +327,12 @@ async fn update_op_with_entry_not_matching_its_action_is_dropped() {
 
     let mut action = fixt!(Action, UpdateAction);
     action.header.author = author.clone();
+    // Social Production patch (ADR 0194): an op with its entry is only sent for a public one.
+    *action.entry_type_mut().unwrap() = EntryType::App(AppEntryDef::new(
+        0.into(),
+        0.into(),
+        EntryVisibility::Public,
+    ));
     *action.entry_hash_mut().unwrap() = fixt!(EntryHash);
     let signature = author.sign(&keystore, &action).await.unwrap();
     let op: DhtOp = ChainOp::UpdateRecord(
@@ -426,4 +432,62 @@ async fn op_with_bad_entry_drops_whole_batch() {
         ))
     );
     verify_ops_present(&dht_store, vec![good_hash, bad_hash], false).await;
+}
+
+/// Social Production patch (ADR 0194): a genuine action in an op its author never sent (of another
+/// type, without its public entry, or as the public copy of a private one) is left out. The other
+/// ops of the batch are stored, and so is the genuine op when it comes.
+#[tokio::test(flavor = "multi_thread")]
+async fn op_its_author_never_sent_is_left_out() {
+    let space = TestSpace::new(fixt!(DnaHash));
+    let dht_store = space.space.dht_store.clone();
+    let keystore = test_keystore();
+    let (trigger, _) = TriggerSender::new();
+    let author = keystore.new_sign_keypair_random().await.unwrap();
+    let entry = Entry::App(AppEntryBytes(SerializedBytes::from(UnsafeBytes::from(
+        vec![1, 3, 5],
+    ))));
+    let mut signed = Vec::new();
+    for visibility in [EntryVisibility::Public, EntryVisibility::Private] {
+        let mut action = fixt!(Action, CreateAction);
+        action.header.author = author.clone();
+        *action.entry_type_mut().unwrap() =
+            EntryType::App(AppEntryDef::new(0.into(), 0.into(), visibility));
+        *action.entry_hash_mut().unwrap() = EntryHash::with_data_sync(&entry);
+        let signature = author.sign(&keystore, &action).await.unwrap();
+        signed.push(SignedAction::new(action, signature));
+    }
+    let (public, private) = (signed[0].clone(), signed[1].clone());
+    let send = |ops: Vec<ChainOp>| {
+        let ops = ops.into_iter().map(|op| (op.into(), true)).collect();
+        incoming_dht_ops_workflow(space.space.clone(), trigger.clone(), ops)
+    };
+    let genuine = ChainOp::CreateRecord(public.clone(), OpEntry::Present(entry.clone()));
+    let left_out = vec![
+        ChainOp::DeleteLink(public.clone()),
+        ChainOp::UpdateRecord(public.clone(), OpEntry::Present(entry.clone())),
+        ChainOp::CreateRecord(public.clone(), OpEntry::Hidden),
+        ChainOp::CreateRecord(public.clone(), OpEntry::ActionOnly),
+        ChainOp::CreateEntry(private.clone(), OpEntry::Hidden),
+        ChainOp::CreateRecord(private.clone(), OpEntry::Present(entry)),
+    ];
+    let hashes = left_out.iter().map(|op| op.to_hash()).collect::<Vec<_>>();
+    let kept = vec![
+        ChainOp::AgentActivity(public),
+        ChainOp::CreateRecord(private, OpEntry::Hidden),
+    ];
+    let kept_hashes = kept.iter().map(|op| op.to_hash()).collect::<Vec<_>>();
+    // The last one left out has the hash of a private record's genuine op, so it goes on its own.
+    let mut batch = left_out;
+    send(vec![batch.pop().unwrap()]).await.unwrap();
+    batch.extend(kept);
+    verify_ops_present(&dht_store, hashes.clone(), false).await;
+    send(batch).await.unwrap();
+    verify_ops_present(&dht_store, hashes[..5].to_vec(), false).await;
+    verify_ops_present(&dht_store, kept_hashes, true).await;
+
+    let hash = genuine.to_hash();
+    assert_eq!(hash, hashes[2]);
+    send(vec![genuine]).await.unwrap();
+    verify_ops_present(&dht_store, vec![hash], true).await;
 }

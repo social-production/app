@@ -1,27 +1,27 @@
 import { t } from '#lib/i18n/index.ts';
 import {
   AppWebsocket,
-  CellType,
   decodeHashFromBase64,
   encodeHashToBase64,
-  setSigningCredentials,
   type CellId,
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
+import { askAgain } from './askAgain.ts';
 import { keepAwake } from './awake.ts';
-import { forgetThisBrowser, withGrant } from './browserSession.ts';
+import { forgetThisBrowser, useCells, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
 import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
-import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
+import { changesNothing, forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
-import { deviceHasAccount, signOutOnDevice } from './device.ts';
+import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
 import { rememberAccount } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
+import { leavePhonePush } from './phonePush.ts';
 import { turnPushOff } from './push.ts';
 import { shareServers } from './servers.ts';
 import { seedOf, spaceOf } from './spaces.ts';
@@ -120,6 +120,7 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
     }),
   );
   await beforeShow?.();
+  await accountShown().catch((e: unknown) => console.warn('account not noted as shown:', e));
   emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
   return client;
@@ -135,21 +136,13 @@ export async function attach(
   token: number[],
   beforeShow?: () => Promise<void>,
 ): Promise<AppWebsocket> {
-  for (const cell of session.cells) {
-    const cellId: CellId = [decodeHashFromBase64(cell.dna), decodeHashFromBase64(cell.agent)];
-    setSigningCredentials(cellId, session);
-  }
   forgetSharedReads();
-  client = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
+  const opened = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
+  await useCells(session, opened.cachedAppInfo ?? (await opened.appInfo()));
+  client = opened;
   relaySignals(client);
   deviceSession = session;
   keepAwake(session.gateway, session.signingKey);
-  // Project cells joined since sign-in were granted to this key too (/session/cells).
-  for (const cells of Object.values(client.cachedAppInfo?.cell_info ?? {})) {
-    for (const cell of cells) {
-      if (cell.type === CellType.Cloned) setSigningCredentials(cell.value.cell_id, session);
-    }
-  }
   await beforeShow?.();
   rememberAccount(session.agent);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
@@ -161,6 +154,8 @@ export async function attach(
 export async function signOut(anyway = false): Promise<boolean> {
   const gateway = homeGateway();
   if (inNativeApp()) {
+    // Usually done before this (stores/leaving.svelte.ts); a removed device comes straight here.
+    await leavePhonePush();
     if (!(await signOutOnDevice(anyway))) return false;
   } else if (gateway) {
     // No pushes for this account in this browser once signed out (ADR 0108).
@@ -223,7 +218,7 @@ export async function callZome<T>(
           ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
         ),
       );
-    const out = await call();
+    const out = await (changesNothing(fn) ? askAgain(call) : call());
     noteCall(fn, recordActive);
     return out;
   } catch (error) {
@@ -269,7 +264,8 @@ export async function callCell<T>(
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
   const ask = () =>
     ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input });
-  const call = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
+  const once = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
+  const call = () => (changesNothing(fn) ? askAgain(once) : once());
   // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
   const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
     isRead(fn) ? inTurn(seedOf(cellId), call) : call(),

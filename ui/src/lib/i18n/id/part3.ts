@@ -20,6 +20,7 @@ export const part3: Record<string, Entry> = {
     'Calonkan diri. Satu kursi butuh suara dari {n} orang dan 66% ya.',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'Siapa saja bisa mencalonkan diri. Satu kursi butuh suara dari {n} orang dan 66% ya.',
+  'Your vote didn’t go through.': 'Suaramu tidak terkirim.',
   "Your vote didn't go through. Try again.": 'Suaramu tidak terkirim. Coba lagi.',
   'You withdrew. You can volunteer again any time.':
     'Pencalonanmu ditarik. Kamu bisa mencalonkan diri lagi kapan saja.',
@@ -58,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'Bulan ini',
   'Events and meetups': 'Acara dan pertemuan',
   'Project sessions': 'Sesi proyek',
-  'Help requests': 'Permintaan bantuan',
   'My channels and communities': 'Kanal dan komunitasku',
   'What’s on near me': 'Yang ada di dekatku',
   'Show it in my calendar': 'Tampilkan di kalenderku',

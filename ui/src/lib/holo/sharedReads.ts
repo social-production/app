@@ -52,6 +52,9 @@ const READS = /^(get|list|my|peer|is|has)_|^(summary|pins)$/;
 export const isRead = (fn: string): boolean =>
   fn in KEEP_MS || HARMLESS.has(fn) || fn === 'summary';
 
+/** Whether `fn` certainly changes nothing, so it may be asked twice (askAgain.ts). */
+export const changesNothing = (fn: string): boolean => isRead(fn) || READS.test(fn);
+
 interface Kept {
   at: number;
   answer: Promise<unknown>;

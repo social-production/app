@@ -6,16 +6,25 @@ use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
 
 pub mod assets;
+pub mod chat;
 pub mod chats;
 pub mod devices;
 pub mod distribution;
+pub mod forger;
 pub mod lending;
 pub mod links;
 pub mod migrate;
 pub mod net;
+pub mod phones;
 pub mod plans;
+pub mod relays;
 pub mod steps;
-use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
+pub mod takedowns;
+pub mod votes;
+pub mod waiting;
+use holochain::sweettest::{
+    SweetAgents, SweetCell, SweetConductor, SweetConductorBatch, SweetDnaFile,
+};
 use identity_integrity::{DirectoryProperties, Founder};
 
 /// Shut every conductor down, drop them, and wait until their databases have closed. Call it
@@ -244,4 +253,16 @@ pub async fn install_project_with_directory(
         out.push((d, p));
     }
     out
+}
+
+/// Compile the zomes of `dnas` before the device joins them, as the app does (ADR 0193), so that a
+/// test times the network and not this computer (about 25 s).
+pub async fn compile_ahead(conductor: &SweetConductor, dnas: impl IntoIterator<Item = &DnaFile>) {
+    let handle = conductor.raw_handle();
+    for dna in dnas {
+        for code in dna.code().values() {
+            let compiled = handle.compile_ahead(code.clone()).await;
+            compiled.expect("compile a zome");
+        }
+    }
 }

@@ -1,24 +1,27 @@
 package org.socialproduction.app.push
 
 import android.Manifest
-import android.app.Activity
-import android.content.pm.PackageManager
+import android.app.NotificationManager
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.webkit.JavascriptInterface
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import org.json.JSONObject
+import org.socialproduction.app.MainActivity
 
 /**
  * What the web app sees of push on Android, as `window.SpPush` (ADR 0150). It reads this
  * phone's notice key and token and registers them with the person's relays over the network
  * (`ui/src/lib/holo/nativePush.ts`); the phone itself only talks to Google or the distributor.
  */
-class PushBridge(private val activity: Activity) {
+class PushBridge(private val activity: MainActivity) {
     private val ctx = activity.applicationContext
 
     @JavascriptInterface
     fun state(): String {
+        Wakers.follow(ctx)
         val key = DeviceKey.get(ctx)
         val token = PushState.token(ctx)
         return JSONObject()
@@ -29,7 +32,8 @@ class PushBridge(private val activity: Activity) {
             .put("token", token?.second ?: JSONObject.NULL)
             .put("google", Wakers.googleReady)
             .put("unifiedPush", Wakers.unifiedPushAvailable(ctx))
-            .put("allowed", allowed())
+            .put("allowed", Wakers.allowed(ctx))
+            .put("fullScreen", fullScreenAllowed())
             .toString()
     }
 
@@ -42,7 +46,7 @@ class PushBridge(private val activity: Activity) {
     /** Ask for the notification permission (Android 13 and later). */
     @JavascriptInterface
     fun ask() {
-        if (Build.VERSION.SDK_INT < 33 || allowed()) return
+        if (Build.VERSION.SDK_INT < 33 || Wakers.allowed(ctx)) return
         activity.runOnUiThread {
             ActivityCompat.requestPermissions(
                 activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7,
@@ -50,11 +54,42 @@ class PushBridge(private val activity: Activity) {
         }
     }
 
+    /** The account leaves this phone (ADR 0186): its address goes too. */
+    @JavascriptInterface
+    fun forget() = Wakers.stop(ctx)
+
     @JavascriptInterface
     fun takeLink(): String? = PushState.takeLink(ctx)
 
-    private fun allowed(): Boolean =
-        Build.VERSION.SDK_INT < 33 ||
-            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
+    // Calls while the app is closed (ADR 0181): `ui/src/lib/holo/phoneCalls.ts`.
+
+    @JavascriptInterface
+    fun setCallers(list: String) = Callers.save(ctx, list)
+
+    @JavascriptInterface
+    fun call(): String? = Calls.json(ctx)
+
+    @JavascriptInterface
+    fun ringOver(id: String, live: Boolean) = Calls.ringOver(ctx, id, live)
+
+    /** The call is off the screen (`over`: and has ended): the lock screen closes over the app. */
+    @JavascriptInterface
+    fun callGone(over: Boolean) {
+        if (over) Calls.gone()
+        activity.runOnUiThread { activity.overLockScreen(false) }
+    }
+
+    /** The system's page where calls are allowed to cover the lock screen (Android 14, later). */
+    @JavascriptInterface
+    fun askFullScreen() {
+        if (Build.VERSION.SDK_INT < 34) return
+        val page = Intent(
+            Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${ctx.packageName}"),
+        )
+        activity.runOnUiThread { runCatching { activity.startActivity(page) } }
+    }
+
+    private fun fullScreenAllowed(): Boolean =
+        Build.VERSION.SDK_INT < 34 ||
+            ctx.getSystemService(NotificationManager::class.java)?.canUseFullScreenIntent() != false
 }

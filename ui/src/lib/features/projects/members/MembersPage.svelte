@@ -3,7 +3,7 @@
   import { untrack } from 'svelte';
 
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
-  import type { Person } from '#lib/domain/people.ts';
+  import { NAME_COMING, type Person } from '#lib/domain/people.ts';
   import { placeAndStanding } from '#lib/domain/personLine.ts';
   import type { EventInvite } from '#lib/services/eventInvites.ts';
   import { cachedPerson, myAgent } from '#lib/services/people.ts';
@@ -45,7 +45,7 @@
   const organizers = $derived(isPrivate ? actions.organizers() : []);
   const needle = $derived(query.trim().toLowerCase());
   const nameOf = (agent: string): string =>
-    people[agent]?.profile?.name || detail.names[agent] || t('Unnamed');
+    people[agent]?.profile?.name || detail.names[agent] || NAME_COMING;
   const matches = (agent: string): boolean =>
     !needle || nameOf(agent).toLowerCase().includes(needle);
   // Your row first, then by name.
@@ -94,8 +94,15 @@
   function manage(agent: string, organizer: boolean) {
     if (!canManage || agent === project?.creator) return [];
     return organizer
-      ? [{ label: t('Remove'), icon: 'x', danger: true, run: () => void actions.demote(agent) }]
-      : [{ label: t('Make organiser'), icon: 'shield', run: () => void actions.promote(agent) }];
+      ? [
+          {
+            label: t('Remove as organizer'),
+            icon: 'x',
+            danger: true,
+            run: () => void actions.demote(agent),
+          },
+        ]
+      : [{ label: t('Make organizer'), icon: 'shield', run: () => void actions.promote(agent) }];
   }
 </script>
 
@@ -105,7 +112,7 @@
     name={nameOf(agent)}
     line={line(agent)}
     you={agent === me}
-    badge={organizer ? t('Organiser') : ''}
+    badge={organizer ? t('Organizer') : ''}
     actions={manage(agent, organizer)}
     busy={actions.pending === agent}
   />
@@ -159,7 +166,7 @@
       {/each}
     {:else}
       {#if isPrivate}
-        <h2>{t('Organisers')} · {organizers.length}</h2>
+        <h2>{t('Organizers')} · {organizers.length}</h2>
         {#each lead as agent (agent)}{@render row(agent, true)}{/each}
         <h2>
           {t('Members')} · {detail.members.filter((m) => !organizers.includes(m.agent)).length}

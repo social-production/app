@@ -56,6 +56,16 @@ pub fn folder_bytes(dir: &Path) -> u64 {
         .sum()
 }
 
+/// The app's own code in Holochain's folder `dir`, made ready for this device: some 650 MB, the same
+/// for everyone, and nothing a person wrote or opened.
+pub fn code_bytes(dir: &Path) -> u64 {
+    ["wasm.db", "wasm.db-wal", "wasm.db-shm"]
+        .iter()
+        .filter_map(|name| std::fs::metadata(dir.join("databases").join(name)).ok())
+        .map(|meta| meta.len())
+        .sum()
+}
+
 /// The Network page's "This device" tab (ADR 0132).
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -135,7 +145,7 @@ async fn announce_light(handle: &tauri::AppHandle) -> anyhow::Result<()> {
     use tauri::Manager;
     use tauri_plugin_hc::HolochainExt;
     // A log-in restoring its history must be the only writer (ADR 0128); try next hour.
-    if crate::account::OPENING.load(std::sync::atomic::Ordering::SeqCst) {
+    if crate::opening::OPENING.load(std::sync::atomic::Ordering::SeqCst) {
         anyhow::bail!("an account is being opened");
     }
     let dir = handle.path().app_data_dir()?.join("holochain");

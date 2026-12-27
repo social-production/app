@@ -134,4 +134,6 @@ export const storeScreens: Record<string, Entry> = {
   '{done} of {total}': '{done} / {total}',
   '{n} couldn’t be taken down: the places they are in aren’t answering now. Once your account is closed, nobody can take them down.':
     '有 {n} 项无法撤下：它们所在的地方现在没有回应。账户关闭后，就没有人能撤下它们了。',
+  'Choose Child abuse as the reason. Moderators are then told straight away, except about private chats, which they can’t see.':
+    '举报原因请选择“虐待儿童”。这样会立即通知管理员，但私密聊天除外，因为他们看不到。',
 };

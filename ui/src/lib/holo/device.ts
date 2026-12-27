@@ -46,6 +46,9 @@ export async function openOnDevice(seed: Uint8Array): Promise<Opened> {
   return opened;
 }
 
+/** The app shows the account. Until then a new sign-up may take its place (native/src/opening.rs). */
+export const accountShown = (): Promise<void> => invoke('account_shown');
+
 /** A key this device will write with, for its code (ADR 0175). */
 export const newDeviceKey = (): Promise<string> => invoke<string>('new_device_key');
 

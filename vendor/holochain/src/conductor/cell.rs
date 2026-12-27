@@ -823,7 +823,7 @@ impl Cell {
             conductor_handle,
             is_root_zome_call,
         };
-        Ok(call_zome_workflow(
+        let result = call_zome_workflow(
             workspace_lock,
             Arc::new(self.holochain_p2p_cell.clone()),
             keystore,
@@ -833,8 +833,15 @@ impl Cell {
             self.queue_triggers.publish_dht_ops.clone(),
             self.queue_triggers.countersigning.clone(),
         )
-        .await
-        .map_err(Box::new)?)
+        .await;
+        // Social Production patch (ADR 0194): a node said a record this call read is refused. Look
+        // for ourselves now, rather than whenever something else arrives to be checked.
+        if self.space.dht_store.take_must_check() {
+            self.queue_triggers
+                .sys_validation
+                .trigger(&"told of a refusal");
+        }
+        Ok(result.map_err(Box::new)?)
     }
 
     /// Check if each Zome's init callback has been run, and if not, run it.

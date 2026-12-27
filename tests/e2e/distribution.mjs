@@ -17,7 +17,7 @@ const title = `Veggie co-op ${stamp}`;
 const item = `Veggie boxes ${stamp}`;
 
 const takePart = (page) => page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-const next = (wizard) => wizard.getByRole('button', { name: 'Continue' }).click();
+const next = (wizard) => wizard.getByRole('button', { name: 'Next', exact: true }).click();
 
 /** Fill the wizard's shared tail: who it answers, one stage, then propose it. */
 async function finishPlan(page, wizard, planTitle) {
@@ -111,9 +111,16 @@ await batch.getByRole('textbox', { name: 'What', exact: true }).fill(item);
 await batch.getByLabel('Amount').fill('3');
 await batch.getByLabel('Unit').fill('boxes');
 await shots(ann, `${out}/distribution-batch-390`);
+// The page re-reads its stock every 30 s; that must not empty a half-filled form.
+await ann.waitForTimeout(31_000);
+assert.equal(await batch.getByRole('textbox', { name: 'What', exact: true }).inputValue(), item);
 await batch.getByRole('button', { name: 'Propose' }).click();
 await batch.waitFor({ state: 'hidden', timeout: 60_000 });
 const row = (page) => page.locator('.stock-row', { hasText: item });
+/** Batches sit behind Take part's Produced tab, which shows once the stock has loaded. */
+const openProduced = (page) =>
+  page.getByRole('radio', { name: /^Produced/ }).click({ timeout: 60_000 });
+await openProduced(ann);
 await row(ann).waitFor({ timeout: 120_000 });
 log('founder one registered 3 boxes; they wait for a vote');
 
@@ -155,10 +162,12 @@ async function reloadUntil(page, locator, what) {
     if (i >= 20) throw new Error(`timed out waiting for ${what}`);
     await page.reload();
     await takePart(page);
+    await openProduced(page);
   }
 }
 await bob.reload();
 await takePart(bob);
+await openProduced(bob);
 await reloadUntil(bob, () => row(bob), 'the batch');
 await confirm(bob, false);
 log('both voted to confirm the batch');

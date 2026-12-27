@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 import { rememberedAccount } from '#lib/services/account.ts';
 import { myAgent } from '#lib/services/people.ts';
 import { readPageCopy, savePageCopy } from '#lib/stores/pageCopies.ts';
@@ -24,7 +26,8 @@ export async function showPageCopy(state: DetailState): Promise<void> {
   const viewer = rememberedAccount() ?? (await myAgent().catch(() => 'guest'));
   viewers.set(state, viewer);
   const copy = readPageCopy<PageCopy>(viewer, state.id);
-  if (copy?.project && !state.project) Object.assign(state, copy);
+  // An effect opens the page; following `project` would open it again after every read, for ever.
+  if (copy?.project && !untrack(() => state.project)) Object.assign(state, copy);
 }
 
 /** Keep the page as just read, for next time. */

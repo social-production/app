@@ -181,6 +181,15 @@ impl Net {
             .expect("project consistency");
     }
 
+    /// Everyone uses the activities zome once. It is compiled on its first use (ADR 0193), which
+    /// takes longer than the few seconds until an activity in a test starts.
+    pub async fn activities_ready(&self) {
+        for i in 0..self.cells.len() {
+            let _: Vec<serde::de::IgnoredAny> =
+                self.call(i, "activities", "list_activities", ()).await;
+        }
+    }
+
     /// Every agent signals demand, so the project may leave Proposal.
     pub async fn demand_all(&self) {
         for i in 0..self.cells.len() {

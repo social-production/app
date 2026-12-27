@@ -136,4 +136,6 @@ export const storeScreens: Record<string, Entry> = {
   '{done} of {total}': '{done} de {total}',
   '{n} couldn’t be taken down: the places they are in aren’t answering now. Once your account is closed, nobody can take them down.':
     '{n} no se pudieron retirar: los lugares donde están no responden ahora. Una vez cerrada tu cuenta, nadie podrá retirarlas.',
+  'Choose Child abuse as the reason. Moderators are then told straight away, except about private chats, which they can’t see.':
+    'Elige Abuso infantil como motivo. Así se avisa enseguida a los moderadores, salvo en los chats privados, que no pueden ver.',
 };

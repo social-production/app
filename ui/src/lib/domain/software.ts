@@ -27,6 +27,8 @@ export interface SoftwareMerge {
   mergeId: string;
   mergeUrl: string;
   by: string;
+  /** When it was recorded (µs). */
+  at: number | null;
 }
 
 export interface SoftwarePullRequest {
@@ -41,6 +43,8 @@ export interface SoftwarePullRequest {
   stageLabel: string;
   merge: SoftwareMerge | null;
   tally: SoftwareTally;
+  /** The vote that directed the merge, once one is recorded. */
+  approval: SoftwareTally | null;
   /** The pull request's own vote passed: when, and who closed it (`pr-approved`). */
   approved: { at: number; by: string } | null;
   canRecordMerge: boolean;
@@ -112,11 +116,15 @@ export function inProgress(pr: SoftwarePullRequest): boolean {
   return pr.stage === 'approval' || pr.stage === 'awaiting-merge' || pr.stage === 'confirmation';
 }
 
-/** The vote a member may cast now: web's `viewerCanVote && canStillPass && !passes`. */
-export function canVote(pr: SoftwarePullRequest): boolean {
+/** Undecided: a vote can be cast, or changed (ADR 0191). */
+export function voteOpen(pr: SoftwarePullRequest): boolean {
   const open = pr.stage === 'approval' || pr.stage === 'confirmation';
-  return open && pr.tally.status === 'Open' && !pr.tally.settled && pr.tally.myVote === null;
+  return open && pr.tally.status === 'Open' && !pr.tally.settled;
 }
+
+/** The vote a member is asked for now: web's `viewerCanVote && canStillPass && !passes`. */
+export const canVote = (pr: SoftwarePullRequest): boolean =>
+  voteOpen(pr) && pr.tally.myVote === null;
 
 /** web's stage dots: how many of the three stages are reached. */
 export function stageFilled(stage: SoftwareStage): number {

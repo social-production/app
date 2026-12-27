@@ -135,15 +135,15 @@
         {/each}
       </ul>
     {/if}
+    <div class="links-reach" role="group" aria-label={t('Which links')}>
+      <button type="button" aria-pressed={!whole} class:on={!whole} onclick={() => onWhole(false)}
+        >{t('Its links')}</button
+      >
+      <button type="button" aria-pressed={whole} class:on={whole} onclick={() => onWhole(true)}
+        >{t('Whole web')}</button
+      >
+    </div>
     <div class="map-peek-actions">
-      <div class="links-reach" role="group" aria-label={t('Which links')}>
-        <button type="button" aria-pressed={!whole} class:on={!whole} onclick={() => onWhole(false)}
-          >{t('Its links')}</button
-        >
-        <button type="button" aria-pressed={whole} class:on={whole} onclick={() => onWhole(true)}
-          >{t('Whole web')}</button
-        >
-      </div>
       <a class="map-peek-primary" href={href(place)} onclick={onOpen}>{t('Open')}</a>
     </div>
   {/if}

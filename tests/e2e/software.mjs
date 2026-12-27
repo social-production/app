@@ -47,7 +47,7 @@ await ann.reload();
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
-const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
 await wizard.getByLabel(/^Description/).first().fill('Write the timer and the sensors.');
 await next();

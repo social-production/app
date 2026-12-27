@@ -1,6 +1,7 @@
 // Borrowing an item from where you see it, and a fund shared as a post (owner, 23 Dec 2026).
 // Run after demo-assets.mjs has made its commons, with the same accounts file:
 //   node tests/e2e/borrow.mjs http://localhost:4174 <accounts file>
+// A second run on the same network borrows something else: ITEM=Wheelbarrow (nothing else may be booked on those days).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -15,6 +16,8 @@ const founders = JSON.parse(
 );
 const shots = process.env.E2E_OUT ?? 'screens';
 const slow = { timeout: 60_000 };
+const item = process.env.ITEM ?? 'Cordless drill';
+const why = `Putting up a shelf ${Date.now().toString(36).slice(-4)}`;
 const phone = { viewport: { width: 390, height: 844 } };
 const words = (name) => saved.find((s) => s.name === name).phrase.split(' ');
 const signedIn = async (phrase) => {
@@ -43,22 +46,25 @@ async function open(page, item) {
 // 1. For herself, from the Commons page: she isn't a member of the group that keeps it.
 await priya.goto(`${BASE}/assets`);
 await priya.locator('.nat-tabs button', { hasText: 'Commons' }).click(slow);
-const sheet = await open(priya, 'Cordless drill');
+const sheet = await open(priya, item);
 await sheet.waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-1-sheet.png` });
-await sheet.getByLabel('What it’s for (optional)').fill('Putting up a shelf.');
+await sheet.getByLabel('What it’s for (optional)').fill(why);
 await sheet.getByRole('checkbox').check();
-await sheet.getByRole('button', { name: 'Request it' }).click();
-await priya.getByRole('dialog', { name: 'Asked for Cordless drill' }).waitFor(slow);
+await sheet.getByRole('button', { name: 'Ask to borrow' }).click();
+await priya.getByRole('dialog', { name: `Asked for ${item}` }).waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-2-asked.png` });
 await priya.getByRole('button', { name: 'See it in Mine' }).click();
-const mine = () => priya.locator('.mine-grid .thing-row', { hasText: 'Cordless drill' });
+const mine = () => priya.locator('.mine-grid .thing-row', { hasText: item });
 await mine().getByText('Waiting for a vote').waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-3-mine.png` });
 log('asked for herself; it waits under Mine');
 
-// 2. Only the group that keeps it is asked; it's a platform project, so founders vote too.
-await Promise.all([tomas, sam, maya, ann, bob].map((page) => a.voteAllYes(page, url.manager)));
+// 2. Only the group that keeps it is asked; it's a platform project, so founders vote too. Once enough
+// have, it is decided, and whoever comes later finds no open vote.
+const votes = [tomas, sam, maya, ann, bob].map((page) => a.voteAllYes(page, url.manager));
+const voted = (await Promise.allSettled(votes)).filter((v) => v.status === 'fulfilled');
+assert.ok(voted.length > 1, 'the group votes on it');
 for (let i = 0; ; i++) {
   await priya.goto(`${BASE}/assets?tab=mine`);
   await mine().first().waitFor(slow);
@@ -71,11 +77,11 @@ log('the group voted: it is booked');
 
 // 3. The group signs it out, and she signs that she has it, without being a member.
 const handOver = async (page, button) => {
-  const paper = page.getByRole('dialog', { name: 'Hand-over: Cordless drill' });
+  const paper = page.getByRole('dialog', { name: `Hand-over: ${item}` });
   // The other side's signature takes a while to arrive on a busy local seed, so look again.
   for (let i = 0; ; i++) {
     await a.assetsTab(page, url.manager);
-    const row = page.locator('.assets-tab .thing-row', { hasText: 'Putting up a shelf.' }).first();
+    const row = page.locator('.assets-tab .thing-row', { hasText: why }).first();
     await row.getByRole('button', { name: 'Hand-over' }).click({ timeout: 180_000 });
     const shown = await paper
       .getByRole('button', { name: button })
@@ -113,7 +119,7 @@ await which.selectOption(value);
 await forProject.getByLabel(/^How many/).fill('3');
 await forProject.getByRole('checkbox').check();
 await ann.screenshot({ path: `${shots}/borrow-6-project.png` });
-await forProject.getByRole('button', { name: 'Request it' }).click();
+await forProject.getByRole('button', { name: 'Ask to borrow' }).click();
 await ann.getByRole('dialog', { name: 'Asked for Seedlings' }).waitFor(slow);
 log('asked for a project, from the project that keeps it');
 
@@ -136,7 +142,7 @@ assert.match(
   /posts/,
 );
 await sam.screenshot({ path: `${shots}/share-2-posted.png` });
-await donate.getByRole('button', { name: 'Done' }).click();
+await donate.locator('.sheet-corner').click();
 // Paying ends on a thank-you, which offers to say you gave.
 await sam
   .locator('.fund-cards li', { hasText: 'Box trailer' })

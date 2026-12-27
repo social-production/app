@@ -1,0 +1,10 @@
+[package]
+name = "sp_takedown"
+description = "One moderator removing child abuse material, and moderators putting it back (ADR 0184): pure rules."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[lints]
+workspace = true

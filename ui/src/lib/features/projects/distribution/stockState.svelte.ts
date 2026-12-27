@@ -1,18 +1,21 @@
 import type { Distribution, ShareRule } from '#lib/domain/distribution.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
+import { stockAnswered } from '#lib/domain/heldAnswers.ts';
 import type { StockItem } from '#lib/domain/stock.ts';
 import { claimShare } from '#lib/services/distribution.ts';
 import { explain } from '#lib/services/errors.ts';
-import { castVote } from '#lib/services/governance.ts';
 import { myAgent } from '#lib/services/people.ts';
 import { checkUseBy, listStock, markArrived, planMethods } from '#lib/services/stock.ts';
+import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /**
  * The stock under the Activity calendar (ADR 0141, owner 9 Dec): every batch with its vote, its
  * list or its delivery, the plan's methods (what a new batch may pick), and the open item sheet.
  */
 export class StockState {
-  items = $state<StockItem[]>([]);
+  #read = $state.raw<StockItem[]>([]);
+  /** With your own votes, also those still waiting for Undo (ADR 0190). */
+  readonly items = $derived(stockAnswered(this.#read, heldVotes.answers));
   plan = $state<Distribution | null>(null);
   me = $state('');
   loaded = $state(false);
@@ -44,7 +47,7 @@ export class StockState {
         myAgent(),
       ]);
       if (project !== this.project()) return;
-      this.items = items;
+      this.#read = items;
       this.plan = plan;
       this.me = me;
     } catch (e) {
@@ -73,7 +76,8 @@ export class StockState {
 
   claim = (id: string) => this.run(() => claimShare(this.project(), id));
 
-  vote = (id: string, choice: VoteChoice) => this.run(() => castVote(this.project(), id, choice));
+  vote = (proposal: string, choice: VoteChoice): void =>
+    heldVotes.hold({ project: this.project(), proposal, choice, after: this.load });
 
   checkUseBy = (id: string, goneOff: boolean) =>
     this.run(() => checkUseBy(this.project(), id, goneOff));

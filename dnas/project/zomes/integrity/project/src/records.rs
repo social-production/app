@@ -32,7 +32,8 @@ pub enum VoteChoice {
     Neutral,
 }
 
-/// Final once cast: one per agent per proposal (ADR 0033).
+/// One person's vote on a proposal. It can be changed until the decision is made: a newer vote
+/// names the one it replaces (ADR 0191).
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
 pub struct Vote {
@@ -41,13 +42,20 @@ pub struct Vote {
     /// may vote and the recount keeps only Full standing (ADR 0109).
     pub membership: Option<ActionHash>,
     pub choice: VoteChoice,
+    /// The voter's earlier vote this one takes the place of.
+    #[serde(default)]
+    pub replaces: Option<ActionHash>,
+    /// How many changes led to this vote: 0 for a first one.
+    #[serde(default)]
+    pub change: u8,
     /// The voter's device's pass (ADR 0175).
     #[serde(default)]
     pub pass: Option<ActionHash>,
 }
 
 /// Closes a proposal. Validators recompute the result from the cited votes, against the
-/// snapshot plus the members the cited challenges add (ADR 0040).
+/// snapshot plus the members the cited challenges add (ADR 0040). Readers go by it only if
+/// everyone's latest vote from before it gives the same result (ADR 0191).
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
 pub struct Outcome {

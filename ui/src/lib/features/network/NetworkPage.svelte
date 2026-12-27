@@ -7,10 +7,12 @@
   import type { NetworkSummary } from '#lib/domain/network.ts';
   import { explain } from '#lib/services/errors.ts';
   import { inNativeApp, networkSummary } from '#lib/services/network.ts';
+  import { canHelpWhileCharging } from '#lib/services/charging.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import DeviceStorageCard from './DeviceStorageCard.svelte';
   import HelpTab from './HelpTab.svelte';
+  import PhoneStorage from './PhoneStorage.svelte';
   import PushRelays from './PushRelays.svelte';
   import StartSwitch from './StartSwitch.svelte';
 
@@ -78,8 +80,12 @@
       <SkeletonRows count={3} />
     {/if}
   {:else if tab === 'device'}
-    <StartSwitch />
-    <DeviceStorageCard />
+    {#if canHelpWhileCharging()}
+      <PhoneStorage />
+    {:else}
+      <StartSwitch />
+      <DeviceStorageCard />
+    {/if}
   {:else}
     <HelpTab onStorage={() => (tab = 'device')} />
   {/if}

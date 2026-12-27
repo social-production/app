@@ -1,10 +1,12 @@
 import { t } from '#lib/i18n/index.ts';
 import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
+import { proposalsAnswered } from '#lib/domain/heldAnswers.ts';
 import { displayName } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { addCommunityOrganizer } from '#lib/services/closedCommunities.ts';
-import { castVote, closeProposal, listProposals, propose } from '#lib/services/governance.ts';
+import { closeProposal, listProposals, propose } from '#lib/services/governance.ts';
 import { getPerson } from '#lib/services/people.ts';
+import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** A scope decision with its proposer's name (web's ScopeProposal). */
 export interface ScopeDecision extends Proposal {
@@ -13,7 +15,9 @@ export interface ScopeDecision extends Proposal {
 
 /** web's ScopeSettings for one channel or community: its open and past decisions (ADR 0068). */
 export class ScopeGovernance {
-  open = $state<ScopeDecision[]>([]);
+  #open = $state.raw<ScopeDecision[]>([]);
+  /** With your own votes, also those still waiting for Undo (ADR 0190). */
+  readonly open = $derived(proposalsAnswered(this.#open, heldVotes.answers));
   past = $state<ScopeDecision[]>([]);
   loaded = $state(false);
   busy = $state(false);
@@ -44,7 +48,7 @@ export class ScopeGovernance {
           proposer: await getPerson(p.author).then(displayName, () => t('Someone')),
         })),
       );
-      this.open = named.filter((p) => p.status === 'Open');
+      this.#open = named.filter((p) => p.status === 'Open');
       this.past = named.filter((p) => p.status !== 'Open');
     } catch (e) {
       this.message = explain(e);
@@ -81,8 +85,8 @@ export class ScopeGovernance {
     return this.run(() => addCommunityOrganizer(this.id, agent));
   }
 
-  vote(proposal: string, choice: VoteChoice): Promise<boolean> {
-    return this.run(() => castVote(this.id, proposal, choice));
+  vote(proposal: string, choice: VoteChoice): void {
+    heldVotes.hold({ project: this.id, proposal, choice, after: () => this.load() });
   }
 
   private async run(write: () => Promise<void>): Promise<boolean> {

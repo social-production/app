@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import VoteChoiceBar from '#lib/components/governance/VoteChoiceBar.svelte';
   import { APPROVAL_PERCENT, type VoteChoice } from '#lib/domain/governance.ts';
 
   import { imageUrl, type ScopeArt } from './scopeArt.svelte.ts';
@@ -13,16 +14,14 @@
   interface Props {
     item: ScopeDecision;
     memberName: (agent: string) => string;
-    /** Shows No / Yes; votes are final (ADR 0033). */
+    /** Shows No / Yes, also to change a vote already cast (ADR 0191). */
     onVote?: ((choice: VoteChoice) => void) | undefined;
     busy?: boolean;
-    /** The choice just made, kept marked while the sheet moves on. */
-    chosen?: VoteChoice | null;
     /** The scope's current picture and cover, shown as "Now" beside a proposed one. */
     art?: ScopeArt | undefined;
   }
 
-  let { item, memberName, onVote, busy = false, chosen = null, art }: Props = $props();
+  let { item, memberName, onVote, busy = false, art }: Props = $props();
 
   // A picture or cover change shows Now and Proposed side by side (Channel Pictures §3).
   const change = $derived.by(() => {
@@ -95,24 +94,12 @@
       name: item.proposer,
     })}
   </p>
-  {#if onVote}
-    <div class="decision-choices">
-      <button
-        class="no"
-        type="button"
-        class:chosen={chosen === 'No'}
-        aria-pressed={chosen === 'No'}
-        disabled={busy || chosen !== null}
-        onclick={() => onVote('No')}>{t('No')}</button
-      >
-      <button
-        class="yes"
-        type="button"
-        class:chosen={chosen === 'Yes'}
-        aria-pressed={chosen === 'Yes'}
-        disabled={busy || chosen !== null}
-        onclick={() => onVote('Yes')}>{t('Yes')}</button
-      >
-    </div>
+  {#if onVote || (open && item.myVote)}
+    <VoteChoiceBar
+      mine={item.myVote}
+      disabled={busy}
+      closed={!onVote}
+      onChoose={(choice) => onVote?.(choice)}
+    />
   {/if}
 </article>

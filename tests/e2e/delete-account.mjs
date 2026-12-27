@@ -51,7 +51,7 @@ await ann.getByRole('button', { name: 'Create', exact: true }).click();
 await ann.getByRole('menuitem', { name: /Thread/ }).click();
 await ann.getByLabel(/^Thread title/).fill(title);
 await ann.getByLabel(/^Opening post/).fill('I may not stay.');
-await ann.getByRole('button', { name: 'Continue' }).click();
+await ann.getByRole('button', { name: 'Next', exact: true }).click();
 await tagTestChannel(ann);
 await ann.getByRole('button', { name: 'Publish thread' }).click();
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });

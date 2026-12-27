@@ -1,4 +1,5 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostFnAccess;
 use crate::core::ribosome::RibosomeError;
@@ -19,6 +20,7 @@ pub fn get_links_details(
             read_workspace: Permission::Allow,
             ..
         } => {
+            let reader = call_context.clone();
             let results: Vec<Result<Vec<_>, RibosomeError>> =
                 tokio_helper::block_forever_on(async move {
                     join_all(inputs.into_iter().map(|input| async {
@@ -50,6 +52,12 @@ pub fn get_links_details(
                     }))
                     .await
                 });
+            let mut opened = Opened::default();
+            for (create, deletes) in results.iter().flatten().flatten() {
+                opened.action(create.as_hash());
+                deletes.iter().for_each(|d| opened.action(d.as_hash()));
+            }
+            opened.tell(&reader);
             let results: Result<Vec<_>, RuntimeError> = results
                 .into_iter()
                 .map(|result| match result {

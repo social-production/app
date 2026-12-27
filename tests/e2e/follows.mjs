@@ -1,5 +1,5 @@
 // Follows and platform feedback (ADR 0054), as on web: Follow → Following, approval turns new
-// follows into requests the person accepts in Settings; Feedback lists bugs and suggestions
+// follows into requests the person accepts in Notifications or on their profile (Settings links there); Feedback lists bugs and suggestions
 // with votes, and guests can read it. @mention suggestions rank people you follow first, then
 // your followers, as web-backend does (ADR 0047). Bob follows Ann, so her new project shows on
 // his Home feed with web's personal card; signed out, the feed stays Global.
@@ -79,19 +79,29 @@ log('with approval on, cat\'s follow is a request');
 await until(
   ann,
   `${BASE}/settings`,
-  () => ann.locator('#settings-follow-requests').getByText(`@cat${stamp}`).isVisible(),
+  () => ann.locator('#settings-follow-requests').getByText('1 person wants to follow you.').isVisible(),
   'the request in Settings',
 );
 await ann.screenshot({ path: `${out}/phone390-follow-requests.png` });
-await ann.locator('#settings-follow-requests').getByRole('button', { name: 'Accept' }).click();
-await ann.locator('#settings-follow-requests').waitFor({ state: 'detached', timeout: 60_000 });
+const waiting = ann.locator('#settings-follow-requests');
+// The sections above it push it down as they load, so the keyboard opens the links, not a click.
+assert.equal(await waiting.getByRole('button').count(), 0, 'Settings only links to where you answer');
+await waiting.getByRole('link', { name: 'Your profile' }).press('Enter');
+await ann.waitForURL('**/profile');
+await ann.locator('#follow-requests').getByText(`cat${stamp}`).waitFor({ timeout: 60_000 });
+await ann.goto(`${BASE}/settings`);
+await waiting.getByRole('link', { name: 'Notifications' }).press('Enter', { timeout: 60_000 });
+await ann.waitForURL('**/notifications');
+const request = ann.locator('.notification-card', { hasText: 'requested to follow you.' });
+await request.getByRole('button', { name: /^Accept/ }).click({ timeout: 60_000 });
+await request.waitFor({ state: 'detached', timeout: 60_000 });
 await until(
   cat,
   annProfile,
   () => cat.getByRole('button', { name: `Unfollow ann${stamp}` }).isVisible(),
   'the accepted follow',
 );
-log('ann accepts; cat is following');
+log('ann follows the link in Settings to Notifications and accepts; cat is following');
 
 // Mentions: Ann follows Cat, so "@<stamp>" in her project chat offers Cat before Bob (a
 // follower), although Bob's name sorts first.

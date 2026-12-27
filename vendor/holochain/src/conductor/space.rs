@@ -48,6 +48,8 @@ pub struct Spaces {
     pub(crate) entry_def_store: holochain_state::entry_def::EntryDefStore,
     pub(crate) space_data_config: holochain_state::data::HolochainDataConfig,
     data_db_key: holochain_state::data::DbKey,
+    /// Social Production patch (ADR 0183): what this node keeps for others while it helps.
+    pub(crate) copies: super::copy_for_others::Copies,
 }
 
 /// This is the set of data required at the
@@ -195,6 +197,7 @@ impl Spaces {
             entry_def_store,
             space_data_config,
             data_db_key,
+            copies: Default::default(),
         })
     }
 
@@ -336,6 +339,7 @@ impl Spaces {
         self.map.share_mut(|spaces| {
             spaces.remove(dna_hash);
         });
+        self.copies.forget(dna_hash);
         self.queue_consumer_map.remove_all_for_dna(dna_hash);
     }
 

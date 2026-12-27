@@ -28,7 +28,6 @@ export const part27: Record<string, Entry> = {
     'Usulan bisa menerima ini setelah rencananya menjadikannya proyek atau layanan.',
   'Add a reason before submitting this phase change.':
     'Tambahkan alasan sebelum mengirim perubahan tahap ini.',
-  "Help requests don't take proposals.": 'Permintaan bantuan tidak menerima usulan.',
   'Join the project to vote.': 'Gabung ke proyek untuk memberi suara.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Hanya pembuat atau penyelenggara bersama yang bisa mengelola acara yang dikendalikan penyelenggara ini.',
@@ -38,7 +37,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'Proyek ini belum punya piagam.',
   'This vote has closed.': 'Pemungutan suara ini sudah ditutup.',
   "Threads and posts don't take proposals.": 'Utas dan postingan tidak menerima usulan.',
-  "You've already voted on this.": 'Kamu sudah memberi suara untuk ini.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Kamu sudah mengubah suara ini sebanyak yang diperbolehkan. Suara terakhirmu yang dihitung.',
   'At most {MAX_SPACES} spaces at a time.': 'Maksimal {MAX_SPACES} ruang sekaligus.',
   'Only organizers can invite people to a private event.':
     'Hanya penyelenggara yang bisa mengundang orang ke acara privat.',

@@ -61,7 +61,8 @@ web's gear sheet (`ScopeSettingsSheet`) and `ScopeVoteSheet` are ported with the
   handle is the title, and integrity refuses a scope `Edit` with a title).
 - **Picture:** no "Add a picture": charters have no image, and adding one is an integrity
   change. The row keeps web's placeholder avatar and caption.
-- **Votes are final** (ADR 0033), so the sheets drop web's "Tap the other to change it".
+- ~~**Votes are final** (ADR 0033), so the sheets drop web's "Tap the other to change it".~~ Replaced by
+  [0191](./0191-change-your-vote.md): tapping the other side changes your vote until the decision is made.
 - **Removal:** web offers "Username to remove" only in private communities' "Who decides"
   section, so it arrives with closed communities in part (d); the DNA and the sheets' Decisions
   list already handle `RemoveMember`.

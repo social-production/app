@@ -8,7 +8,6 @@ mod board_api;
 mod bot_notices;
 mod bot_review;
 mod deactivation;
-mod devices;
 mod feedback;
 mod feedback_comments;
 mod follow_links;
@@ -22,8 +21,9 @@ mod records;
 mod scope_images;
 mod seats;
 mod standing;
+mod takedown;
 
-use acting::{create_entry, create_link, delete_entry};
+use acting::{create_entry, delete_entry};
 use hdk::prelude::*;
 
 pub use active::WeeklyActive;
@@ -163,28 +163,6 @@ pub fn claim_full_standing(_: ()) -> ExternResult<ActionHash> {
     standing::claim()
 }
 
-#[hdk_extern]
-pub fn link_device(link: identity_integrity::DeviceLink) -> ExternResult<ActionHash> {
-    devices::link(link)
-}
-
-#[hdk_extern]
-pub fn get_devices(agent: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    devices::confirmed(&agent)
-}
-
-/// Whose device `agent` is, and which devices it has (for showing one person per row).
-#[hdk_extern]
-pub fn get_pairing(agent: AgentPubKey) -> ExternResult<devices::Pairing> {
-    devices::pairing(&agent)
-}
-
-/// Pairings other devices started with me, waiting for my confirmation.
-#[hdk_extern]
-pub fn device_requests(_: ()) -> ExternResult<Vec<identity_integrity::DeviceLink>> {
-    devices::requests()
-}
-
 /// Write a vouch exactly as given, skipping the friendly checks in `vouch`. The rules are
 /// enforced by integrity validation, not here; tests use this to prove forged vouches fail.
 #[hdk_extern]
@@ -276,23 +254,6 @@ pub fn like_feedback_comment(
     input: FeedbackCommentLike,
 ) -> ExternResult<Option<FeedbackCommentView>> {
     feedback_comments::like(input)
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct RawFollowLink {
-    pub base: AgentPubKey,
-    pub target: AgentPubKey,
-}
-
-/// Write a `Follows` link exactly as given (see `submit_vouch`): tests prove forged ones fail.
-#[hdk_extern]
-pub fn submit_follow_link(link: RawFollowLink) -> ExternResult<ActionHash> {
-    create_link(
-        link.base,
-        link.target,
-        identity_integrity::LinkTypes::Follows,
-        (),
-    )
 }
 
 pub(crate) fn guest_error(message: impl Into<String>) -> WasmError {

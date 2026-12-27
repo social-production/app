@@ -10,14 +10,9 @@ use crate::{
 /// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
 /// out the migration proofs themselves. Only an action right after a proof is fetched again.
 pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, Timestamp)>> {
-    let health = dna_info()?
-        .zome_names
-        .iter()
-        .position(|z| z.0 == "health")
-        .and_then(|i| u8::try_from(i).ok());
     let is_proof = |a: &Action| match &a.data {
         ActionData::Create(c) => matches!(&c.entry_type, EntryType::App(d)
-            if Some(d.zome_index.0) == health && d.entry_index.0 == ENTRY_INDEX),
+            if (d.zome_index.0, d.entry_index.0) == (0, ENTRY_INDEX)),
         _ => false,
     };
     let mut sorted: Vec<&SignedActionHashed> = activity.iter().map(|a| &a.action).collect();
@@ -47,8 +42,7 @@ pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, T
     Ok(out)
 }
 
-/// The time of a fetched action without its entry: a link (its tag is in the action) or a
-/// delete. Creates and updates need their entry, so they keep their own time here.
+/// The time of a fetched action without its entry.
 pub fn action_time(action: &Action) -> ExternResult<Timestamp> {
     Ok(action_origin(action)?.time)
 }
@@ -59,8 +53,8 @@ pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
     Ok(action_origin(action)?.author)
 }
 
-/// The author and time of a fetched action without its entry: a link or a delete. Creates and
-/// updates need their entry, so they keep their own here.
+/// The author and time of a fetched action without its entry: a link, a delete, or anything moved.
+/// A create or update written here cites its pass in its entry, so it keeps its key here.
 pub fn action_origin(action: &Action) -> ExternResult<Origin> {
     action_origin_by(action, MUST)
 }
@@ -71,6 +65,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
         author: action.author().clone(),
         time: action.timestamp(),
         carried: false,
+        moved: false,
     };
     let Some(header) = Header::of(action) else {
         return Ok(own);
@@ -80,7 +75,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
         ActionData::Delete(_) | ActionData::DeleteLink(_) => {
             origin_by(&header, &Content::Nothing, find)
         }
-        _ => Ok(own),
+        _ => origin_by(&header, &Content::Tag(&[]), find),
     }
 }
 

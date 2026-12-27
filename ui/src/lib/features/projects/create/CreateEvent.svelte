@@ -11,22 +11,19 @@
   import PolicyNotice from '#lib/components/create/PolicyNotice.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
   import ScopeSheetArt from '../scopes/ScopeSheetArt.svelte';
-  import ScopeTagsStep from '../scopes/ScopeTagsStep.svelte';
   import { EventCreateState } from './eventCreateState.svelte.ts';
-  import type { EventAudience } from '#lib/domain/projects.ts';
-  import { tagCounts } from '#lib/domain/scopes.ts';
+  import type { PrivateAudience } from '#lib/domain/projects.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
   /**
-   * web's CreateEventPage: basics → audience → tags (public) or who + control (private) →
-   * location → plan (organizer-controlled) → overview. A public event starts as a proposal;
+   * web's CreateEventPage: basics → audience → who → control → location → plan
+   * (organizer-controlled) → overview. A public event starts as a proposal, not here;
    * an organizer-controlled one starts in Activity with its plan (ADR 0057, 0061).
    */
   const s = new EventCreateState();
-  const AUDIENCE_LABELS: Record<EventAudience, string> = {
-    public: t('Public'),
+  const AUDIENCE_LABELS: Record<PrivateAudience, string> = {
     private_community: t('Private community'),
     invite_only: t('Invite only'),
   };
@@ -44,7 +41,7 @@
     s.canContinue ? s.missing : [...s.missing, blocker(s.stepId, s.audience)],
   );
 
-  function blocker(step: string, audience: EventAudience): string {
+  function blocker(step: string, audience: PrivateAudience): string {
     if (step === 'plan') return t('Plan details');
     return audience === 'private_community' ? t('Private community') : t('Invites');
   }
@@ -56,7 +53,7 @@
 </script>
 
 <CreateSheet
-  title={t('Private event')}
+  title={t('New private event')}
   description={t(
     'A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one.',
   )}
@@ -90,15 +87,8 @@
       inviteeCount={s.invitees.length}
       communityLabel={s.community?.handle ?? null}
       onAudience={(a) => (s.audience = a)}
-      onGovernance={(g) => (s.chosenGovernance = g)}
+      onGovernance={(g) => (s.governance = g)}
     />
-  {:else if s.stepId === 'scope' && !s.isPrivate}
-    <div class="form-stack">
-      <ScopeTagsStep tags={s.tags} onChange={(t) => (s.tags = t)} variant="event" />
-      {#if s.tags.length === 0}
-        <p class="status-note">{t('Public events need at least one channel or community tag.')}</p>
-      {/if}
-    </div>
   {:else if s.stepId === 'scope' && s.audience === 'private_community'}
     <div class="form-stack">
       <PeoplePicker
@@ -153,7 +143,7 @@
     <div class="form-stack overview">
       <CreatePreview
         mode="event"
-        scope={s.community?.handle ?? s.tags[0]?.slice(1) ?? ''}
+        scope={s.community?.handle ?? ''}
         title={s.title.trim()}
         body={s.description.trim()}
         place={s.intent === 'physical' ? s.locationLabel : ''}
@@ -163,29 +153,23 @@
         <strong>{t('Audience')}</strong><span>{AUDIENCE_LABELS[s.audience]}</span>
       </button>
       <button class="overview-row" type="button" onclick={() => (s.step = s.stepOf('scope'))}>
-        <strong>{s.isPrivate ? t('Who') : t('Tags')}</strong>
+        <strong>{t('Who')}</strong>
         <span>
           {#if s.audience === 'private_community'}
             {s.community?.handle ?? t('No community')}{#if s.organizers.length}
               · {plural(s.organizers.length, '{n} organizer', '{n} organizers')}{/if}
-          {:else if s.isPrivate}
+          {:else}
             {plural(s.invitees.length, '{n} invite', '{n} invites')}{#if s.organizers.length}
               · {plural(s.organizers.length, '{n} organizer', '{n} organizers')}{/if}
-          {:else}
-            {tagCounts(s.tags)}
           {/if}
         </span>
       </button>
-      {#if s.isPrivate}
-        <button class="overview-row" type="button" onclick={() => (s.step = s.stepOf('control'))}>
-          <strong>{t('Control')}</strong>
-          <span
-            >{s.governance === 'collaborative'
-              ? t('Collaborative')
-              : t('Organizer-controlled')}</span
-          >
-        </button>
-      {/if}
+      <button class="overview-row" type="button" onclick={() => (s.step = s.stepOf('control'))}>
+        <strong>{t('Control')}</strong>
+        <span
+          >{s.governance === 'collaborative' ? t('Collaborative') : t('Organizer-controlled')}</span
+        >
+      </button>
       <button class="overview-row" type="button" onclick={() => (s.step = s.stepOf('location'))}>
         <strong>{t('Location')}</strong><span>{t(s.locationLabel)}</span>
       </button>

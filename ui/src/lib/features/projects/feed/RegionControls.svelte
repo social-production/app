@@ -79,6 +79,11 @@
       <ToolbarIcon name="locate" /><span>{region.message}</span>
     </p>
   {/if}
+  {#if region.unpicked && !region.message}
+    <p class="region-note" role="status">
+      <ToolbarIcon name="map-pin" /><span>{t('Search, then pick a place from the list.')}</span>
+    </p>
+  {/if}
   {#if region.suggestions.length > 0}
     <ul class="region-suggestions">
       {#each region.suggestions as place, i (i)}
@@ -108,10 +113,10 @@
 </section>
 
 <section>
-  <h3>{t('Order')}</h3>
+  <h3>{t('Show first')}</h3>
   <SegmentedChoice
     value={region.order}
-    ariaLabel={t('Order')}
+    ariaLabel={t('Show first')}
     options={[
       { value: 'nearest', label: t('Nearest') },
       { value: 'soonest', label: t('Soonest') },

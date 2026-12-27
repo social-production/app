@@ -67,9 +67,7 @@ fn in_activity_phase() -> ExternResult<()> {
         return if project.creator == acting::me()? {
             Ok(())
         } else {
-            Err(guest(
-                "Only the person asking adds a help request's activity.",
-            ))
+            Err(guest("Only the person asking adds a request's activity."))
         };
     }
     let personal = mode == Some("personal-service");

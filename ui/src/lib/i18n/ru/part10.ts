@@ -12,7 +12,6 @@ export const part10: Record<string, Entry> = {
   'Public only': 'Только публичное',
   'Public · your feed': 'Публично · ваша лента',
   'Publish event': 'Опубликовать событие',
-  'Publish help request': 'Опубликовать запрос помощи',
   'Publish post': 'Опубликовать пост',
   'Publish proposal': 'Опубликовать предложение',
   'Publish thread': 'Опубликовать обсуждение',

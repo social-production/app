@@ -15,7 +15,7 @@
   import { scheduleBounds, scheduleLine } from '#lib/domain/eventSchedule.ts';
   import { calendarHref } from '#lib/domain/myCalendar.ts';
   import type { PlanBoard } from '#lib/domain/plans.ts';
-  import { namesLine } from '#lib/domain/people.ts';
+  import { NAME_COMING, namesLine } from '#lib/domain/people.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
   import { relativeTime } from '#lib/domain/time.ts';
 
@@ -106,7 +106,7 @@
   const update = $derived(project.updates[0] ?? null);
   /** web strips a leading "Update:" so the line doesn't say it twice. */
   const latest = $derived(update?.body.replace(/^\s*update:\s*/i, '') ?? null);
-  const author = $derived(names[project.creator] ?? '…');
+  const author = $derived(names[project.creator] ?? NAME_COMING);
   const started = $derived(
     new Date(project.createdAt / 1000).toLocaleDateString(locale(), {
       day: 'numeric',
@@ -120,7 +120,7 @@
   );
   const peopleLine = $derived(
     namesLine(
-      project.members.slice(0, 2).map((a) => names[a] ?? ''),
+      project.members.slice(0, 2).map((a) => names[a] ?? NAME_COMING),
       count,
     ),
   );
@@ -222,7 +222,7 @@
         <p class="detail-by">
           <AvatarBadge size="sm" name={author} agent={project.creator} />
           <span>
-            {event ? t('Organised by') : t('Started by')}
+            {event ? t('Organized by') : t('Started by')}
             <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
             · {started}
           </span>

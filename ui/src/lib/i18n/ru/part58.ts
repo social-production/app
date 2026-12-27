@@ -132,8 +132,6 @@ export const part58: Record<string, string> = {
     'Пока ничего не записано. Подарок принимает участник, и его подтверждают голосованием; остальное покупают фонды.',
   'Borrow from the commons': 'Взять из общего достояния',
   'Start a fund': 'Открыть фонд',
-  'Look for what the network already has first. Requests open in Take part.':
-    'Сначала поищите то, что уже есть в сети. Запросы открываются в «Участвовать».',
   'With us · {n}': 'У нас · {n}',
   'Nothing borrowed yet. Look for what the network already has before buying.':
     'Пока ничего не взято. Прежде чем покупать, поищите то, что уже есть в сети.',
@@ -146,8 +144,6 @@ export const part58: Record<string, string> = {
     'Подарок: участник принимает его, добавляет фото, и участники подтверждают голосованием. Текущие расходы (аренда, страховка, ремонт) — это фонды, собранные по смете.',
   'Holding bodies and the network’s commons': 'Держатели и общее достояние сети',
   'a commons item': 'предмет общего достояния',
-  'Request {n} items': 'Взять предметы: {n}',
-  'Request it': 'Запросить',
   'For {title}. Your members and the group that keeps it both vote.':
     'Для «{title}». Голосуют и ваши участники, и группа, которая его хранит.',
   'Still out past its return date': 'Не возвращено после срока',
@@ -164,8 +160,6 @@ export const part58: Record<string, string> = {
   'What it’s for (optional)': 'Для чего (необязательно)',
   'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.':
     'Мы принимаем условия: пользуемся на свой риск, бережём и сообщаем о любом повреждении.',
-  'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
-    'Кто-то уже попросил это на пересекающиеся даты. Оба запроса идут на голосование; получит тот, кто пройдёт первым.',
   'the commons management project': 'проект управления общим достоянием',
   'its holding body': 'его держатель',
   'Nothing like it in the network? Raise the exact price of one item for {title}.':
@@ -227,7 +221,6 @@ export const part58: Record<string, string> = {
   'Managed by': 'Управляет',
   'What you need': 'Что нужно',
   'Filter its commons': 'Фильтр общего достояния',
-  'Nothing here can be requested yet.': 'Здесь пока нечего запросить.',
   'Requests waiting for a vote · {n}': 'Запросы ждут голосования · {n}',
   'No requests are waiting for a vote.': 'Ни один запрос не ждёт голосования.',
   'Add your home area to see whether a holding body covers it.':
@@ -260,8 +253,6 @@ export const part58: Record<string, string> = {
   Overdue: 'Просрочено',
   Returned: 'Возвращено',
   'Written off': 'Списано',
-  'Request approved by both': 'Запрос одобрен обеими сторонами',
-  'Both sides vote on the request': 'Обе стороны голосуют по запросу',
   Sent: 'Отправлено',
   'A member of the group that keeps it signs, with a photo':
     'Участник группы-хранителя подписывает, с фото',

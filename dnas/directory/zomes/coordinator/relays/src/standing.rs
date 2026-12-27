@@ -77,7 +77,7 @@ fn one(id: &ActionHash, founding: Option<&AgentPubKey>) -> ExternResult<Option<R
         (_, Standing::Grace { ends }) => ("grace", Some(Timestamp::from_micros(ends))),
         (_, Standing::Frozen) => ("frozen", None),
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let my_mark = marks
         .iter()
         .filter(|m| m.who == me)

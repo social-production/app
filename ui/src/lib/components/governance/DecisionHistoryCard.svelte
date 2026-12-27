@@ -31,7 +31,7 @@
     /** The stage a decision's sheet says it moves from. */
     stageOf: (p: Proposal) => string;
     phaseLabel: (id: string) => string;
-    onVote: (proposal: Proposal, choice: VoteChoice) => Promise<void>;
+    onVote: (proposal: Proposal, choice: VoteChoice) => void;
     onOpenPlan?: (entry: HistoryEntry) => void;
   }
 
@@ -51,7 +51,7 @@
 
   function cast(p: Proposal, choice: VoteChoice): void {
     showing = false;
-    void onVote(p, choice);
+    onVote(p, choice);
   }
 </script>
 

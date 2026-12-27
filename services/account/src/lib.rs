@@ -71,6 +71,7 @@ pub fn joining(words: &Seed, device: &AgentPubKey) -> anyhow::Result<MembranePro
         }),
         admission: None,
         letterbox: Some(letterbox(words, FIRST_TURN)?),
+        network: None,
     };
     let bytes = SerializedBytes::try_from(joining).map_err(|e| anyhow!("pass: {e}"))?;
     Ok(std::sync::Arc::new(bytes))
@@ -179,6 +180,7 @@ mod tests {
                 }),
                 admission: None,
                 letterbox: None,
+                network: None,
             };
             SerializedBytes::try_from(joining)
                 .map(|b| b.bytes().clone())

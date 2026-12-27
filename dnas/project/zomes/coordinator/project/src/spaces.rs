@@ -37,16 +37,39 @@ pub fn my_spaces(_: ()) -> ExternResult<Vec<MySpace>> {
     let members = own::live_anywhere(LinkTypes::Members)?
         .into_iter()
         .filter_map(|(_, link)| link.base_address.into_action_hash());
-    let mut out: Vec<MySpace> = Vec::new();
+    let mut spaces: Vec<ActionHash> = Vec::new();
     for space in members.chain(chat_spaces()?) {
-        if out.iter().any(|s| s.space == space) {
-            continue;
+        if !spaces.contains(&space) {
+            spaces.push(space);
         }
+    }
+    // A removed space's charter may be erased, and one unreadable space would fail them all.
+    let removed = space_scope::removed(&spaces)?;
+    let mut out: Vec<MySpace> = Vec::new();
+    for space in spaces.into_iter().filter(|s| !removed.contains(s)) {
         if let Some(creator) = space_creator(&space)? {
             out.push(MySpace { space, creator });
         }
     }
     Ok(out)
+}
+
+/// Whether moderators can see the current space, what kind it is, and its seed.
+#[derive(Serialize, Deserialize, Debug)]
+pub struct SpaceFacts {
+    pub public: bool,
+    pub mode: String,
+    pub seed: String,
+}
+
+pub fn facts() -> ExternResult<SpaceFacts> {
+    let (charter, _) = crate::charter::base()?
+        .ok_or_else(|| space_scope::guest("This isn't here yet. Try again in a moment."))?;
+    Ok(SpaceFacts {
+        public: project_integrity::creator()?.is_none(),
+        mode: charter.mode,
+        seed: space_scope::seed()?,
+    })
 }
 
 /// The caller's live Support or Oppose on a space.

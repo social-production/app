@@ -34,6 +34,7 @@ mod software;
 mod space;
 mod util;
 mod value;
+mod vote;
 
 use hdi::prelude::*;
 
@@ -126,6 +127,19 @@ pub enum EntryTypes {
 
 pass_proof::cites!(EntryTypes: Charter, Proposal, Vote, Outcome, Rating, Challenge, Value, Importance, Activity, RoleSuggestion, SuggestionDecline, ActivityRating, ActivityCompletion, Organizer, AvailabilityRule, Invite, Asset, Fund, Donation, Receipt, HandOver);
 
+/// These may name records of other networks (`migrate_proof::refused`): directory listings and
+/// holding bodies, another project's half of a link or a loan, the chat message a booking is for.
+const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
+    entries: &[
+        UnitEntryTypes::Charter as u8,
+        UnitEntryTypes::Proposal as u8,
+        UnitEntryTypes::Activity as u8,
+        UnitEntryTypes::Asset as u8,
+        UnitEntryTypes::Fund as u8,
+    ],
+    links: &[],
+};
+
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
 pub enum LinkTypes {
@@ -201,6 +215,9 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, ELSEWHERE)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
@@ -208,7 +225,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 charter::validate_create(&c, &create_origin(&action, &c)?.author)
             }
             EntryTypes::Proposal(p) => governance::validate_proposal(&p, &action),
-            EntryTypes::Vote(v) => governance::validate_vote(&v, &action),
+            EntryTypes::Vote(v) => vote::validate(&v, &action),
             EntryTypes::Outcome(o) => governance::validate_outcome(&o, &action),
             EntryTypes::Rating(r) => plan::validate_rating(&r, &action),
             EntryTypes::Challenge(c) => challenge::validate(&c, &action),
@@ -228,7 +245,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             EntryTypes::Receipt(r) => fund::validate_receipt(&r),
             EntryTypes::HandOver(h) => handover::validate(&h, &action),
         },
-        // Charters change through proposals; votes are final; outcomes are history.
+        // Charters change through proposals; a changed vote is a new one; outcomes are history.
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. }) => {
             invalid("project records are never updated")

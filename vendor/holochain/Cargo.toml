@@ -329,6 +329,15 @@ version = "0.3.0"
 [dependencies.sodoken]
 version = "0.1.0"
 
+# Social Production patch (ADR 0183): src/conductor/copy_for_others.rs
+[dependencies.sqlx]
+version = "0.9.0"
+features = [
+    "runtime-tokio",
+    "sqlite",
+]
+default-features = false
+
 [dependencies.strum]
 version = "0.27"
 
@@ -464,6 +473,10 @@ features = ["derive"]
 
 [build-dependencies.serde_json]
 version = "1.0.51"
+
+# Social Production patch (ADR 0193): zomes compiled ahead run behind everything else.
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.libc]
+version = "0.2"
 
 [target."cfg(unix)".dependencies.sd-notify]
 version = "0.4"

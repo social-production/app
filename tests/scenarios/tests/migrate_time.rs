@@ -94,6 +94,7 @@ async fn new_network(net: &mut Net) -> Vec<SweetCell> {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_role_taken_before_the_end_survives_a_migration_after_it() {
     let mut net = Net::with_charter(2, 1, "migrate-time", charter("personal-service")).await;
+    net.activities_ready().await;
     let roles = vec![NewRole {
         label: "Helper".into(),
         required: 1,
@@ -122,13 +123,11 @@ async fn a_role_taken_before_the_end_survives_a_migration_after_it() {
     tokio::time::sleep(Duration::from_secs(10)).await; // the shift is over
 
     let new = new_network(&mut net).await;
-    let old_dna = net.cells[0].1.dna_hash().clone();
-    let dnas = (old_dna, new[0].dna_hash().clone());
     // Ann first (charter, membership, the shift), then Bob (membership, his role).
     for i in 0..2 {
         let old = export(&net.conductors, i, &net.cells[i].1).await;
         let records = old.records.clone();
-        let report = import(&net.conductors, i, &new[i], &old, records, &dnas).await;
+        let report = import(&net.conductors, i, &new[i], &old, records).await;
         assert!(
             report.waiting.is_empty(),
             "agent {i} waits on {:?}",

@@ -138,8 +138,6 @@ export const part9: Record<string, Entry> = {
     'अगर यह पास हुआ, तो यह बदलेगा: {list}। बाकी सब वैसा ही रहेगा।',
   'If this passes, the {list} change. Everything else stays as it is.':
     'अगर यह पास हुआ, तो ये बदलेंगे: {list}। बाकी सब वैसा ही रहेगा।',
-  'Request approved by both': 'दोनों ने अनुरोध मंज़ूर किया',
-  'Both sides vote on the request': 'दोनों पक्ष अनुरोध पर वोट देते हैं',
   Sent: 'भेज दी',
   'A member of the group that keeps it signs, with a photo':
     'इसे रखने वाले समूह का एक सदस्य फ़ोटो के साथ दस्तखत करता है',

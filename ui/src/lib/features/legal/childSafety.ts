@@ -23,6 +23,9 @@ export const childSafety = (): LegalSection[] => [
         'Don’t share it, not even to warn others. Tap ⋮ on it, then Report. Then write to {contact} and say where it is, without sending the material itself.',
         { contact: CONTACT },
       ),
+      t(
+        'Choose Child abuse as the reason. Moderators are then told straight away, except about private chats, which they can’t see.',
+      ),
     ],
   },
   {

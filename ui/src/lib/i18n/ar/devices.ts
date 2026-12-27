@@ -87,4 +87,6 @@ export const devices: Record<string, Entry> = {
   "This server doesn't have your account yet. Log in with your recovery phrase.":
     'ليس لدى هذا الخادم حسابك بعد. يمكنك الدخول بعبارة الاسترداد.',
   "You can't block yourself.": 'لا يمكنك حظر نفسك.',
+  'Answered on another device': 'تم الرد على جهاز آخر',
+  'Show calls on the lock screen': 'عرض المكالمات على شاشة القفل',
 };

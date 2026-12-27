@@ -80,8 +80,8 @@ export const part13: Record<string, Entry> = {
     'একটি সিদ্ধান্তের জন্য 66% হ্যাঁ দরকার, এমন সংখ্যক সদস্যের কাছ থেকে যা গ্রুপের ন্যায্য নমুনা হওয়ার মতো যথেষ্ট।',
   'A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.':
     'যথেষ্ট সদস্য ভোট দেওয়ার পর, দেওয়া ভোটের অন্তত 66% হ্যাঁ হলে সিদ্ধান্ত পাস হয়। কতজন যথেষ্ট তা গ্রুপের সঙ্গে বাড়ে, তবে গ্রুপের আকারের চেয়ে অনেক ধীরে: একজন জরিপকারীর আত্মবিশ্বাসী উত্তরের জন্য যত বড় নমুনা লাগে ততটাই (কোকরানের সূত্র, গ্রুপ বড় হলে ভুলের সীমা ছোট হয়), আর কখনোই সদস্যদের চার ভাগের তিন ভাগের বেশি নয়। ছোট গ্রুপে বেশির ভাগ সদস্যকেই লাগে; বড় গ্রুপে লাগে প্রতিনিধিত্বমূলক একটি অংশ।',
-  'Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
-    'একবার দেওয়া ভোট চূড়ান্ত। একটি ভোট গণনা হয়, যদি না প্রস্তাব করার সময় ভোটদাতার অ্যাকাউন্ট বট বলে জানা গিয়ে থাকে, আর গণনায় ভোটের যোগ্য সদস্যরা বাদ পড়লে যে কেউ তা নিয়ে আপত্তি জানাতে পারেন।',
+  'You can change your vote until the decision is made; then the votes are locked. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
+    'সিদ্ধান্ত না হওয়া পর্যন্ত আপনি ভোট বদলাতে পারেন; তারপর ভোট আর বদলানো যায় না। একটি ভোট গণনা হয়, যদি না প্রস্তাব করার সময় ভোটদাতার অ্যাকাউন্ট বট বলে জানা গিয়ে থাকে, আর গণনায় ভোটের যোগ্য সদস্যরা বাদ পড়লে যে কেউ তা নিয়ে আপত্তি জানাতে পারেন।',
   Standing: 'সদস্যের অবস্থান',
   'Everyone votes from day one. Accounts that act like bots can be reviewed and paused.':
     'প্রথম দিন থেকেই সবাই ভোট দেন। বটের মতো আচরণ করা অ্যাকাউন্ট পর্যালোচনা ও স্থগিত করা যায়।',

@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { msg, t } from '#lib/i18n/index.ts';
+  import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import VoteChoiceBar from '#lib/components/governance/VoteChoiceBar.svelte';
   import { APPROVAL_PERCENT, type VoteChoice } from '#lib/domain/governance.ts';
   import { resultNote, type LinkHalf, type LinkRequest, type LinkSide } from '#lib/domain/links.ts';
 
@@ -8,33 +9,20 @@
 
   /**
    * One open link vote as a single card (Polish Pass mockups, 2026-11-16): what is asked, who
-   * asked, a bar per project, and Approve / Oppose on the side you belong to. Votes are final
-   * (ADR 0033), so the chosen button stays marked and both disable.
+   * asked, a bar per project, and No / Yes on the side you belong to (ADR 0190), also for ending
+   * a link: the title says what is asked.
    */
   interface Props {
     request: LinkRequest;
     proposer: string;
     pending?: boolean;
-    yesLabel?: string;
-    noLabel?: string;
-    danger?: boolean;
     /** Class names the card answers to (a request in "Votes open" is a `link-card`). */
     cardClass?: string;
     domId?: string;
     onVote?: (side: LinkSide, choice: VoteChoice) => void;
   }
 
-  let {
-    request,
-    proposer,
-    pending = false,
-    yesLabel = t('Approve'),
-    noLabel = msg('Oppose'),
-    danger = false,
-    cardClass = '',
-    domId,
-    onVote,
-  }: Props = $props();
+  let { request, proposer, pending = false, cardClass = '', domId, onVote }: Props = $props();
 
   const title = $derived(
     request.sever
@@ -48,9 +36,12 @@
     h
       ? `${t('{n} of {total}', { n: h.yes + h.no, total: h.population })} · ${percent(h)}%`
       : t('Not received yet');
-  // One Approve / Oppose pair for the side the viewer belongs to (Polish Pass mockups §6).
+  // One No / Yes pair for the side the viewer belongs to (Polish Pass mockups §6); in both, the
+  // side still waiting for their vote.
+  const sides = $derived([request.thisSide, request.otherSide]);
   const mine = $derived(
-    [request.thisSide, request.otherSide].find((s) => s.canVote || s.half?.myVote),
+    sides.find((s) => s.canVote && !s.half?.myVote) ??
+      sides.find((s) => s.canVote || s.half?.myVote),
   );
   const open = $derived(request.status === 'Open');
 </script>
@@ -85,22 +76,11 @@
   {#if onVote && mine}
     {@const side = mine}
     {@const voted = side.half?.myVote ?? null}
-    <div class="vote-buttons">
-      <button
-        class:active={voted === 'Yes'}
-        class:danger
-        class="vote-button yes"
-        disabled={pending || !side.canVote}
-        type="button"
-        onclick={() => onVote(side, 'Yes')}>{t(yesLabel)}</button
-      >
-      <button
-        class:active={voted === 'No'}
-        class="vote-button"
-        disabled={pending || !side.canVote}
-        type="button"
-        onclick={() => onVote(side, 'No')}>{t(noLabel)}</button
-      >
-    </div>
+    <VoteChoiceBar
+      mine={voted}
+      disabled={pending}
+      closed={!side.canVote}
+      onChoose={(choice) => onVote(side, choice)}
+    />
   {/if}
 </article>

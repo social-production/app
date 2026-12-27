@@ -80,8 +80,8 @@ export const part13: Record<string, Entry> = {
     'يحتاج القرار إلى 66% «نعم»، من عدد كافٍ من الأعضاء ليكونوا عينة عادلة من المجموعة.',
   'A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.':
     'ينجح القرار بنسبة 66% «نعم» على الأقل من الأصوات المُدلى بها، بعد أن يصوّت عدد كافٍ من الأعضاء. ويزداد العدد الكافي مع نمو المجموعة لكن أبطأ بكثير من حجمها: إنه العينة التي يحتاجها مُجري استطلاعات الرأي للحصول على نتيجة موثوقة (صيغة كوكران، مع هامش خطأ يضيق كلما كبرت المجموعة)، ولا يتجاوز أبدًا ثلاثة أرباع الأعضاء. تحتاج المجموعات الصغيرة إلى معظم أعضائها، وتحتاج الكبيرة إلى نسبة تمثيلية.',
-  'Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
-    'الأصوات نهائية بعد الإدلاء بها. يُحتسب الصوت ما لم يكن قد تبيّن أن حساب المصوّت بوت عند تقديم المقترح، ويمكن لأي شخص الطعن في عد أغفل أعضاء يحق لهم التصويت.',
+  'You can change your vote until the decision is made; then the votes are locked. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
+    'يمكن تغيير صوتك حتى يُتخذ القرار، وبعدها تُقفل الأصوات. يُحتسب الصوت ما لم يكن قد تبيّن أن حساب المصوّت بوت عند تقديم المقترح، ويمكن لأي شخص الطعن في عد أغفل أعضاء يحق لهم التصويت.',
   Standing: 'المكانة',
   'Everyone votes from day one. Accounts that act like bots can be reviewed and paused.':
     'يصوّت الجميع منذ اليوم الأول. ويمكن مراجعة الحسابات التي تتصرف مثل البوتات وإيقافها.',

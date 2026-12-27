@@ -86,4 +86,6 @@ export const devices: Record<string, Entry> = {
   "This server doesn't have your account yet. Log in with your recovery phrase.":
     '这台服务器上还没有你的账户。请用恢复短语登录。',
   "You can't block yourself.": '你不能屏蔽自己。',
+  'Answered on another device': '已在另一台设备上接听',
+  'Show calls on the lock screen': '在锁屏上显示来电',
 };

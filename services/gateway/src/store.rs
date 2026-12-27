@@ -2,6 +2,7 @@
 //! gateway needs to host people: which passkeys and device signing keys belong to which
 //! hosted agent. No names, emails or passwords; everything else lives in Holochain.
 
+use std::collections::HashSet;
 use std::path::Path;
 
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqliteSynchronous};
@@ -24,6 +25,9 @@ create table if not exists signing_keys (
   signing_key text primary key,
   agent text not null references persons(agent),
   created_at integer not null
+);
+create table if not exists moved_apps (
+  app text primary key
 );";
 
 #[derive(Clone, Debug)]
@@ -75,7 +79,7 @@ impl Store {
     }
 
     /// Forget a person entirely (ADR 0133: a deactivated browser account past its grace
-    /// period): passkeys, device keys, push subscriptions and the person row, in one go.
+    /// period): passkeys, device keys, push subscriptions and addresses, and the person row.
     pub async fn forget_person(&self, agent: &str) -> anyhow::Result<()> {
         let mut tx = self.pool.begin().await?;
         for statement in [
@@ -86,6 +90,11 @@ impl Store {
         ] {
             sqlx::query(statement).bind(agent).execute(&mut *tx).await?;
         }
+        // The push relay's table (services/push) names people without the key's leading "u".
+        sqlx::query("delete from relay_devices where person = ?")
+            .bind(agent.strip_prefix('u').unwrap_or(agent))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         Ok(())
     }
@@ -98,6 +107,23 @@ impl Store {
                 .fetch_all(&self.pool)
                 .await?;
         Ok(rows.iter().map(|r| r.get("agent")).collect())
+    }
+
+    /// Old apps with nothing left to move to the new network (ADR 0131). Being disabled doesn't say
+    /// so: an account that sleeps is disabled too.
+    pub async fn moved_apps(&self) -> anyhow::Result<HashSet<String>> {
+        let rows = sqlx::query("select app from moved_apps")
+            .fetch_all(&self.pool)
+            .await?;
+        Ok(rows.iter().map(|r| r.get("app")).collect())
+    }
+
+    pub async fn mark_moved(&self, app: &str) -> anyhow::Result<()> {
+        sqlx::query("insert or ignore into moved_apps (app) values (?)")
+            .bind(app)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
     }
 
     /// The person's page is open (`/session/alive`): note it so their app stays awake.
@@ -209,52 +235,4 @@ fn now() -> i64 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::Store;
-
-    /// ADR 0133: forgetting a deactivated account removes its every sign-in record and touches
-    /// nobody else's.
-    #[tokio::test]
-    async fn forgetting_a_person_removes_only_their_records() {
-        let dir = std::env::temp_dir().join(format!("store-forget-{}", std::process::id()));
-        let store = Store::open(&dir).await.expect("open");
-        // The push service keeps its table in the same database (ADR 0108).
-        sqlx::query("create table if not exists push_subscriptions (endpoint text, agent text)")
-            .execute(store.pool())
-            .await
-            .expect("push table");
-        for agent in ["gone", "stays"] {
-            store.upsert_person(agent).await.expect("person");
-            store
-                .save_passkey(&format!("cred-{agent}"), agent, "{}")
-                .await
-                .expect("passkey");
-            store
-                .save_signing_key(&format!("key-{agent}"), agent, b"secret", "Firefox")
-                .await
-                .expect("device key");
-            sqlx::query("insert into push_subscriptions (endpoint, agent) values (?, ?)")
-                .bind(format!("https://push/{agent}"))
-                .bind(agent)
-                .execute(store.pool())
-                .await
-                .expect("push row");
-        }
-        store.forget_person("gone").await.expect("forget");
-        assert!(!store.person_exists("gone").await.expect("query"));
-        assert!(store.person_exists("stays").await.expect("query"));
-        assert!(store.passkey("cred-gone").await.expect("query").is_none());
-        assert!(store.passkey("cred-stays").await.expect("query").is_some());
-        assert!(store
-            .agent_for_signing_key("key-gone")
-            .await
-            .expect("q")
-            .is_none());
-        let pushes: i64 = sqlx::query_scalar("select count(*) from push_subscriptions")
-            .fetch_one(store.pool())
-            .await
-            .expect("count");
-        assert_eq!(pushes, 1);
-        std::fs::remove_dir_all(&dir).ok();
-    }
-}
+mod tests;

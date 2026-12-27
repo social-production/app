@@ -111,7 +111,13 @@
   }
 </script>
 
-<svelte:window onkeydown={(event) => searchOverlay.open && event.key === 'Escape' && close()} />
+<svelte:window
+  onkeydown={(event) => {
+    if (!searchOverlay.open || event.key !== 'Escape') return;
+    event.preventDefault();
+    close();
+  }}
+/>
 
 {#if searchOverlay.open}
   <div class="search-overlay" role="dialog" aria-modal="true" aria-label={t('Search')}>

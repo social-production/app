@@ -45,6 +45,13 @@ enum Kind {
 #[derive(Deserialize, Debug)]
 struct MergeView {
     by: AgentPubKey,
+    at: Option<Timestamp>,
+}
+
+#[derive(Deserialize, Debug)]
+struct Tally {
+    yes: u32,
+    no: u32,
 }
 
 #[derive(Deserialize, Debug)]
@@ -52,6 +59,7 @@ struct PullRequestView {
     id: ActionHash,
     stage: String,
     merge: Option<MergeView>,
+    approval: Option<Tally>,
     can_record_merge: bool,
 }
 
@@ -220,7 +228,12 @@ async fn only_platform_moderators_merge_on_platform_projects() {
     let _ = propose(&net, 2, merge(&id)).await;
     let waiting = pull_request(&net, 0, &id).await;
     assert_eq!(waiting.stage, "confirmation");
-    assert_eq!(waiting.merge.map(|m| m.by), Some(agent(&net, 2)));
+    // The moderators' Activity list (ADR 0184): who, when, and the vote that directed it.
+    let recorded = waiting.merge.expect("a recorded merge");
+    assert_eq!(recorded.by, agent(&net, 2));
+    assert!(recorded.at.is_some());
+    let vote = waiting.approval.expect("the pull request's own vote");
+    assert!(vote.yes >= 3 && vote.no == 0, "{vote:?}");
 
     let grant = Kind::Software(SoftwareAsk::MergeCapability {
         agent: agent(&net, 0),

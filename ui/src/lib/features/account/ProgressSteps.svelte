@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import type { AccountStep } from '#lib/services/account.ts';
 
   let { current, onCancel }: { current: AccountStep; onCancel?: (() => void) | undefined } =
@@ -16,9 +17,7 @@
 
 <p class="active helper-text" role="status">{labels[current]}</p>
 {#if onCancel}
-  <div class="button-row">
-    <button class="button-secondary" type="button" onclick={onCancel}>{t('Cancel')}</button>
-  </div>
+  <StepButtons back={t('Cancel')} onBack={onCancel} />
 {/if}
 
 <style>

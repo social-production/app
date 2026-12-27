@@ -1,8 +1,10 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostFnAccess;
 use crate::core::ribosome::RibosomeError;
 use futures::future::join_all;
+use holochain_cascade::error::CascadeResult;
 use holochain_types::prelude::*;
 use holochain_wasmer_host::prelude::*;
 use std::sync::Arc;
@@ -18,6 +20,7 @@ pub fn get_details(
             read_workspace: Permission::Allow,
             ..
         } => {
+            let reader = call_context.clone();
             let results: Vec<Result<Option<Details>, _>> =
                 tokio_helper::block_forever_on(async move {
                     join_all(inputs.into_iter().map(|input| async {
@@ -25,9 +28,10 @@ pub fn get_details(
                             any_dht_hash,
                             get_options,
                         } = input;
-                        cascade_from_call_context(&call_context)
+                        let found = cascade_from_call_context(&call_context)
                             .get_details(any_dht_hash, get_options)
-                            .await
+                            .await?;
+                        unless_refused(&call_context, found).await
                     }))
                     .await
                 });
@@ -39,7 +43,11 @@ pub fn get_details(
                     })
                 })
                 .collect();
-            Ok(results?)
+            let results = results?;
+            let mut opened = Opened::default();
+            results.iter().flatten().for_each(|d| opened.details(d));
+            opened.tell(&reader);
+            Ok(results)
         }
         _ => Err(wasm_error!(WasmErrorInner::Host(
             RibosomeError::HostFnPermissions(
@@ -51,6 +59,27 @@ pub fn get_details(
         ))
         .into()),
     }
+}
+
+/// Social Production patch (ADR 0194): a record validators refused is not there, as for `get`.
+/// Upstream hands it back with `validation_status` set, which our zomes would each have to check.
+async fn unless_refused(
+    call_context: &CallContext,
+    found: Option<Details>,
+) -> CascadeResult<Option<Details>> {
+    let Some(Details::Record(details)) = &found else {
+        return Ok(found);
+    };
+    let store = call_context.host_context.workspace().stores().dht_store;
+    let refused = details.validation_status == ValidationStatus::Rejected
+        || match store {
+            Some(store) => {
+                let hash = details.record.action_address();
+                store.as_read().is_refused(hash).await?
+            }
+            None => false,
+        };
+    Ok(if refused { None } else { found })
 }
 
 #[cfg(test)]

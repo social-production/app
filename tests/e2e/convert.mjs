@@ -83,7 +83,7 @@ for (let i = 0; (await ann.getByLabel('Title').inputValue()) !== title; i++) {
 }
 await ann.getByLabel('What do you propose?').fill('A seed library open every Saturday.');
 // Its channel came over with the tags, so the scope step is already done.
-for (let i = 0; i < 3; i++) await ann.getByRole('button', { name: 'Continue' }).click();
+for (let i = 0; i < 3; i++) await ann.getByRole('button', { name: 'Next', exact: true }).click();
 await ann.getByRole('button', { name: 'Publish proposal' }).click();
 await ann.waitForURL((url) => url.href !== oldUrl && /\/projects\//.test(url.pathname), { timeout: 120_000 });
 await ann.getByRole('link', { name: /Continues the work of/ }).waitFor({ timeout: 120_000 });

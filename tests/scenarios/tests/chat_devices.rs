@@ -90,7 +90,9 @@ impl Chats {
     /// `i` starts a chat with `with` and invites them (and their own other devices).
     async fn start(&self, i: usize, seed: &str, with: &AgentPubKey, me: &AgentPubKey) -> SweetCell {
         let inbox = self.who[i].1.zome("messages");
-        let own: Option<SerializedBytes> = self.conductors[i].call(&inbox, "joining", ()).await;
+        let own: Option<SerializedBytes> = self.conductors[i]
+            .call(&inbox, "joining", seed.to_string())
+            .await;
         let chat = self.join(i, seed, own).await;
         let zome = chat.zome("messages");
         let input = StartInput {

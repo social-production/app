@@ -47,15 +47,52 @@ pub struct Update {
     pub at: Timestamp,
 }
 
-/// Mirrors the discussion zome's `ModerationView` (the state only, ADR 0071).
+/// Mirrors the discussion zome's `ModerationView` (the fields used here, ADR 0071).
 #[derive(Debug, Deserialize)]
 pub struct ModerationView {
     pub state: String,
+    pub report: Option<ReportView>,
 }
+
+#[derive(Debug, Deserialize)]
+pub struct ReportView {
+    pub reason: String,
+}
+
+/// Hidden after enough child abuse reports (ADR 0184): its card says only that.
+pub const COVERED: &str = "covered";
 
 /// The card's moderation field: nothing while the item is visible.
 pub fn moderation_of(view: Option<ModerationView>) -> Option<String> {
-    view.map(|m| m.state).filter(|s| s != "visible")
+    let view = view.filter(|m| m.state != "visible")?;
+    let abuse = view.report.is_some_and(|r| r.reason == "child-abuse");
+    Some(if abuse && view.state == "hidden" {
+        COVERED.into()
+    } else {
+        view.state
+    })
+}
+
+/// Take the words, pictures and place off a covered item's card: nobody is shown them, and it can't
+/// be found by them, in the feed, in search or on the map. Who made it, and when, stay.
+pub fn cover(card: &mut ProjectCard) {
+    if card.moderation.as_deref() != Some(COVERED) {
+        return;
+    }
+    card.title.clear();
+    card.summary.clear();
+    card.location_label.clear();
+    card.latest_update = None;
+    card.help = None;
+    card.place = None;
+    card.online = false;
+    card.picture = None;
+    card.cover = None;
+    card.fund = None;
+    card.scheduled_at = None;
+    card.usual_at = None;
+    card.activities.clear();
+    card.links.clear();
 }
 
 /// The profile field the feed shows (mirrors the identity zome's `Profile`).
@@ -227,3 +264,7 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
         links: Vec::new(),
     }
 }
+
+#[cfg(test)]
+#[path = "covered_tests.rs"]
+mod covered_tests;

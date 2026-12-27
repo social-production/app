@@ -9,6 +9,7 @@ pub use holo_hash::*;
 use holochain_keystore::AgentPubKeyExt;
 pub use holochain_state::source_chain::SourceChainError;
 pub use holochain_state::source_chain::SourceChainResult;
+use holochain_state::dht_store::author_sends;
 use holochain_types::prelude::*;
 use std::sync::Arc;
 
@@ -350,6 +351,17 @@ pub fn check_entry_visibility(op: &ChainOp) -> SysValidationResult<()> {
             err("Entry must be absent for action with no entry type")
         }
     }
+}
+
+/// Social Production patch (ADR 0194): whether `op` is one of those its action's author sends out:
+/// of a type that goes with the action, with its public entry, and without a private one.
+///
+/// The signature covers the action only, so anybody can wrap somebody else's genuine action in an
+/// op that isn't. Judging that op would count against the author, so such ops are left out before
+/// they are stored.
+pub fn is_as_its_author_sends(op: &ChainOp) -> bool {
+    let action = op.signed_action().data();
+    author_sends(action, op.op_type()) && check_entry_visibility(op).is_ok()
 }
 
 /// Check the actions entry hash matches the hash of the entry

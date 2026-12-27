@@ -1,9 +1,8 @@
-import { t } from '#lib/i18n/index.ts';
 import type { Activity, ActivityRole } from '#lib/domain/activities.ts';
 import type { Project, Stance } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { commitToRole, helpActivity } from '#lib/services/helpRequests.ts';
-import { getPerson } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
@@ -53,12 +52,8 @@ export class HelpState {
     this.activity = activity;
     this.error = undefined;
     const agents = [project.creator, ...(activity?.roles.flatMap((r) => r.people) ?? [])];
-    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in this.names));
-    const people = await Promise.all(missing.map(getPerson));
-    this.names = {
-      ...this.names,
-      ...Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? t('Unnamed')])),
-    };
+    const missing = agents.filter((a) => !(a in this.names));
+    await namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** web's roleHasOpenCapacity. */

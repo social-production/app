@@ -1,0 +1,19 @@
+/* A new group's steps, where the thumb is; the list scrolls under them. */
+.shell .messages-page .new-message-steps {
+  position: fixed;
+  right: var(--right-width, 0px);
+  bottom: 0;
+  left: 0;
+  z-index: 56;
+  padding: 18px 16px calc(var(--shell-bottom-nav-offset, 0px) + 12px);
+  background: linear-gradient(to top, var(--page-bg) 75%, transparent);
+}
+
+@media (min-width: 1081px) {
+  .shell .messages-page .new-message-steps {
+    position: sticky;
+    right: auto;
+    left: auto;
+    padding: 18px 0 16px;
+  }
+}

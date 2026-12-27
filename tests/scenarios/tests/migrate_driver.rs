@@ -1,7 +1,7 @@
 //! ADR 0131: the migration driver (`archive::migrate_cell`) that the seed and the desktop run
 //! on each start. It keeps no memory between runs: it asks what already moved.
 
-use archive::{migrate_cell, CellReport};
+use archive::{migrate_cell, CellReport, Moving};
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetCell, SweetConductorBatch};
 
@@ -20,9 +20,15 @@ async fn run(
         handle: conductors[i].raw_handle(),
         agent: old[i].agent_pubkey().clone(),
     };
-    migrate_cell(&calls, old[i].cell_id(), &calls, new[i].cell_id())
-        .await
-        .expect("a migration run")
+    Box::pin(migrate_cell(
+        &calls,
+        old[i].cell_id(),
+        &calls,
+        new[i].cell_id(),
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("a migration run")
 }
 
 /// The driver (`archive::migrate_cell`) needs no memory between runs: it asks what already

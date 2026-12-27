@@ -165,4 +165,7 @@ export const part28: Record<string, Entry> = {
   add: 'ajouter',
   remove: 'retirer',
   'linked record': 'fiche liée',
+  'Check your connection, then try again.': 'Vérifiez votre connexion, puis réessayez.',
+  'This device already has an account. Close the app and open it again.':
+    'Cet appareil a déjà un compte. Fermez l’application, puis rouvrez-la.',
 };

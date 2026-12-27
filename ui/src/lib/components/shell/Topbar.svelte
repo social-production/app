@@ -55,8 +55,8 @@
   {#if !p.auth}
     <div class="panel-controls">
       <button
-        aria-label={t('Open networks')}
-        title={t('Networks')}
+        aria-label={t('Open channels and communities')}
+        title={t('Channels and communities')}
         aria-expanded={p.leftOpen}
         class="panel-toggle"
         data-active={p.leftOpen}

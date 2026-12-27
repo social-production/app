@@ -1,4 +1,4 @@
-// M6 phase 3c: web's Regional settings (ADR 0081). A new person searches a default location
+// M6 phase 3c: web's Regional settings (ADR 0081). A new person searches a starting place
 // and finds it again after a reload (it is kept on this device); turning on device location
 // takes one position (a fake one in Fitzroy here) and names it by the gateway's reverse
 // lookup. Nothing is guessed from the internet address, and the map without a place asks nobody
@@ -21,7 +21,7 @@ await page.goto(BASE);
 await signUp(page, `regional${stamp}`);
 
 const section = page.locator("#settings-regional");
-const row = section.getByRole("button", { name: /^Default location/ });
+const row = section.getByRole("button", { name: /^Starting place/ });
 const shown = async () =>
   (await row.locator(".set-row-value").innerText()).trim();
 await page.goto(`${BASE}/settings`);
@@ -31,7 +31,7 @@ await section
   .getByRole("heading", { name: "Regional" })
   .waitFor({ timeout: 60_000 });
 assert.equal(await shown(), label);
-log("the default location stays after a reload:", label);
+log("the starting place stays after a reload:", label);
 
 const gps = section.getByRole("switch", { name: "Device location" });
 await gps.click();
@@ -39,6 +39,24 @@ await row.filter({ hasText: "Fitzroy" }).waitFor({ timeout: 30_000 });
 assert.equal(await gps.getAttribute("aria-checked"), "true");
 await section.screenshot({ path: `${out}/regional-390.png` });
 log("device location named the fix:", await shown());
+
+// The Home area is the other place: the commons asks for it until your profile has one.
+const ask = page.getByRole("link", { name: "Add your home area" });
+await page.goto(`${BASE}/assets`);
+await ask.waitFor({ timeout: 60_000 });
+await ask.click();
+await page.locator("#settings-profile").getByRole("button", { name: /^Home area/ }).click();
+const home = page.getByRole("dialog", { name: "Home area" });
+await home.getByRole("textbox", { name: "Search a place" }).fill("Brunswick Melbourne");
+assert.equal(await home.locator(".sheet-submit").isDisabled(), true, "typed is not picked");
+await home.getByRole("textbox", { name: "Search a place" }).press("Enter");
+await home.locator(".place-search-list li:nth-child(2) button").click({ timeout: 30_000 });
+await home.locator(".sheet-submit").click();
+await page.getByText("Saved.").waitFor({ timeout: 30_000 });
+await page.goto(`${BASE}/assets`);
+await page.getByText("No holding body covers").waitFor({ timeout: 60_000 });
+assert.equal(await ask.count(), 0);
+log("the commons knows the Home area you added");
 
 // Without a place the map shows the world: no lookup, no question to the device.
 const asked = [];

@@ -1,6 +1,7 @@
 # 0033. Project governance: what integrity checks, what is checked when applying
 
-Status: accepted (2026-10-19). Refines [0008](./0008-vote-eligibility.md) and [0009](./0009-generic-governance.md); settles the
+Status: accepted (2026-10-19). **"Votes are final" is replaced by [0191](./0191-change-your-vote.md)**: a vote
+can be changed until its decision is made, and rejected Outcomes are recounted like passed ones. Refines [0008](./0008-vote-eligibility.md) and [0009](./0009-generic-governance.md); settles the
 population question in GOVERNANCE.md for M3a.
 
 ## Context
@@ -32,6 +33,7 @@ and a count of signal links.
 ## Consequences
 - Fake Outcomes and fake tallies are impossible. Ineligible voters are filtered consistently, but at
   read time, so a stale node may briefly show a result others don't.
-- People can't change a vote, unlike web. This keeps the latest-vote question out of validation.
+- ~~People can't change a vote, unlike web. This keeps the latest-vote question out of validation.~~ Replaced by
+  ADR 0191.
 - N counts inactive members, so quorum can be harder to reach than on web. Revisit with activity
   proofs if it bites.

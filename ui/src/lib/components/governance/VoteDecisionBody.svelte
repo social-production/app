@@ -127,8 +127,8 @@
       <p class="vote-tally-note">
         {plural(
           proposal.missing,
-          "{n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab.",
-          "{n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab.",
+          "{n} member who joined before this was proposed isn't counted. Challenge the count in the Take part tab.",
+          "{n} members who joined before this was proposed aren't counted. Challenge the count in the Take part tab.",
         )}
       </p>
     {/if}

@@ -54,12 +54,13 @@ export async function createEvent(ann, bob, title, art, about = 'Weed, mulch and
   return eventUrl;
 }
 
-/** Reload until the loaded event page shows `locator` (gossip between the two agents). */
+/** Reload until the loaded event page shows `locator` (gossip between the two agents). Each page gets
+ * some time: it may be what writes a vote's result, and a reload cuts that off. */
 export async function until(page, locator, what) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 20; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    if (await locator().count()) return;
-    await page.waitForTimeout(3000);
+    const there = locator().first().waitFor({ state: 'attached', timeout: 10_000 });
+    if (await there.then(() => true, () => false)) return;
     await page.reload();
   }
   throw new Error(`timed out waiting for ${what}`);
@@ -127,7 +128,7 @@ export async function filePlan(page, { title, date, range, start, finish, place 
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(title);
   await wizard.getByLabel(/^Description/).first().fill('Tools out at nine, lunch at noon.');
   await next(); // → schedule mode

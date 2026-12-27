@@ -64,8 +64,6 @@ export const part26: Record<string, Entry> = {
   'Only project members can suggest a role': '只有项目成员可以推荐角色',
   'Only the creator or chosen organizers can create activities for this event':
     '只有创建者或选定的组织者可以为这个活动创建活动安排',
-  "Only the person asking adds a help request's activity.":
-    '只有求助的人可以为求助请求添加活动安排。',
   'Only the person offering this service adds its activities.':
     '只有提供这项服务的人可以添加它的活动安排。',
   'Only the suggested user can decline': '只有被推荐的人可以拒绝',

@@ -13,11 +13,10 @@
   /**
    * The create flows' channel and community step (ADR 0068; Polish Pass mockups, 2026-11-16):
    * one search finds both, ticking a row adds it, and the chosen ones sit above as chips. Tags
-   * are `#channel` / `@community`; the first is the main one ("primary tag"), except for an
-   * event, which has none. A proposal's main tag must be a channel, so its first channel
+   * are `#channel` / `@community`; the first is the main one ("primary tag"). A proposal's main tag must be a channel, so its first channel
    * always leads.
    */
-  type Variant = 'project' | 'event' | 'thread' | 'help';
+  type Variant = 'project' | 'thread' | 'help';
 
   interface Props {
     tags: string[];
@@ -34,13 +33,11 @@
 
   const kindOf = (t: string): ScopeKind | undefined => tagScope(t)?.kind;
   const nameOf = (t: string) => t.slice(1);
-  const hasMain = $derived(variant !== 'event');
 
   const HINTS: Record<Variant, string> = {
     project: t('Pick at least one channel. The first channel is its main one.'),
     thread: t('Pick at least one. The first is where it mainly lives.'),
     help: t('Pick at least one. Requests are tagged like threads; the first is the main one.'),
-    event: t('Pick the channels people follow, and any communities.'),
   };
 
   $effect(() => {
@@ -99,7 +96,7 @@
       {#each tags as tag, i (tag)}
         <li class="tag-chip">
           <span>{kindOf(tag) === 'community' ? '' : '#'}{nameOf(tag)}</span>
-          {#if hasMain && i === 0}<small>{t('main')}</small>{/if}
+          {#if i === 0}<small>{t('main')}</small>{/if}
           <button
             type="button"
             aria-label={t('Remove {name}', { name: nameOf(tag) })}

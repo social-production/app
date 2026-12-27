@@ -8,7 +8,7 @@ use sp_core::conversation::ChatKind;
 use crate::entries::all;
 use crate::files::Bytes;
 use crate::people::{load, Chat, MEMBERS};
-use crate::{reads, receipts, MessageView};
+use crate::{reads, receipts, reports, MessageView};
 
 /// A view for the UI, so its flags are plain fields (web's row has the same ones).
 #[allow(clippy::struct_excessive_bools)]
@@ -112,16 +112,21 @@ fn unread(messages: &[MessageView], me: &AgentPubKey, since: Option<Timestamp>) 
         .count()
 }
 
+fn last_line(m: &MessageView) -> ExternResult<LastMessage> {
+    let silenced = m.kind == "text" && reports::silenced(&m.id)?;
+    Ok(LastMessage {
+        author: m.author.clone(),
+        preview: if silenced { String::new() } else { m.preview() },
+        created_at: m.created_at,
+        kind: m.kind.clone(),
+    })
+}
+
 #[hdk_extern]
 pub fn summary() -> ExternResult<ChatSummary> {
     let chat = load()?;
     let messages = reads::list(&chat)?;
-    let last = messages.last().map(|m| LastMessage {
-        author: m.author.clone(),
-        preview: m.preview(),
-        created_at: m.created_at,
-        kind: m.kind.clone(),
-    });
+    let last = messages.last().map(last_line).transpose()?;
     let prefs = prefs()?;
     let newest = messages.last().map(|m| m.created_at);
     let can_pin = chat.is_member() && (chat.kind == ChatKind::Direct || chat.is_manager());

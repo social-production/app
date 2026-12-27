@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ServiceRequestCard from '#lib/components/requests/ServiceRequestCard.svelte';
@@ -40,6 +41,7 @@
     plannedOf = () => null,
   }: Props = $props();
 
+  let cancelling = $state<ServiceRequest | null>(null);
   const requests = $derived(sheet.shown);
   const chatHref = (seed: string): string =>
     `${resolve('/messages')}?conversation=${encodeURIComponent(seed)}`;
@@ -99,7 +101,7 @@
                   class="vote-chip negative"
                   type="button"
                   disabled={sheet.busy}
-                  onclick={() => void sheet.decide(request, 'cancelled')}
+                  onclick={() => (cancelling = request)}
                 >
                   {t('Cancel request')}
                 </button>
@@ -115,3 +117,16 @@
     </div>
   {/if}
 </section>
+
+<ConfirmDialog
+  open={cancelling !== null}
+  title={t('Cancel this request?')}
+  body={t('The members see that you no longer need it. To ask again, send a new request.')}
+  confirmLabel={t('Cancel request')}
+  danger
+  onSettle={(ok) => {
+    const request = cancelling;
+    cancelling = null;
+    if (ok && request) void sheet.decide(request, 'cancelled');
+  }}
+/>

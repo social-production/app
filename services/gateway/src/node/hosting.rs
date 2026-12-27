@@ -20,6 +20,13 @@ pub fn app_id(agent: &AgentPubKey, happ_version: &str) -> String {
     )
 }
 
+/// The person an app id names, on whichever hApp version. The app's own key is only their device
+/// here (ADR 0175).
+pub(super) fn person_in(id: &str) -> Option<AgentPubKey> {
+    let (person, _version) = id.strip_prefix("person-")?.rsplit_once('-')?;
+    AgentPubKeyB64::from_b64_str(person).ok().map(Into::into)
+}
+
 /// Short, stable version: the first 8 hex chars of the sha256 of `bytes` (see `bundle::read`).
 pub fn happ_version(bytes: &[u8]) -> String {
     use sha2::Digest;
@@ -73,6 +80,10 @@ impl Node {
     ) -> anyhow::Result<AppInfo> {
         let id = app_id(person, &self.happ_version);
         let mut here = self.find_app(&id).await?;
+        // Right after a reset it is still on the old network, with their name (ADR 0198).
+        if here.is_none() && Box::pin(self.follow_update(person, happ)).await? {
+            here = self.find_app(&id).await?;
+        }
         if start.is_some() && here.is_some() {
             let device = Box::pin(self.device_key(person, happ)).await?;
             if here.as_ref().is_some_and(|app| app.agent_pub_key != device) {
@@ -143,6 +154,28 @@ impl Node {
         Ok(true)
     }
 
+    /// Remove the person's app of every version: one kept after an update (`release.rs`) would
+    /// bring the account back at the next start.
+    pub async fn forget_hosted(&self, person: &AgentPubKey) -> anyhow::Result<bool> {
+        let request = AdminRequest::ListApps {
+            status_filter: None,
+        };
+        if let AdminResponse::AppsListed(apps) = self.admin(request).await? {
+            let suffix = format!("-{}", self.happ_version);
+            for app in apps {
+                let id = app.installed_app_id;
+                if !id.ends_with(&suffix) && person_in(&id).as_ref() == Some(person) {
+                    self.admin(AdminRequest::UninstallApp {
+                        installed_app_id: id,
+                        force: true,
+                    })
+                    .await?;
+                }
+            }
+        }
+        self.retire_hosted(person).await
+    }
+
     pub async fn find_app(&self, id: &str) -> anyhow::Result<Option<AppInfo>> {
         match self
             .admin(AdminRequest::ListApps {
@@ -160,7 +193,7 @@ impl Node {
 
 #[cfg(test)]
 mod tests {
-    use super::{app_id, happ_version};
+    use super::{app_id, happ_version, person_in};
     use holochain::prelude::AgentPubKey;
 
     #[test]
@@ -170,5 +203,16 @@ mod tests {
         assert_eq!(v1.len(), 8);
         assert_ne!(app_id(&agent, &v1), app_id(&agent, &v2));
         assert!(app_id(&agent, &v1).starts_with("person-uhCAk"));
+    }
+
+    #[test]
+    fn an_app_id_names_its_person() {
+        // Keys are written with `-` too, which also stands before the version.
+        for n in 0..=u8::MAX {
+            let person = AgentPubKey::from_raw_32(vec![n; 32]);
+            let id = app_id(&person, &happ_version(&[n]));
+            assert_eq!(person_in(&id), Some(person));
+        }
+        assert_eq!(person_in("archivist-0123abcd"), None);
     }
 }

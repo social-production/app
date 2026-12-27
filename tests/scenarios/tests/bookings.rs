@@ -175,6 +175,7 @@ async fn book(net: &Net) -> ActionHash {
 #[tokio::test(flavor = "multi_thread")]
 async fn the_requester_checks_in_and_rates_a_booking() {
     let net = Net::with_charter(3, 1, "service-booking", charter("personal-service")).await;
+    net.activities_ready().await;
     let id = book(&net).await;
     net.settle().await;
     let seen = booking(&net, 2).await;

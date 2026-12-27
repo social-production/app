@@ -20,10 +20,10 @@ export function provideReports(): void {
       message
         ? ((await getMessageModeration(id, [message]))[message] ?? VISIBLE)
         : getModeration(id),
-    report: (id, reason, description, message) =>
+    report: (id, reason, description, message, what) =>
       message
-        ? reportMessage(id, message, reason, description)
-        : reportItem(id, reason, description),
+        ? reportMessage(id, message, reason, description, what)
+        : reportItem(id, reason, description, what),
     vote: voteOnReport,
     explain,
   });

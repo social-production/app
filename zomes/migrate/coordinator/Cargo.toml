@@ -13,6 +13,9 @@ hdk = { workspace = true }
 serde = { workspace = true }
 health_integrity = { workspace = true }
 migrate_proof = { workspace = true }
+migrate_origin = { workspace = true }
+pass_proof = { workspace = true }
+acting = { workspace = true }
 sp_migrate = { workspace = true }
 
 [lints]

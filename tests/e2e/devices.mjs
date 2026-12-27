@@ -28,7 +28,7 @@ await a.locator('#settings-devices').getByText('This one').waitFor({ timeout: 60
 await a.locator('#settings-devices').getByText('Add a device').click();
 await a.getByRole('button', { name: 'Enter a code' }).or(a.getByRole('radio', { name: 'Enter a code' })).or(a.getByRole('tab', { name: 'Enter a code' })).first().click();
 await a.getByLabel('The three words on the other device').fill(code);
-await a.getByRole('button', { name: 'Continue' }).click();
+await a.getByRole('button', { name: 'Next', exact: true }).click();
 await a.getByText(/^Add “.+” to your account\?$/).waitFor({ timeout: 30_000 });
 await shots(a, `${out}/devices-confirm`);
 await a.getByRole('button', { name: 'Add device' }).click();

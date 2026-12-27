@@ -161,4 +161,7 @@ export const part28: Record<string, Entry> = {
   add: 'যোগ করতে',
   remove: 'সরাতে',
   'linked record': 'যুক্ত রেকর্ড',
+  'Check your connection, then try again.': 'আপনার সংযোগ দেখুন, তারপর আবার চেষ্টা করুন।',
+  'This device already has an account. Close the app and open it again.':
+    'এই ডিভাইসে আগে থেকেই একটি অ্যাকাউন্ট আছে। অ্যাপটি বন্ধ করে আবার খুলুন।',
 };

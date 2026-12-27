@@ -48,6 +48,23 @@ fn wake(call: bool) -> Wake {
 }
 
 #[tokio::test]
+async fn a_closed_account_leaves_no_device_behind() {
+    let relay = relay().await;
+    for (person, device) in [(1, "phone"), (1, "web-1"), (2, "phone")] {
+        relay
+            .hear(registered(person, device, Some(android(device))), 10)
+            .await
+            .expect("save");
+    }
+    let (gone, stays) = (b64(&[1; 39]), b64(&[2; 39]));
+    let mut people = relay.people().await.expect("people");
+    people.sort();
+    assert_eq!(people, [gone.clone(), stays.clone()]);
+    assert_eq!(relay.forget_person(&gone).await.expect("forget"), 2);
+    assert_eq!(relay.people().await.expect("people"), [stays]);
+}
+
+#[tokio::test]
 async fn a_registration_is_saved_replaced_and_forgotten() {
     let relay = relay().await;
     let person = b64(&[1; 39]);

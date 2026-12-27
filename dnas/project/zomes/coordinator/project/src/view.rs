@@ -2,6 +2,7 @@
 
 use hdk::prelude::*;
 use project_integrity::{AppliedRequests, AppliedUpdate, Charter};
+use sp_governance::phases::Phase;
 use sp_service::Settings;
 
 use crate::Stance;
@@ -41,6 +42,40 @@ pub struct ProjectView {
     pub requests: RequestSettingsView,
     /// Convert (ADR 0106): whether it was converted, and the projects either side.
     pub lineage: crate::LineageView,
+    /// A moderator removed the space (ADR 0184): nothing of it is here but this.
+    #[serde(default)]
+    pub removed: bool,
+}
+
+/// What is left of a removed space: who made it and when, from the action alone, since the
+/// seed erases the charter itself.
+pub fn removed(space: &ActionHash) -> ExternResult<ProjectView> {
+    let (creator, at) = acting::writer_of(space)?;
+    Ok(ProjectView {
+        creator,
+        charter: None,
+        phase: Phase::P1.id().into(),
+        stage: String::new(),
+        phases: Vec::new(),
+        next_phase: None,
+        returns: Vec::new(),
+        updates: Vec::new(),
+        members: Vec::new(),
+        demand: 0,
+        opposition: 0,
+        am_member: false,
+        my_joined_at: None,
+        my_signal: None,
+        created_at: Some(at),
+        last_activity_at: Some(at),
+        audience: "public".into(),
+        governance: "collaborative".into(),
+        organizers: Vec::new(),
+        am_organizer: false,
+        requests: RequestSettingsView::of("productive", None),
+        lineage: crate::LineageView::default(),
+        removed: true,
+    })
 }
 
 /// One phase as the stepper shows it (ids and labels from `sp_governance::phases`).

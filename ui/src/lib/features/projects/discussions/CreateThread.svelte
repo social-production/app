@@ -54,7 +54,7 @@
 </script>
 
 <CreateSheet
-  title={t('Create thread')}
+  title={t('New thread')}
   description={t(
     'A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives.',
   )}

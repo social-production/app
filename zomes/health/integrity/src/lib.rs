@@ -4,9 +4,9 @@
 //! migrated record's proof of its original (`MigratedFrom`, ADR 0131), since every DNA has it.
 
 use hdi::prelude::*;
-pub use migrate_proof::MigratedFrom;
-use pass_proof::KEEP_MAX;
-pub use pass_proof::{Acting, Letterbox, Removal};
+pub use migrate_proof::{MigratedFrom, Moves};
+pub use pass_proof::{Acting, Carried, CarriedRecord, Letterbox, Removal};
+use pass_proof::{CARRIED_MAX, KEEP_MAX};
 use sp_core::limits::{text_ok, NOTE_MAX};
 
 #[hdk_entry_helper]
@@ -25,6 +25,8 @@ pub enum EntryTypes {
     Heartbeat(Heartbeat),
     MigratedFrom(MigratedFrom),
     Acting(Acting),
+    Moves(Moves),
+    Carried(Carried),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -40,15 +42,21 @@ pub enum LinkTypes {
     Notes,
     /// A person -> a device they removed; the tag is a `Removal` (ADR 0175).
     Removals,
+    /// A person -> a list of their records others carried here (`Carried`, ADR 0188).
+    Carried,
 }
 
 #[hdk_extern]
 pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref())
+    let seed = dna_info()?.modifiers.network_seed;
+    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref(), &seed)
 }
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, migrate_proof::Elsewhere::NOTHING)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, .. })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, .. }) => {
@@ -58,38 +66,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::Update(OpUpdate::Entry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. } | OpRecord::DeleteEntry { .. })
         | FlatOp::Delete(_) => invalid("heartbeats and migration proofs are immutable"),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Devices,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Devices,
-            action,
-        }) => validate_device(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Letterboxes,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Letterboxes,
-            action,
-        }) => validate_letterbox(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Removals,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Removals,
-            action,
-        }) => validate_removal(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Notes,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Notes,
-            action,
-        }) => validate_note(&action),
+        FlatOp::Link(OpLink::CreateLink { link_type, action })
+        | FlatOp::CreateRecord(OpRecord::CreateLink { link_type, action }) => {
+            validate_link(link_type, &action)
+        }
         FlatOp::Link(OpLink::DeleteLink {
             link_type: LinkTypes::Notes,
             action,
@@ -106,8 +86,32 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
             membrane_proof,
             action,
-        }) => pass_proof::check_joining(action.author(), membrane_proof.as_ref()),
+        }) => {
+            let seed = dna_info()?.modifiers.network_seed;
+            pass_proof::check_joining(action.author(), membrane_proof.as_ref(), &seed)
+        }
         _ => Ok(ValidateCallbackResult::Valid),
+    }
+}
+
+fn validate_link(
+    link_type: LinkTypes,
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    match link_type {
+        LinkTypes::AllHeartbeats => Ok(ValidateCallbackResult::Valid),
+        LinkTypes::Devices => validate_device(action),
+        LinkTypes::Letterboxes => validate_letterbox(action),
+        LinkTypes::Removals => validate_removal(action),
+        LinkTypes::Notes => validate_note(action),
+        LinkTypes::Carried => {
+            let person = action.base_address.clone().into_agent_pub_key();
+            if person == Some(migrate_proof::link_origin(action)?.author) {
+                Ok(ValidateCallbackResult::Valid)
+            } else {
+                invalid("people list only what is their own")
+            }
+        }
     }
 }
 
@@ -152,7 +156,9 @@ fn validate_letterbox(
     }
 }
 
-/// A removal is the person's, by their signature, whichever device writes it down.
+/// A removal is the person's, by their signature, and one of their own devices writes it down: how
+/// far the removed device still counts isn't in what they signed, and a stranger could copy the rest
+/// to make everything that device ever wrote disappear.
 fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
     let person = action.base_address.clone().into_agent_pub_key();
     let device = action.target_address.clone().into_agent_pub_key();
@@ -164,13 +170,11 @@ fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<Valida
         return invalid("a removal keeps at most 12 other devices");
     }
     let data = pass_proof::removal_bytes(&person, &device, removal.at, &removal.keep);
+    if migrate_proof::link_origin(action)?.author != person {
+        return invalid("a removal is written down by the person's own device");
+    }
     if !verify_signature_raw(person, removal.signature, data)? {
         return invalid("a removal is signed with the person's words");
-    }
-    if let Some(last) = removal.last {
-        if must_get_action(last)?.action().author() != &device {
-            return invalid("the last action that counts is the removed device's own");
-        }
     }
     Ok(ValidateCallbackResult::Valid)
 }
@@ -201,6 +205,16 @@ fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
             Ok(ValidateCallbackResult::Valid)
         }
         EntryTypes::Acting(_) => invalid("not an acting record"),
+        // What it says is checked where it is used (`migrate_proof::moved_copy`).
+        EntryTypes::Moves(m) if m.magic == migrate_proof::MOVES_MAGIC => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Moves(_) => invalid("not a list of moves"),
+        // Readers check that each is the person's own.
+        EntryTypes::Carried(c) if c.records.len() <= CARRIED_MAX => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Carried(_) => invalid("a list of carried records is too long"),
         EntryTypes::Heartbeat(beat) if text_ok(&beat.note, NOTE_MAX) => {
             Ok(ValidateCallbackResult::Valid)
         }

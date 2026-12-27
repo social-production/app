@@ -4,13 +4,15 @@
 //! on a person's key carries an invitation (the chat's seed), encrypted to them.
 
 mod admission;
-pub use admission::{admitted, Admission};
+mod network;
+pub use admission::{admitted, Admission, Listed, Papers, GRANTS_MAX};
+pub use network::{network, Network};
 mod group;
 pub use group::{Manager, Picture, PICTURE_MAX};
 mod attachments;
 mod chat;
 mod report;
-mod rights;
+pub mod rights;
 mod service;
 
 pub(crate) use chat::invalid;
@@ -21,7 +23,6 @@ pub use service::{RequestStatus, ServiceRequest};
 use hdi::prelude::*;
 use sp_attachment::preview_text;
 use sp_core::chat::preview;
-use sp_core::conversation::{chat_seed, ChatKind};
 
 /// The manager brings `agent` into the chat (web's `conversation_members` row).
 #[hdk_entry_helper]
@@ -231,24 +232,6 @@ pub enum LinkTypes {
     Pictures,
 }
 
-/// Which network this cell is: one chat (its creator and kind) or the inbox.
-#[derive(Debug)]
-pub enum Network {
-    Chat(AgentPubKey, ChatKind),
-    Inbox,
-}
-
-pub fn network() -> ExternResult<Network> {
-    let seed = dna_info()?.modifiers.network_seed;
-    Ok(match chat_seed(&seed) {
-        Some((creator, kind)) => match AgentPubKeyB64::from_b64_str(creator) {
-            Ok(key) => Network::Chat(key.into(), kind),
-            Err(_) => Network::Inbox,
-        },
-        None => Network::Inbox,
-    })
-}
-
 #[hdk_extern]
 pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
     admission::self_check(&data)
@@ -256,13 +239,16 @@ pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCa
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, migrate_proof::Elsewhere::NOTHING)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => {
             // A carried copy is judged as its original author's (ADR 0146).
             let origin =
                 migrate_proof::app_origin(&action, migrate_proof::Kind::Create, &app_entry)?;
-            chat::validate_entry(&app_entry, &origin.author)
+            chat::validate_entry(&app_entry, &origin)
         }
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. })

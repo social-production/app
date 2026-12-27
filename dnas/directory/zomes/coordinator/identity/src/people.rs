@@ -1,7 +1,7 @@
 //! People as pages show them: their standing, and their profile with it.
 
 use hdk::prelude::*;
-use identity_integrity::Profile;
+use identity_integrity::{LinkTypes, Profile};
 use sp_governance::standing::StandingLevel;
 
 use crate::profile;
@@ -28,14 +28,26 @@ const MOST: usize = 50;
 #[hdk_extern]
 pub fn get_people(mut agents: Vec<AgentPubKey>) -> ExternResult<Vec<PersonView>> {
     agents.truncate(MOST);
+    // Everyone's lists at once, then everyone's profiles: one person after another took five
+    // trips each on a phone, and the page said "Unnamed" for that long (ADR 0193).
+    let mut lists = Vec::with_capacity(agents.len() * 3);
+    for agent in &agents {
+        for list in [LinkTypes::AgentToGrants, LinkTypes::VoucheeToVouches] {
+            lists.push(LinkQuery::try_new(agent.clone(), list)?);
+        }
+        lists.push(profile::list_of(agent)?);
+    }
+    migrate_origin::look_ahead(lists, false)?;
     let founders = all_founders()?;
+    let profiles = profile::get_many(&agents)?;
     // Everyone's deactivation and bot review in one read.
     agents
         .iter()
+        .zip(profiles)
         .zip(read_many(&agents)?)
-        .map(|(agent, reads)| {
+        .map(|((agent, profile), reads)| {
             Ok(PersonView {
-                profile: profile::get(agent)?,
+                profile,
                 standing: view_from(agent, &founders, reads)?,
             })
         })

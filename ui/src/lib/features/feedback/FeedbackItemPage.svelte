@@ -2,6 +2,8 @@
   import { plural, t } from '#lib/i18n/index.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
+  import EmptyState from '#lib/components/empty/EmptyState.svelte';
+  import { copyLink } from '#lib/components/copyLink.ts';
   import BackButton from '#lib/components/BackButton.svelte';
   import CommentComposer from '#lib/components/discussion/CommentComposer.svelte';
   import FeedbackVoteStrip from '#lib/components/feedback/FeedbackVoteStrip.svelte';
@@ -31,7 +33,7 @@
   const signedIn = $derived(connection.current.status === 'connected');
   let draft = $state('');
   let replyTo = $state<string | null>(null);
-  let shared = $state(false);
+  let shared = $state('');
 
   $effect(() => {
     void fb.load();
@@ -56,9 +58,8 @@
   }
 
   async function share(): Promise<void> {
-    await navigator.clipboard?.writeText(location.href).catch(() => undefined);
-    shared = true;
-    setTimeout(() => (shared = false), 2000);
+    shared = (await copyLink(location.href)) ? t('Copied') : t('Copy failed');
+    setTimeout(() => (shared = ''), 2000);
   }
 </script>
 
@@ -103,7 +104,7 @@
         >
           <svg aria-hidden="true" viewBox="0 0 24 24"
             ><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" /></svg
-          >{shared ? t('Copied') : ''}
+          >{shared}
         </button>
       </div>
     </article>
@@ -161,7 +162,18 @@
           </div>
         </article>
       {:else}
-        <p class="feedback-note">{t('No comments yet.')}</p>
+        {#if fb.commentsLocked}
+          <!-- The comments are for people with an account; the item itself is open to everyone. -->
+          <EmptyState icon="message" title={t('Sign in to read the comments')}>
+            <a
+              class="empty-action primary"
+              href={`${resolve('/onboarding')}?next=${encodeURIComponent(`/feedback/${id}`)}`}
+              >{t('Sign in')}</a
+            >
+          </EmptyState>
+        {:else}
+          <p class="feedback-note">{t('No comments yet.')}</p>
+        {/if}
       {/each}
     </section>
   {:else}

@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
 
   import { t } from '#lib/i18n/index.ts';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import {
     COMMENT_PHOTOS_MAX,
     sortComments,
@@ -94,7 +95,7 @@
   let replying = $state<{ id: string; author: string } | null>(null);
   // Names may arrive after Reply is pressed.
   const answering = $derived(replying ?? parent);
-  const replyName = $derived(answering ? (names[answering.author] ?? t('Unnamed')) : '');
+  const replyName = $derived(answering ? (names[answering.author] ?? NAME_COMING) : '');
   let focus = $state(0);
   let picks = $state<PhotoPick[]>([]);
   let problem = $state('');

@@ -71,10 +71,15 @@ impl Window {
         let days = (*window_days(from).start()..=day_of(to))
             .map(|day| LinkQuery::try_new(active_path(day).path_entry_hash()?, LinkTypes::Active))
             .collect::<ExternResult<Vec<_>>>()?;
-        for links in migrate_origin::get_links_many(days, GetStrategy::default())? {
+        // Each link points at its writer: leave the others out before looking anything up.
+        let asked = |l: &Link| {
+            let who = l.target.clone().into_agent_pub_key();
+            who.is_some_and(|who| only.is_none_or(|o| o.contains(&who)))
+        };
+        for links in migrate_origin::get_links_where(days, GetStrategy::default(), asked)? {
             for l in links {
                 if let Some(who) = l.target.into_agent_pub_key() {
-                    if who == l.author && only.is_none_or(|o| o.contains(&who)) {
+                    if who == l.author {
                         found.push((who, l.timestamp.as_micros()));
                     }
                 }

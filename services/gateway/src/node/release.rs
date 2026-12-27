@@ -6,6 +6,7 @@ use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::{DnaHash, Timestamp};
 use holochain_types::app::{AppStatus, CoordinatorSource, UpdateCoordinatorsPayload};
 
+use super::hosting::person_in;
 use super::Node;
 
 impl Node {
@@ -26,9 +27,8 @@ impl Node {
         // When each person's app on this version was installed.
         let current: std::collections::HashMap<_, _> = apps
             .iter()
-            .filter(|a| a.installed_app_id.starts_with("person-"))
             .filter(|a| a.installed_app_id.ends_with(&suffix))
-            .map(|a| (a.agent_pub_key.clone(), a.installed_at))
+            .filter_map(|a| Some((person_in(&a.installed_app_id)?, a.installed_at)))
             .collect();
         let archivist = format!("archivist-{}", self.happ_version);
         let current_archivist = apps
@@ -39,10 +39,9 @@ impl Node {
         for app in apps {
             let id = app.installed_app_id;
             let old = !id.ends_with(&suffix);
-            let person_done = id.starts_with("person-")
-                && current
-                    .get(&app.agent_pub_key)
-                    .is_some_and(|at| kept_long_enough(*at, now));
+            let person_done = person_in(&id)
+                .and_then(|person| current.get(&person))
+                .is_some_and(|at| kept_long_enough(*at, now));
             // The old archivist stays as long as a person's old app, to carry public records.
             let archivist_done = id.starts_with("archivist-")
                 && current_archivist.is_some_and(|at| kept_long_enough(at, now));

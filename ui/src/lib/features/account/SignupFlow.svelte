@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import PhraseGrid from '#lib/components/PhraseGrid.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import {
     confirmationPositions,
@@ -40,6 +41,11 @@
   const confirmed = $derived(
     positions.every((p, i) => answers[i]?.trim().toLowerCase() === words[p]),
   );
+
+  /** Below the agreement, off a phone's screen: a failed sign-up looked as if nothing happened. */
+  function intoView(note: HTMLElement): void {
+    note.scrollIntoView({ block: 'center' });
+  }
 
   async function finish(): Promise<void> {
     rememberAgreement();
@@ -81,9 +87,7 @@
     <p class="ob-note">
       {t('Next you get 24 words. They are your account; keep them somewhere safe.')}
     </p>
-    <div class="button-row">
-      <button class="button-primary" disabled={!!problem} type="submit">{t('Next')}</button>
-    </div>
+    <StepButtons submit next={t('Next')} disabled={!!problem} />
   </form>
 {:else if step === 'phrase'}
   <div class="stack" data-step="phrase">
@@ -100,11 +104,11 @@
         {copied ? t('Copied all 24 words') : t('Copy all 24 words')}
       </button>
     </div>
-    <div class="button-row">
-      <button class="button-primary" type="button" onclick={() => (step = 'confirm')}
-        >{t("I've written them down")}</button
-      >
-    </div>
+    <StepButtons
+      next={t("I've written them down")}
+      onNext={() => (step = 'confirm')}
+      onBack={() => (step = 'name')}
+    />
   </div>
 {:else if step === 'confirm'}
   <form class="stack" data-step="confirm" onsubmit={(e) => (e.preventDefault(), (step = 'agree'))}>
@@ -120,14 +124,7 @@
         />
       </label>
     {/each}
-    <div class="button-row">
-      <button class="button-secondary" type="button" onclick={() => (step = 'phrase')}
-        >{t('Show the words again')}</button
-      >
-    </div>
-    <div class="button-row">
-      <button class="button-primary" disabled={!confirmed} type="submit">{t('Next')}</button>
-    </div>
+    <StepButtons submit next={t('Next')} disabled={!confirmed} onBack={() => (step = 'phrase')} />
   </form>
 {:else if step === 'agree'}
   <form class="stack" data-step="agree" onsubmit={(e) => (e.preventDefault(), void finish())}>
@@ -139,10 +136,13 @@
     </p>
     <CommunityAgreement />
     <JoinTicks onReady={(ready) => (agreed = ready)} />
-    {#if error}<p class="status-note">{error}</p>{/if}
-    <div class="button-row">
-      <button class="button-primary" disabled={!agreed} type="submit">{t('Create account')}</button>
-    </div>
+    {#if error}<p class="status-note" role="alert" {@attach intoView}>{error}</p>{/if}
+    <StepButtons
+      submit
+      next={t('Create account')}
+      disabled={!agreed}
+      onBack={() => (step = 'confirm')}
+    />
   </form>
 {:else}
   <ProgressSteps current={progress} />

@@ -16,6 +16,17 @@ pub struct Seen {
     pub tag: Vec<u8>,
 }
 
+impl From<Link> for Seen {
+    fn from(link: Link) -> Self {
+        Self {
+            author: link.author,
+            at: link.timestamp,
+            target: link.target,
+            tag: link.tag.0,
+        }
+    }
+}
+
 /// Every link of `link_type` on `base`, each once (reports' links are never deleted).
 pub fn on(base: &ActionHash, link_type: LinkTypes) -> ExternResult<Vec<Seen>> {
     let mut found: BTreeMap<ActionHash, Seen> = BTreeMap::new();
@@ -23,15 +34,7 @@ pub fn on(base: &ActionHash, link_type: LinkTypes) -> ExternResult<Vec<Seen>> {
         LinkQuery::try_new(base.clone(), link_type)?,
         GetStrategy::default(),
     )? {
-        found.insert(
-            link.create_link_hash,
-            Seen {
-                author: link.author,
-                at: link.timestamp,
-                target: link.target,
-                tag: link.tag.0,
-            },
-        );
+        found.insert(link.create_link_hash.clone(), link.into());
     }
     let scoped: ScopedLinkType = link_type.try_into()?;
     let wanted = AnyLinkableHash::from(base.clone());

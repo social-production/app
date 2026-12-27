@@ -6,13 +6,16 @@
 //! (`report_message`, `vote_report`, `message_moderation`, ADR 0075); service requests
 //! (`send_service_request`, `decide_service_request`, `service_requests`, ADR 0076). In the
 //! base cell (the inbox): `send_invite`, `inbox` and declines (`decline_invite`,
-//! `declined_invites`). The UI polls, as it does the project chat (ADR 0038).
+//! `declined_invites`), and deleting a chat for yourself (`delete_chats`, `deleted_chats`,
+//! `drop_chat`, with `unsent` in the chat; ADR 0197). The UI polls, as it does the project chat (ADR 0038).
 
 mod calls;
+mod deleting;
 mod entries;
 mod files;
 mod group;
 mod inbox;
+mod moved;
 mod own;
 mod people;
 mod pins;

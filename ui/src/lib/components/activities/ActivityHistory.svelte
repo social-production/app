@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { plural, t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import type { Activity } from '#lib/domain/activities.ts';
   import {
     aggregate,
@@ -37,7 +39,7 @@
   let openComments = $state<Record<string, boolean>>({});
 
   const badgeTone = { complete: 'open', mixed: 'need', uncompleted: 'locked' } as const;
-  const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
+  const nameOf = (agent: string): string => p.names[agent] ?? NAME_COMING;
   const none = async (): Promise<{ agent: string; name: string }[]> => [];
 
   function summary(a: Activity): string {
@@ -50,20 +52,14 @@
   {#if canSet}
     <div class="completion-side-row">
       <span class="completion-side-label">{t(label)}</span>
-      <div class="completion-actions">
-        <button
-          class="vote-chip"
-          class:selected={selection === true}
-          type="button"
-          onclick={() => selection !== true && p.onCheckIn(id, true)}>{t('Completed')}</button
-        >
-        <button
-          class="vote-chip negative"
-          class:selected={selection === false}
-          type="button"
-          onclick={() => selection !== false && p.onCheckIn(id, false)}>{t('Uncompleted')}</button
-        >
-      </div>
+      <!-- No first and neither side red: saying what happened ends nothing (ADR 0190). -->
+      <AnswerPair
+        no={t('Uncompleted')}
+        yes={t('Completed')}
+        mine={selection === null ? null : selection ? 'yes' : 'no'}
+        label={t(label)}
+        onAnswer={(done) => done !== selection && p.onCheckIn(id, done)}
+      />
     </div>
   {/if}
 {/snippet}

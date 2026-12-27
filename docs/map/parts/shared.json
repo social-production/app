@@ -1,0 +1,11 @@
+{
+  "components/overlay/OverlaySheet.svelte": "the frame of every sheet",
+  "components/overlay/StepButtons.svelte": "the Back and Next buttons of every form",
+  "components/create/CreateSheet.svelte": "the frame of every form behind the + button",
+  "components/overlay/EditSheet.svelte": "the frame of Propose an edit",
+  "components/plans/PlanWizardShell.svelte": "the frame of New activity and the software forms",
+  "components/settings/SettingPanel.svelte": "the frame of the small sheets in Settings",
+  "components/governance/VoteChoiceBar.svelte": "the No and Yes of every vote",
+  "components/IconMenuButton.svelte": "the button and frame of Sort comments",
+  "components/IconPopoverMenu.svelte": "the button and frame of the invite popups"
+}

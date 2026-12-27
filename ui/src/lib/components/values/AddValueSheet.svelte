@@ -64,7 +64,6 @@
   </form>
   {#snippet footer()}
     <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={onClose}>{t('Cancel')}</button>
       <button
         class="sheet-submit"
         disabled={pending || !value.trim() || !importance}

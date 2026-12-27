@@ -80,8 +80,8 @@ export const part13: Record<string, Entry> = {
     '一项决定需要 66% 赞成，而且投票的成员要足够多，能公正地代表整个群体。',
   'A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.':
     '当足够多的成员投了票，并且至少 66% 赞成时，决定就通过。多少才算足够，会随群体变大而增加，但比人数增长慢得多：它相当于民意调查为得到可靠答案所需的样本（科克伦公式，误差范围随群体变大而收紧），并且从不超过成员的四分之三。小群体需要大多数成员；大群体需要有代表性的一部分。',
-  'Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
-    '投票后不能更改。除非提案提出时投票者的账户已被认定为机器人，否则投票都会计入；如果统计遗漏了符合条件的成员，谁都可以提出质疑。',
+  'You can change your vote until the decision is made; then the votes are locked. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
+    '在作出决定之前，你都可以更改投票；决定之后，投票就锁定了。除非提案提出时投票者的账户已被认定为机器人，否则投票都会计入；如果统计遗漏了符合条件的成员，谁都可以提出质疑。',
   Standing: '资格',
   'Everyone votes from day one. Accounts that act like bots can be reviewed and paused.':
     '每个人从第一天起就能投票。行为像机器人的账户可以被审查和暂停。',

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Every sheet, with sample data</title>
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var language = q.get('lang') || 'en';
+        document.documentElement.dataset.theme = q.get('theme') || 'light';
+        window.spLanguage = language;
+        document.documentElement.lang = language;
+        if (language === 'ar') document.documentElement.dir = 'rtl';
+        if (language !== 'en') document.write('<script src="/words/' + language + '.js"><\/script>');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="stage" class="shell"></div>
+    <script type="module" src="./main.mjs"></script>
+  </body>
+</html>

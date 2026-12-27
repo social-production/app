@@ -139,8 +139,6 @@ export const part9: Record<string, Entry> = {
     'Se for aprovado, muda: {list}. Todo o resto fica como está.',
   'If this passes, the {list} change. Everything else stays as it is.':
     'Se for aprovado, mudam: {list}. Todo o resto fica como está.',
-  'Request approved by both': 'Pedido aprovado pelos dois',
-  'Both sides vote on the request': 'Os dois lados votam no pedido',
   Sent: 'Enviado',
   'A member of the group that keeps it signs, with a photo':
     'Um membro do grupo que o guarda assina, com uma foto',

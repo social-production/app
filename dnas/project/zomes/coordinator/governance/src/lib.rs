@@ -5,6 +5,7 @@
 
 mod apply;
 mod asset_write;
+mod ballots;
 mod calls;
 mod carry;
 mod challenge_write;
@@ -29,6 +30,7 @@ mod stock;
 mod ticks;
 mod values;
 mod views;
+mod vote_write;
 mod voters;
 mod write;
 
@@ -66,13 +68,15 @@ pub fn propose(call: In<ProposalKind>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn asset_decisions(call: In<()>) -> ExternResult<Vec<ProposalView>> {
     enter(call)?;
+    reads::only_reading();
     views::asset_decisions()
 }
 
+/// Vote, or change your vote while the proposal is undecided (ADR 0191).
 #[hdk_extern]
 pub fn vote(call: In<VoteInput>) -> ExternResult<ActionHash> {
     let input = enter(call)?;
-    let out = write::vote(input.proposal, input.choice)?;
+    let out = vote_write::vote(input.proposal, input.choice)?;
     touch()?;
     Ok(out)
 }
@@ -91,7 +95,7 @@ pub fn rate(call: In<RateInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn close_proposal(call: In<ActionHash>) -> ExternResult<Option<ActionHash>> {
     let proposal = enter(call)?;
-    let out = write::close(&proposal, None)?;
+    let out = vote_write::close(&proposal)?;
     touch()?;
     Ok(out)
 }
@@ -108,6 +112,7 @@ pub fn challenge(call: In<ActionHash>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn applied(call: In<()>) -> ExternResult<Applied> {
     enter(call)?;
+    reads::only_reading();
     apply::applied()
 }
 
@@ -133,6 +138,7 @@ pub fn rate_value(call: In<ImportanceInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn list_values(call: In<()>) -> ExternResult<Vec<ValueView>> {
     enter(call)?;
+    reads::only_reading();
     values::views(&mut apply::Standing::default())
 }
 
@@ -140,6 +146,7 @@ pub fn list_values(call: In<()>) -> ExternResult<Vec<ValueView>> {
 #[hdk_extern]
 pub fn list_proposals(call: In<()>) -> ExternResult<Vec<ProposalView>> {
     enter(call)?;
+    reads::only_reading();
     views::list_proposals()
 }
 
@@ -147,6 +154,7 @@ pub fn list_proposals(call: In<()>) -> ExternResult<Vec<ProposalView>> {
 #[hdk_extern]
 pub fn link_sides(call: In<()>) -> ExternResult<LinkSides> {
     enter(call)?;
+    reads::only_reading();
     link_view::sides()
 }
 
@@ -154,6 +162,7 @@ pub fn link_sides(call: In<()>) -> ExternResult<LinkSides> {
 #[hdk_extern]
 pub fn list_links(call: In<Vec<LinkSides>>) -> ExternResult<LinksView> {
     let others = enter(call)?;
+    reads::only_reading();
     link_view::view(&others)
 }
 
@@ -161,6 +170,7 @@ pub fn list_links(call: In<Vec<LinkSides>>) -> ExternResult<LinksView> {
 #[hdk_extern]
 pub fn list_plans(call: In<()>) -> ExternResult<PlanBoard> {
     enter(call)?;
+    reads::only_reading();
     plan_view::board()
 }
 
@@ -168,6 +178,7 @@ pub fn list_plans(call: In<()>) -> ExternResult<PlanBoard> {
 #[hdk_extern]
 pub fn plan_lead_changes(call: In<()>) -> ExternResult<Vec<LeadChange>> {
     enter(call)?;
+    reads::only_reading();
     plan_lead::lead_changes()
 }
 
@@ -175,6 +186,7 @@ pub fn plan_lead_changes(call: In<()>) -> ExternResult<Vec<LeadChange>> {
 #[hdk_extern]
 pub fn software(call: In<()>) -> ExternResult<SoftwareView> {
     enter(call)?;
+    reads::only_reading();
     software_view::view()
 }
 
@@ -203,6 +215,7 @@ pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionVie
 #[hdk_extern]
 pub fn batch_decisions(call: In<()>) -> ExternResult<Vec<views::ProposalView>> {
     enter(call)?;
+    reads::only_reading();
     views::batch_decisions()
 }
 

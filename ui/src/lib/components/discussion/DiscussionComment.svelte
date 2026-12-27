@@ -5,9 +5,17 @@
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import PausedBadge from '#lib/components/people/PausedBadge.svelte';
   import { bodyParts } from '#lib/components/chat/chatFormat.ts';
+  import CoveredNote from '#lib/components/moderation/CoveredNote.svelte';
+  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import type { DiscussionComment as Comment, VoteDirection } from '#lib/domain/discussions.ts';
-  import { VISIBLE, removedLabel, type Moderation } from '#lib/domain/moderation.ts';
+  import {
+    VISIBLE,
+    foldsBody,
+    hiddenLabel,
+    isCovered,
+    type Moderation,
+  } from '#lib/domain/moderation.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
 
   import { resolve } from '$app/paths';
@@ -87,18 +95,16 @@
   const moderation = $derived(comment.moderation ?? VISIBLE);
   // web's shouldHideModeratedBody and supportsHiddenToggle.
   const removed = $derived(moderation.state === 'removed');
-  const canReveal = $derived(
-    !removed && (moderation.report?.reason === 'serious-harm' || moderation.state === 'hidden'),
-  );
+  const covered = $derived(isCovered(moderation));
+  const canReveal = $derived(foldsBody(moderation));
   let self = $state<HTMLElement>();
   const isHighlighted = $derived(highlighted === comment.id);
   const name = $derived(comment.deleted ? t('Deleted') : (names[comment.author] ?? '…'));
   // The feed rows' action row: replies, votes, share (owner, 2026-11-24).
   const replyCount = $derived(countReplies(comment));
   const sharePath = $derived(`${location.pathname}?comment=${encodeURIComponent(comment.id)}`);
-  const shareTitle = $derived(
-    `${name}: ${comment.body.length > 80 ? `${comment.body.slice(0, 79)}…` : comment.body}`,
-  );
+  const said = $derived(covered ? '' : comment.body);
+  const shareTitle = $derived(`${name}: ${said.length > 80 ? `${said.slice(0, 79)}…` : said}`);
 
   function countReplies(c: Comment): number {
     return c.replies.reduce((n, r) => n + 1 + countReplies(r), 0);
@@ -166,11 +172,7 @@
           onclick={() => (revealed = !revealed)}
         >
           <span class="hidden-plus">{revealed ? '−' : '+'}</span>
-          <span
-            >{revealed
-              ? t('Hide again')
-              : t('Hidden for serious harm report — reveal to read')}</span
-          >
+          <span>{revealed ? t('Hide again') : hiddenLabel(moderation.report?.reason)}</span>
         </button>
       {/if}
       {#if flat && replyingTo}
@@ -179,7 +181,10 @@
       {#if comment.deleted}
         <p class="body comment-deleted">{t('Comment deleted')}</p>
       {:else if removed}
-        <p class="body moderated">{t(removedLabel(moderation.report?.reason))}</p>
+        {#if moderation.removal}<RemovedNote {moderation} />
+        {:else}<p class="body moderated"><RemovedNote {moderation} small /></p>{/if}
+      {:else if covered}
+        <p class="body moderated"><CoveredNote small /></p>
       {:else if !canReveal || revealed}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <p
@@ -209,7 +214,7 @@
         {/if}
       {/if}
 
-      {#if !comment.sending && !comment.deleted}
+      {#if !comment.sending && !comment.deleted && !moderation.removal}
         <CommentPills
           score={comment.voteCount}
           mine={comment.activeVote}

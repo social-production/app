@@ -46,3 +46,12 @@ Sign-up: with 16 callers busy, 23 of 60 state changes were refused before and no
 
 ## Not done
 - Home still waits for the connection, because it must not show cards that then change places (owner, 15 Dec).
+
+## Correction (2026-12-24)
+Leaving out the function names (`CARGO_PROFILE_RELEASE_STRIP`) was set for the whole of `phones.yml`, so it
+also reached the zomes: the `zome` profile inherits `release`. Their bytes changed, and with them all three
+DNA hashes. Every Android app built between 23 Dec, 3 pm Melbourne, and this fix was on a network of its own:
+the feed showed (it comes from the seed over HTTP), but no project page opened, and nothing written on the phone reached
+anyone. Found on the first real phone. The setting is now only in the jobs that build the app,
+`build-zomes.sh` ignores such settings, and both app builds stop when a DNA hash isn't the one in
+`happ/dna-hashes.txt`.

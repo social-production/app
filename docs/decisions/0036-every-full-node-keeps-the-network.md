@@ -33,3 +33,7 @@ happened to cover it, and projects with every member offline would be unreachabl
 - Every full node holds the feed index and runs the archivist, so any one desktop online is a
   complete backup. Until that move (M7) only the seed node's `/data` volume is a full copy.
 - No hurry to shard: it waits until there are thousands of users and the space to shard.
+
+## Update (2026-12-24)
+Phones are no longer full nodes: they keep their owner's own things ([0182](./0182-phones-keep-their-own.md)).
+A full node that starts while only phones are online now serves everything by itself.

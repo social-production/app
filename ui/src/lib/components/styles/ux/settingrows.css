@@ -247,11 +247,6 @@
   color: var(--danger);
 }
 
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-submit.danger {
-  background: var(--danger);
-  color: #fff;
-}
-
 /* Settings › Devices (ADR 0175). */
 .shell .settings-scope .device-this {
   padding: 5px 11px;

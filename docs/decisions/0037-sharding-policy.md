@@ -66,3 +66,8 @@ will naturally shard and share data."
   but can't shrink a node to a share yet. The Network page says so, and warns when a desktop
   holds more than its limit. When Holochain's sharding lands, the limit sizes the arc as planned
   above.
+
+## Update (owner, 2026-12-24): phones
+Built for phones in [0182](./0182-phones-keep-their-own.md): nothing of others in the public networks,
+everything in the private chats and events their owner is in. "Help the network while charging" is
+ADR 0183: everything or nothing, not the slice planned above, because Holochain has no slices yet.
