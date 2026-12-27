@@ -140,7 +140,8 @@ try {
     .map((l) => Number(l.innerText.match(/Word #(\\d+)/)?.[1])).filter(Boolean)`);
   for (const n of asked) await fill(`Word #${n}`, words[n - 1]);
   await click('Next');
-  // The community agreement (ADR 0133): tick the box, then create.
+  // 18 or older and the community agreement (ADR 0133): tick both, then create.
+  await click('I am 18 or older', 'label');
   await click('I agree to the community agreement', 'label');
   await click('Create account');
   await signedIn('true');

@@ -37,6 +37,10 @@
   text-decoration: none;
 }
 
+.rules-links a.set-row svg {
+  margin-inline-start: auto;
+}
+
 .about-page .rules-links {
   margin-top: 24px;
 }

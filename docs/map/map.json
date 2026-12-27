@@ -1145,7 +1145,7 @@
    "type": "step",
    "kind": "popup",
    "form": true,
-   "for": "The rules everyone agrees to before the account is made.",
+   "for": "A tick at 18 or older, and the rules everyone agrees to before the account is made.",
    "from": [
     [
      "account.sign-up-check",
@@ -1153,7 +1153,9 @@
     ]
    ],
    "leads": [
-    "account.sign-up-working"
+    "account.sign-up-working",
+    "about.privacy",
+    "about.child-safety"
    ],
    "who": "anyone",
    "but": "Only while signed out.",
@@ -1164,7 +1166,8 @@
    },
    "file": "features/account/SignupFlow.svelte",
    "also": [
-    "components/account/CommunityAgreement.svelte"
+    "components/account/CommunityAgreement.svelte",
+    "components/account/JoinTicks.svelte"
    ],
    "tests": [
     "accounts",
@@ -7903,7 +7906,7 @@
    "type": "menu",
    "kind": "popup",
    "form": false,
-   "for": "Share the profile, see their standing, vouch for them, mark them as a bot or block them.",
+   "for": "Share the profile, see their standing, vouch for them, mark them as a bot, report or block them.",
    "from": [
     [
      "profile.page",
@@ -7918,7 +7921,8 @@
     "shell.share",
     "profile.trust",
     "profile.mark-bot",
-    "profile.block"
+    "profile.block",
+    "profile.report"
    ],
    "who": "anyone",
    "but": "Signed out: only Share and standing.",
@@ -8069,6 +8073,35 @@
    ],
    "picture": "pictures/profile.block.webp",
    "sheet": "block/asks"
+  },
+  {
+   "id": "profile.report",
+   "area": "People",
+   "name": "Report someone",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "Asks what is wrong and leads to what helps: reporting the post, blocking, the bot mark, or the contact address.",
+   "from": [
+    [
+     "profile.menu",
+     "Report …"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "on": "both",
+   "file": "features/people/ReportPersonSheet.svelte",
+   "also": [
+    "features/people/ProfileBlockSheet.svelte"
+   ],
+   "data": "features/people/blockState.svelte.ts",
+   "tests": [
+    "delete-account",
+    "sheets"
+   ],
+   "picture": "pictures/profile.report.webp",
+   "sheet": "report-person/choose"
   },
   {
    "id": "profile.filters",
@@ -8434,7 +8467,8 @@
     "settings.follow-requests",
     "settings.privacy",
     "settings.blocked",
-    "settings.account"
+    "settings.account",
+    "settings.rules"
    ],
    "who": "member",
    "on": "both",
@@ -9052,7 +9086,9 @@
      "Delete account"
     ]
    ],
-   "leads": [],
+   "leads": [
+    "settings.deleting"
+   ],
    "who": "member",
    "on": "both",
    "file": "features/settings/AccountSettings.svelte",
@@ -9064,6 +9100,66 @@
    ],
    "picture": "pictures/settings.delete-account.webp",
    "sheet": "account/delete account"
+  },
+  {
+   "id": "settings.deleting",
+   "area": "Settings",
+   "name": "Deleting the account",
+   "type": "dialog",
+   "kind": "popup",
+   "form": false,
+   "for": "Shows how far the deletion is, and asks what to do about posts that can’t be reached.",
+   "from": [
+    [
+     "settings.delete-account",
+     "Delete account"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "on": "both",
+   "file": "components/account/DeletingScreen.svelte",
+   "also": [
+    "features/account/DeletingHost.svelte"
+   ],
+   "data": "features/account/deleting.svelte.ts",
+   "tests": [
+    "delete-account",
+    "sheets"
+   ],
+   "picture": "pictures/settings.deleting.webp",
+   "sheet": "deleting/posts"
+  },
+  {
+   "id": "settings.rules",
+   "area": "Settings",
+   "name": "Settings: Rules and privacy",
+   "type": "part",
+   "kind": "screen",
+   "form": false,
+   "for": "The privacy policy, the child safety rules and the community agreement.",
+   "from": [
+    [
+     "settings.page",
+     "scrolling down, or Rules and privacy (on a computer)"
+    ]
+   ],
+   "leads": [
+    "about.privacy",
+    "about.child-safety",
+    "about.agreement"
+   ],
+   "who": "member",
+   "on": "both",
+   "route": "/settings#settings-rules",
+   "file": "components/settings/RulesLinks.svelte",
+   "also": [
+    "features/settings/SettingsPage.svelte"
+   ],
+   "tests": [
+    "delete-account"
+   ],
+   "picture": "pictures/settings.rules.webp"
   },
   {
    "id": "about.page",
@@ -9091,7 +9187,10 @@
     "home.feed",
     "about.how",
     "about.decisions",
-    "about.network"
+    "about.network",
+    "about.privacy",
+    "about.child-safety",
+    "about.agreement"
    ],
    "who": "anyone",
    "on": "both",
@@ -9182,6 +9281,113 @@
    "data": "features/about/aboutContent.ts",
    "tests": [],
    "picture": "pictures/about.network.webp"
+  },
+  {
+   "id": "about.privacy",
+   "area": "About and feedback",
+   "name": "Privacy policy",
+   "type": "screen",
+   "kind": "screen",
+   "form": false,
+   "for": "What is stored, who can see it, and what goes to others. App shops need its address.",
+   "from": [
+    [
+     "settings.rules",
+     "Privacy policy"
+    ],
+    [
+     "about.page",
+     "Privacy policy"
+    ],
+    [
+     "account.sign-up-agreement",
+     "Privacy policy"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "on": "both",
+   "route": "/privacy",
+   "live": "https://ui-production-333c.up.railway.app/privacy",
+   "file": "features/legal/PrivacyPage.svelte",
+   "also": [
+    "features/legal/LegalPage.svelte"
+   ],
+   "data": "features/legal/privacy.ts",
+   "tests": [
+    "delete-account"
+   ],
+   "picture": "pictures/about.privacy.webp"
+  },
+  {
+   "id": "about.child-safety",
+   "area": "About and feedback",
+   "name": "Child safety rules",
+   "type": "screen",
+   "kind": "screen",
+   "form": false,
+   "for": "What is never allowed, what to do about it and who to write to. App shops need its address.",
+   "from": [
+    [
+     "settings.rules",
+     "Child safety rules"
+    ],
+    [
+     "about.page",
+     "Child safety rules"
+    ],
+    [
+     "account.sign-up-agreement",
+     "Child safety rules"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "on": "both",
+   "route": "/child-safety",
+   "live": "https://ui-production-333c.up.railway.app/child-safety",
+   "file": "features/legal/ChildSafetyPage.svelte",
+   "also": [
+    "features/legal/LegalPage.svelte"
+   ],
+   "data": "features/legal/childSafety.ts",
+   "tests": [
+    "delete-account"
+   ],
+   "picture": "pictures/about.child-safety.webp"
+  },
+  {
+   "id": "about.agreement",
+   "area": "About and feedback",
+   "name": "Community agreement",
+   "type": "screen",
+   "kind": "screen",
+   "form": false,
+   "for": "The rules everyone agrees to when joining.",
+   "from": [
+    [
+     "settings.rules",
+     "Community agreement"
+    ],
+    [
+     "about.page",
+     "Community agreement"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "on": "both",
+   "route": "/agreement",
+   "live": "https://ui-production-333c.up.railway.app/agreement",
+   "file": "features/legal/AgreementPage.svelte",
+   "also": [
+    "components/account/CommunityAgreement.svelte"
+   ],
+   "data": "domain/agreement.ts",
+   "tests": [
+    "delete-account"
+   ],
+   "picture": "pictures/about.agreement.webp"
   },
   {
    "id": "feedback.list",

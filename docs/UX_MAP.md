@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-281 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+287 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -192,7 +192,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `account.sign-up` | Sign up: username | `f/account/SignupFlow.svelte`, `f/account/Welcome.svelte`, `f/account/OnboardingPage.svelte` |  | accounts |
 | `account.sign-up-words` | Sign up: your 24 words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
 | `account.sign-up-check` | Sign up: check the words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
-| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte` |  | accounts, sheets |
+| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte`, `c/account/JoinTicks.svelte` |  | accounts, sheets |
 | `account.sign-up-working` | Making the account | `f/account/SignupFlow.svelte` |  | accounts, sheets |
 | `account.log-in-wait` | Waiting while logging in | `f/account/ProgressSteps.svelte` |  | accounts, sheets |
 | `account.confirm-device` | Add this device? | `f/settings/link/LinkConfirm.svelte` |  | devices, sheets |
@@ -515,6 +515,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `profile.trust` | Trust | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
 | `profile.mark-bot` | Mark as a possible bot? | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
 | `profile.block` | Block someone | `f/people/BlockSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | sheets |
+| `profile.report` | Report someone | `f/people/ReportPersonSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | delete-account, sheets |
 | `profile.filters` | Filter a profile | `f/projects/feed/ProfileFeed.svelte` | `f/projects/feed/profileFeedState.svelte.ts` | follows, sheets |
 
 ### Network
@@ -552,6 +553,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
 | `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
 | `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |
+| `settings.rules` | Settings: Rules and privacy | `c/settings/RulesLinks.svelte`, `f/settings/SettingsPage.svelte` |  | delete-account |
 
 **Popups and forms**
 
@@ -570,6 +572,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.passkey` | Passkey | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.sign-out` | Sign out | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | sheets |
+| `settings.deleting` | Deleting the account | `c/account/DeletingScreen.svelte`, `f/account/DeletingHost.svelte` | `f/account/deleting.svelte.ts` | delete-account, sheets |
 
 ### About and feedback
 
@@ -579,6 +582,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `about.how` | About: How it works | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
 | `about.decisions` | About: Decisions | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
 | `about.network` | About: The network | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.privacy` | Privacy policy | `f/legal/PrivacyPage.svelte`, `f/legal/LegalPage.svelte` | `f/legal/privacy.ts` | delete-account |
+| `about.child-safety` | Child safety rules | `f/legal/ChildSafetyPage.svelte`, `f/legal/LegalPage.svelte` | `f/legal/childSafety.ts` | delete-account |
+| `about.agreement` | Community agreement | `f/legal/AgreementPage.svelte`, `c/account/CommunityAgreement.svelte` | `domain/agreement.ts` | delete-account |
 | `feedback.list` | Feedback | `f/feedback/FeedbackPage.svelte` | `f/feedback/feedbackState.svelte.ts` |  |
 | `feedback.item` | One piece of feedback | `f/feedback/FeedbackItemPage.svelte` | `f/feedback/feedbackItemState.svelte.ts` |  |
 

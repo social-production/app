@@ -19,7 +19,10 @@ async function person(browser, words) {
   await page.getByRole('tab', { name: 'Log in' }).click();
   await page.getByLabel('Recovery phrase').fill(words);
   const agree = page.getByLabel('I agree to the community agreement');
-  if (await agree.count()) await agree.check();
+  if (await agree.count()) {
+    await page.getByLabel('I am 18 or older').check();
+    await agree.check();
+  }
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await page.locator('.shell[data-signed-in="true"]').waitFor({ timeout: 120_000 });
   await page.waitForURL((url) => !url.pathname.startsWith('/onboarding'));
