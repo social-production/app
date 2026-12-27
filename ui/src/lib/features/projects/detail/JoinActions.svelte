@@ -27,7 +27,8 @@
     class="dock-labelled primary dock-signup"
     href={resolve('/onboarding')}
     aria-label={t('Sign up to join')}
-    title={t('Sign up to join')}><ToolbarIcon name="person-plus" />{t('Sign up to join')}</a
+    title={t('Sign up to join')}
+    ><ToolbarIcon name="person-plus" /><span class="dock-word">{t('Join')}</span></a
   >
   {#if share}<GuestShare {title} />{/if}
 {:else}
@@ -40,7 +41,7 @@
     disabled={detail.joining}
     onclick={() => detail.requestToggleJoin()}
   >
-    <ToolbarIcon name="person-plus" />{t('Join')}
+    <ToolbarIcon name="person-plus" /><span class="dock-word">{t('Join')}</span>
   </button>
   {#if share}<DetailShare {detail} />{/if}
 {/if}

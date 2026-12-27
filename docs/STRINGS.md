@@ -1100,7 +1100,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Join {name} first? | `{name}` | ar bn es fr hi id pt ru zh | features/projects/phases/JoinFirst.svelte |
 | Join {name} with invite | `{name}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
 | Join {noun} | `{noun}` | ar bn es fr hi id pt ru zh | features/projects/detail/JoinActions.svelte |
-| Joined |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Joined |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDock.svelte, features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | Joined {name} | `{name}` | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | Joined · leave? |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDock.svelte |
 | Joining… |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |

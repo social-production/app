@@ -1,4 +1,5 @@
-// The gallery's page: `window.show(sheet, state)` puts one sheet on the screen, in one of its states.
+// The gallery's page: `window.show(sheet, state)` puts one sheet on the screen, in one of its states;
+// `window.show(sheet, state, '/onboarding')` as if that page were open.
 import '../../ui/src/app.css';
 // The whole shell, for its styles in the order the app loads them.
 import '#lib/features/shell/AppShell.svelte';
@@ -24,7 +25,7 @@ window.sheets = sheets.map(({ id, name, of, popup = true, root, bar, states }) =
 // The words the rules look for, in the language on the screen.
 window.words = { back: t('Back'), cancel: t('Cancel'), close: t('Close'), photo: t('Close photo'), go: 'Continue' };
 
-window.show = async (id, state) => {
+window.show = async (id, state, at) => {
   if (shown) await unmount(shown);
   shown = null;
   for (const left of document.querySelectorAll('body > :not(#stage, script)')) left.remove();
@@ -37,7 +38,7 @@ window.show = async (id, state) => {
   setWrites(writes);
   fillCommons(false);
   Object.assign(deleting, { unsent: 0, request: false });
-  page.url = new URL(url, location.origin);
+  page.url = new URL(at ?? url, location.origin);
   await before?.();
   stage.className = sheet.within ?? 'shell';
   const { default: Component } = await sheet.load();
