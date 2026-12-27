@@ -18,3 +18,31 @@ html[data-back-buttons='off']
   .button-row:has(.button-primary) {
   left: 16px;
 }
+
+/* Without Back, Join takes its cell too and shows its word, so the percentage stays in the
+   middle of the bar (owner, 2026-12-27, drawing "Toolbar Centring", A). Twice a cell's width, it
+   narrows twice as fast on a small phone. Where there is no Share the bar is even already. */
+html[data-back-buttons='off']
+  .shell.shell
+  .dock-capsule.dock-capsule:has(> .dock-chip):has(.share-button)
+  > :is(#participation-join, .dock-signup, .dock-joined) {
+  display: inline-flex;
+  flex: 0 1 128px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 128px;
+}
+
+html[data-back-buttons='off']
+  .shell
+  .dock-capsule:has(> .dock-chip):has(.share-button)
+  > *
+  > .dock-word {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

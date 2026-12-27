@@ -21,6 +21,17 @@ const withBorrowing = async () => {
   if (host) await unmount(host);
   host = mount(BorrowHost, { target: document.body });
 };
+/** A project's bar, with the back button on or off as Settings has it (`localStorage` is empty here). */
+const bar = (more, status = 'connected') => ({
+  before: () => (signedIn(), void (status === 'connected' || (connection.current = { status }))),
+  props: () => ({
+    detail: {
+      id: 'p1', project: { ...project, id: 'p1', phase: 'phase-2', stage: 'Plan', audience: 'public', demand: 9, opposition: 0, mySignal: null, ...more },
+      openProposals: [], names: s.names, phaseLabel: (id) => id, viewerVotes: true, joining: false, canPropose: true, signal: async () => {}, requestToggleJoin: nothing,
+    },
+    onOpenMembers: nothing, onEdit: nothing, onUpdate: nothing,
+  }),
+});
 const tab = (n) => ({ before: signedIn, act: () => click('.nat-tabs [role=tab]', n) });
 const project = { id: 'm1', governance: 'collaborative', amMember: true, amOrganizer: false, networkSeed: 's1', members: ['maria', 'sam', 'leila'], updates: [1, 2], lineage: {}, charter: s.charter };
 const taken = { wrap: ['main-frame', 'project-detail', 'page', 'hero-card'], popup: false };
@@ -77,6 +88,10 @@ export default [
   {
     id: 'code', name: 'A software project’s code', of: 'features/projects/software/SoftwarePanel.svelte', load: () => import('#lib/features/projects/software/SoftwarePanel.svelte'), ...taken,
     states: { open: { props: { sw } } },
+  },
+  {
+    id: 'project-bar', name: 'A project’s bar', of: 'features/projects/detail/ProjectDock.svelte', load: () => import('#lib/features/projects/detail/ProjectDock.svelte'), ...taken, bar: true,
+    states: { joined: bar({ mySignal: 'Demand' }), 'not joined': bar({ amMember: false }), 'signed out': bar({ amMember: false }, 'signed-out') },
   },
   {
     id: 'produced', name: 'What a project produced', of: 'features/projects/distribution/StockCard.svelte', load: () => import('#lib/features/projects/distribution/StockCard.svelte'), ...taken,

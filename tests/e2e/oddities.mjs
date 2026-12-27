@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { config, ui, vite } from '../sheets/config.mjs';
 import { serve } from '../sheets/run.mjs';
 import borrowing from './oddities/borrowing.mjs';
+import centred from './oddities/centred.mjs';
 import deleting from './oddities/deleting.mjs';
 import onePlace from './oddities/onePlace.mjs';
 import updating from './oddities/updating.mjs';
@@ -154,7 +155,7 @@ test('8 a photo on a project chat’s page goes to that photo', async (page) => 
   await page.locator('.flash', { hasText: 'Look at this' }).waitFor({ timeout: 3000 });
 });
 
-for (const agreed of [borrowing, onePlace, deleting, updating]) agreed(test, { show, button, calls });
+for (const agreed of [borrowing, onePlace, deleting, updating, centred]) agreed(test, { show, button, calls });
 
 test('14 the Region filters have one Order', async (page) => {
   await show(page, 'region-feed', 'open');

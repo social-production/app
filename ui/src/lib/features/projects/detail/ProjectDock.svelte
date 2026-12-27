@@ -112,7 +112,7 @@
         title={t('Joined · leave?')}
         onclick={() => detail.requestToggleJoin()}
       >
-        <ToolbarIcon name="person-check" />
+        <ToolbarIcon name="person-check" /><span class="dock-word">{t('Joined')}</span>
       </button>
     {/if}
     {#if signals}
