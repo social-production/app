@@ -10,6 +10,7 @@ use sp_governance::projects::{
 use crate::guest_error;
 use crate::records::{action_targets, decode, latest, links};
 use crate::standing::{own_entry_times, own_proof};
+use crate::takedown;
 
 const ALL_PROJECTS: &str = "all_projects";
 
@@ -121,9 +122,11 @@ pub fn list() -> ExternResult<Vec<ListingView>> {
         LinkTypes::AllProjects,
     )?;
     found.sort_by_key(|l| std::cmp::Reverse(l.timestamp));
+    // What a moderator removed is on no list, so indexes drop it at their next look (ADR 0184).
+    let gone = takedown::gone_listings()?;
     let mut out = Vec::new();
     for id in action_targets(found) {
-        if out.iter().any(|v: &ListingView| v.id == id) {
+        if gone.contains(&id) || out.iter().any(|v: &ListingView| v.id == id) {
             continue;
         }
         if let Some(view) = view(id)? {
@@ -133,8 +136,40 @@ pub fn list() -> ExternResult<Vec<ListingView>> {
     Ok(out)
 }
 
+/// The phase a listing shows once a moderator removed its space (ADR 0184).
+pub const REMOVED: &str = "Removed";
+
+/// One listing. A removed space's says only that: a page that has its link still finds the
+/// space, and with it the note that stands in its place, but not its title or words.
 pub fn get(id: ActionHash) -> ExternResult<Option<ListingView>> {
-    view(id)
+    match takedown::gone(vec![id.clone()])?.pop() {
+        Some(t) if t.listing.as_ref() == Some(&id) => stub(id, &t.space).map(Some),
+        _ => view(id),
+    }
+}
+
+fn stub(id: ActionHash, space: &ActionHash) -> ExternResult<ListingView> {
+    let (author, created_at) = acting::writer_of(&id)?;
+    let creator = AgentPubKeyB64::from(author.clone());
+    Ok(ListingView {
+        id,
+        created_at,
+        creator: author,
+        listing: ProjectListing {
+            network_seed: format!("{creator}.space.{}", ActionHashB64::from(space.clone())),
+            title: String::new(),
+            summary: String::new(),
+            mode: "post".into(),
+            subtype: String::new(),
+            location_label: String::new(),
+            phase: REMOVED.into(),
+            tags: Vec::new(),
+            creator_standing: None,
+            picture: None,
+            cover: None,
+            pass: None,
+        },
+    })
 }
 
 /// The listing of the project whose network seed this is. Seeds name their creator
@@ -148,7 +183,7 @@ pub fn by_seed(network_seed: String) -> ExternResult<Option<ListingView>> {
     };
     let found = links(AgentPubKey::from(creator), LinkTypes::AgentToListings)?;
     for id in action_targets(found) {
-        if let Some(view) = view(id)? {
+        if let Some(view) = get(id)? {
             if view.listing.network_seed == network_seed {
                 return Ok(Some(view));
             }

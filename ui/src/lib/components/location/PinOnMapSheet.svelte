@@ -11,7 +11,8 @@
   /**
    * "Place it on the map" (owner, 2026-12-15): when the address search can't find the spot,
    * or finds the wrong one, move the map under the pin and use that spot instead. The spot is
-   * named from the map as it moves, and "My location" jumps to where the person is.
+   * named from the map as it moves, and "My location" jumps to about where the person is
+   * (the approximate position, ADR 0185); they move the map the last bit.
    */
   interface Spot {
     latitude: number;
@@ -84,7 +85,7 @@
       ({ coords }) => {
         locating = false;
         const here = { latitude: coords.latitude, longitude: coords.longitude };
-        map?.setViewport({ center: here, zoom: 17 });
+        map?.setViewport({ center: here, zoom: 14 });
         centre = here;
         nameSoon(here);
       },
@@ -92,7 +93,7 @@
         locating = false;
         locateFailed = true;
       },
-      { enableHighAccuracy: true, timeout: 15000 },
+      { enableHighAccuracy: false, timeout: 15000 },
     );
   }
 </script>

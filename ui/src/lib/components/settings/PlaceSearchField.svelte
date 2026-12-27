@@ -1,19 +1,21 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import PlaceSearchButton from '#lib/components/location/PlaceSearchButton.svelte';
   import type { PlaceSearch, PlaceValue } from '#lib/domain/places.ts';
 
   import '#lib/components/styles/ux/regionsettings.css';
 
   /**
    * Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results
-   * update. "Use my location" comes first, and each match shows its area under the name.
-   * `picked` is the place the sheet's button will save.
+   * update; it searches on Enter or the button (ADR 0185). "Use my location" comes first, and each match shows its area under the name.
+   * `picked` is the place the sheet's button will save: a row you tap, or the only match. Words
+   * typed after that undo it, and the note says a place has to be picked.
    */
   interface Props extends PlaceSearch {
     initial: string;
     picked: PlaceValue | null;
-    onPick: (place: PlaceValue) => void;
+    onPick: (place: PlaceValue | null) => void;
     onLocate: () => void;
   }
 
@@ -23,30 +25,42 @@
   let query = $state(initial);
   let results = $state<PlaceValue[]>([]);
   let message = $state('');
-  let timer: ReturnType<typeof setTimeout> | null = null;
+  let searching = $state(false);
   let asked = 0;
 
-  function onInput(value: string): void {
-    query = value;
-    if (timer) clearTimeout(timer);
-    if (value.trim().length < 2) {
-      message = '';
-      return; // the last results stay put until new ones arrive
-    }
-    timer = setTimeout(() => void run(value.trim()), 250);
-  }
-
-  async function run(text: string): Promise<void> {
+  async function run(): Promise<void> {
+    const text = query.trim();
+    if (text.length < 2) return;
     const mine = ++asked;
+    searching = true;
     try {
       const found = await search(text, 6);
       if (mine !== asked) return;
-      results = found;
-      message = found.length ? '' : t('No places match yet.');
+      results = found; // the last results stay put until new ones arrive
+      message = found.length ? '' : t('No places match.');
+      const only = found.length === 1 ? found[0] : undefined;
+      if (only) onPick(only);
     } catch (e) {
       if (mine === asked) message = failure(e);
+    } finally {
+      if (mine === asked) searching = false;
     }
   }
+
+  function typed(): void {
+    // An answer still on its way was for other words.
+    asked++;
+    searching = false;
+    message = '';
+    if (picked) onPick(null);
+  }
+
+  const note = $derived(
+    message ||
+      (picked || !query.trim() || query.trim() === initial.trim()
+        ? ''
+        : t('Search, then pick a place from the list.')),
+  );
 
   const area = (p: PlaceValue): string => [p.region, p.country].filter(Boolean).join(', ');
   const name = (p: PlaceValue): string => p.displayLabel.split(',')[0] ?? p.displayLabel;
@@ -54,13 +68,21 @@
 
 <div class="place-search">
   <label class="place-search-field">
-    <ToolbarIcon name="search" />
+    <ToolbarIcon name="map-pin" />
     <input
       aria-label={t('Search a place')}
       placeholder={t('Search a place')}
-      value={query}
-      oninput={(e) => onInput(e.currentTarget.value)}
+      bind:value={query}
+      autocomplete="off"
+      enterkeyhint="search"
+      oninput={typed}
+      onkeydown={(e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        void run();
+      }}
     />
+    <PlaceSearchButton {searching} disabled={query.trim().length < 2} onSearch={() => void run()} />
   </label>
   <ul class="place-search-list">
     <li>
@@ -85,5 +107,5 @@
       </li>
     {/each}
   </ul>
-  <p class="place-search-note">{message}</p>
+  <p class="place-search-note" role="status">{note}</p>
 </div>

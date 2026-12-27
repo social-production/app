@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { copyLink } from '#lib/components/copyLink.ts';
   import { t } from '#lib/i18n/index.ts';
   import PeoplePicker from '#lib/components/create/PeoplePicker.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
@@ -33,12 +34,11 @@
 
   async function copy(value: string, done: string): Promise<void> {
     if (!value) return;
-    if (!navigator.clipboard) {
+    if (!(await copyLink(value))) {
       s.inviteFeedback = t('Copy the value manually from the field below.');
       s.inviteWarning = false;
       return;
     }
-    await navigator.clipboard.writeText(value);
     s.inviteFeedback = done;
     s.inviteWarning = false;
   }

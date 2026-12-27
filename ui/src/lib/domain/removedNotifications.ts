@@ -20,7 +20,12 @@ export function removedNotifications(
   if (moderation.state !== 'removed' || !report || !p.involved || !isProjectMode(p.mode)) {
     return [];
   }
-  const reason = report.reason === 'spam' ? t('spam') : t('serious harm');
+  const reason =
+    report.reason === 'spam'
+      ? t('spam')
+      : report.reason === 'child-abuse'
+        ? t('child abuse')
+        : t('serious harm');
   return [
     {
       id: `prj-removed:${report.id}`,

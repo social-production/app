@@ -57,9 +57,4 @@
       />
     </section>
   </div>
-  {#snippet footer()}
-    <div class="sheet-actions">
-      <button class="sheet-submit" type="button" onclick={onClose}>{t('Done')}</button>
-    </div>
-  {/snippet}
 </OverlaySheet>

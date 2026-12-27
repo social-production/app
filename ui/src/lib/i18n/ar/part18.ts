@@ -5,8 +5,6 @@ export const part18: Record<string, Entry> = {
   'What it’s for (optional)': 'لأي غرض (اختياري)',
   'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.':
     'نقبل إقرار الاستعارة: نستخدمها على مسؤوليتنا، ونعتني بها ونبلغ عن أي ضرر.',
-  'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
-    'طلب شخص آخر هذا في تواريخ متداخلة. يُطرح الطلبان للتصويت؛ ومن ينجح أولًا يحصل عليه.',
   'the commons management project': 'مشروع إدارة الموارد المشتركة',
   'its holding body': 'الجهة الحائزة الخاصة به',
   'Nothing like it in the network? Raise the exact price of one item for {title}.':

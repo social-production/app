@@ -78,9 +78,6 @@
   </div>
   {#snippet footer()}
     <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={() => (state.composing = false)}
-        >{t('Cancel')}</button
-      >
       <button class="sheet-submit" type="button" disabled={state.busy} onclick={onSend}
         >{state.busy ? t('Sending…') : t('Request')}</button
       >

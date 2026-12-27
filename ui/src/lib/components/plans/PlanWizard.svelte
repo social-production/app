@@ -25,8 +25,8 @@
    * web's PlanCreationWizard for project plans (overview, subtype, repository or location,
    * support response, stages, review) and event plans (overview, schedule, place, support
    * response, stages, review), in the create flows' sheet (Edit, Plan and Meetup mockups §B,
-   * owner 2026-11-24): one question per step, the direct-use rule as a chip, Back | Continue in
-   * the dock. Closing with something typed asks first, then starts over.
+   * owner 2026-11-24): one question per step, the direct-use rule as a chip, Back and Next
+   * at the bottom. Closing with something typed asks first, then starts over.
    */
   interface Props {
     open: boolean;

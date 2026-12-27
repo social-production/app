@@ -12,7 +12,10 @@ use hdk::prelude::*;
 use sp_core::chat::PAGE_MAX;
 use sp_moderation::{check_report, popularity_score};
 
-use crate::reports::{self, count, Engagement, ModerationView, ReportInput};
+use crate::engagement::{count, engagement, Engagement};
+use crate::report_view::{visible, ModerationView};
+use crate::reports::{self, ReportInput};
+use crate::takedown::{self, Decided};
 use crate::{anchor, guest, reads};
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -84,15 +87,19 @@ fn engagement_of(
 
 /// One message's moderation state.
 pub fn status(message: &ActionHash) -> ExternResult<ModerationView> {
+    let found = reports::reports_on(message)?;
+    let ended = match takedown::decided(message, &found)? {
+        Decided::Removed(view) => return Ok(*view),
+        Decided::Ended(ended) => ended,
+    };
     let Some((record, _)) = message_at(message)? else {
         return Err(guest("This message isn't here yet. Try again in a moment."));
     };
-    let found = reports::reports_on(message)?;
     if found.is_empty() {
-        return Ok(reports::visible());
+        return Ok(visible());
     }
-    let e = engagement_of(&record, &reports::engagement()?, &repliers()?)?;
-    reports::status_of(&found, &e)
+    let e = engagement_of(&record, &engagement()?, &repliers()?)?;
+    reports::status_of(&found, &e, &ended)
 }
 
 /// The reported ones among `ids`, each with its state. The space's audience and the replies
@@ -102,24 +109,31 @@ pub fn of(ids: &[ActionHash]) -> ExternResult<Vec<MessageModeration>> {
         return Err(guest("Too many messages at once."));
     }
     let mut reported = Vec::new();
+    let mut out = Vec::new();
     for id in ids {
         let found = reports::reports_on(id)?;
-        if !found.is_empty() {
-            reported.push((id, found));
+        if found.is_empty() {
+            continue;
+        }
+        match takedown::decided(id, &found)? {
+            Decided::Removed(moderation) => out.push(MessageModeration {
+                id: id.clone(),
+                moderation: *moderation,
+            }),
+            Decided::Ended(ended) => reported.push((id, found, ended)),
         }
     }
     if reported.is_empty() {
-        return Ok(Vec::new());
+        return Ok(out);
     }
-    let space = reports::engagement()?;
+    let space = engagement()?;
     let replied = repliers()?;
-    let mut out = Vec::new();
-    for (id, found) in reported {
+    for (id, found, ended) in reported {
         let Some((record, _)) = message_at(id)? else {
             continue;
         };
         let e = engagement_of(&record, &space, &replied)?;
-        let moderation = reports::status_of(&found, &e)?;
+        let moderation = reports::status_of(&found, &e, &ended)?;
         if moderation.report.is_some() || moderation.state != "visible" {
             out.push(MessageModeration {
                 id: id.clone(),
@@ -136,16 +150,18 @@ pub fn submit(input: &MessageReportInput) -> ExternResult<ModerationView> {
     let Some((record, _)) = message_at(&input.message)? else {
         return Err(guest("This message isn't here yet. Try again in a moment."));
     };
-    if migrate_origin::author(&record) == acting::me()? {
+    let author = migrate_origin::author(&record);
+    if author == acting::me()? {
         return Err(guest("You can't report yourself"));
-    }
-    if status(&input.message)?.report.is_some() {
-        return Err(guest(reports::ALREADY_OPEN));
     }
     let report = ReportInput {
         reason: input.reason.clone(),
         description: input.description.clone(),
     };
-    reports::open(input.message.clone(), &report)?;
-    status(&input.message)
+    reports::check_room(&status(&input.message)?, &report)?;
+    let told = reports::open(input.message.clone(), &report, author)?;
+    Ok(ModerationView {
+        told,
+        ..status(&input.message)?
+    })
 }

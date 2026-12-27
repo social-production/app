@@ -90,4 +90,6 @@ export const devices: Record<string, Entry> = {
   "This server doesn't have your account yet. Log in with your recovery phrase.":
     'Este servidor ainda não tem a sua conta. Entre com a sua frase de recuperação.',
   "You can't block yourself.": 'Você não pode bloquear a si mesmo.',
+  'Answered on another device': 'Atendida em outro dispositivo',
+  'Show calls on the lock screen': 'Mostrar chamadas na tela de bloqueio',
 };

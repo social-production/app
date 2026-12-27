@@ -41,6 +41,7 @@ export const linksCommons: Record<string, Entry> = {
   'Your donations': 'आपके दान',
   'Borrow {name}': '{name} उधार लें',
   'Asked for {name}': '{name} माँगा गया',
+  'Asked for {n} items': '{n} चीज़ें माँगी गईं',
   'Who is it for?': 'यह किसके लिए है?',
   'Just me': 'सिर्फ़ मेरे लिए',
   'My project': 'मेरा प्रोजेक्ट',

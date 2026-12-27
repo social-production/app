@@ -60,6 +60,8 @@ interface ProjectWire {
   am_organizer: boolean;
   requests?: { enabled: boolean; mode: RequestMode; off_schedule: boolean };
   lineage?: { converted: boolean; continues: string | null; continued_by: string | null };
+  /** A moderator removed it (ADR 0184): there is no charter to wait for. */
+  removed?: boolean;
 }
 
 const directory = <T>(fn: string, payload?: unknown) =>
@@ -165,7 +167,8 @@ export async function publicSeedOf(project: ProjectRef): Promise<string | null> 
 /** A listed project's title from the directory, without joining its network. */
 export async function listingTitle(id: string): Promise<string | null> {
   const found = await directory<ListingWire | null>('get_listing', stringToHash(id));
-  return found?.listing.title ?? null;
+  // A removed space's listing has no title (ADR 0184).
+  return found?.listing.title || null;
 }
 
 /** A project's cell on this node (the commons cell for a public space; a private event's
@@ -205,6 +208,7 @@ export async function getProject(id: string): Promise<Project> {
   if (!p) throw new Error(t('That project has no charter yet.'));
   return {
     id,
+    removed: p.removed ?? false,
     networkSeed: seed,
     creator: hashToString(p.creator),
     charter: charterIn(p.charter),

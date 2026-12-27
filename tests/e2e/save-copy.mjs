@@ -81,7 +81,7 @@ await complete(plain);
 await plain.getByRole('heading', { name: `Your chat with ${bobName}` }).waitFor();
 await plain.screenshot({ path: `${out}/phone390-copy-file.png` });
 await ann.screenshot({ path: `${out}/phone390-copy-done.png` });
-await sheet.locator('.sheet-close').click();
+await sheet.locator('.sheet-corner').click();
 log('the plain copy opens by itself');
 
 await openSheet();
@@ -99,7 +99,7 @@ await locked.screenshot({ path: `${out}/phone390-copy-locked.png` });
 await locked.getByLabel('What is the password?').fill('café pier 5'.normalize('NFD'));
 await locked.getByRole('button', { name: 'Open' }).click();
 await complete(locked);
-await sheet.locator('.sheet-close').click();
+await sheet.locator('.sheet-corner').click();
 log('the locked copy opens with its password only');
 
 await ann.goto(`${BASE}/settings`);

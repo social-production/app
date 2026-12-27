@@ -8,8 +8,8 @@ Decisions inside a project become records any node can check: **Proposal → Vot
   - `Proposal { kind, members }`. The kinds: `Edit { title?, description?, location? }` (only what
     changes, as web stores it), `Update { body }`, `Phase { to }`.
     `members` is the snapshot of `Members` link actions the population N is counted from.
-  - `Vote { proposal, membership, choice: Yes | No | Neutral }`. One vote per agent per proposal,
-    final once cast. The voter cites their own `Members` link.
+  - `Vote { proposal, membership, choice: Yes | No | Neutral }`. One vote per person per proposal,
+    which they can change until the decision is made (ADR 0191; at first it was final). The voter cites their own `Members` link.
   - `Outcome { proposal, votes, passed }`. Any member can write it. Validators re-fetch every cited
     vote, drop duplicates and neutrals, and recompute `sp_governance::tally` against
     `required_votes(N)` at 66%. A false claim is rejected.
@@ -46,7 +46,7 @@ Production/distribution/operations/access plans with criteria and assessments (w
 - UI from web: VoteDockControl (Vote button + sheet), VoteDecisionBody, VoteChoiceBar,
   ProposeEditSheet (proposal wording), AddUpdateSheet, ProjectUpdatesSection, DetailPhaseStepper,
   and the Participation tab.
-- Differences from web: votes are final (no clearing, ADR 0033); personal-service projects take
+- Differences from web: votes can be changed but not cleared (ADR 0191); personal-service projects take
   no proposals yet (their direct updates come with M5's service work).
 - Tests: `cargo test -p sp_governance` (phases, verdicts); `tests/scenarios/tests/governance.rs`
   (edit passes and applies, one vote per agent, rejected and New-voter proposals change nothing,
@@ -176,7 +176,7 @@ web's Links tab (ADR 0042), ported from web-backend `detail_links.py` and web's
   DetailLinkVoteHistorySection (`components/links/*`), styles in `styles/links.css` (PORTS).
   `services/links.ts` reads each linked project's side (cloning its cell), files the source half
   and then the mirror, and votes in whichever project a side belongs to.
-- **Differences from web**: votes are final (web lets voters change them); the composer finds
+- **Differences from web**: the composer finds
   projects through the node's index (no events yet); a refused proposal shows a line in the
   composer; a half the other project hasn't received shows "Waiting for this project to receive
   the request."

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { portal } from '#lib/components/actions/portal.ts';
+  import StepButtons from './StepButtons.svelte';
 
   import { clampView, coverScale, cropToFile, MAX_ZOOM, type CropView } from './cropMath.ts';
 
@@ -143,13 +144,12 @@
     <span aria-hidden="true">+</span>
   </label>
   <footer class="cropper-actions">
-    {#if onReplace}
-      <button type="button" class="cropper-replace" onclick={onReplace}
-        >{t('Choose another')}</button
-      >
-    {:else}<span></span>{/if}
-    <button type="button" class="cropper-done" disabled={!natural || busy} onclick={done}
-      >{busy ? t('Working...') : t('Done')}</button
-    >
+    <StepButtons
+      next={busy ? t('Working...') : t('Use photo')}
+      disabled={!natural || busy}
+      onNext={() => void done()}
+      back={t('Choose another')}
+      onBack={onReplace}
+    />
   </footer>
 </div>

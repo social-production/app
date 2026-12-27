@@ -1,0 +1,27 @@
+/* Deleting a private chat (docs/mockups/delete-from-phone.html): "Chat deleted" over the list for a
+   moment, and the quiet line in a conversation where one of the two deleted what is above. */
+.shell .messages-page .chat-deleted {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 0;
+  bottom: calc(var(--shell-bottom-nav-height, 0px) + 24px);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--text-main);
+  color: var(--panel);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shell .chat-panel .call-line.deleted-line {
+  justify-content: center;
+  max-width: 320px;
+  margin-inline: auto;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+}

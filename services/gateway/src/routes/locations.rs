@@ -1,6 +1,5 @@
-//! `GET /locations/search`, `/locations/reverse`, `/locations/ip-hint`: web-backend's routes
-//! of the same names (`app/routers/locations.py`), same parameters and `{ items: [...] }`
-//! answers, so the place picker ports unchanged (M6 phase 2, ADR 0079). Public, as on web.
+//! `GET /locations/search`, `/locations/reverse`: web-backend's routes of the same
+//! names (`app/routers/locations.py`), same parameters and `{ items: [...] }` answers, so the place picker ports unchanged (M6 phase 2, ADR 0079). Public, as on web.
 
 use axum::extract::{Query, State};
 use axum::http::HeaderMap;
@@ -67,9 +66,4 @@ pub async fn reverse(
     state.geo.check_limit(&client_ip(&headers))?;
     let items = state.geo.reverse(p.lat, p.lon).await?;
     Ok(Json(Items { items }))
-}
-
-pub async fn ip_hint(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<Items> {
-    let hint = state.geo.ip_hint(&client_ip(&headers)).await?;
-    Ok(Json(Items { items: vec![hint] }))
 }

@@ -52,7 +52,8 @@ await composer.getByRole('radio', { name: /^Spam/ }).check();
 await composer.getByLabel("What's wrong?").fill('Adverts for pills.');
 if (shots) await ann.screenshot({ path: `${shots}/report-composer.png` });
 await composer.getByRole('button', { name: 'Send report' }).click();
-await composer.getByRole('button', { name: 'Done' }).click();
+await composer.getByRole('heading', { name: 'Report sent' }).waitFor({ timeout: 60_000 });
+await composer.locator('.sheet-corner').click();
 await ann
   .locator('.discussion-page .report-trigger .status-token', {
     hasText: 'Under review',
@@ -70,7 +71,7 @@ for (let i = 0; ; i++) {
   if (i >= 20) throw new Error('founder two never saw the report');
   await cat.waitForTimeout(3000);
 }
-await cat.getByRole('button', { name: /View post report/ }).click();
+await cat.getByRole('button', { name: /View the report: post/ }).click();
 const review = cat.getByRole('dialog', { name: 'Under review' });
 await review.getByText('Adverts for pills.').waitFor();
 await review.getByText(/^Delete at 3 votes cast · 66% yes/).waitFor();

@@ -22,8 +22,9 @@ fn chat() -> ExternResult<Result<(AgentPubKey, ChatKind), String>> {
 
 pub fn validate_entry(
     entry: &EntryTypes,
-    author: &AgentPubKey,
+    origin: &migrate_proof::Origin,
 ) -> ExternResult<ValidateCallbackResult> {
+    let author = &origin.author;
     let (creator, kind) = match chat()? {
         Ok(chat) => chat,
         Err(reason) => return invalid(&reason),
@@ -33,7 +34,7 @@ pub fn validate_entry(
     match entry {
         EntryTypes::Invite(i) if &i.agent == author => invalid("people don't invite themselves"),
         EntryTypes::Invite(i) => allow(manager(i.by.as_ref())?, "only the chat's manager invites"),
-        EntryTypes::Message(m) => validate_message(m, author, &creator),
+        EntryTypes::Message(m) => validate_message(m, origin, &creator),
         EntryTypes::Title(_) if !group => invalid("only groups have a name"),
         EntryTypes::Title(t) => match check_title(&t.title) {
             Ok(()) => allow(manager(t.by.as_ref())?, "only the manager names a group"),
@@ -163,9 +164,10 @@ fn validate_edit(e: &Edit, author: &AgentPubKey) -> ExternResult<ValidateCallbac
 
 fn validate_message(
     m: &Message,
-    author: &AgentPubKey,
+    origin: &migrate_proof::Origin,
     creator: &AgentPubKey,
 ) -> ExternResult<ValidateCallbackResult> {
+    let author = &origin.author;
     let files = validate_message_files(m, author)?;
     if files != ValidateCallbackResult::Valid {
         return Ok(files);
@@ -173,7 +175,8 @@ fn validate_message(
     if !member(author, m.invite.as_ref(), creator)? {
         return invalid("only people invited to the chat write in it");
     }
-    if let Some(parent) = &m.reply_to {
+    // A moved reply was checked where it was written, and what it answers may have stayed there.
+    if let Some(parent) = m.reply_to.as_ref().filter(|_| !origin.moved) {
         if message_author(parent)?.is_none() {
             return invalid("a reply answers a message");
         }

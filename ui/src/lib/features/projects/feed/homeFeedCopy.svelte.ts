@@ -84,8 +84,17 @@ function twin(feed: HomeFeedState): HomeFeedState {
   other.audience = feed.audience;
   other.public.sort = feed.sort;
   other.public.window = feed.window;
-  const { lat, lon, placeQuery, radius, includeOnline, order, me } = feed.region;
-  Object.assign(other.region, { lat, lon, placeQuery, radius, includeOnline, order, me });
+  const { lat, lon, placeQuery, placeName, radius, includeOnline, order, me } = feed.region;
+  Object.assign(other.region, {
+    lat,
+    lon,
+    placeQuery,
+    placeName,
+    radius,
+    includeOnline,
+    order,
+    me,
+  });
   return other;
 }
 

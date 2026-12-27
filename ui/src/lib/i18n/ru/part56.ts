@@ -8,8 +8,6 @@ export const part56: Record<string, Entry> = {
   'Nothing borrowed, bought or given yet. Borrow from the network before buying.':
     'Вы пока ничего не брали, не покупали и не дарили. Прежде чем покупать, возьмите у сети.',
   '{n} overdue · {name}': 'Просрочено: {n} · {name}',
-  'Your next requests show this as a flag; nothing is blocked.':
-    'Ваши следующие запросы покажут это как отметку; ничего не блокируется.',
   'Open its hand-over': 'Открыть передачу',
   'With me · {n}': 'У меня · {n}',
   'Hide past': 'Скрыть прошлые',

@@ -6,7 +6,6 @@ export const part4: Record<string, Entry> = {
   Discover: 'Обзор',
   Dismiss: 'Скрыть',
   'Dismiss activity card': 'Скрыть карточку мероприятия',
-  'Dismiss help request card': 'Скрыть карточку запроса помощи',
   'Dismiss request card': 'Скрыть карточку запроса',
   'Dismiss vote card': 'Скрыть карточку голосования',
   'Display timezone': 'Часовой пояс',

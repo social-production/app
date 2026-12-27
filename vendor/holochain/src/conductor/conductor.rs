@@ -92,6 +92,7 @@ use holochain_conductor_api::{
 use holochain_keystore::lair_keystore::spawn_lair_keystore;
 use holochain_keystore::lair_keystore::spawn_lair_keystore_in_proc;
 use holochain_keystore::MetaLairClient;
+use holochain_p2p::actor::Keep;
 use holochain_p2p::HolochainP2pDnaT;
 use holochain_state::host_fn_workspace::SourceChainWorkspace;
 use holochain_state::prelude::*;
@@ -383,6 +384,11 @@ mod startup_shutdown_impls {
             let state = self.get_state().await?;
             // create cells with their config override
             for (_, app) in state.enabled_apps() {
+                // Social Production patch (ADR 0182): private chats and events from before.
+                for (_, clone) in app.clone_cells() {
+                    self.holochain_p2p
+                        .was_here_before(clone.dna_hash().clone());
+                }
                 let config_override = Self::p2p_config_overrides(&app.manifest);
                 let cell_ids = app.all_enabled_cells();
                 self.clone()
@@ -2558,8 +2564,14 @@ mod app_status_impls {
                 for (_, clone) in app.clone_cells() {
                     if cells.contains(&clone) {
                         self.holochain_p2p
-                            .keep_everything(clone.dna_hash().clone(), true)
+                            .keep(clone.dna_hash().clone(), Keep::Private)
                             .await?;
+                    }
+                }
+                // A copy for others from an earlier time (ADR 0183).
+                for (_, cell) in app.provisioned_cells() {
+                    if cells.contains(&cell) {
+                        self.recall_copy(cell.dna_hash()).await?;
                     }
                 }
             }
@@ -4083,6 +4095,21 @@ impl Conductor {
                     tracing::warn!(?err, "Failed to remove DhtStore DB support file");
                 } else {
                     tracing::info!("Deleted file {}", support_path.display());
+                }
+            }
+
+            // Social Production patch (ADR 0197): the network's own notes about this DNA (whom it
+            // talked to, when) go too. Left behind, they show that a deleted chat existed.
+            let peer_meta_id =
+                holochain_state::data::PeerMetaStore::new(Arc::new(dna_hash.clone()));
+            let peer_meta_path = self.spaces.db_dir.as_ref().as_ref().join(
+                holochain_state::data::DatabaseIdentifier::database_id(&peer_meta_id),
+            );
+            for path in ["", "-shm", "-wal"]
+                .map(|end| PathBuf::from(format!("{}{end}", peer_meta_path.to_string_lossy())))
+            {
+                if let Err(err) = ffs::remove_file(&path).await {
+                    tracing::debug!(?err, "No peer notes to delete here");
                 }
             }
 

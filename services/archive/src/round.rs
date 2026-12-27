@@ -174,6 +174,7 @@ async fn read_card(
     }
     card.creator_name = profile.map(|p| p.name).unwrap_or_default();
     card.comment_count = u32::try_from(messages.len()).unwrap_or(u32::MAX);
+    super::cards::cover(&mut card);
     card
 }
 

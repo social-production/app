@@ -43,11 +43,14 @@ pub async fn resume(
     let agent_key: AgentPubKey = HoloHashB64::from_b64_str(&agent)
         .map(Into::into)
         .map_err(|e| anyhow::anyhow!("stored agent key: {e}"))?;
-    // After a network reset (ADR 0028) the person's app for this hApp version doesn't exist
-    // yet: send them to sign in (which installs it) instead of issuing a useless token.
+    // Right after a network reset the person's app for this hApp version doesn't exist yet (ADR
+    // 0131): they get it now. Without an earlier one they have to sign in, which installs it.
     let id = app_id(&agent_key, &state.node.happ_version);
     if state.node.find_app(&id).await?.is_none() {
-        return Err(gone());
+        let happ = &state.config.happ_path;
+        if !Box::pin(state.node.follow_update(&agent_key, happ)).await? {
+            return Err(gone());
+        }
     }
     // An account unused for a while sleeps (ADR 0149): coming back wakes it. Noted first, or the
     // sleep check could put it back to sleep before this is done.

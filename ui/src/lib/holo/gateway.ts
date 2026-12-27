@@ -175,7 +175,7 @@ export const gatewayApi = {
     post<{ saved: boolean }>(g, '/account/passkey/finish', body),
   /** Whether the network has an account for `agent`; null while the node can't tell yet. */
   known: (g: string, agent: string) =>
-    get<{ known: boolean | null }>(g, '/account/known', { agent }),
+    get<{ known: boolean | null; hosted?: boolean }>(g, '/account/known', { agent }),
   /** Linking a device by QR or three words (ADR 0145). */
   linkWait: (g: string, body: { device: string; signingKey?: number[]; key?: string }) =>
     post<{ code: string; poll: string }>(g, '/account/link/wait', body),
@@ -212,10 +212,7 @@ export const gatewayApi = {
     route: 'map-markers' | 'region' | 'links',
     query: Record<string, string>,
   ) => get<T>(g, `/index/${route}`, query),
-  /** Place search, reverse lookup and the IP hint (ADR 0079). */
-  locations: <T>(
-    g: string,
-    route: 'search' | 'reverse' | 'ip-hint',
-    query: Record<string, string>,
-  ) => get<T>(g, `/locations/${route}`, query),
+  /** Place search and reverse lookup (ADR 0079). */
+  locations: <T>(g: string, route: 'search' | 'reverse', query: Record<string, string>) =>
+    get<T>(g, `/locations/${route}`, query),
 };

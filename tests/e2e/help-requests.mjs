@@ -21,7 +21,7 @@ await phraseSignIn(ann, one.phrase.split(' '));
 await ann.goto(BASE);
 await ann.getByRole('button', { name: 'Create', exact: true }).click();
 await ann.getByRole('menuitem', { name: /^Request/ }).click();
-const next = () => ann.getByRole('button', { name: 'Continue' }).click();
+const next = () => ann.getByRole('button', { name: 'Next', exact: true }).click();
 await ann.getByLabel(/^Title/).fill(title);
 await ann.getByLabel('What do you need?').fill('Friday morning, with a suitcase.');
 await next(); // → Location (physical)
@@ -48,6 +48,7 @@ log('founder one asked for help');
 const helper = await device();
 await signUp(helper, `Helper${stamp}`);
 let profile = '';
+const tile = (card) => card.locator('a.next-session', { hasText: 'Help needed' });
 // The feed card: when, where and sign-ups (the index reads new spaces within a minute).
 for (let i = 0; ; i++) {
   await helper.goto(BASE);
@@ -55,7 +56,8 @@ for (let i = 0; ; i++) {
   await helper.locator('.surface').first().waitFor({ timeout: 60_000 }).catch(() => {});
   const card = helper.locator('.help-request-card', { hasText: title });
   if (await card.count()) {
-    await card.getByText('0 signed up · 1 needed').waitFor();
+    // Its next-session tile (owner, 15 Dec 2026): when it is, "0 of 1 going", and Join.
+    await tile(card).filter({ hasText: '0 of 1 going' }).filter({ hasText: 'Join' }).waitFor();
     // Feed rows name no author (ADR 0097); the request's own page does. Its author link opens
     // the asker's profile, which lists the request.
     await helper.goto(`${BASE}${await card.locator('a.title').getAttribute('href')}`);
@@ -73,7 +75,7 @@ await helper.goto(`${BASE}${profile}`);
 // Profiles show the Global row (Profiles and Comments mockups §1): no author line on it.
 const personal = helper.locator('.feed-stack .help-request-card', { hasText: title });
 await personal.waitFor({ timeout: 60_000 });
-await personal.getByText('0 signed up · 1 needed').waitFor();
+await tile(personal).filter({ hasText: '0 of 1 going' }).waitFor();
 await personal.getByText('Allotment gate', { exact: false }).waitFor();
 assert.equal(await personal.locator('.feed-context').count(), 0, 'a profile names no author');
 if (process.argv[3]) await helper.screenshot({ path: `${process.argv[3]}/profile-help-request.png` });
@@ -128,12 +130,12 @@ log('the helper left the role');
 await ann.goto(url);
 await ann.getByRole('button', { name: 'Share request' }).click();
 await ann.getByRole('button', { name: 'Copy link' }).waitFor();
-const search = ann.locator('#share-people-search');
+const search = ann.getByLabel('Search people');
 // The directory may take a moment to list someone who just signed up.
 for (let i = 0; ; i++) {
   await search.fill('');
   await search.fill(`Helper${stamp}`);
-  const row = ann.locator('.contact-row', { hasText: `Helper${stamp}` }).first();
+  const row = ann.locator('.share-face', { hasText: `Helper${stamp}` }).first();
   if (await row.waitFor({ timeout: 5_000 }).then(() => true, () => false)) {
     await row.click();
     break;

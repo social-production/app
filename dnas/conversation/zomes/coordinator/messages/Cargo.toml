@@ -11,6 +11,8 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 acting = { workspace = true }
 migrate_origin = { workspace = true }
+migrate_proof = { workspace = true }
+pass_proof = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }
 serde_bytes = "0.11"

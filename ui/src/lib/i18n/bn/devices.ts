@@ -89,4 +89,6 @@ export const devices: Record<string, Entry> = {
   "This server doesn't have your account yet. Log in with your recovery phrase.":
     'এই সার্ভারে এখনও আপনার অ্যাকাউন্ট নেই। আপনার পুনরুদ্ধার বাক্যাংশ দিয়ে লগ ইন করুন।',
   "You can't block yourself.": 'আপনি নিজেকে ব্লক করতে পারবেন না।',
+  'Answered on another device': 'অন্য ডিভাইসে কল ধরা হয়েছে',
+  'Show calls on the lock screen': 'লক স্ক্রিনে কল দেখান',
 };

@@ -79,7 +79,9 @@ export function commentTree(
       createdAt: m.createdAt,
       voteCount: v?.count ?? 0,
       activeVote: v?.mine ?? 0,
-      ...(moderation[m.id] ? { moderation: moderation[m.id] } : {}),
+      ...((moderation[m.id] ?? m.moderation)
+        ? { moderation: moderation[m.id] ?? m.moderation }
+        : {}),
       ...(m.attachments?.length ? { attachments: m.attachments } : {}),
       ...(m.edited ? { edited: true } : {}),
       replies: [],

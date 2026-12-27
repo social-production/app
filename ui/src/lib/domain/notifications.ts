@@ -40,7 +40,8 @@ export type NotificationKind =
   | 'bot-review-result'
   | 'bot-review-vote'
   | 'svc-request'
-  | 'pr-approved';
+  | 'pr-approved'
+  | 'urgent-report';
 
 export interface NotificationItem {
   id: string;
@@ -71,6 +72,8 @@ export interface NotificationItem {
     | { home: true }
     /** A bot review card (web's `href: /profile/<username>`, ADR 0074). */
     | { profile: string }
+    /** A child abuse report a moderator can act on (ADR 0184). */
+    | { urgent: true }
     /** A service request (`svc-request`, ADR 0076): its service's page opens the request. */
     | { request: { project: string; id: string } }
     | null;
@@ -264,6 +267,13 @@ export function followNotifications(mine: FollowView): Unread[] {
   );
   return [...followers, ...accepted];
 }
+
+/** A follow request you accepted: they are a new follower now. */
+export const accepted = (item: NotificationItem): NotificationItem => ({
+  ...item,
+  ...{ kind: 'new-follower', title: t('New follower'), body: t('started following you.') },
+  isUnread: false,
+});
 
 /** What this device has read: everything up to `all`, plus single cards read since. */
 export interface ReadMarks {

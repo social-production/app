@@ -18,8 +18,10 @@ export const part7: Record<string, Entry> = {
     'Les membres le notent selon les critères du plan et les valeurs du projet. Votre proposition compte comme votre Oui.',
   Answer: 'Réponse',
   'Tap an answer to change it.': 'Touchez une réponse pour la changer.',
-  'Does this plan meet the need? Your vote is final.':
-    'Ce plan répond-il au besoin ? Votre vote est définitif.',
+  'You can change your vote until it’s decided.':
+    'Vous pouvez changer votre vote jusqu’à la décision.',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'Ce plan répond-il au besoin ? Vous pouvez changer votre vote jusqu’à la décision.',
   'Your review': 'Votre évaluation',
   'Question {n} of {total}': 'Question {n} sur {total}',
   'Review and vote': 'Vérifier et voter',

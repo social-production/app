@@ -76,6 +76,47 @@ impl WindowLimit {
     }
 }
 
+/// One turn every `gap`, for everybody together: each caller gets the next free moment and
+/// waits for it, unless that is more than `patience` away.
+#[derive(Debug)]
+pub struct Pace {
+    gap: Duration,
+    patience: Duration,
+    next: Mutex<Option<Instant>>,
+}
+
+impl Pace {
+    pub fn new(gap: Duration, patience: Duration) -> Self {
+        Self {
+            gap,
+            patience,
+            next: Mutex::new(None),
+        }
+    }
+
+    /// True once it is this caller's turn; false at once when the line is too long.
+    pub async fn turn(&self) -> bool {
+        let Some(wait) = self.reserve(Instant::now()) else {
+            return false;
+        };
+        tokio::time::sleep(wait).await;
+        true
+    }
+
+    /// How long until the turn this call takes, or `None` when that is too far off (it then
+    /// takes none).
+    fn reserve(&self, now: Instant) -> Option<Duration> {
+        let mut next = lock(&self.next);
+        let at = next.map_or(now, |n| n.max(now));
+        let wait = at.duration_since(now);
+        if wait > self.patience {
+            return None;
+        }
+        *next = Some(at + self.gap);
+        Some(wait)
+    }
+}
+
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
@@ -99,5 +140,17 @@ mod tests {
         assert!(limit.allow("ip") && limit.allow("ip"));
         assert!(!limit.allow("ip"));
         assert!(limit.allow("other"));
+    }
+
+    #[test]
+    fn turns_are_a_gap_apart() {
+        let sec = Duration::from_secs(1);
+        let pace = Pace::new(sec, sec * 2);
+        let now = Instant::now();
+        assert_eq!(pace.reserve(now), Some(Duration::ZERO));
+        assert_eq!(pace.reserve(now), Some(sec));
+        assert_eq!(pace.reserve(now), Some(sec * 2));
+        assert_eq!(pace.reserve(now), None, "too long a line takes no turn");
+        assert_eq!(pace.reserve(now + sec * 9), Some(Duration::ZERO));
     }
 }

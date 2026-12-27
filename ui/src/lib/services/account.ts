@@ -2,6 +2,7 @@
  *  passkeys are an optional shortcut on devices that can store them. */
 import {
   callZome,
+  leavePhonePush,
   personOf,
   signInWithPhrase as logIn,
   signUp,
@@ -106,6 +107,7 @@ async function firstProfile(name: string): Promise<void> {
 /** web's deactivateAccount (ADR 0088): a `Deactivated` record, then the account's directory
  * chain closes for good. The caller signs out afterwards. */
 export async function deactivateAccount(): Promise<void> {
+  await leavePhonePush(); // While the account can still write its route (ADR 0186).
   await callZome<number>('directory', 'identity', 'deactivate_account');
 }
 

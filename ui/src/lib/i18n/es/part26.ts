@@ -78,8 +78,6 @@ export const part26: Record<string, Entry> = {
     'Solo los miembros del proyecto pueden proponer a alguien para un rol',
   'Only the creator or chosen organizers can create activities for this event':
     'Solo quien lo creó o quienes organizan pueden crear actividades en este evento',
-  "Only the person asking adds a help request's activity.":
-    'Solo quien pide ayuda añade la actividad de su petición.',
   'Only the person offering this service adds its activities.':
     'Solo quien ofrece este servicio añade sus actividades.',
   'Only the suggested user can decline': 'Solo puede rechazarla la persona propuesta',

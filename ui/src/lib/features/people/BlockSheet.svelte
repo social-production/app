@@ -19,7 +19,6 @@
 
 {#snippet actions()}
   <div class="sheet-actions">
-    <button class="sheet-cancel" type="button" onclick={onClose}>{t('Cancel')}</button>
     <button class="sheet-submit danger" type="button" disabled={busy} onclick={onBlock}
       >{t('Block')}</button
     >

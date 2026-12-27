@@ -4,15 +4,18 @@
 //! Photos and files and a private read mark came with ADR 0056.
 
 mod edits;
+mod engagement;
 mod files;
 mod media;
 mod message_reports;
 mod own;
 mod reads;
 mod report_links;
+mod report_view;
 mod reports;
 mod scope;
 mod standing;
+mod takedown;
 mod votes;
 
 use acting::{create_entry, create_link, delete_entry, delete_link};
@@ -23,7 +26,8 @@ use sp_core::chat::PAGE_MAX;
 
 pub use files::Bytes;
 pub use message_reports::{MessageModeration, MessageReportInput};
-pub use reports::{ModerationView, ReportInput, ReportView, ReportVoteInput};
+pub use report_view::{ModerationView, ReportView};
+pub use reports::{ReportInput, ReportVoteInput};
 use scope::{enter, In};
 pub use votes::{VoteInput, VoteView};
 
@@ -47,6 +51,9 @@ pub struct MessageView {
     /// Its author's newest edit's time (ADR 0151); `None` when never edited.
     #[serde(default)]
     pub edited_at: Option<Timestamp>,
+    /// A moderator removed it (ADR 0184): only its place is left, with no words or files.
+    #[serde(default)]
+    pub removed: bool,
 }
 
 /// The quoted original of a reply.

@@ -10,6 +10,7 @@ import {
 } from '#lib/services/feedback.ts';
 import { namesOf } from '#lib/services/people.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
+import { connection } from '#lib/stores/connection.svelte.ts';
 
 /** One feedback item's page: the item, its votes and its flat comments (Plan, Phase and
  * Feedback Screens §7). */
@@ -17,6 +18,8 @@ export class FeedbackItemState {
   item = $state<FeedbackItem | null>(null);
   comments = $state<FeedbackComment[]>([]);
   names = $state<Record<string, string>>({});
+  /** Signed out: the item can be read, its comments can't. */
+  commentsLocked = $state(false);
   loaded = $state(false);
   error = $state('');
   busy = $state(false);
@@ -25,7 +28,12 @@ export class FeedbackItemState {
 
   async load(): Promise<void> {
     try {
-      const [item, comments] = await Promise.all([getFeedback(this.id), feedbackComments(this.id)]);
+      const guest = connection.current.status === 'signed-out';
+      const [item, comments] = await Promise.all([
+        getFeedback(this.id),
+        guest ? [] : feedbackComments(this.id),
+      ]);
+      this.commentsLocked = guest;
       this.item = item;
       this.comments = comments;
       await this.learnNames();

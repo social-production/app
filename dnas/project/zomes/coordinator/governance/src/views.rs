@@ -6,7 +6,7 @@ use project_integrity::{Proposal, ProposalKind, VoteChoice};
 use sp_governance::Verdict;
 
 use crate::count::count;
-use crate::decide::{eligible_votes, Standing};
+use crate::decide::{eligible, Standing};
 use crate::reads::{self, Found};
 use crate::roll::Roll;
 
@@ -44,16 +44,19 @@ pub fn tally_view(
     roll: &Roll,
     standing: &mut Standing,
 ) -> ExternResult<TallyView> {
-    let votes = reads::votes(&p.hash)?;
-    let count = count(p, roll)?;
+    let mut count = count(p, roll)?;
+    let ballots = std::mem::take(count.votes(&p.hash)?);
+    // Once it is decided the votes are locked: a vote changed afterwards isn't shown (ADR 0191).
+    let votes = ballots.at(count.decided.as_ref().map(|o| o.at));
     let tally = count.tally(&votes);
+    let now = sys_time()?;
     let tallied = |c: VoteChoice| {
         u32::try_from(votes.iter().filter(|v| v.entry.choice == c).count()).unwrap_or(0)
     };
     let missing = u32::try_from(count.full_missing(p, roll, standing)?.len()).unwrap_or(u32::MAX);
     let uncounted = match count.decided.as_ref() {
         Some(o) if o.entry.passed && !o.entry.votes.is_empty() => {
-            let eligible = eligible_votes(p, o.at, standing)?;
+            let eligible = eligible(p, votes.clone(), standing)?;
             count.tally(&eligible).verdict() != Verdict::Passed
         }
         _ => false,
@@ -71,7 +74,9 @@ pub fn tally_view(
         population: tally.population,
         required: tally.required,
         status,
-        settled: count.decided.is_none() && tally.verdict() != Verdict::Open,
+        // As `close` counts: not yet a vote whose clock is ahead of this one.
+        settled: count.decided.is_none()
+            && count.tally(&ballots.at(Some(now))).verdict() != Verdict::Open,
         closed_at: count.decided.as_ref().map(|o| o.at),
         my_vote: votes
             .iter()
@@ -80,7 +85,7 @@ pub fn tally_view(
         added: count.added,
         missing,
         challenge_until: count.window_end,
-        can_challenge: missing > 0 && count.open_to_challenge(sys_time()?),
+        can_challenge: missing > 0 && count.open_to_challenge(now),
     })
 }
 

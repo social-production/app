@@ -24,6 +24,14 @@
 -keepclassmembers class org.socialproduction.app.push.PushBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+# Helping while charging (ADR 0183): the page calls HelpBridge through window.SpHelp, and the native
+# library knows HelpEngine by name.
+-keepclassmembers class org.socialproduction.app.help.HelpBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+-keep class org.socialproduction.app.help.HelpEngine {
+    native <methods>;
+}
 # The update notice (ADR 0177) calls UpdateBridge through window.SpUpdate.
 -keepclassmembers class org.socialproduction.app.UpdateBridge {
     @android.webkit.JavascriptInterface <methods>;

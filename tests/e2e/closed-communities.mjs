@@ -92,7 +92,7 @@ await a.screenshot({ path: `${out}/phone390-community-who-decides.png` });
 await settings.getByRole('button', { name: 'Remove', exact: true }).click();
 await a.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
 await settings.getByText('Member removed').waitFor({ timeout: 60_000 });
-await settings.locator('.sheet-close').click();
+await settings.locator('.sheet-corner').click();
 log('one removed two');
 
 // Two is out (the page offers the invite panel again), and the link lets them back in.
@@ -112,7 +112,7 @@ log('two joined again with the link');
 // One makes a collaborative event for the community (no up-front plan).
 const title = `Picnic ${stamp}`;
 await a.goto(`${BASE}/create/event`);
-const next = () => a.getByRole('button', { name: 'Continue' }).click();
+const next = () => a.getByRole('button', { name: 'Next', exact: true }).click();
 await a.getByLabel('Event title').fill(title);
 await a.getByLabel('Description').fill('Made by the closed-communities test.');
 await next(); // → Audience

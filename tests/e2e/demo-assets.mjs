@@ -32,7 +32,9 @@ async function part(name, run) {
 }
 
 const { ann, bob } = await signInFounders(phone);
-const names = ['maya_k', 'tomas_b', 'priya_r', 'sam_w', 'ngaio_t'];
+// All of them: the network's votes need most of the people active this week, the real founders too
+// (11 people: 9 votes).
+const names = ['maya_k', 'tomas_b', 'priya_r', 'sam_w', 'ngaio_t', 'jun_l', 'dee_m'];
 const p = { ann, bob };
 const accounts = [...saved];
 for (const name of names) {
@@ -51,8 +53,9 @@ const everyone = Object.values(p);
 const urlFile = `${accountsFile}.assets.json`;
 const url = existsSync(urlFile) ? JSON.parse(readFileSync(urlFile, 'utf8')) : {};
 const fresh = !url.manager;
+const step = (done) => ((url[done] = true), writeFileSync(urlFile, JSON.stringify(url, null, 2)));
 
-if (fresh) await part('three holding bodies apply', async () => {
+if (!url.applied) await part('three holding bodies apply', async () => {
   url.northside = await a.applyBody(p.maya_k, {
     name: 'Demo Northside Commons Inc.',
     form: 'Incorporated association',
@@ -74,6 +77,7 @@ if (fresh) await part('three holding bodies apply', async () => {
     reg: 'ACN 600 000 001',
     where: 'AU',
   });
+  step('applied');
 });
 
 if (fresh) await part('the network approves Northside and Brunswick', async () => {
@@ -108,7 +112,6 @@ const gifts = [
   { name: 'Pumpkins', kind: 'Supplies', count: 40, unit: 'kg', note: 'From the kitchen garden.' },
   { name: 'Seedlings', kind: 'Supplies', count: 60, note: 'Tomato and basil, from the nursery swap.' },
 ];
-const step = (done) => ((url[done] = true), writeFileSync(urlFile, JSON.stringify(url, null, 2)));
 
 if (!url.giftsIn) await part('gifts recorded and voted in', async () => {
   if (!url.gifts) for (const g of gifts) await a.recordGift(p.maya_k, url.manager, g);

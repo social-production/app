@@ -11,9 +11,12 @@ import {
   myChats,
   removeGroupMember,
   renameGroup,
-  sendNewChat,
   setChatPrefs,
 } from '#lib/services/messages.ts';
+import { sendNewChat } from '#lib/services/newChat.ts';
+import { deleteChat, deleteLeftGroup } from '#lib/services/deletedChats.ts';
+import { moveLateMessages } from '#lib/services/lateMessages.ts';
+import { chatWith, joinChats, seedsOf } from '#lib/domain/oneChat.ts';
 import { blockedSince } from '#lib/services/blocks.ts';
 import { chatTurnedAway } from '#lib/domain/blocks.ts';
 import { explain } from '#lib/services/errors.ts';
@@ -34,11 +37,17 @@ const lastActivity = (c: ChatSummary): number => c.last?.createdAt ?? c.invitedA
 export class InboxState {
   /** Every chat in your inbox, shown or not (an open chat stays open while you leave it). */
   all = $state<ChatSummary[]>([]);
-  chats = $derived(this.all.filter((c) => c.member && !c.hidden));
+  chats = $derived(
+    this.all.filter((c) => c.member && !c.hidden && !c.blank && c.id !== this.going),
+  );
+  /** The chat being deleted: off the list at once. */
+  private going = $state('');
   names = $state<Record<string, string>>({});
   me = $state('');
   loaded = $state(false);
   error = $state('');
+  /** Each chat as it was last read, by its own address (several may show as one). */
+  private read: ChatSummary[] = [];
   private people: Promise<Contact[]> | undefined;
   private stop: (() => void) | undefined;
 
@@ -61,7 +70,7 @@ export class InboxState {
       // A chat that didn't answer this time keeps its last row.
       const rows = settled.flatMap((r, i) => {
         if (r.status === 'fulfilled') return [r.value];
-        const old = this.all.find((c) => c.id === invites[i]?.seed);
+        const old = this.read.find((c) => c.id === invites[i]?.seed);
         return old ? [old] : [];
       });
       // A collective request's holder chat is reached from its service, not Messages (ADR 0113);
@@ -72,11 +81,15 @@ export class InboxState {
           !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)) &&
           !chatTurnedAway(c, this.me, blocked),
       );
+      this.read = rows;
       // web's byPinnedThenRecent.
-      this.all = shown.sort((a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a));
+      this.all = joinChats(shown, this.me).sort(
+        (a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a),
+      );
       this.loaded = true;
       this.error = '';
       await this.loadNames();
+      void moveLateMessages(this.all, this.me, inTurn).catch(() => undefined);
     } catch (e) {
       this.error = explain(e);
       this.loaded = true;
@@ -125,11 +138,28 @@ export class InboxState {
 
   /** web's chat menu: pin, mute, delete (hide) for you alone. */
   setPrefs(id: string, prefs: ListPrefs): Promise<void> {
-    return this.write(() => setChatPrefs(id, prefs));
+    const chat = chatWith(this.all, id);
+    return this.write(async () => {
+      for (const seed of chat ? seedsOf(chat) : [id]) await setChatPrefs(seed, prefs);
+    });
   }
 
-  leave(id: string): Promise<void> {
-    return this.write(() => leaveGroup(id));
+  /** Leave a group; `erase`: its messages go from your devices too (ADR 0197). */
+  leave(id: string, erase = false): Promise<void> {
+    return this.write(async () => {
+      await leaveGroup(id);
+      if (erase) await deleteLeftGroup(id);
+    });
+  }
+
+  /** Delete a chat with one person from all your devices (ADR 0197). */
+  async erase(chat: ChatSummary): Promise<void> {
+    this.going = chat.id;
+    try {
+      await this.write(() => deleteChat(chat));
+    } finally {
+      this.going = '';
+    }
   }
 
   rename(id: string, title: string): Promise<void> {
@@ -176,8 +206,13 @@ export class InboxState {
   /** Your direct chat with this person, if you have one. */
   directWith(agent: string): ChatSummary | null {
     return (
-      this.chats.find(
-        (c) => c.kind === 'direct' && c.members.length === 2 && c.members.includes(agent),
+      this.all.find(
+        (c) =>
+          c.member &&
+          !c.hidden &&
+          c.kind === 'direct' &&
+          c.members.length === 2 &&
+          c.members.includes(agent),
       ) ?? null
     );
   }

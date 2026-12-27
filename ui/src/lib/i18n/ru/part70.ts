@@ -84,6 +84,7 @@ export const part70: Record<string, Entry> = {
     'Проект с тегом #platform меняет всю сеть, поэтому голосовать по его планам, сменам фаз, правкам и обновлениям может любой, а не только его участники. Голосовать никто не обязан.',
   'The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.':
     'Сколько голосов нужно для решения, зависит от числа активных ({sized}). Решение проходит при 66% «за», как и в любом голосовании здесь.',
+  'Your vote didn’t go through.': 'Ваш голос не прошёл.',
   "Your vote didn't go through. Try again.": 'Ваш голос не прошёл. Попробуйте ещё раз.',
   "You're seated.": 'Вы заняли место модератора.',
   "You're a candidate. Members can vote on you now.":

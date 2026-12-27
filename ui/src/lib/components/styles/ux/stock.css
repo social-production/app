@@ -156,25 +156,6 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.stock-flag-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.stock-flag-actions button {
-  min-height: 42px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--panel-hover);
-  color: var(--text-main);
-  font: inherit;
-  font-weight: 600;
-}
-.stock-flag-actions button.danger {
-  background: var(--danger, #c0392b);
-  color: var(--page-bg);
-}
-
 /* Sheets: a batch's head, and the delivery options. */
 .batch-head {
   display: flex;

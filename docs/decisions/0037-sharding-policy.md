@@ -70,4 +70,4 @@ will naturally shard and share data."
 ## Update (owner, 2026-12-24): phones
 Built for phones in [0182](./0182-phones-keep-their-own.md): nothing of others in the public networks,
 everything in the private chats and events their owner is in. "Help the network while charging" is
-ADR 0183.
+ADR 0183: everything or nothing, not the slice planned above, because Holochain has no slices yet.

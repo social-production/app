@@ -71,8 +71,6 @@ export const part17: Record<string, Entry> = {
     'يستعير المنظمون من الموارد المشتركة لهذه الفعالية.',
   Borrow: 'استعارة',
   'Start a fund': 'بدء صندوق',
-  'Look for what the network already has first. Requests open in Take part.':
-    'يحسن البحث أولًا عما هو موجود في الشبكة. تُفتح الطلبات في «المشاركة».',
   'With us · {n}': 'لدينا · {n}',
   'Nothing borrowed yet.': 'لا شيء مستعار بعد.',
   'Requests · {n}': 'الطلبات · {n}',
@@ -136,15 +134,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'يجب أن يكون تاريخ الإعادة بعد البداية.',
   'Tick the borrowing waiver to send it.': 'لإرسال الطلب، يلزم تحديد إقرار الاستعارة.',
   'an asset': 'مورد',
-  'Request {n} items': 'طلب الأغراض ({n})',
-  'Request it': 'طلبه',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     'من أجل {title}. لأنك من المنظمين، تتم موافقتك عليه هنا؛ وتصوّت المجموعة التي تحفظه.',
   'For {title}. Your members and the group that keeps it both vote.':
     'من أجل {title}. يصوّت أعضاؤكم والمجموعة التي تحفظه معًا.',
   'You’ll be the custodian.': 'ستكون العهدة عليك.',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'يُكتب اسمك على الطلب وتقع عليك المسؤولية عنه حتى يعود. ولا ترى المجموعة المعيرة سوى «فعالية خاصة».',
   'No commons management project is open yet: an approved holding body opens one.':
     'لا يوجد مشروع مفتوح لإدارة الموارد المشتركة بعد: تفتحه جهة حائزة معتمدة.',
   'How to find it': 'كيفية العثور عليه',

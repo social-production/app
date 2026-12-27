@@ -1,4 +1,5 @@
 import type { CallLine, ChatAttachment, ChatKindOfLine, ChatMessage } from '#lib/domain/chat.ts';
+import { REMOVED } from '#lib/domain/moderation.ts';
 import {
   callCell,
   hashToString,
@@ -28,6 +29,8 @@ export interface MessageWire {
   pinned?: boolean;
   attachments?: AttachmentWire[];
   call?: CallLine | null;
+  /** A moderator removed it (ADR 0184): only its place is left. */
+  removed?: boolean;
 }
 
 export interface AttachmentWire {
@@ -88,6 +91,7 @@ export function toChatMessage(m: MessageWire): ChatMessage {
     pinned: m.pinned ?? false,
     attachments: (m.attachments ?? []).map(toAttachment),
     call: m.call ?? null,
+    ...(m.removed ? { moderation: REMOVED } : {}),
   };
 }
 

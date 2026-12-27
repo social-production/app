@@ -4,28 +4,33 @@
   import '#lib/components/styles/ux/leave.css';
 
   /** What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
-   * said plainly, because on a P2P network public work can't be fully deleted. `hosted`: a
-   * browser account, whose keys and chats the seed keeps until `graceDays` after leaving. */
+   * said plainly, because on a P2P network public work can't be fully deleted. `hosted`: seen in
+   * a browser, whose chats the seed holds until `graceDays` after leaving. An app can't know
+   * whether the same person also uses the website, so there it says "if". */
   let { hosted = false, graceDays = 30 }: { hosted?: boolean; graceDays?: number } = $props();
 
   const gone = $derived([
     t('Your account is closed for good: nobody, you included, can sign in or post as you again.'),
     t('Your name shows as “deactivated” and you leave every space and chat.'),
-    t('This device forgets your keys and your private chats.'),
-    ...(hosted
-      ? [
-          t(
-            'The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good.',
-            { n: graceDays },
-          ),
-        ]
-      : []),
+    t('This device removes its copy of your account and your private chats.'),
+    hosted
+      ? t(
+          'The seed keeps the private chats and sign-in records it holds for you for {n} days, then deletes them for good.',
+          { n: graceDays },
+        )
+      : t(
+          'If you also used the website, the seed keeps your private chats and sign-in records from there for {n} days, then deletes them for good.',
+          { n: graceDays },
+        ),
   ]);
   const stays = [
     t(
       'Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.',
     ),
     t('Messages you sent stay with the people you sent them to.'),
+    t(
+      'Old keys that can’t do anything any more: in the app until you uninstall it, and on the seed if you used the website.',
+    ),
   ];
 </script>
 

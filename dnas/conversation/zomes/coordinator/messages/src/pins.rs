@@ -77,6 +77,10 @@ pub fn pin_message(input: PinInput) -> ExternResult<()> {
 pub fn pins() -> ExternResult<Vec<PinView>> {
     let chat = load()?;
     let mut list: Vec<(ActionHash, Timestamp)> = pinned(&chat)?.into_iter().collect();
+    // The chat asks after every message; most have no pins, and need no messages read for them.
+    if list.is_empty() {
+        return Ok(Vec::new());
+    }
     list.sort_by_key(|(_, at)| *at);
     let views = reads::list(&chat)?;
     let mut out = Vec::new();

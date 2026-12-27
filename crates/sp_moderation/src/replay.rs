@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use crate::thresholds::Thresholds;
-use crate::{Reason, Resolution};
+use crate::{People, Reason, Resolution};
 
 const DAY_MICROS: i64 = 86_400_000_000;
 
@@ -27,18 +27,34 @@ pub struct Outcome {
 }
 
 /// Replay `ballots` (any order) on a report about an item created at `created_at` (micros).
-/// `audience` is the item's eligible audience (author left out) and `score` its popularity,
+/// `people` is the item's eligible audience (author left out) and `score` its popularity,
 /// both as read now; each vote is weighed with the item's age at that vote, as on web.
 #[must_use]
 pub fn replay<K: Ord + Clone>(
     reason: Reason,
-    audience: u32,
+    people: impl Into<People>,
     score: u32,
     created_at: i64,
     ballots: &[Ballot<K>],
 ) -> Outcome {
+    let people = people.into();
     run(reason, created_at, ballots, |age| {
-        Thresholds::at(reason, audience, age, score)
+        Thresholds::at(reason, people, age, score)
+    })
+}
+
+/// `replay` for an item of a private space (`Thresholds::in_private`).
+#[must_use]
+pub fn replay_private<K: Ord + Clone>(
+    reason: Reason,
+    people: impl Into<People>,
+    score: u32,
+    created_at: i64,
+    ballots: &[Ballot<K>],
+) -> Outcome {
+    let people = people.into();
+    run(reason, created_at, ballots, |age| {
+        Thresholds::at(reason, people, age, score).in_private()
     })
 }
 
@@ -123,7 +139,9 @@ fn advance(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Threshold
 /// web's `next_resolution`.
 fn step(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Thresholds) -> Resolution {
     let reviewing = matches!(current, Resolution::UnderReview | Resolution::Hidden);
-    if reviewing && !t.can_still_delete(yes, no) {
+    // In public, votes never end a child abuse report: whoever posted it could bring friends.
+    let ends = reason != Reason::ChildAbuse || t.private;
+    if ends && reviewing && !t.can_still_delete(yes, no) {
         return Resolution::Dismissed;
     }
     if current == Resolution::Open && yes >= 1 {
@@ -138,6 +156,13 @@ fn step(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Thresholds) 
     if current == Resolution::UnderReview && t.hide_ready(reason, yes, no) {
         return Resolution::Hidden;
     }
+    // Hiding for child abuse lasts only while the votes hold it up (`hiding`).
+    if reason == Reason::ChildAbuse
+        && current == Resolution::Hidden
+        && !t.hide_ready(reason, yes, no)
+    {
+        return Resolution::UnderReview;
+    }
     if current.active() {
         current
     } else {
@@ -146,121 +171,4 @@ fn step(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Thresholds) 
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn b(at: i64, voter: u8, yes: bool) -> Ballot<u8> {
-        Ballot { at, voter, yes }
-    }
-
-    #[test]
-    fn spam_needs_three_yes_votes_in_a_small_audience() {
-        let one = [b(1, 1, true)];
-        assert_eq!(
-            replay(Reason::Spam, 3, 0, 0, &one).resolution,
-            Resolution::UnderReview
-        );
-        let three = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
-        let out = replay(Reason::Spam, 3, 0, 0, &three);
-        assert_eq!(out.resolution, Resolution::Removed);
-        assert_eq!((out.yes, out.no), (3, 0));
-    }
-
-    #[test]
-    fn no_votes_dismiss_once_deletion_is_out_of_reach() {
-        let votes = [b(1, 1, true), b(2, 2, false), b(3, 3, false)];
-        assert_eq!(
-            replay(Reason::Spam, 3, 0, 0, &votes).resolution,
-            Resolution::Dismissed
-        );
-    }
-
-    #[test]
-    fn a_report_without_counted_yes_stays_open() {
-        assert_eq!(
-            replay::<u8>(Reason::Spam, 3, 0, 0, &[]).resolution,
-            Resolution::Open
-        );
-        let no = [b(1, 2, false)];
-        assert_eq!(
-            replay(Reason::Spam, 3, 0, 0, &no).resolution,
-            Resolution::Open
-        );
-    }
-
-    #[test]
-    fn serious_harm_hides_before_it_deletes() {
-        let votes = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
-        let out = replay(Reason::SeriousHarm, 5, 0, 0, &votes);
-        assert_eq!(out.resolution, Resolution::Hidden);
-        let more = [&votes[..], &[b(4, 4, true), b(5, 5, true)]].concat();
-        assert_eq!(
-            replay(Reason::SeriousHarm, 5, 0, 0, &more).resolution,
-            Resolution::Removed
-        );
-    }
-
-    #[test]
-    fn a_changed_vote_replaces_the_old_one_and_order_is_by_time() {
-        let votes = [b(3, 2, false), b(1, 1, true), b(2, 2, true)];
-        let out = replay(Reason::Spam, 3, 0, 0, &votes);
-        assert_eq!((out.yes, out.no), (1, 1));
-        assert_eq!(out.resolution, Resolution::UnderReview);
-    }
-
-    #[test]
-    fn votes_after_the_end_change_nothing() {
-        let votes = [b(1, 1, true), b(2, 2, true), b(3, 3, true), b(4, 3, false)];
-        let out = replay(Reason::Spam, 3, 0, 0, &votes);
-        assert_eq!(out.resolution, Resolution::Removed);
-        assert_eq!((out.yes, out.no), (3, 0));
-    }
-
-    #[test]
-    fn one_yes_removes_a_message_in_a_one_to_one_chat() {
-        let out = replay_chat(Reason::Spam, 1, 0, &[b(1, 1, true)]);
-        assert_eq!(out.resolution, Resolution::Removed);
-        let harm = replay_chat(Reason::SeriousHarm, 1, 0, &[b(1, 1, true)]);
-        assert_eq!(harm.resolution, Resolution::Removed);
-    }
-
-    #[test]
-    fn a_small_group_reviews_and_then_dismisses() {
-        // Three people: two others can't reach web's 3-vote floor.
-        let one = [b(1, 1, true)];
-        assert_eq!(
-            replay_chat(Reason::Spam, 2, 0, &one).resolution,
-            Resolution::UnderReview
-        );
-        let two = [b(1, 1, true), b(2, 2, true)];
-        assert_eq!(
-            replay_chat(Reason::Spam, 2, 0, &two).resolution,
-            Resolution::Dismissed
-        );
-        let four = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
-        assert_eq!(
-            replay_chat(Reason::Spam, 3, 0, &four).resolution,
-            Resolution::Removed
-        );
-    }
-
-    #[test]
-    fn older_items_need_a_larger_share() {
-        // Two yes, one no is 66.7%: enough when new, not at a week old (86%).
-        let week = 7 * DAY_MICROS;
-        let votes = [
-            b(week, 1, true),
-            b(week + 1, 2, false),
-            b(week + 2, 3, true),
-        ];
-        assert_eq!(
-            replay(Reason::Spam, 3, 0, 0, &votes).resolution,
-            Resolution::Dismissed
-        );
-        let fresh = [b(1, 1, true), b(2, 2, false), b(3, 3, true)];
-        assert_eq!(
-            replay(Reason::Spam, 3, 0, 0, &fresh).resolution,
-            Resolution::Removed
-        );
-    }
-}
+mod tests;

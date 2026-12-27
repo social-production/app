@@ -20,6 +20,7 @@ export const part3: Record<string, Entry> = {
     'এগিয়ে আসুন; একটি আসনের জন্য {n} জনের ভোট ও 66% হ্যাঁ লাগে।',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'যে কেউ এগিয়ে আসতে পারেন। একটি আসনের জন্য {n} জনের ভোট ও 66% হ্যাঁ লাগে।',
+  'Your vote didn’t go through.': 'আপনার ভোট যায়নি।',
   "Your vote didn't go through. Try again.": 'আপনার ভোট যায়নি। আবার চেষ্টা করুন।',
   'You withdrew. You can volunteer again any time.':
     'আপনি প্রার্থিতা প্রত্যাহার করেছেন। যে কোনো সময় আবার এগিয়ে আসতে পারেন।',
@@ -58,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'এই মাস',
   'Events and meetups': 'অনুষ্ঠান ও মিটআপ',
   'Project sessions': 'প্রকল্পের সেশন',
-  'Help requests': 'সাহায্যের অনুরোধ',
   'My channels and communities': 'আমার চ্যানেল ও কমিউনিটি',
   'What’s on near me': 'আমার কাছাকাছি কী হচ্ছে',
   'Show it in my calendar': 'আমার ক্যালেন্ডারে দেখান',

@@ -16,6 +16,7 @@ import {
 
 import { propose } from './governance.ts';
 import { chatSummary, myChats, startChat } from './messages.ts';
+import { joinedChats } from './newChat.ts';
 import { myAgent } from './people.ts';
 import { requestNotice } from './pushNotices.ts';
 
@@ -47,14 +48,14 @@ const chat = async <T>(seed: string, fn: string, payload?: unknown): Promise<T> 
 
 /** Your chats that can hold requests: direct chats with the other person, and group chats
  * (collective services, ADR 0089; `other` is empty there). */
-async function requestChats(kind?: 'direct'): Promise<{ seed: string; other: string }[]> {
+async function requestChats(): Promise<{ seed: string; other: string }[]> {
   const me = await myAgent();
   const all = await Promise.all(
     (await myChats()).map((c) => chatSummary(c.seed, c.at).catch(() => null)),
   );
   return all.flatMap((c) => {
     if (!c || !c.member) return [];
-    if (c.kind === 'group') return kind ? [] : [{ seed: c.id, other: '' }];
+    if (c.kind === 'group') return [{ seed: c.id, other: '' }];
     if (c.kind !== 'direct' || c.members.length !== 2) return [];
     const other = c.members.find((m) => m !== me);
     return other ? [{ seed: c.id, other }] : [];
@@ -98,8 +99,10 @@ export async function myServiceRequests(project?: string): Promise<ServiceReques
 
 /** The direct chat with `agent`, started (with no first message) when there is none. */
 async function directChatWith(agent: string): Promise<string> {
-  const existing = (await requestChats('direct')).find((c) => c.other === agent);
-  return existing?.seed ?? startChat('direct', [agent], null, null);
+  const existing = (await joinedChats()).find(
+    (c) => c.kind === 'direct' && c.members.length === 2 && c.members.includes(agent),
+  );
+  return existing?.id ?? startChat('direct', [agent], null, null);
 }
 
 export interface RequestDraft {

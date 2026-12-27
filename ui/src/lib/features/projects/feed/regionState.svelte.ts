@@ -1,10 +1,11 @@
+import { t } from '#lib/i18n/index.ts';
 import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
 import { effectiveRadiusKm, normalizeRadiusFromUrl } from '#lib/domain/mapRadius.ts';
 import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
 import type { FeedSort, FeedWindow } from '#lib/domain/projects.ts';
 import type { RegionItem, RegionLink, RegionOrder } from '#lib/domain/regionFeed.ts';
 import { explain } from '#lib/services/errors.ts';
-import { devicePlace, searchPlaces } from '#lib/services/locations.ts';
+import { devicePlace, searchFailure, searchPlaces } from '#lib/services/locations.ts';
 import { regionFeed } from '#lib/services/region.ts';
 import { readDefaultLocation, writeDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
 import { readRegionRadius } from '#lib/stores/regionRadius.svelte.ts';
@@ -16,7 +17,10 @@ import { readRegionRadius } from '#lib/stores/regionRadius.svelte.ts';
 export class RegionFeedState {
   lat = $state<number | null>(null);
   lon = $state<number | null>(null);
+  /** What is in the search field: words being typed are not a place yet. */
   placeQuery = $state('');
+  /** The name of the place in use ("Near Fitzroy"). */
+  placeName = $state('');
   radius = $state('25');
   includeOnline = $state(false);
   order = $state<RegionOrder>('nearest');
@@ -28,10 +32,18 @@ export class RegionFeedState {
   loading = $state(false);
   error = $state<string>();
   me: string | null = null;
-  private searchTimer: ReturnType<typeof setTimeout> | null = null;
   private asked = 0;
+  /** The words the last search was for; other words in the field haven't been looked up. */
+  private searched = $state('');
 
   readonly hasCenter = $derived(this.lat != null && this.lon != null);
+  readonly canSearch = $derived(
+    this.placeQuery.trim().length > 1 && this.placeQuery.trim() !== this.searched,
+  );
+  /** Typed, but not picked: the place in use is still the one before. */
+  readonly unpicked = $derived(
+    !!this.placeQuery.trim() && this.placeQuery.trim() !== this.placeName.trim(),
+  );
   readonly hasMore = $derived(this.items.length < this.total);
 
   constructor(private readonly query: () => { sort: FeedSort; window: FeedWindow }) {}
@@ -48,7 +60,7 @@ export class RegionFeedState {
 
   /** A link's place and radius (the map's "Open as list"), over the default. */
   follow(link: RegionLink): void {
-    this.setCenter(link.lat, link.lon, link.place || this.placeQuery);
+    this.setCenter(link.lat, link.lon, link.place || this.placeName);
     this.radius = normalizeRadiusFromUrl(link.radius) ?? '25';
   }
 
@@ -56,6 +68,8 @@ export class RegionFeedState {
     this.lat = lat;
     this.lon = lon;
     this.placeQuery = label;
+    this.placeName = label;
+    this.searched = label.trim();
   }
 
   /** Show these in place of what is loaded (ADR 0176). */
@@ -97,33 +111,46 @@ export class RegionFeedState {
     }
   }
 
-  /** web's debounced place search under the toolbar. The last list stays up while you type
-   * (no flicker), and an answer to an older query never replaces a newer one. */
-  search(query: string): void {
+  /** The field changed. Nothing is looked up until Enter or the button (ADR 0185). */
+  typed(query: string): void {
     this.placeQuery = query;
     this.message = '';
-    if (this.searchTimer) clearTimeout(this.searchTimer);
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      this.asked++;
-      this.searching = false;
-      this.suggestions = [];
-      return;
-    }
-    this.searchTimer = setTimeout(() => void this.lookup(trimmed), 220);
+    this.searched = '';
+    this.asked++;
+    this.searching = false;
+    this.suggestions = [];
   }
 
-  private async lookup(query: string): Promise<void> {
+  /** The sheet closed: words that were never picked go, and the place in use stays. */
+  settle(): void {
+    this.typed(this.placeName);
+    this.searched = this.placeName.trim();
+  }
+
+  /** web's place search under the toolbar, on Enter or the button. */
+  async find(): Promise<void> {
+    if (!this.canSearch) return;
     const ticket = ++this.asked;
+    const query = this.placeQuery.trim();
     this.searching = true;
-    const found = await searchPlaces(query, 5).catch(() => [] as PlaceValue[]);
-    if (ticket !== this.asked) return;
-    // The geocoder can name one place twice; show each name once.
-    this.suggestions = found.filter(
-      (p, i) =>
-        p.latitude != null && found.findIndex((q) => q.displayLabel === p.displayLabel) === i,
-    );
-    this.searching = false;
+    this.message = '';
+    try {
+      const found = await searchPlaces(query, 5);
+      if (ticket !== this.asked) return;
+      this.searched = query;
+      // The geocoder can name one place twice; show each name once.
+      this.suggestions = found.filter(
+        (p, i) =>
+          p.latitude != null && found.findIndex((q) => q.displayLabel === p.displayLabel) === i,
+      );
+      if (this.suggestions.length === 0) this.message = t('No places match.');
+      const only = this.suggestions.length === 1 ? this.suggestions[0] : undefined;
+      if (only) await this.select(only);
+    } catch (e) {
+      if (ticket === this.asked) this.message = searchFailure(e);
+    } finally {
+      if (ticket === this.asked) this.searching = false;
+    }
   }
 
   /** web's `selectPlace`: the place becomes the centre and your default location. */

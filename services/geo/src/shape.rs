@@ -1,5 +1,5 @@
 //! Provider answers turned into web's `LocationResult` (web-backend
-//! `app/services/locations/geocoding.py::_normalize_nominatim_result` and `ip_hint.py`), and
+//! `app/services/locations/geocoding.py::_normalize_nominatim_result`), and
 //! web's checks on the query and coordinates. Pure, so it is unit-tested without a network.
 
 use serde::Serialize;
@@ -102,42 +102,7 @@ fn nominatim_one(item: &Value) -> Option<Location> {
     })
 }
 
-/// ip-api.com's answer (`fields=status,message,country,regionName,city,lat,lon`).
-pub fn ip_api(payload: &Value) -> Result<Location, &'static str> {
-    if payload.get("status").and_then(Value::as_str) != Some("success") {
-        return Err("ip_location_unavailable");
-    }
-    let lat = payload.get("lat").and_then(number);
-    let lon = payload.get("lon").and_then(number);
-    let (Some(lat), Some(lon)) = (lat, lon) else {
-        return Err("ip_location_provider_invalid_response");
-    };
-    let (lat, lon) = coordinates(lat, lon)?;
-    let city = text(payload.get("city"));
-    let region = text(payload.get("regionName"));
-    let country = text(payload.get("country"));
-    let parts: Vec<&str> = [&city, &region, &country]
-        .into_iter()
-        .filter_map(|p| p.as_deref())
-        .collect();
-    let label = if parts.is_empty() {
-        format!("{lat:.2}, {lon:.2}")
-    } else {
-        parts.join(", ")
-    };
-    Ok(Location {
-        provider_place_id: None,
-        display_label: cut(&label, MAX_LABEL),
-        latitude: Some(round6(lat)),
-        longitude: Some(round6(lon)),
-        region: region.map(|r| cut(&r, MAX_AREA)),
-        country: country.map(|c| cut(&c, MAX_AREA)),
-        precision: "approximate",
-        is_online: false,
-    })
-}
-
-/// Nominatim sends coordinates as strings, ip-api as numbers.
+/// Nominatim sends coordinates as strings; a stand-in may send numbers.
 fn number(v: &Value) -> Option<f64> {
     match v {
         Value::String(s) => s.trim().parse().ok(),

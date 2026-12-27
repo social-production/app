@@ -6,6 +6,8 @@ license.workspace = true
 version.workspace = true
 
 [dependencies]
+# As `holo_hash` has it, which every zome already contains.
+blake2b_simd = "1"
 
 [lints]
 workspace = true

@@ -4,6 +4,9 @@ use tauri_plugin_hc::NetworkConfig;
 
 use crate::servers::Server;
 
+/// The most a phone asks for in one round of copying (Holochain's own is 100 MB).
+const PHONE_ASKS_FOR: u32 = 8 * 1024 * 1024;
+
 /// The conductor's network for `server` (picked by `servers::choose`, ADR 0091).
 pub fn config(server: &Server) -> NetworkConfig {
     let mut advanced: serde_json::Value =
@@ -12,6 +15,11 @@ pub fn config(server: &Server) -> NetworkConfig {
         // Local dev, and desktops that help the network on a forwarded port (ADR 0094).
         // iroh's traffic through a relay is end-to-end encrypted either way.
         advanced["irohTransport"] = serde_json::json!({ "relayAllowPlainText": true });
+    }
+    if cfg!(mobile) {
+        // A phone that helps while it charges (ADR 0183) asks for less at once, so little is still
+        // on its way when it has to stop.
+        advanced["k2Gossip"]["maxGossipOpBytes"] = PHONE_ASKS_FOR.into();
     }
     NetworkConfig {
         bootstrap_url: url2::Url2::parse(&server.bootstrap),
@@ -27,7 +35,7 @@ pub fn config(server: &Server) -> NetworkConfig {
 }
 
 /// How long the app may take to say goodbye as it closes.
-const GOODBYE: std::time::Duration = std::time::Duration::from_secs(3);
+pub const GOODBYE: std::time::Duration = std::time::Duration::from_secs(3);
 
 /// Leave the network as the app closes, so others stop asking this device at once instead of for
 /// up to 20 minutes (ADR 0182). A phone that is swiped away or loses power never gets here.

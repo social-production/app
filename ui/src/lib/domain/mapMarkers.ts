@@ -21,7 +21,8 @@ export interface MapMarkerItem {
   longitude: number;
   precision: string;
   displayLabel: string;
-  distanceKm: number;
+  /** Null when there is nowhere to measure from (no saved place, ADR 0185). */
+  distanceKm: number | null;
   scheduledAt: string | null;
   endsAt: string | null;
   signupCount: number | null;
@@ -117,7 +118,8 @@ export function markerFooter(item: MapMarkerItem): string {
         ? t('{n} going · needs {more} more', { n: going, more: min - going })
         : t('{n} going', { n: going });
   }
-  return [t('{n} km', { n: item.distanceKm.toFixed(1) }), signups].filter(Boolean).join(' · ');
+  const far = item.distanceKm == null ? '' : t('{n} km', { n: item.distanceKm.toFixed(1) });
+  return [far, signups].filter(Boolean).join(' · ');
 }
 
 /** web's status line: a project pin's subtitle ("Proposal", "Open spots"). */
@@ -174,7 +176,8 @@ export const bySchedule = (items: MapMarkerItem[]): MapMarkerItem[] =>
 export const byDistance = (items: MapMarkerItem[]): MapMarkerItem[] => {
   const order = new Map(bySchedule(items).map((item, i) => [item.id, i]));
   return [...items].sort(
-    (a, b) => a.distanceKm - b.distanceKm || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
+    (a, b) =>
+      (a.distanceKm ?? 0) - (b.distanceKm ?? 0) || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
   );
 };
 

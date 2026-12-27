@@ -2,6 +2,7 @@
 
 Status: **accepted** (2026-11-07, cloud session; the owner steers less until parity, STATUS
 2026-10-25). Plan: [`docs/plans/M6-places.md`](../plans/M6-places.md).
+**Changed by [0185](0185-place-lookups-ask-less.md):** "Set from network" is gone and the device position is approximate.
 
 ## Context
 web's Settings → Regional sets a default location (search, "Set from network" from the IP

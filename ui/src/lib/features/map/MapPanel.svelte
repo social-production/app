@@ -3,7 +3,6 @@
   import { onMount, tick, untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { portal } from '#lib/components/actions/portal.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { effectiveRadiusKm, radiusForUrl } from '#lib/domain/mapRadius.ts';
   import { regionLinkQuery } from '#lib/domain/regionFeed.ts';
@@ -12,7 +11,8 @@
   import { clearMapFocusRequest, mapFocus } from '#lib/stores/mapFocus.svelte.ts';
   import { readMapPreferences } from '#lib/stores/mapPreferences.svelte.ts';
   import LinksLayer from './LinksLayer.svelte';
-  import MapFilters from './MapFilters.svelte';
+  import MapControls from './MapControls.svelte';
+  import MapFilterCapsule from './MapFilterCapsule.svelte';
   import MapLoading from './MapLoading.svelte';
   import MapResults from './MapResults.svelte';
   import MapTapped from './MapTapped.svelte';
@@ -26,9 +26,6 @@
 
   const s = new MapPanelState();
   let mapContainer = $state<HTMLDivElement>();
-  let customDateOpen = $state(false);
-  let dateMenuStyle = $state('');
-  let dateMenu = $state<HTMLDivElement>();
   let initialLoadDone = $state(false);
 
   // Pins and cards move inside the app (a page load would reconnect to Holochain).
@@ -93,7 +90,6 @@
   async function toggleFullscreen(browser = true): Promise<void> {
     s.mapFullscreen = !s.mapFullscreen;
     if (browser) browserFullscreen(s.mapFullscreen);
-    customDateOpen = false;
     s.fullscreenSearchOpen = false;
     view.pauseViewportLoads(900);
     s.updateStageHeight();
@@ -104,18 +100,6 @@
   const expand = async (): Promise<void> => {
     if (!s.mapFullscreen) await toggleFullscreen();
   };
-
-  async function openDates(button: HTMLButtonElement): Promise<void> {
-    customDateOpen = !customDateOpen;
-    if (!customDateOpen) return;
-    await tick();
-    const rect = button.getBoundingClientRect();
-    const box = dateMenu?.getBoundingClientRect();
-    if (!box) return;
-    const top = Math.max(8, rect.top - box.height - 6);
-    const left = Math.max(8, Math.min(rect.right - box.width, window.innerWidth - box.width - 8));
-    dateMenuStyle = `top: ${top}px; left: ${left}px;`;
-  }
 
   function onStageTransition(event: TransitionEvent, start: boolean): void {
     if (event.target !== event.currentTarget || event.propertyName !== 'height') return;
@@ -169,19 +153,14 @@
       s.updateStageHeight();
       view.scheduleResize();
     };
-    const closeDates = (e: MouseEvent): void => {
-      if (customDateOpen && !dateMenu?.contains(e.target as Node)) customDateOpen = false;
-    };
     sync();
     phone.addEventListener('change', sync);
     narrow.addEventListener('change', sync);
     window.addEventListener('resize', sync);
-    document.addEventListener('click', closeDates);
     return () => {
       phone.removeEventListener('change', sync);
       narrow.removeEventListener('change', sync);
       window.removeEventListener('resize', sync);
-      document.removeEventListener('click', closeDates);
       loader.destroy();
       view.destroy();
       s.destroy();
@@ -218,24 +197,38 @@
         {#if s.locationToast}
           <div class="location-toast" role="alert">{s.locationToast}</div>
         {/if}
-        <button
-          aria-label={s.mapFullscreen ? t('Exit fullscreen map') : t('Fullscreen map')}
-          class="fullscreen-button"
-          type="button"
-          onclick={() => void toggleFullscreen()}
-        >
-          <ToolbarIcon name={s.mapFullscreen ? 'compress' : 'expand'} />
-        </button>
-        <MapLoading {s} />
         {#if s.overlayFilters}
-          {@render filters(true)}
+          <button
+            aria-label={s.mapFullscreen ? t('Exit fullscreen map') : t('Fullscreen map')}
+            class="fullscreen-button"
+            type="button"
+            onclick={() => void toggleFullscreen()}
+          >
+            <ToolbarIcon name={s.mapFullscreen ? 'compress' : 'expand'} />
+          </button>
+        {:else}
+          <MapControls
+            onFullscreen={() => void toggleFullscreen()}
+            onLocate={() => void loader.useDevice()}
+            onZoom={(step, event) => view.adapter?.zoomBy?.(step, event)}
+          />
         {/if}
+        <MapLoading {s} />
+        <MapFilterCapsule
+          {s}
+          bar={!s.overlayFilters}
+          onPlace={(place: PlaceValue) => void loader.applyAnchor(place, { broadenEmpty: true })}
+          onLocate={() => void loader.useDevice()}
+          {onRadius}
+          onFilters={changed}
+          onUpcoming={() => {
+            s.upcomingOnly = !s.upcomingOnly;
+            changed();
+          }}
+        />
         <MapTapped {s} {view} {onClose} onExpand={expand} />
         <LinksLayer {s} {view} {onClose} onExpand={expand} />
       </div>
-      {#if !s.mapFullscreen && !s.isCompactMap}
-        {@render filters(false)}
-      {/if}
     </div>
 
     {#if !s.mapFullscreen}
@@ -250,42 +243,3 @@
     {/if}
   </div>
 </section>
-
-{#snippet filters(overlay: boolean)}
-  <MapFilters
-    {s}
-    {overlay}
-    {customDateOpen}
-    onCustomDates={(b) => void openDates(b)}
-    onPlace={(place: PlaceValue) => void loader.applyAnchor(place, { broadenEmpty: true })}
-    onLocate={() => void loader.useDevice()}
-    {onRadius}
-    onFilters={changed}
-    onUpcoming={() => {
-      s.upcomingOnly = !s.upcomingOnly;
-      changed();
-    }}
-    onList={openList}
-  />
-{/snippet}
-
-{#if customDateOpen}
-  <div class="map-panel map-portal" use:portal>
-    <div
-      bind:this={dateMenu}
-      class="custom-date-menu custom-date-menu-portaled"
-      role="group"
-      aria-label={t('Custom date range')}
-      style={dateMenuStyle}
-    >
-      <label class="custom-date-field">
-        <span>{t('From')}</span>
-        <input class="date-input" type="date" bind:value={s.dateFrom} onchange={changed} />
-      </label>
-      <label class="custom-date-field">
-        <span>{t('To')}</span>
-        <input class="date-input" type="date" bind:value={s.dateTo} onchange={changed} />
-      </label>
-    </div>
-  </div>
-{/if}

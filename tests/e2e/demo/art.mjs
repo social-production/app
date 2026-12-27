@@ -32,6 +32,6 @@ export async function keepCrop(page) {
   const cropper = page.getByRole('dialog', { name: 'Adjust image' });
   await cropper.waitFor({ timeout: 10_000 }).catch(() => {});
   if (!(await cropper.count())) return;
-  await cropper.getByRole('button', { name: 'Done' }).click();
+  await cropper.getByRole('button', { name: 'Use photo' }).click();
   await cropper.waitFor({ state: 'detached', timeout: 30_000 });
 }

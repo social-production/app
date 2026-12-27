@@ -228,14 +228,14 @@ export async function tagTestChannel(page, label = TAG_SEARCH) {
   await pickScopeTag(page, label, TEST_CHANNEL);
 }
 
-/** Clicks Continue `n` times, tagging the test channel (or `tag`, for demo content) first
+/** Clicks Next `n` times, tagging the test channel (or `tag`, for demo content) first
  * whenever it is on a scope step (a project's or help request's primary channel, or an event's
  * channel tags). */
 export async function continueSteps(page, n = 1, tag = null) {
   for (let i = 0; i < n; i++) {
     if (await page.getByLabel(TAG_SEARCH, { exact: true }).count())
       await (tag ? pickScopeTag(page, TAG_SEARCH, tag) : tagTestChannel(page));
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
 }
 
@@ -244,11 +244,15 @@ export async function continueSteps(page, n = 1, tag = null) {
  * that already has its type goes straight to the wizard. */
 export async function addPlan(page, kind = 'Production plan') {
   await page.getByRole('button', { name: 'Add plan' }).click();
+  // Only a typed project has distribution plans. A page still showing its older copy may ask the
+  // kind for a moment, and must go on to the plan by itself.
+  if (kind === 'Distribution plan')
+    return page.getByRole('dialog', { name: /distribution plan/i }).waitFor({ timeout: 30_000 });
   const choice = page.locator('.plan-kind-choice');
   await choice.or(page.getByRole('dialog')).first().waitFor({ timeout: 30_000 });
   if (!(await choice.isVisible())) return;
   await choice.getByRole('radio', { name: new RegExp(kind) }).click();
-  await choice.getByRole('button', { name: 'Continue' }).click();
+  await page.locator('.plan-kind-sheet').getByRole('button', { name: 'Next', exact: true }).click();
 }
 
 /** The feed's scope tabs (ADR 0102): 'Home', 'Global' or 'Region'. */
@@ -266,15 +270,18 @@ export async function feedChoice(page, group, option) {
   await sheet.waitFor({ state: 'hidden' });
 }
 
-/** Settings → Regional → Default location: search for `query` in the row's sheet, pick the
+/** Settings → Regional → Starting place: search for `query` in the row's sheet, pick the
  * first match and save it with the sheet's "Use …" button. Returns the row's new value. */
 export async function setDefaultPlace(page, query) {
   const regional = page.locator('#settings-regional');
   await regional.getByRole('heading', { name: 'Regional' }).waitFor({ timeout: 60_000 });
-  const row = regional.getByRole('button', { name: /^Default location/ });
+  const row = regional.getByRole('button', { name: /^Starting place/ });
   await row.click();
-  const sheet = page.getByRole('dialog', { name: 'Default location' });
-  await sheet.getByRole('textbox', { name: 'Search a place' }).fill(query);
+  const sheet = page.getByRole('dialog', { name: 'Starting place' });
+  // Places are looked up on Enter or the button, never while typing (ADR 0185).
+  const field = sheet.getByRole('textbox', { name: 'Search a place' });
+  await field.fill(query);
+  await field.press('Enter');
   // The first row is "Use my location"; the matches follow it.
   const match = sheet.locator('.place-search-list li:nth-child(2) button');
   await match.waitFor({ timeout: 30_000 });

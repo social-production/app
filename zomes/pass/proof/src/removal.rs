@@ -4,7 +4,7 @@
 
 use hdi::prelude::*;
 
-use crate::{joining, person_in};
+use crate::{joined, person_in};
 
 /// Most other devices a removal can name as kept (a link's tag is at most 1 KB).
 pub const KEEP_MAX: usize = 12;
@@ -19,7 +19,29 @@ pub struct Removal {
     pub signature: Signature,
     /// The removed device's last action that still counts in this network, as the device that
     /// wrote this link saw it. A later one is ignored whatever time it claims.
-    pub last: Option<ActionHash>,
+    pub last: Option<Place>,
+}
+
+/// Where an action is among everything a device ever wrote. A device starts a chain in each
+/// network it joins, so after a network reset (ADR 0131) what it writes there comes after all it
+/// wrote before. In numbers rather than as the action's hash: that action may be one that doesn't
+/// move to the new network, and readers needn't fetch it.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Place {
+    /// When the chain it is on started.
+    pub chain: Timestamp,
+    pub seq: u32,
+}
+
+impl Place {
+    /// `action`'s place, on the chain that begins with `start`.
+    #[must_use]
+    pub fn of(action: &Action, start: &Action) -> Self {
+        Self {
+            chain: start.timestamp(),
+            seq: action.action_seq(),
+        }
+    }
 }
 
 /// The bytes the person signs: the same in every network, so `last` isn't in them.
@@ -53,12 +75,24 @@ pub struct Cut {
     pub device: AgentPubKey,
     pub at: Timestamp,
     pub keep: Vec<AgentPubKey>,
-    /// How far its chain still counts, if whoever removed it could see it.
-    pub last_seq: Option<u32>,
+    /// How far what it wrote still counts, if whoever removed it could see it.
+    pub last: Option<Place>,
+}
+
+impl Cut {
+    /// Whether the device's own `action`, on the chain that begins with `start`, came after.
+    #[must_use]
+    pub fn after(&self, action: &Action, start: &Action) -> bool {
+        match self.last {
+            Some(last) => Place::of(action, start) > last,
+            None => action.timestamp() > self.at,
+        }
+    }
 }
 
 /// Whether `action` no longer counts: its device was removed before it, or came through a removed
-/// one that wasn't vouched for. `start` is the beginning of that device's chain, with its pass.
+/// one that wasn't vouched for. `start` is the beginning of that device's chain, with its pass. For
+/// a record moved from an earlier network both are the original's.
 #[must_use]
 pub fn cut_off(action: &Action, start: &Action, cuts: &[Cut]) -> bool {
     let device = action.author();
@@ -66,15 +100,9 @@ pub fn cut_off(action: &Action, start: &Action, cuts: &[Cut]) -> bool {
         return false;
     }
     if let Some(cut) = cuts.iter().find(|c| &c.device == device) {
-        return match cut.last_seq {
-            Some(last) => action.action_seq() > last,
-            None => action.timestamp() > cut.at,
-        };
+        return cut.after(action, start);
     }
-    let ActionData::AgentValidationPkg(pkg) = &start.data else {
-        return false;
-    };
-    let Some(pass) = joining(pkg.membrane_proof.as_ref()).and_then(|j| j.pass) else {
+    let Some(pass) = joined(start).and_then(|j| j.pass) else {
         return false;
     };
     cuts.iter()

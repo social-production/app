@@ -6,6 +6,13 @@ import { menuPlacement } from './chatViewport.ts';
  * not open another one). */
 export class BubbleMenuState {
   open = $state<{ message: ChatLine; x: number; y: number } | null>(null);
+  /** The open message as it is now: whose it is, or a report on it, may be known only later. */
+  message = $derived.by(() => {
+    const shown = this.open?.message;
+    return shown && (this.lines().find((l) => l.id === shown.id) ?? shown);
+  });
+
+  constructor(private readonly lines: () => ChatLine[]) {}
   private block = false;
 
   show = (message: ChatLine, event: MouseEvent): void => {

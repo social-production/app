@@ -2,6 +2,7 @@
 
 Status: **accepted** (2026-11-07, cloud session; the owner steers less until parity, STATUS
 2026-10-25). Plan: [`docs/plans/M6-places.md`](../plans/M6-places.md).
+**Changed by [0185](0185-place-lookups-ask-less.md):** The IP hint is gone and lookups keep to one a second.
 
 ## Context
 web's LocationPicker searches places, turns device coordinates into a label and offers an

@@ -27,6 +27,7 @@ pub fn record_origin_by(record: &Record, find: Lookup<'_>) -> ExternResult<Origi
             author: action.author().clone(),
             time: action.timestamp(),
             carried: false,
+            moved: false,
         });
     };
     let bytes = match record.entry().as_option() {

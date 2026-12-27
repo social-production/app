@@ -414,6 +414,27 @@ impl Runtime {
         Ok(self.conductor.compile_ahead(code).await?)
     }
 
+    /// Social Production patch (ADR 0183): keep and serve everything of the public networks from
+    /// now on, or only what is the person's again.
+    pub async fn help_network(&self, help: bool) -> RuntimeResult<()> {
+        Ok(self.conductor.help_network(help).await?)
+    }
+
+    /// Whether this node holds all of every public network now, so others can rely on it.
+    pub async fn holds_everything(&self) -> RuntimeResult<bool> {
+        Ok(self.conductor.holds_everything().await?)
+    }
+
+    /// The public networks this node is in.
+    pub async fn public_networks(&self) -> RuntimeResult<Vec<holochain::prelude::DnaHash>> {
+        Ok(self.conductor.public_networks().await?)
+    }
+
+    /// Stop helping and remove what was only kept for others.
+    pub async fn remove_copy(&self) -> RuntimeResult<()> {
+        Ok(self.conductor.clone().remove_copy().await?)
+    }
+
     /// Dump the conductor's networking stats.
     ///
     /// Returns the typed [`HolochainTransportStats`] (not a stringified dump) so callers

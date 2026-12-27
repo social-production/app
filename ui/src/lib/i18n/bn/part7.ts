@@ -17,8 +17,10 @@ export const part7: Record<string, Entry> = {
     'সদস্যরা পরিকল্পনার মাপকাঠি ও প্রকল্পের মূল্যবোধ অনুযায়ী এটির রেটিং দেন। আপনার প্রস্তাব আপনার হ্যাঁ হিসেবে গণ্য হয়।',
   Answer: 'উত্তর',
   'Tap an answer to change it.': 'বদলাতে উত্তরে ট্যাপ করুন।',
-  'Does this plan meet the need? Your vote is final.':
-    'এই পরিকল্পনা কি প্রয়োজন মেটায়? আপনার ভোট চূড়ান্ত।',
+  'You can change your vote until it’s decided.':
+    'সিদ্ধান্ত না হওয়া পর্যন্ত আপনি ভোট বদলাতে পারেন।',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'এই পরিকল্পনা কি প্রয়োজন মেটায়? সিদ্ধান্ত না হওয়া পর্যন্ত আপনি ভোট বদলাতে পারেন।',
   'Your review': 'আপনার পর্যালোচনা',
   'Question {n} of {total}': '{total}টির মধ্যে {n} নম্বর প্রশ্ন',
   'Review and vote': 'দেখে ভোট দিন',

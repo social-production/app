@@ -399,20 +399,6 @@
   border: 0;
 }
 
-.settings-scope .follow-request-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.settings-scope .follow-request-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
 .settings-scope .button-primary,
 .settings-scope .button-secondary,
 .settings-scope .button-danger {

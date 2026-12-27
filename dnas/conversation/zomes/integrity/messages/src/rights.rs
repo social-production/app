@@ -35,6 +35,26 @@ pub fn manages(
     Ok(decode::<Leave>(&record)?.is_some_and(|l| l.successor.as_ref() == Some(author)))
 }
 
+/// Whom an old grant makes a manager, as [`manages`] reads one here (ADR 0188).
+#[must_use]
+pub fn made_manager(grant: &migrate_proof::MigratedFrom) -> Option<AgentPubKey> {
+    let bytes = SerializedBytes::from(UnsafeBytes::from(grant.entry.clone()?));
+    if let Ok(m) = Manager::try_from(bytes.clone()) {
+        return m.on.then_some(m.agent);
+    }
+    Leave::try_from(bytes).ok()?.successor
+}
+
+/// Whom an old `Invite` brings in (ADR 0188). A grant names someone too, but isn't one.
+#[must_use]
+pub fn invited(invite: &migrate_proof::MigratedFrom) -> Option<AgentPubKey> {
+    if made_manager(invite).is_some() {
+        return None;
+    }
+    let bytes = SerializedBytes::from(UnsafeBytes::from(invite.entry.clone()?));
+    Invite::try_from(bytes).ok().map(|i| i.agent)
+}
+
 /// `author` was brought into the chat: they are its creator (`invite` is `None`), or
 /// `invite` is a valid invitation naming them. A valid invitation was written by a manager.
 pub fn member(

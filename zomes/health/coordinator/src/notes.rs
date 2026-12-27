@@ -10,6 +10,9 @@ pub struct KeepInput {
     pub scope: Vec<u8>,
     /// `None` takes the note back.
     pub value: Option<Vec<u8>>,
+    /// When it was first kept, in an earlier network.
+    #[serde(default)]
+    pub at: Option<Timestamp>,
 }
 
 /// Keep a note for every device the caller has, in place of the one about the same thing
@@ -23,6 +26,7 @@ pub fn keep(input: KeepInput) -> ExternResult<()> {
             kind: input.kind.clone(),
             scope: input.scope.clone(),
             value,
+            at: input.at,
         };
         let plain = ExternIO::encode(note).map_err(|e| wasm_error!(e))?.0;
         let tag = acting::seal(&me, plain)?;

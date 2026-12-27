@@ -44,6 +44,8 @@ interface AssetWire {
     unit: string | null;
     description: string;
     place: { label: string } | null;
+    photos?: Uint8Array[];
+    holder: ActionHash;
     source: 'Donated' | Record<string, unknown>;
   };
   status: string;
@@ -125,6 +127,8 @@ export async function inventory(
     lent: w.lent,
     damageReports: w.damage_reports,
     donated: w.asset.source === 'Donated',
+    photo: w.asset.photos?.[0] ? hashToString(w.asset.photos[0]) : null,
+    holderId: hashToString(w.asset.holder),
   }));
 }
 

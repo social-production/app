@@ -2,6 +2,7 @@
 
 Status: **accepted** (2026-11-07, cloud session; the owner steers less until parity, STATUS
 2026-10-25). Plan: [`docs/plans/M6-places.md`](../plans/M6-places.md).
+**Changed by [0185](0185-place-lookups-ask-less.md):** It searches on Enter or a button, not while typing.
 
 ## Context
 web's `components/shared/LocationPicker.svelte` searches places as you type (web-backend's

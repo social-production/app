@@ -40,8 +40,8 @@ export function timeline(r: Story): TimelineRow[] {
   const rows: TimelineRow[] = [
     {
       key: 'approved',
-      label: t('Request approved by both'),
-      todo: t('Both sides vote on the request'),
+      label: t('Both sides said yes'),
+      todo: t('Both sides vote on it'),
       step: null,
       done: r.status === 'passed' && r.won,
     },

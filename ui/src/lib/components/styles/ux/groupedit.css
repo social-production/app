@@ -1,5 +1,5 @@
 /* A group's page (Rail and Group Chat mockup §3, owner 2026-11-25): a full page with a top bar
-   (Cancel · title · Save), the round face, the name in a field card, then the members in one
+   (× · title), Save at the bottom (ADR 0192), the round face, the name in a field card, then the members in one
    rounded list with Manager pills and a ⋮ that opens a floating menu, and Leave group. */
 .group-page {
   position: fixed;
@@ -13,7 +13,7 @@
 
 .group-page .group-top {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 76px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   min-height: 52px;
   padding: env(safe-area-inset-top, 0) 8px 0;
@@ -29,28 +29,27 @@
   white-space: nowrap;
 }
 
-.group-page .group-top-side {
-  padding: 10px 8px;
+.group-page .group-x {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: none;
-  background: none;
-  color: var(--text-soft);
-  font: inherit;
-  font-size: 15px;
-  text-align: left;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font-size: 22px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.group-page .group-top .group-save {
-  color: var(--brand-strong);
-  font-weight: 700;
-  text-align: right;
-}
-
-.group-page .group-top .group-save:disabled {
-  color: var(--text-soft);
-  font-weight: 500;
-  opacity: 0.5;
-  cursor: default;
+.group-page .group-foot {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .group-page .group-scroll {

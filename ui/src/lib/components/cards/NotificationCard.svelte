@@ -1,6 +1,7 @@
 <script lang="ts">
   import { msg, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import type { NotificationItem } from '#lib/domain/notifications.ts';
   import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
@@ -19,7 +20,7 @@
     actorName: string;
     onRead: () => void;
     onActivate: () => void;
-    /** Unread follow requests: web's "Accept follower" / "Decline". */
+    /** Follow requests nobody answered yet: Decline / Accept (ADR 0190). */
     deciding?: boolean;
     onDecide?: ((accept: boolean) => void) | undefined;
   }
@@ -107,20 +108,16 @@
       <p class="body">{item.body}</p>
     {/if}
     {#if !social && item.actor}<p class="note-by">{t(subject)} · {actorName}</p>{/if}
-    {#if item.kind === 'follow-request' && item.isUnread && onDecide}
+    {#if item.kind === 'follow-request' && onDecide}
       <div class="note-actions">
-        <button
-          class="accept-button"
+        <AnswerPair
+          kind="person"
+          no={t('Decline')}
+          yes={t('Accept')}
           disabled={deciding}
-          type="button"
-          onclick={() => onDecide(true)}>{t('Accept follower')}</button
-        >
-        <button
-          class="decline-button"
-          disabled={deciding}
-          type="button"
-          onclick={() => onDecide(false)}>{t('Decline')}</button
-        >
+          label={actorName}
+          onAnswer={onDecide}
+        />
       </div>
     {/if}
   </div>

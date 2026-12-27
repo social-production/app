@@ -75,7 +75,7 @@
       "Save a passkey on this device and you won't need your 24 words to sign in. Your words still work.",
     )}
   </p>
-  {#if error}<p class="warning-card">{error}</p>{/if}
+  {#if error}<p class="passkey-lead" role="alert">{error}</p>{/if}
   {#snippet footer()}
     <div class="sheet-actions">
       <button class="sheet-submit" type="button" onclick={save} disabled={busy}

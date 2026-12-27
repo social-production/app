@@ -41,6 +41,7 @@ export const linksCommons: Record<string, Entry> = {
   'Your donations': 'আপনার অনুদান',
   'Borrow {name}': '{name} ধার নিন',
   'Asked for {name}': '{name} চাওয়া হয়েছে',
+  'Asked for {n} items': '{n}টি জিনিস চাওয়া হয়েছে',
   'Who is it for?': 'এটি কার জন্য?',
   'Just me': 'শুধু আমার জন্য',
   'My project': 'আমার প্রকল্প',

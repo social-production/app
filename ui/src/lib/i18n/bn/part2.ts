@@ -3,7 +3,6 @@ import type { Entry } from '../languages.ts';
 export const part2: Record<string, Entry> = {
   'Filter its commons': 'এর যৌথ সম্পদ ফিল্টার করুন',
   'Loading its commons…': 'এর যৌথ সম্পদ লোড হচ্ছে…',
-  'Nothing here can be requested yet.': 'এখানে এখনো অনুরোধ করার মতো কিছু নেই।',
   'How many {name}': 'কতগুলো {name}',
   Item: 'জিনিস',
   Quantity: 'পরিমাণ',

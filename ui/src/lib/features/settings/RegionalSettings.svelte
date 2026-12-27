@@ -7,7 +7,7 @@
   import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
   import { radiusPresetOptions } from '#lib/domain/mapRadius.ts';
   import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
-  import { devicePlace, ipHintFailure, ipPlaceHint, placeSearch } from '#lib/services/locations.ts';
+  import { devicePlace, placeSearch } from '#lib/services/locations.ts';
   import { readDefaultLocation, writeDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
   import {
     DEFAULT_REGION_RADIUS,
@@ -16,8 +16,8 @@
   } from '#lib/stores/regionRadius.svelte.ts';
 
   /**
-   * web's Regional settings: the default location (Region feed and map), the device-location
-   * opt-in and "Set from network". Kept on this device (ADR 0081).
+   * web's Regional settings: the default location (Region feed and map), and the
+   * device-location opt-in. Kept on this device (ADR 0081).
    */
   let { me }: { me: string } = $props();
 
@@ -26,7 +26,6 @@
   let place = $state<PlaceValue>(saved?.place ?? emptyPlaceValue());
   let device = $state(saved?.deviceGeolocation ?? false);
   let message = $state('');
-  let networkOpen = $state(false);
   // Owner's fix 3d: the place and the distance each open a small sheet with a Save button.
   let placeOpen = $state(false);
   let picked = $state<PlaceValue | null>(null);
@@ -47,23 +46,6 @@
     place = next;
     // web clears the default when the field is emptied.
     writeDefaultLocation(me, next.displayLabel.trim() ? next : emptyPlaceValue(), device);
-  }
-
-  async function fromNetwork(): Promise<void> {
-    message = '';
-    networkOpen = false;
-    try {
-      const [hint] = await ipPlaceHint();
-      if (!hint || hint.latitude == null || hint.longitude == null) {
-        message = t(
-          'IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP.',
-        );
-        return;
-      }
-      save({ ...hint, mode: 'physical', isOnline: false });
-    } catch (error) {
-      message = ipHintFailure(error);
-    }
   }
 
   async function locateOnce(): Promise<void> {
@@ -92,9 +74,9 @@
   <h2>{t('Regional')}</h2>
   <div class="card stack flush">
     <SettingPanel
-      label={t('Default location')}
+      label={t('Starting place')}
       value={place.displayLabel.trim() || t('Add')}
-      hint={t('Used for the Region feed and the map.')}
+      hint={t('Where the Region feed and the map open. Only this device knows it.')}
       bind:open={placeOpen}
     >
       {#snippet footer()}
@@ -150,28 +132,13 @@
       />
     </SettingPanel>
     <SettingSwitch
-      label={t('Device location (GPS)')}
-      note={t('For the map’s “Use my location” button. Never used in the background.')}
+      label={t('Device location')}
+      note={t(
+        'About where you are, for the map’s “Use my location” button. Never used in the background.',
+      )}
       checked={device}
       onToggle={() => void toggleDevice()}
     />
-    <SettingPanel
-      label={t('Network location')}
-      value=""
-      hint={t(
-        'A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button.',
-      )}
-      bind:open={networkOpen}
-    >
-      {#snippet footer()}
-        <div class="sheet-actions">
-          <button class="sheet-submit" type="button" onclick={() => void fromNetwork()}>
-            {t('Set from network')}
-          </button>
-        </div>
-      {/snippet}
-      <p class="setting-hint">{place.displayLabel.trim() || t('No default location yet.')}</p>
-    </SettingPanel>
   </div>
   {#if message}<p class="status error" role="alert">{message}</p>{/if}
 </section>

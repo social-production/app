@@ -1,9 +1,11 @@
 <script lang="ts">
   import HistoryTab from '#lib/components/governance/HistoryTab.svelte';
   import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
+  import { plansAnswered, proposalsAnswered } from '#lib/domain/heldAnswers.ts';
   import { linkHistory, linkRequestsById } from '#lib/domain/linkHistory.ts';
   import type { PlanView } from '#lib/domain/plans.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
+  import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
   import type { DetailState } from './detailState.svelte.ts';
   import { LinksState } from './linksState.svelte.ts';
@@ -31,15 +33,16 @@
   const requests = $derived(linkRequestsById(links.frame));
   const extra = $derived([...detail.software.history, ...linkHistory(links.frame)]);
 
-  function vote(p: Proposal, choice: VoteChoice): Promise<void> {
+  function vote(p: Proposal, choice: VoteChoice): void {
     const request = requests.get(p.id);
-    return request ? links.vote(request.id, request.thisSide, choice) : detail.vote(p, choice);
+    if (request) links.vote(request.thisSide, choice);
+    else detail.vote(p, choice);
   }
 </script>
 
 <HistoryTab
-  proposals={detail.proposals}
-  plans={detail.plans?.plans}
+  proposals={proposalsAnswered(detail.proposals, heldVotes.answers)}
+  plans={detail.plans && plansAnswered(detail.plans.plans, heldVotes.answers)}
   names={{ ...detail.names, ...detail.software.names, ...links.names }}
   {extra}
   {charter}

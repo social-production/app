@@ -154,7 +154,7 @@ await ann.screenshot({ path: `${shots}/take-part-values-390.png` });
 log('a value was added and both founders rated it');
 
 await advance(ann);
-await voteYes(bob, 'Participation');
+await voteYes(bob, 'Take part');
 const planStage = () => bob.locator('.phase-bar .segment.current .label', { hasText: /^\s*Plan\s*$/ });
 await until(bob, planStage, 'the phase move');
 log('the proposal moved to its Plan phase');
@@ -168,15 +168,15 @@ await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
 await wizard.getByLabel(/^Description/).first().fill('Open the workshop every Saturday morning.');
-await wizard.getByRole('button', { name: 'Continue' }).click(); // overview → plan type
-await wizard.getByRole('button', { name: 'Continue' }).click(); // → location
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // overview → plan type
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // → location
 await wizard.getByRole('textbox', { name: 'Place' }).fill('Community hall');
-await wizard.getByRole('button', { name: 'Continue' }).click();
+await wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByLabel('Support it answers').fill('Both supporters can come.');
-await wizard.getByRole('button', { name: 'Continue' }).click();
+await wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByPlaceholder('Harvest Friday').fill('Set up benches');
 await wizard.getByPlaceholder('What happens in this stage?').fill('Borrow tools and benches.');
-await wizard.getByRole('button', { name: 'Continue' }).click(); // → review
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // → review
 await wizard.getByRole('button', { name: 'Propose plan' }).click();
 await ann.locator('.plan-card', { hasText: planTitle }).waitFor({ timeout: 60_000 });
 // ADR 0099: the phase strip is a progress line named underneath; a plan's approval is a bar.
@@ -216,7 +216,7 @@ await ann.reload();
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-plan-390.png` });
 await advance(ann);
-await voteYes(bob, 'Participation');
+await voteYes(bob, 'Take part');
 const pastPlan = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
 await until(bob, pastPlan, 'the move past the plan');
 assert.equal(await bob.locator('.context-panel .feed-lead-meta .surface-type-label').innerText(), 'Project');
@@ -232,8 +232,8 @@ await returning.getByPlaceholder('State why this phase change should happen now.
 await returning.getByRole('button', { name: 'Start the vote' }).click();
 await returning.waitFor({ state: 'hidden', timeout: 60_000 });
 // Proposing a return is not a Yes (as on web), so both founders vote.
-await voteYes(bob, 'Participation');
-await voteYes(ann, 'Participation');
+await voteYes(bob, 'Take part');
+await voteYes(ann, 'Take part');
 // A return to the Plan phase reopens the type (ADR 0059).
 await until(bob, planStage, 'the return to the Plan phase');
 log('a return to the Plan phase passed');

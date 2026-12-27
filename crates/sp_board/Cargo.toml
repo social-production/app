@@ -7,6 +7,7 @@ version.workspace = true
 
 [dependencies]
 sp_active = { workspace = true }
+sp_takedown = { workspace = true }
 
 [lints]
 workspace = true

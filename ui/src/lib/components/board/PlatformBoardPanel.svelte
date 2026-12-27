@@ -6,11 +6,17 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { boardOrder, type Board, type BoardMember } from '#lib/domain/board.ts';
+  import type { BoardAct, Takedown } from '#lib/domain/takedowns.ts';
   import { displayName, NAME_COMING, type Person } from '#lib/domain/people.ts';
 
+  import BoardActivity from './BoardActivity.svelte';
   import BoardConfirmSheet, { type BoardAsk } from './BoardConfirmSheet.svelte';
   import BoardHowSheet from './BoardHowSheet.svelte';
   import BoardRow from './BoardRow.svelte';
+  import BoardTabs from './BoardTabs.svelte';
+  import TakedownSheet from './TakedownSheet.svelte';
+
+  import { untrack } from 'svelte';
 
   import '#lib/components/styles/ux/board.css';
 
@@ -18,7 +24,7 @@
    * The Moderators sheet (Platform and Moderators mockups §2, ADR 0095): one line of what a
    * seat takes this week, Seated and Candidates as rows with the feed's vote control, and the
    * main button at the bottom (Volunteer, Withdraw or Step down, each asked once). "How it
-   * works" opens the steps. `onVolunteer` and `onVote` throw a readable message on failure.
+   * works" opens the steps. The Activity tab lists what moderators did (ADR 0184). `onVolunteer` and `onVote` throw a readable message on failure.
    */
   interface Props {
     open: boolean;
@@ -31,6 +37,13 @@
     onRetry?: () => void;
     onVolunteer: (on: boolean) => Promise<void>;
     onVote: (member: BoardMember, vote: 1 | -1 | 0) => Promise<void>;
+    /** The Activity tab: `null` until it is read (`onActivity` asks for it). */
+    acts: BoardAct[] | null;
+    actsError?: string | undefined;
+    /** Open on the Activity tab (`?board=activity`). */
+    startOnActivity?: boolean;
+    onActivity: () => void;
+    onPutBack: (takedown: Takedown, yes: boolean) => Promise<void>;
     onClose: () => void;
   }
 
@@ -44,6 +57,11 @@
     onRetry,
     onVolunteer,
     onVote,
+    acts,
+    actsError,
+    startOnActivity = false,
+    onActivity,
+    onPutBack,
     onClose,
   }: Props = $props();
 
@@ -52,19 +70,34 @@
   let notice = $state('');
   let problem = $state('');
   let howOpen = $state(false);
+  // svelte-ignore state_referenced_locally
+  let tab = $state<'people' | 'activity'>(startOnActivity ? 'activity' : 'people');
+  let decision = $state<string | null>(null);
+  let decisionProblem = $state('');
+  const decided = $derived(
+    acts?.find((a) => a.type === 'removed' && a.takedown.id === decision) ?? null,
+  );
+  const takedown = $derived(decided?.type === 'removed' ? decided.takedown : null);
+
+  $effect(() => {
+    if (open && tab === 'activity') untrack(onActivity);
+  });
 
   $effect(() => {
     if (!open) {
       notice = '';
       problem = '';
       howOpen = false;
+      decision = null;
+      tab = startOnActivity ? 'activity' : 'people';
     }
   });
 
-  const name = (m: BoardMember) => {
-    const p = people[m.agent];
+  const nameOf = (agent: string) => {
+    const p = people[agent];
     return p ? displayName(p) : NAME_COMING;
   };
+  const name = (m: BoardMember) => nameOf(m.agent);
   const quorum = $derived(board?.quorum ?? 0);
   const seated = $derived(boardOrder(board?.moderators ?? [], me, name));
   const candidates = $derived(boardOrder(board?.candidates ?? [], me, name));
@@ -109,6 +142,17 @@
     } catch (e) {
       problem = failed(e, t("Your vote didn't go through. Try again."));
     }
+  }
+
+  async function putBack(target: Takedown, yes: boolean): Promise<void> {
+    working = true;
+    decisionProblem = '';
+    try {
+      await onPutBack(target, yes);
+    } catch (e) {
+      decisionProblem = failed(e, t("Your vote didn't go through. Try again."));
+    }
+    working = false;
   }
 
   async function confirm(kind: BoardAsk): Promise<void> {
@@ -160,7 +204,22 @@
       ><ToolbarIcon name="info" />{t('How it works')}</button
     >
   {/snippet}
-  <div class="board-body">
+  <BoardTabs bind:tab />
+  <div class="board-body" hidden={tab !== 'activity'}>
+    {#if tab === 'activity'}
+      <BoardActivity
+        {acts}
+        {nameOf}
+        error={actsError}
+        onRetry={onActivity}
+        onOpen={(id) => {
+          decisionProblem = '';
+          decision = id;
+        }}
+      />
+    {/if}
+  </div>
+  <div class="board-body" hidden={tab !== 'people'}>
     {#if board}<p class="board-lede">{lede}</p>{/if}
     {#if board && empty}
       <div class="board-card">
@@ -193,7 +252,7 @@
     {#if problem}<p class="board-problem" role="alert">{problem}</p>{/if}
   </div>
   {#snippet footer()}
-    {#if viewerState || canVolunteer}<div class="sheet-actions board-actions">
+    {#if tab === 'people' && (viewerState || canVolunteer)}<div class="sheet-actions board-actions">
         {#if viewerState === 'member'}
           <button class="sheet-cancel" type="button" onclick={() => (ask = 'step-down')}
             >{t('Step down')}</button
@@ -220,5 +279,13 @@
   {working}
   onConfirm={(k) => void confirm(k)}
   onClose={() => (ask = null)}
+/>
+<TakedownSheet
+  {takedown}
+  name={takedown ? nameOf(takedown.by) : ''}
+  {working}
+  problem={decisionProblem}
+  onVote={(target, yes) => void putBack(target, yes)}
+  onClose={() => (decision = null)}
 />
 <BoardHowSheet open={howOpen} onClose={() => (howOpen = false)} />

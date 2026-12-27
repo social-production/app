@@ -132,8 +132,6 @@ export const part9: Record<string, Entry> = {
     '如果通过，{list}会更改。其他一切不变。',
   'If this passes, the {list} change. Everything else stays as it is.':
     '如果通过，{list}会更改。其他一切不变。',
-  'Request approved by both': '双方都已批准请求',
-  'Both sides vote on the request': '双方对请求投票',
   Sent: '已送出',
   'A member of the group that keeps it signs, with a photo':
     '由保管它的团体的一位成员签字，并附照片',

@@ -11,7 +11,7 @@ use sp_governance::phases::Phase;
 use sp_governance::{tally, Choice, Threshold, Verdict};
 
 use crate::links::is_membership;
-use crate::{invalid, EntryTypes, Outcome, Proposal, ProposalKind, Vote, VoteChoice};
+use crate::{invalid, EntryTypes, Outcome, Proposal, ProposalKind, VoteChoice};
 
 /// Large enough for any project; bounds validation work.
 pub const SNAPSHOT_MAX: usize = 10_000;
@@ -198,30 +198,10 @@ fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), St
     Ok(Ok(()))
 }
 
-pub fn validate_vote(
-    v: &Vote,
-    action: &TypedAction<CreateData>,
-) -> ExternResult<ValidateCallbackResult> {
-    let origin = crate::create_origin(action, v)?;
-    let at = origin.time;
-    let Some(EntryTypes::Proposal(proposal)) =
-        crate::typed_entry(&must_get_valid_record(v.proposal.clone())?)?
-    else {
-        return invalid("a vote must be on a proposal");
-    };
-    let at = Some(at);
-    let member = match &v.membership {
-        Some(m) => is_membership(m, &origin.author, at, Some(&proposal.space))?,
-        None => false,
-    };
-    if member || (v.membership.is_none() && crate::space::platform_tagged(&proposal.space)?) {
-        return Ok(ValidateCallbackResult::Valid);
-    }
-    invalid("only members can vote")
-}
-
 /// The claimed result must be what the cited votes (one per voter, neutrals not counted) give
 /// against the proposal's snapshot, enlarged by the members its cited challenges add (ADR 0040).
+/// Whether someone changed one of them first is for whoever reads the Outcome (ADR 0191): no
+/// validator can know that it has seen every vote.
 pub fn validate_outcome(
     o: &Outcome,
     action: &TypedAction<CreateData>,

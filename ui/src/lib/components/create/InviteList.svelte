@@ -5,7 +5,7 @@
 
   /**
    * A private event's guests (Polish Pass mockups, 2026-11-16): one search adds people, each
-   * invited person is a row, and an "Organiser" pill on the row gives them organizer authority
+   * invited person is a row, and an "Organizer" pill on the row gives them organizer authority
    * (web's second people field). An organizer is always invited too.
    */
   interface Props {
@@ -62,14 +62,14 @@
           <span class="invite-avatar" aria-hidden="true">{initials(person.name)}</span>
           <span class="invite-copy">
             <strong>{person.name}</strong>
-            <small>{on ? t('Organiser') : t('Invited')}</small>
+            <small>{on ? t('Organizer') : t('Invited')}</small>
           </span>
           <button
             type="button"
             class="invite-organiser"
             class:on
             aria-pressed={on}
-            onclick={() => onOrganizer(person, !on)}>{t('Organiser')}</button
+            onclick={() => onOrganizer(person, !on)}>{t('Organizer')}</button
           >
           <button
             type="button"
@@ -81,5 +81,5 @@
       {/each}
     </ul>
   {/if}
-  <p class="tag-hint">{t('Organisers can invite people and plan activities with you.')}</p>
+  <p class="tag-hint">{t('Organizers can invite people and plan activities with you.')}</p>
 </div>

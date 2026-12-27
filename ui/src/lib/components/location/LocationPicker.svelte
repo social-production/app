@@ -14,9 +14,11 @@
   import PinOnMapButton from './PinOnMapButton.svelte';
   import PlaceModeRow from './PlaceModeRow.svelte';
   import PlaceQuickPicks from './PlaceQuickPicks.svelte';
+  import PlaceSearchButton from './PlaceSearchButton.svelte';
   import '#lib/components/styles/location.css';
 
-  /** web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map. */
+  /** web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map.
+   * It searches on Enter or the button, never while typing (OpenStreetMap's rules, ADR 0185). */
   interface Props {
     value: PlaceValue;
     onChange: (value: PlaceValue) => void;
@@ -59,8 +61,10 @@
   let input = $state<HTMLInputElement>();
   let list = $state<HTMLUListElement>();
   let listStyle = $state('');
-  let timer: ReturnType<typeof setTimeout> | undefined;
   let asked = 0;
+  /** The last search that was answered, so the same words aren't looked up twice. */
+  let answered = $state<{ query: string; found: PlaceValue[] } | null>(null);
+  const nothing = $derived(answered?.query === query.trim() && answered.found.length === 0);
 
   $effect.pre(() => {
     const label = value.displayLabel;
@@ -69,33 +73,29 @@
 
   async function position() {
     if (!portaled || !input || !list) return;
+    // Its own width first: a narrow list wraps, and only then is its height the real one.
+    if (!listStyle) listStyle = `width: ${input.getBoundingClientRect().width}px;`;
     await tick();
+    if (!input || !list) return;
     listStyle = listStyleFor(input.getBoundingClientRect(), list.getBoundingClientRect());
   }
 
   async function locate(label: string) {
-    const found = await locateTyped(label, search);
+    const known = answered?.query === label ? answered.found : null;
+    const found = await locateTyped(label, known ? () => Promise.resolve(known) : search);
     if (found && value.displayLabel.trim() === label && value.latitude == null) setValue(found);
   }
 
-  function runSearch(next: string) {
-    clearTimeout(timer);
-    const trimmed = next.trim();
-    if (trimmed.length < 2) {
-      suggestions = [];
-      searching = false;
-      return;
-    }
-    timer = setTimeout(() => void lookup(trimmed), 220);
-  }
-
-  async function lookup(trimmed: string) {
+  async function lookup() {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
     const ticket = ++asked;
     searching = true;
     searchError = '';
     try {
       const found = await search(trimmed, 8);
       if (ticket !== asked) return;
+      answered = { query: trimmed, found };
       suggestions = found;
       listOpen = found.length > 0 && document.activeElement === input;
       if (listOpen) requestAnimationFrame(() => void position());
@@ -143,8 +143,12 @@
 
   function oninput() {
     editing = true;
-    if (query.trim().length < 2) listOpen = false;
-    runSearch(query);
+    // Answers to other words would mislead, also ones still on their way.
+    asked++;
+    searching = false;
+    searchError = '';
+    listOpen = false;
+    suggestions = [];
     const trimmed = query.trim();
     if (value.mode === 'physical' && trimmed && !preserveCoordsWhileEditing) {
       setValue({ ...typedPlaceValue(trimmed), precision: value.precision }, false);
@@ -166,14 +170,13 @@
 
   function onkeydown(event: KeyboardEvent) {
     if (event.key !== 'Enter') return;
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    event.preventDefault();
     const first = suggestions[0];
-    if (listOpen && first) {
-      event.preventDefault();
-      pick(first);
-    } else if (query.trim()) {
-      event.preventDefault();
-      commitTyped(query);
-    }
+    if (listOpen && first) pick(first);
+    else if (trimmed.length < 2 || answered?.query === trimmed) commitTyped(query);
+    else void lookup();
   }
 
   function selectMode(mode: PlaceMode) {
@@ -196,7 +199,6 @@
     window.addEventListener('resize', reposition);
     window.addEventListener('scroll', reposition, true);
     return () => {
-      clearTimeout(timer);
       window.removeEventListener('resize', reposition);
       window.removeEventListener('scroll', reposition, true);
     };
@@ -232,20 +234,31 @@
 
   {#if value.mode === 'physical'}
     <div class="search-wrap">
-      <input
-        bind:this={input}
-        {disabled}
-        {placeholder}
-        aria-label={t('Place')}
-        bind:value={query}
-        autocomplete="off"
-        {onfocus}
-        {oninput}
-        {onblur}
-        {onkeydown}
-      />
-      {#if searching}<span class="status">{t('Searching…')}</span>{/if}
+      <div class="place-search-line">
+        <input
+          bind:this={input}
+          {disabled}
+          {placeholder}
+          aria-label={t('Place')}
+          bind:value={query}
+          autocomplete="off"
+          enterkeyhint="search"
+          {onfocus}
+          {oninput}
+          {onblur}
+          {onkeydown}
+        />
+        <PlaceSearchButton
+          {searching}
+          disabled={disabled || query.trim().length < 2}
+          onSearch={() => {
+            input?.focus();
+            void lookup();
+          }}
+        />
+      </div>
       {#if searchError}<p class="error" role="alert">{searchError}</p>{/if}
+      {#if nothing}<p class="tbd-label" role="status">{t('No places match.')}</p>{/if}
       {#if !compact && query.trim() && query.trim() !== value.displayLabel.trim()}
         <button class="use-typed-name" type="button" onclick={() => commitTyped(query)}>
           {t('Use “{name}” as the place name', { name: query.trim() })}

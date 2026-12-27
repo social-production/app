@@ -8,7 +8,7 @@ export async function thread(page, { title, text, tag }) {
   await page.getByRole('menuitem', { name: /Thread/ }).click();
   await page.getByLabel(/^Thread title/).fill(title);
   await page.getByLabel(/^Opening post/).fill(text);
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByLabel(TAG_SEARCH, { exact: true }).waitFor();
   await pickScopeTag(page, TAG_SEARCH, tag);
   await page.getByRole('button', { name: 'Publish thread' }).click();
@@ -49,7 +49,7 @@ export async function helpRequest(page, { title, text, place, tag, roles }) {
   await page.goto(BASE);
   await page.getByRole('button', { name: 'Create', exact: true }).click();
   await page.getByRole('menuitem', { name: /^Request/ }).click();
-  const next = () => page.getByRole('button', { name: 'Continue' }).click();
+  const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByLabel(/^Title/).fill(title);
   await page.getByLabel('What do you need?').fill(text);
   await next(); // → Location

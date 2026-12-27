@@ -51,7 +51,7 @@ await settings.getByText('Vote started').waitFor({ timeout: 60_000 });
 const open = settings.locator('.decision-card.open', { hasText: 'New description' });
 await open.waitFor({ timeout: 60_000 });
 await b.screenshot({ path: `${out}/phone390-scope-decisions.png` });
-await settings.locator('.sheet-close').click();
+await settings.locator('.sheet-corner').click();
 log('two proposed the change');
 
 // One sees the Vote button and votes it through.
@@ -69,8 +69,10 @@ await vote.getByText('New description').waitFor();
 await vote.getByText(after).waitFor();
 await a.screenshot({ path: `${out}/phone390-scope-vote.png` });
 await vote.getByRole('button', { name: 'Yes', exact: true }).click();
-await vote.getByText('You voted Yes.').waitFor({ timeout: 60_000 });
+await a.locator('.held-votes').getByText('You voted Yes').waitFor({ timeout: 60_000 });
 await vote.waitFor({ state: 'detached', timeout: 30_000 });
+// The bar goes once the vote is on its way; the next page load sends it anyway.
+await a.locator('.held-vote').waitFor({ state: 'detached', timeout: 30_000 });
 log('one voted');
 
 // The change applies once the vote passes; Decisions lists it as passed.

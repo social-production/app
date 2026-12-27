@@ -1,0 +1,52 @@
+/* Popups on a computer (approved drawing "Popups made for a mouse", 24 Dec 2026): a round × in
+   the top right corner and buttons as wide as their words at the bottom right (stepbuttons.css).
+   Doubled classes outweigh the ported sheets.css; popups are portaled outside `.shell`. */
+@media (min-width: 1081px) {
+  /* A popup rooted in `.shell` took the shell's own column layout and sat at the left. */
+  .overlay-root.overlay-root.shell {
+    display: grid;
+  }
+
+  .overlay-root.overlay-root .overlay-sheet {
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
+  }
+
+  .overlay-root.overlay-root .overlay-sheet:not(.wide, .activity) {
+    width: min(560px, 100%);
+  }
+
+  .overlay-root.overlay-root .overlay-header {
+    align-items: flex-start;
+    padding: 18px 18px 8px 20px;
+  }
+
+  .overlay-root.overlay-root .overlay-header-copy {
+    flex: 1;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .overlay-root.overlay-root .overlay-header-actions {
+    min-height: 36px;
+    padding: 0;
+  }
+
+  /* A post on a computer: one way to post, at the bottom right. */
+  .overlay-root.overlay-root.create-main .composer-submit {
+    display: none;
+  }
+
+  /* A question with two answers. */
+  .confirm-root.confirm-root .confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .confirm-root.confirm-root .confirm-actions button {
+    min-height: 42px;
+    padding: 0 20px;
+    border-radius: 999px;
+  }
+}

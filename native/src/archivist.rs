@@ -65,7 +65,7 @@ impl Calls for OnDevice {
 }
 
 /// The archivist's app for the bundled hApp, installed if needed, with its two cells. The
-/// previous version's app carries its public records across first (`migrating::carry_public`).
+/// previous version's app carries its public records across first (`carrying::carry_public`).
 pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
     let id = format!("{PREFIX}{}", integrity_version().await?);
     let apps = runtime.list_apps().await?;
@@ -75,7 +75,7 @@ pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
     };
     Box::pin(crate::coordinators::refresh(runtime, &app)).await?;
     // A previous version's archivist stays 30 days to carry public records across (ADR 0146).
-    tauri::async_runtime::spawn(crate::migrating::carry_public(runtime.clone(), app.clone()));
+    tauri::async_runtime::spawn(crate::carrying::carry_public(runtime.clone(), app.clone()));
     handles(runtime, &app)
 }
 

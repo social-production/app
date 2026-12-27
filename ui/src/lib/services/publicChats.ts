@@ -1,11 +1,13 @@
 import type { ChatMessage } from '#lib/domain/chat.ts';
 import { POST_MODE, THREAD_MODE } from '#lib/domain/discussions.ts';
+import { isCovered } from '#lib/domain/moderation.ts';
 import type { ListPrefs, PublicChat } from '#lib/domain/messages.ts';
 import type { Person } from '#lib/domain/people.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
 import { callCell, hashToString, projectCell, type AgentPubKey } from '#lib/holo/index.ts';
 
 import { chatReadAt, listMessages, markChatRead } from './chat.ts';
+import { getMessageModeration } from './moderation.ts';
 import { getPerson, myAgent } from './people.ts';
 import { myProjectSeeds } from './projects.ts';
 import { glanceEach } from '#lib/holo/glance.ts';
@@ -64,7 +66,10 @@ async function projectChat(seed: string, me: string): Promise<PublicChat | null>
   // showed as a project chat).
   if (NOT_CHATS.has(project.charter.mode)) return null;
   if (!project.am_member && !messages.some((m) => m.author === me)) return null;
-  const last = messages.at(-1);
+  // What a moderator removed has no words to preview (ADR 0184).
+  const last = messages.findLast((m) => m.moderation?.state !== 'removed');
+  // Nor has what enough people reported.
+  const covered = last && isCovered((await getMessageModeration({ seed }, [last.id]))[last.id]);
   const prefs = prefsOf(me, seed);
   if (prefs.hiddenAt !== null && (last?.createdAt ?? 0) <= prefs.hiddenAt) return null;
   return {
@@ -75,7 +80,11 @@ async function projectChat(seed: string, me: string): Promise<PublicChat | null>
     subtype: project.charter.subtype ?? null,
     members: project.members.length,
     last: last
-      ? { author: last.author, preview: last.body.slice(0, PREVIEW_MAX), createdAt: last.createdAt }
+      ? {
+          author: last.author,
+          preview: covered ? '' : last.body.slice(0, PREVIEW_MAX),
+          createdAt: last.createdAt,
+        }
       : null,
     unread: unreadAfter(messages, readAt ?? 0, me),
     activeAt: last?.createdAt ?? project.last_activity_at ?? project.created_at ?? 0,

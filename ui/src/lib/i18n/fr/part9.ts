@@ -141,8 +141,6 @@ export const part9: Record<string, Entry> = {
     'Si c’est adopté, ceci change : {list}. Tout le reste demeure tel quel.',
   'If this passes, the {list} change. Everything else stays as it is.':
     'Si c’est adopté, ceci change : {list}. Tout le reste demeure tel quel.',
-  'Request approved by both': 'Demande approuvée des deux côtés',
-  'Both sides vote on the request': 'Les deux côtés votent sur la demande',
   Sent: 'Envoyé',
   'A member of the group that keeps it signs, with a photo':
     'Un membre du groupe qui le garde signe, avec une photo',

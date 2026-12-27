@@ -23,7 +23,7 @@
     charter: Charter;
     stage: string;
     phaseLabel: (id: string) => string;
-    onVote: (proposal: Proposal, choice: VoteChoice) => Promise<void>;
+    onVote: (proposal: Proposal, choice: VoteChoice) => void;
     onOpenPlan: (plan: PlanView) => void;
     extra?: HistoryEntry[];
   }

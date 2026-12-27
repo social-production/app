@@ -26,6 +26,7 @@
   import { startShellLoops } from './shellLoops.svelte.ts';
   import { MapToggle } from './mapToggle.svelte.ts';
   import { createLinks, surfaceLinks } from './createLinks.ts';
+  import { frameWidth } from './frameWidth.ts';
   import { navTabs } from './navTabs.ts';
   import { railSwipe } from './railSwipe.ts';
   import { provideShellContexts } from './shellContexts.ts';
@@ -49,6 +50,12 @@
   let rightOpen = $state(false);
   let moreOpen = $state(false);
   let discover = $state({ open: false, query: '' });
+  // An empty Home asks for it too (HomeFeedEmpty, owner 26 Dec 2026).
+  $effect(() => {
+    const open = () => void (discover = { open: true, query: '' });
+    window.addEventListener('sp:discover', open);
+    return () => window.removeEventListener('sp:discover', open);
+  });
   // web's map panel over the content, or the `/map` page (mapToggle.ts, ADR 0085).
   const mapPage = $derived(page.url.pathname === '/map');
   const map = new MapToggle(
@@ -65,7 +72,9 @@
   const immersive = $derived(compact && chatChrome.immersive);
   // Sign-up has its own logo, so the top bar goes as it does for an open chat.
   const shellTopbarHeight = $derived(immersive || authSurface ? 0 : topbarHeight);
-  const frameMaxWidth = $derived(!compact && !leftOpen && !rightOpen ? 'min(80%, 1200px)' : 'none');
+  const frameMaxWidth = $derived(
+    frameWidth(page.url.pathname, { compact, rails: leftOpen || rightOpen }),
+  );
   const bottomNav = $derived(compact && !immersive ? 'var(--shell-bottom-nav-height)' : '0px');
   // Known to be signed out (not still connecting): no Notifications or Messages to offer.
   const guest = $derived(connection.current.status === 'signed-out');

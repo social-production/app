@@ -217,6 +217,34 @@
   cursor: pointer;
 }
 
+/* On phones a card's × is on the left, as on every sheet (ADR 0192). */
+@media (max-width: 1080px) {
+  .shell .map-panel .map-peek-close {
+    order: -1;
+  }
+}
+
+.shell .map-panel .map-peek-links {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell .map-panel .map-peek-links svg {
+  width: 16px;
+  height: 16px;
+}
+
 .shell .map-panel .map-peek-actions {
   display: flex;
   gap: 8px;

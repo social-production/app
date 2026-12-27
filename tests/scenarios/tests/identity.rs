@@ -2,7 +2,7 @@
 
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetAgents, SweetConductorBatch};
-use identity_integrity::{DeviceLink, Profile};
+use identity_integrity::Profile;
 use serde::{Deserialize, Serialize};
 use sp_governance::standing::StandingLevel;
 
@@ -107,14 +107,11 @@ async fn validation_rejects_forged_standing() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn vouch_cap_profiles_and_device_pairing() {
+async fn vouch_cap_and_profiles() {
     let mut conductors = SweetConductorBatch::standard(2).await;
     let cells = common::directory_network(&mut conductors, 1).await;
     let (ann, bea) = (cells[0].zome("identity"), cells[1].zome("identity"));
-    let (ann_key, bea_key) = (
-        cells[0].agent_pubkey().clone(),
-        cells[1].agent_pubkey().clone(),
-    );
+    let bea_key = cells[1].agent_pubkey().clone();
 
     for _ in 0..5 {
         let someone = SweetAgents::one(conductors[0].keystore()).await;
@@ -149,35 +146,7 @@ async fn vouch_cap_profiles_and_device_pairing() {
         "latest update wins"
     );
 
-    let link = DeviceLink {
-        primary: ann_key.clone(),
-        device: bea_key.clone(),
-    };
-    let _: ActionHash = conductors[0].call(&ann, "link_device", link.clone()).await;
-    await_consistency(&cells).await.expect("consistency");
-    let half: Vec<AgentPubKey> = conductors[1]
-        .call(&bea, "get_devices", ann_key.clone())
-        .await;
-    assert!(half.is_empty(), "a pairing needs both halves");
-    let _: ActionHash = conductors[1].call(&bea, "link_device", link).await;
-    await_consistency(&cells).await.expect("consistency");
-    let paired: Vec<AgentPubKey> = conductors[0]
-        .call(&ann, "get_devices", ann_key.clone())
-        .await;
-    assert_eq!(paired, vec![bea_key.clone()]);
-    let primary: Pairing = conductors[0]
-        .call(&ann, "get_pairing", ann_key.clone())
-        .await;
-    assert_eq!(primary.devices, vec![bea_key.clone()]);
-    let device: Pairing = conductors[0].call(&ann, "get_pairing", bea_key).await;
-    assert_eq!(device.primary, Some(ann_key), "the device knows its person");
     common::shut_down(conductors).await;
-}
-
-#[derive(Deserialize, Debug)]
-struct Pairing {
-    primary: Option<AgentPubKey>,
-    devices: Vec<AgentPubKey>,
 }
 
 /// The founder keys written in dnas/directory/dna.yaml parse and count as Full. A malformed

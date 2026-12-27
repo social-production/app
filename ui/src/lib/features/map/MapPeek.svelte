@@ -60,9 +60,11 @@
   );
   const channel = $derived(card?.tags?.[0]?.replace(/^[#@]/, '') ?? '');
   const distance = $derived(
-    item.distanceKm < 1
-      ? `${Math.round(item.distanceKm * 1000)} m`
-      : t('{n} km', { n: item.distanceKm.toFixed(1) }),
+    item.distanceKm == null
+      ? ''
+      : item.distanceKm < 1
+        ? `${Math.round(item.distanceKm * 1000)} m`
+        : t('{n} km', { n: item.distanceKm.toFixed(1) }),
   );
   const line = $derived(
     [t(KIND_LABELS[kind]), channel, approximate ? t('about here') : distance]
@@ -166,14 +168,17 @@
       {/if}
     </div>
   {/if}
+  <!-- A line of its own, so at most two buttons share the row below (ADR 0192). -->
+  {#if onLinks}
+    <button class="map-peek-links" type="button" onclick={onLinks}
+      ><ToolbarIcon name="link" /><span>{t('See its links')}</span></button
+    >
+  {/if}
   <div class="map-peek-actions">
     {#if !approximate}
       <button class="map-peek-secondary" type="button" onclick={() => (directionsOpen = true)}
         >{t('Directions')}</button
       >
-    {/if}
-    {#if onLinks}
-      <button class="map-peek-secondary" type="button" onclick={onLinks}>{t('Links')}</button>
     {/if}
     <a class="map-peek-primary" href={openHref} onclick={onOpen}>{t('Open')}</a>
   </div>

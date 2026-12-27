@@ -141,8 +141,6 @@ export const part14: Record<string, Entry> = {
   'Nothing borrowed, bought or given yet. Borrow from the network before buying.':
     'এখনো কিছু ধার নেওয়া, কেনা বা দেওয়া হয়নি। কেনার আগে নেটওয়ার্ক থেকে ধার নিন।',
   '{n} overdue · {name}': '{n}টি বিলম্বিত · {name}',
-  'Your next requests show this as a flag; nothing is blocked.':
-    'আপনার পরের অনুরোধগুলোতে এটি সতর্কতা হিসেবে দেখাবে; কিছুই আটকানো হয় না।',
   'Open its hand-over': 'এর হস্তান্তর খুলুন',
   'With me · {n}': 'আমার কাছে · {n}',
   'Hide past': 'আগেরগুলো লুকান',

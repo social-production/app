@@ -39,13 +39,7 @@ pub async fn serve(
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
-    // The seed is the network's first push relay (ADR 0150).
-    let (fcm, apns) = node::relay_keys();
-    let relay =
-        push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
-    tracing::info!(platforms = ?relay.platforms(), "push relay");
-    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), Arc::new(relay));
-    tokio::spawn(relaying);
+    let relay = push_relay(&node, &store, &config).await?;
     let state = routes::AppState {
         store,
         pusher,
@@ -72,6 +66,7 @@ pub async fn serve(
     tokio::spawn(forget_leavers(
         state.node.clone(),
         state.store.clone(),
+        relay,
         state.config.happ_path.clone(),
     ));
     tokio::spawn(watchdog::watch());
@@ -88,6 +83,21 @@ pub async fn serve(
         .with_graceful_shutdown(shutdown)
         .await?;
     Ok(())
+}
+
+/// The seed is the network's first push relay (ADR 0150).
+async fn push_relay(
+    node: &node::Node,
+    store: &store::Store,
+    config: &Config,
+) -> anyhow::Result<Arc<push::relay::Relay>> {
+    let (fcm, apns) = node::relay_keys();
+    let pool = store.pool().clone();
+    let relay = Arc::new(push::relay::Relay::open(pool, &config.rp_origin, fcm, apns).await?);
+    tracing::info!(platforms = ?relay.platforms(), "push relay");
+    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), relay.clone());
+    tokio::spawn(relaying);
+    Ok(relay)
 }
 
 /// After start: compile the zomes, swap in new coordinators, move hosted accounts after an
@@ -142,6 +152,8 @@ async fn background(node: node::Node, store: store::Store, happ: std::path::Path
             Ok(_) => {}
             Err(e) => tracing::warn!(error = %e, "archivist round failed"),
         }
+        // Right after the index dropped them (ADR 0184).
+        erase_removed(&node, &happ).await;
         // People change less often than project counts: every fourth round (a minute).
         if round % 4 == 0 {
             if let Err(e) = Box::pin(node.people_round(&happ)).await {
@@ -156,13 +168,30 @@ async fn background(node: node::Node, store: store::Store, happ: std::path::Path
     }
 }
 
+/// Take what moderators removed out of use (ADR 0184).
+async fn erase_removed(node: &node::Node, happ: &std::path::Path) {
+    match Box::pin(node.erase_round(happ)).await {
+        Ok(0) => {}
+        Ok(entries) => tracing::info!(entries, "removed content taken out of use"),
+        Err(e) => tracing::warn!(error = %e, "taking out removed content failed"),
+    }
+}
+
 const ARCHIVE_EVERY: std::time::Duration = std::time::Duration::from_secs(15);
 
 /// Hourly: forget hosted browser accounts that deactivated more than 30 days ago (ADR 0133):
 /// their app (keys in use, private chats) and every sign-in record. Their public work stays.
-async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::PathBuf) {
+async fn forget_leavers(
+    node: node::Node,
+    store: store::Store,
+    relay: Arc<push::relay::Relay>,
+    happ: std::path::PathBuf,
+) {
     loop {
         tokio::time::sleep(std::time::Duration::from_hours(1)).await;
+        if let Err(e) = Box::pin(forget_closed_phones(&node, &relay, &happ)).await {
+            tracing::warn!(error = %e, "closed accounts' push addresses");
+        }
         let agents = match Box::pin(node.past_grace(&happ)).await {
             Ok(agents) => agents,
             Err(e) => {
@@ -182,6 +211,27 @@ async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::
             );
         }
     }
+}
+
+/// The push addresses of closed accounts go at once, hosted here or not (ADR 0186): the phone or
+/// browser the account was closed on asks for this itself, the person's other devices may not.
+async fn forget_closed_phones(
+    node: &node::Node,
+    relay: &push::relay::Relay,
+    happ: &std::path::Path,
+) -> anyhow::Result<()> {
+    let people = relay.people().await?;
+    let keys = people
+        .iter()
+        .filter_map(|p| holo_hash::AgentPubKeyB64::from_b64_str(&format!("u{p}")).ok())
+        .map(holo_hash::AgentPubKey::from)
+        .collect();
+    for (agent, _) in Box::pin(node.closed_accounts(happ, keys)).await? {
+        let b64 = holo_hash::AgentPubKeyB64::from(agent).to_string();
+        let devices = relay.forget_person(&b64[1..]).await?;
+        tracing::info!(devices, "forgot a closed account's push addresses");
+    }
+    Ok(())
 }
 
 /// Every minute: browser accounts with no open page for a while sleep (ADR 0149).

@@ -95,7 +95,6 @@ pub fn router(state: AppState) -> Router {
         .route("/reach", post(reach::reach))
         .route("/locations/search", get(locations::search))
         .route("/locations/reverse", get(locations::reverse))
-        .route("/locations/ip-hint", get(locations::ip_hint))
         .route("/ws", get(ws_proxy::upgrade))
         // The UI is served from another origin (ui service, dev server).
         // A browser may remember that for a day (each caps it itself) instead of asking before

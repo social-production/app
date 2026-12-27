@@ -50,14 +50,14 @@ export async function propose(page, { title, text, tag, place, art }) {
   if (art) await addArt(page, ...art);
   await page.getByLabel(/^Title/).first().fill(title);
   await page.getByLabel('What do you propose?').fill(text);
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Tags
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Tags
   await pickScopeTag(page, TAG_SEARCH, tag);
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Location
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Location
   if (place) {
     const field = page.getByRole('textbox', { name: 'Place' });
     if (await field.count()) await field.fill(place);
   }
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Overview
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Overview
   await page.getByRole('button', { name: 'Publish proposal' }).click();
   await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
   const url = page.url().split('?')[0];
@@ -98,7 +98,7 @@ export async function advancePast(ann, bob, from) {
 
 /** Plan wizard steps every kind shares after its own: support, one stage, review, submit. */
 async function finishPlan(page, wizard, kind, { why, step, detail }) {
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel('Support it answers').fill(why);
   await next();
   await wizard.getByPlaceholder('Harvest Friday').fill(step);
@@ -122,7 +122,7 @@ export async function productionPlan(page, plan) {
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Production plan');
   const wizard = page.getByRole('dialog', { name: 'Production plan' });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(plan.title);
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type
@@ -136,13 +136,32 @@ export async function productionPlan(page, plan) {
   await page.locator('.plan-card', { hasText: plan.title }).waitFor({ timeout: 60_000 });
 }
 
+/** How what a project makes reaches people: first come, first served. It comes before any activity. */
+export async function distributionPlan(page, plan) {
+  await page.reload();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+  await addPlan(page, 'Distribution plan');
+  const wizard = page.getByRole('dialog', { name: /distribution plan/i });
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
+  await wizard.getByLabel(/^Title/).first().fill(plan.title);
+  await wizard.getByLabel(/^Description/).first().fill(plan.about);
+  await next(); // → where
+  await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
+  await next(); // → methods
+  const methods = wizard.getByRole('group', { name: 'Distribution methods' });
+  await methods.getByRole('checkbox', { name: /First come, first served/ }).click();
+  await next();
+  await finishPlan(page, wizard, 'Distribution Plan', plan);
+  await page.locator('.plan-card', { hasText: plan.title }).waitFor({ timeout: 60_000 });
+}
+
 /** An operations plan that takes requests (makes the proposal a service). */
 export async function operationsPlan(page, plan) {
   await page.reload();
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Operations plan');
   const wizard = page.getByRole('dialog', { name: 'Operations plan' });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(plan.title);
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type

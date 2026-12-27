@@ -37,6 +37,11 @@ export async function mapCards(q: {
   return cards;
 }
 
+export const withoutDistance = (cards: Record<string, RegionCard>): Record<string, RegionCard> =>
+  Object.fromEntries(
+    Object.entries(cards).map(([id, card]) => [id, { ...card, distanceKm: null }]),
+  );
+
 /** The markers without the sessions whose parent is on the map too (one pin, one card). */
 export function foldSessions(items: MapMarkerItem[]): MapMarkerItem[] {
   const shown = new Set(items.filter((i) => i.entityType !== 'activity').map((i) => i.id));

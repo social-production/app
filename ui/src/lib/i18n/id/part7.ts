@@ -17,8 +17,10 @@ export const part7: Record<string, Entry> = {
     'Anggota menilainya berdasarkan kriteria rencana dan nilai-nilai proyek. Usulanmu dihitung sebagai Ya darimu.',
   Answer: 'Jawab',
   'Tap an answer to change it.': 'Ketuk jawaban untuk mengubahnya.',
-  'Does this plan meet the need? Your vote is final.':
-    'Apakah rencana ini memenuhi kebutuhan? Suaramu bersifat final.',
+  'You can change your vote until it’s decided.':
+    'Kamu bisa mengubah suaramu sampai ada keputusan.',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'Apakah rencana ini memenuhi kebutuhan? Kamu bisa mengubah suaramu sampai ada keputusan.',
   'Your review': 'Tinjauanmu',
   'Question {n} of {total}': 'Pertanyaan {n} dari {total}',
   'Review and vote': 'Tinjau dan beri suara',

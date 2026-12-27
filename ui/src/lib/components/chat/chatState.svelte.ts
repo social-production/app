@@ -9,6 +9,7 @@ import type {
 } from '#lib/domain/chat.ts';
 
 import { ChatHistory } from './chatHistory.svelte.ts';
+import { lookup } from './lookup.ts';
 
 /** Where a chat's messages come from: a project chat, or a direct or group chat. Features
  * pass services in, since components don't call them. */
@@ -30,8 +31,9 @@ export interface ChatSource {
   /** Display names for these agents. */
   names: (agents: string[]) => Promise<Record<string, string>>;
   explain: (e: unknown) => string;
-  /** Called after each load that brought something (a direct chat marks itself read). */
-  seen?: () => void;
+  /** Called after each load that brought something. `theirs`: some of it is from someone else
+   * (a direct or group chat then marks itself read; your own message leaves nothing to mark). */
+  seen?: (theirs: boolean) => void;
 }
 
 interface Pending {
@@ -65,6 +67,7 @@ export class ChatState {
   private readonly files = new Map<string, Promise<string>>();
   /** Who the viewer is: a copy being sent carries their key (and links to their profile). */
   private ready: Promise<void> = Promise.resolve();
+  private unknown = false;
 
   constructor(
     readonly source: ChatSource,
@@ -88,7 +91,8 @@ export class ChatState {
       id: m.id,
       author: m.author,
       authorName: this.nameOf(m.author),
-      body: m.body,
+      // The line where a chat was deleted names the other person.
+      body: m.kind === 'deleted' ? this.nameOf(m.body) : m.body,
       createdAt: m.createdAt / 1000,
       own: m.author === this.me,
       pending: false,
@@ -101,6 +105,7 @@ export class ChatState {
       pinned: m.pinned ?? false,
       attachments: m.attachments ?? [],
       call: m.call ?? null,
+      earlier: m.earlier,
     };
   }
 
@@ -173,16 +178,22 @@ export class ChatState {
       };
       this.paused = viewer.paused;
     } catch {
-      // Names and the paused notice fill in on the next refresh.
+      this.unknown = true; // Asked again with the next refresh.
     }
   }
 
   async refresh(): Promise<void> {
+    if (this.unknown) {
+      this.unknown = false;
+      this.ready = this.whoAmI();
+    }
     try {
       const newest = this.messages.at(-1)?.id;
+      const known = lookup(this.messages.map((m) => m.id));
       this.messages = this.history.with(await this.source.list());
       this.loaded = true;
-      if (this.messages.at(-1)?.id !== newest) this.source.seen?.();
+      const theirs = this.messages.some((m) => m.author !== this.me && !known.has(m.id));
+      if (theirs || this.messages.at(-1)?.id !== newest) this.source.seen?.(theirs);
       await this.loadNames();
     } catch {
       // Keep what is shown until the next successful refresh.

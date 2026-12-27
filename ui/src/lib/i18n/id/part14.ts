@@ -138,8 +138,6 @@ export const part14: Record<string, Entry> = {
   'Nothing borrowed, bought or given yet. Borrow from the network before buying.':
     'Belum ada yang dipinjam, dibeli, atau diberikan. Pinjam dulu dari jaringan sebelum membeli.',
   '{n} overdue · {name}': '{n} terlambat · {name}',
-  'Your next requests show this as a flag; nothing is blocked.':
-    'Permintaanmu berikutnya menampilkan ini sebagai penanda; tidak ada yang diblokir.',
   'Open its hand-over': 'Buka serah terimanya',
   'With me · {n}': 'Ada padaku · {n}',
   'Hide past': 'Sembunyikan yang lalu',

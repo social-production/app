@@ -112,16 +112,16 @@ await ann.goto(coopUrl);
 await until(ann, () => ann.getByRole('button', { name: '2 members' }), 'bob joining');
 await ann.getByRole('button', { name: 'More actions' }).click();
 await ann.getByRole('menuitem', { name: 'Edit' }).click();
-await ann.locator('.edit-sheet').getByLabel('Title').fill(`${coop} co-op`);
+await ann.locator('.create-sheet').getByLabel(/^Title/).first().fill(`${coop} co-op`);
 await ann.getByRole('button', { name: 'Propose edit' }).click();
-await ann.locator('.edit-sheet').waitFor({ state: 'hidden', timeout: 60_000 });
+await ann.locator('.create-sheet').waitFor({ state: 'hidden', timeout: 60_000 });
 log('ann proposed an edit');
 
 const vote = () => rail(bob).locator('.vote-row', { hasText: coop });
 await railShows(bob, vote, 'the edit vote');
 assert.match(await vote().innerText(), /Vote · edit/i);
 assert.match(await vote().innerText(), /Edit request/);
-assert.match(await vote().innerText(), /\d+ yes \/ \d+ no/);
+assert.match(await vote().innerText(), /\d+ of \d+ votes/);
 await bob.waitForTimeout(1000);
 await bob.screenshot({ path: `${out}/phone390-rail-vote.png` });
 await vote().getByRole('button', { name: 'Assess' }).click();
@@ -131,7 +131,8 @@ log('bob opened the vote from his rail and voted yes');
 const history = () => rail(bob).locator('.history-row', { hasText: 'You voted Yes' });
 for (let i = 0; ; i++) {
   await railButton(bob).click();
-  await rail(bob).getByText('No votes waiting').waitFor({ state: 'attached', timeout: 60_000 }).catch(() => {});
+  await railTab(bob, 'Votes');
+  await rail(bob).getByText('No votes waiting').waitFor({ timeout: 15_000 }).catch(() => {});
   if (await rail(bob).getByText('History', { exact: true }).count()) {
     await rail(bob).getByText('History', { exact: true }).click();
     if (await history().waitFor({ timeout: 5_000 }).then(() => true, () => false)) break;

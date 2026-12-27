@@ -2,6 +2,8 @@
 //! mockups §2–3). Each is linked from its author's key; the caller's own come from their chain
 //! too, since network reads lag a write.
 
+use std::collections::BTreeSet;
+
 use acting::{create_entry, create_link, delete_entry, delete_link, query};
 use hdk::prelude::*;
 use identity_integrity::{CommentNote, Cover, EntryTypes, LinkTypes};
@@ -103,7 +105,24 @@ pub fn comments_of(agent: AgentPubKey) -> ExternResult<Vec<CommentNoteView>> {
     }
     out.sort_by_key(|v| std::cmp::Reverse(v.created_at));
     out.truncate(NOTES_MAX);
-    Ok(out)
+    without_removed(out)
+}
+
+/// Comments a moderator removed, or whose space was (ADR 0184), are on nobody's profile.
+fn without_removed(notes: Vec<CommentNoteView>) -> ExternResult<Vec<CommentNoteView>> {
+    let about: BTreeSet<ActionHash> = notes
+        .iter()
+        .flat_map(|n| [n.note.message.clone(), n.note.space.clone()])
+        .collect();
+    let gone = crate::takedown::gone(about.into_iter().collect())?;
+    let is_gone = |h: &ActionHash| {
+        gone.iter()
+            .any(|t| &t.item == h || t.listing.as_ref() == Some(h))
+    };
+    Ok(notes
+        .into_iter()
+        .filter(|n| !is_gone(&n.note.message) && !is_gone(&n.note.space))
+        .collect())
 }
 
 fn newest_targets(agent: AgentPubKey, link_type: LinkTypes) -> ExternResult<Vec<ActionHash>> {

@@ -49,6 +49,7 @@ capability grant, which `grantDirectSignalCapability` writes from the app socket
 - A person signed in on two devices rings on both; the first to answer takes the call (the
   other keeps ringing until the caller hangs up), as on web.
 - Group calls, video, and a ring when the app is closed (push) are not ported; web has none.
+  (The ring is there since [0181](./0181-calls-ring-a-closed-app.md), and one device answering stops the others.)
 
 ## Addendum (2026-10-24): the ring must not wait on reads
 Live calls stopped ringing after the ADR 0051 deploy. Watching the websocket frames showed the

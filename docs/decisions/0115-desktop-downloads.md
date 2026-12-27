@@ -31,3 +31,7 @@ history until real releases start.
 - A phone build under way is no longer cancelled by the next merge, so the download keeps up on busy days.
 - **An installed APK doesn't update itself:** people download it again and install over the old one, which keeps their account. Google Play will do this once the app is there.
 - **When the app is in Google Play and the App Store,** their links join these rows, and the direct APK stays (owner).
+
+## Update, 24 Dec 2026: Windows gets the installer
+The About page linked to the bare program (131 MB), which the owner found "not like a proper program".
+It now links to `social-production-windows-setup.exe` (57 MB), which `desktop.yml` already published for updates.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
   import {
     cancelLogIn,
@@ -84,10 +85,8 @@
         </label>
       </div>
     {/if}
-    <div class="button-row">
-      <button class="button-primary" disabled={!valid || (needsAgreement && !agreed)} type="submit"
-        >{t('Log in')}</button
-      >
+    <div data-step="log-in">
+      <StepButtons submit next={t('Log in')} disabled={!valid || (needsAgreement && !agreed)} />
     </div>
     {#if error}<p class="status-note">{error}</p>{/if}
     <p class="helper-text">

@@ -222,7 +222,7 @@
         <p class="detail-by">
           <AvatarBadge size="sm" name={author} agent={project.creator} />
           <span>
-            {event ? t('Organised by') : t('Started by')}
+            {event ? t('Organized by') : t('Started by')}
             <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
             · {started}
           </span>

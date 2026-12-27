@@ -187,6 +187,17 @@ pub fn message_moderation(ids: Vec<ActionHash>) -> ExternResult<Vec<MessageModer
     Ok(out)
 }
 
+/// Whether the chat hides or removed this message after a report: its words don't show anywhere,
+/// also not as the chat's newest line. Reads the votes only when it was reported.
+pub fn silenced(id: &ActionHash) -> ExternResult<bool> {
+    let reports: Vec<Found<Report>> = all(UnitEntryTypes::Report, LinkTypes::Reports, MESSAGES)?;
+    if !reports.iter().any(|r| &r.entry.message == id) {
+        return Ok(false);
+    }
+    let state = Ledger::load()?.status(&message(id)?)?.state;
+    Ok(state == "hidden" || state == "removed")
+}
+
 /// web's `submit_report` on a message: one active report per message, never your own; your
 /// yes vote comes with it.
 #[hdk_extern]

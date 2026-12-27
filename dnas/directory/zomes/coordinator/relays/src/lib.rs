@@ -122,8 +122,8 @@ pub struct Registration {
     pub token: String,
 }
 
-/// What the relay's host hears: who registered (the caller, so nobody registers for someone
-/// else) and the device.
+/// What the relay's host hears: who registered (whoever the calling device acts for, so nobody
+/// registers for someone else) and the device.
 #[derive(Serialize, Deserialize, Debug)]
 pub struct RegisterSignal {
     pub relay_register: Registered,
@@ -135,6 +135,14 @@ pub struct Registered {
     /// `None`: the device unregistered.
     pub registration: Option<Registration>,
     pub device: String,
+}
+
+/// Notices are addressed to a person, and since ADR 0175 the caller is one of their devices: a
+/// token kept under the device's key would never be found. The app tries again later if this node
+/// doesn't have the device's pass yet.
+fn calling_person() -> ExternResult<AgentPubKey> {
+    acting::person_of(&call_info()?.provenance)?
+        .ok_or_else(|| guest_error("this relay doesn't know that device yet"))
 }
 
 /// Called on the relay's node by a person's device: pass the registration to the host.
@@ -150,7 +158,7 @@ pub fn register_device(r: Registration) -> ExternResult<()> {
             "a registration is a device id, a platform and a token",
         ));
     }
-    let person = call_info()?.provenance;
+    let person = calling_person()?;
     emit_signal(RegisterSignal {
         relay_register: Registered {
             person,
@@ -162,7 +170,7 @@ pub fn register_device(r: Registration) -> ExternResult<()> {
 
 #[hdk_extern]
 pub fn unregister_device(device: String) -> ExternResult<()> {
-    let person = call_info()?.provenance;
+    let person = calling_person()?;
     emit_signal(RegisterSignal {
         relay_register: Registered {
             person,
@@ -179,7 +187,7 @@ pub struct RegisterAt {
 }
 
 /// From a person's own app: register this device with one of their relays. The relay hears it
-/// as coming from the person (the call's provenance), so nobody registers for someone else.
+/// as coming from the person (the caller's pass), so nobody registers for someone else.
 #[hdk_extern]
 pub fn register_with(input: RegisterAt) -> ExternResult<()> {
     let zome = zome_info()?.name;
@@ -190,6 +198,25 @@ pub fn register_with(input: RegisterAt) -> ExternResult<()> {
         None,
         input.registration,
     )? {
+        ZomeCallResponse::Ok(_) => Ok(()),
+        other => Err(guest_error(format!("the relay didn't answer: {other:?}"))),
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct UnregisterAt {
+    pub relay: AgentPubKey,
+    /// The device's id in the person's route.
+    pub device: String,
+}
+
+/// The other way round (ADR 0186): have one of the person's relays forget this device's token.
+/// It writes nothing here, so it also works once the account is closed.
+#[hdk_extern]
+pub fn unregister_with(input: UnregisterAt) -> ExternResult<()> {
+    let zome = zome_info()?.name;
+    let forget = "unregister_device".into();
+    match call_remote(input.relay, zome, forget, None, input.device)? {
         ZomeCallResponse::Ok(_) => Ok(()),
         other => Err(guest_error(format!("the relay didn't answer: {other:?}"))),
     }

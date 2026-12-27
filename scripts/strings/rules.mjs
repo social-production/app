@@ -79,6 +79,7 @@ export const UNCHANGED = new Set([
 export const SENT = [
   'lib/services/pushNotices.ts',
   'lib/services/pushAsks.ts',
+  'lib/services/callNotices.ts',
   'lib/services/notices.ts',
   'lib/services/shares.ts',
   'lib/services/networkSoftware.ts',
@@ -106,8 +107,8 @@ export const DATA = {
   'lib/domain/myCalendar.ts': ['PRODID:-//Social Production//Calendar//EN'],
   'lib/domain/plans.ts': ['Event', 'Production', 'Organisation', 'Access', 'Distribution'],
   'lib/domain/share.ts': ['help request'],
+  'lib/services/helpRequests.ts': ['help request'],
   'lib/features/map/mapView.ts': ['failed to fetch', 'load failed'],
-  'lib/features/projects/assets/RequestAssetSheet.svelte': ['Collect'],
   'lib/features/projects/create/eventCreateState.svelte.ts': ['Event'],
   'lib/features/projects/detail/heldSignal.ts': ['Demand', 'Oppose'],
   'lib/features/projects/phases/PlanPhase.svelte': ['Production'],

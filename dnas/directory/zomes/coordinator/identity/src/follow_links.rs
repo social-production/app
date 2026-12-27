@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use acting::query;
+use acting::{create_link, query};
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 use sp_follow::Facts;
@@ -124,4 +124,16 @@ pub fn newest_per_person(mut list: Vec<Edge>) -> Vec<Edge> {
     let mut seen = BTreeSet::new();
     list.retain(|e| seen.insert(e.other.clone()));
     list
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct RawFollowLink {
+    pub base: AgentPubKey,
+    pub target: AgentPubKey,
+}
+
+/// Write a `Follows` link exactly as given (see `submit_vouch`): tests prove forged ones fail.
+#[hdk_extern]
+pub fn submit_follow_link(link: RawFollowLink) -> ExternResult<ActionHash> {
+    create_link(link.base, link.target, LinkTypes::Follows, ())
 }

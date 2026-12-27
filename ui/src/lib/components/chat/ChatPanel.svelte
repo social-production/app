@@ -73,7 +73,7 @@
   let keyboardOpen = $state(false);
   let replyTarget = $state<ChatLine | null>(null);
   let editing = $state<ChatLine | null>(null);
-  const menu = new BubbleMenuState();
+  const menu = new BubbleMenuState(() => p.lines);
   let confirming = $state<ChatLine | null>(null);
   const reporting = new ReportingState(() => p.reports, menu.close);
   let copyError = $state('');
@@ -223,7 +223,7 @@
                 flashed={jumps.flashed === message.id}
                 highlighted={p.highlighted === message.id}
                 mentionAgent={p.mentionAgent}
-                canReply={!p.paused && !message.pending}
+                canReply={!p.paused && !message.pending && !message.earlier}
                 onOpenMenu={menu.show}
                 onReply={reply}
                 onJump={(id) => void jumps.to(id)}
@@ -239,20 +239,20 @@
     </div>
   </div>
 
-  {#if menu.open}
+  {#if menu.open && menu.message}
     <BubbleMenu
-      message={menu.open.message}
+      message={menu.message}
       x={menu.open.x}
       y={menu.open.y}
-      canWrite={!p.paused && !p.signIn}
-      canPin={!!p.onTogglePin}
+      canWrite={!p.paused && !p.signIn && !menu.message.earlier}
+      canPin={!!p.onTogglePin && !menu.message.earlier}
       canEdit={!!p.onEdit}
       onReply={reply}
       onCopy={copy}
       onPin={pin}
       onEdit={beginEdit}
       onDelete={(m) => ((confirming = m), menu.close())}
-      onReport={p.reports ? reporting.open : undefined}
+      onReport={p.reports && !menu.message.earlier ? reporting.open : undefined}
       onVote={p.reports ? reporting.vote : undefined}
       onClose={menu.close}
     />

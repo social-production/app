@@ -22,21 +22,34 @@ const GRACE_US: i64 = GRACE_DAYS * 24 * 3600 * 1_000_000;
 impl Node {
     /// Hosted accounts of this hApp version that deactivated more than `GRACE_DAYS` ago.
     pub async fn past_grace(&self, happ: &Path) -> anyhow::Result<Vec<AgentPubKey>> {
+        let hosted = self.hosted_agents().await?;
+        let now = Timestamp::now().as_micros();
+        let closed = Box::pin(self.closed_accounts(happ, hosted)).await?;
+        Ok(closed
+            .into_iter()
+            .filter(|(_, since)| now - since.as_micros() > GRACE_US)
+            .map(|(agent, _)| agent)
+            .collect())
+    }
+
+    /// Those of `people` who closed their account, and when.
+    pub async fn closed_accounts(
+        &self,
+        happ: &Path,
+        people: Vec<AgentPubKey>,
+    ) -> anyhow::Result<Vec<(AgentPubKey, Timestamp)>> {
         let app = self.archivist_app(happ).await?;
         let directory = provisioned(&app, "directory")?;
         let calls = AsArchivist {
             node: self,
             agent: app.agent_pub_key.clone(),
         };
-        let now = Timestamp::now().as_micros();
         let mut out = Vec::new();
-        for agent in self.hosted_agents().await? {
+        for agent in people {
             let since: Option<Timestamp> = calls
                 .call(&directory, "identity", "deactivated_since", agent.clone())
                 .await?;
-            if since.is_some_and(|t| now - t.as_micros() > GRACE_US) {
-                out.push(agent);
-            }
+            out.extend(since.map(|t| (agent, t)));
         }
         Ok(out)
     }

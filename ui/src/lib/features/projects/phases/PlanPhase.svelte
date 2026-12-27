@@ -7,6 +7,7 @@
   import RoundPlusButton from '#lib/components/RoundPlusButton.svelte';
   import ChoiceRows from '#lib/components/create/ChoiceRows.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import {
     PLAN_MAKES,
     planMakesLine,
@@ -14,8 +15,10 @@
     type PlanChoice,
     type PlanKind,
   } from '#lib/domain/plans.ts';
+  import { plansAnswered } from '#lib/domain/heldAnswers.ts';
   import { projectSubtype } from '#lib/domain/projects.ts';
   import { placeSearch } from '#lib/services/locations.ts';
+  import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
   import type { DetailState } from '../detail/detailState.svelte.ts';
 
@@ -50,13 +53,20 @@
   // A proposal's Plan phase takes every type-giving kind side by side (ADR 0059).
   const typeless = $derived(project?.charter?.mode === 'proposal');
   const kinds = $derived<PlanKind[]>(typeless ? PLAN_MAKES.map((m) => m.kind) : [kind]);
-  const plans = $derived(board?.plans.filter((p) => kinds.includes(p.plan.kind)) ?? []);
+  const plans = $derived(
+    plansAnswered(board?.plans.filter((p) => kinds.includes(p.plan.kind)) ?? [], heldVotes.answers),
+  );
   const canSubmit = $derived(
     !!project?.amMember && !!board?.openKinds.some((open) => kinds.includes(open)),
   );
   /** The kind of the plan being written: the phase's own, or the one picked on a proposal. */
   let chosen = $state<PlanChoice>('Production');
   let choosing = $state(false);
+  // The page may open on an older copy of itself: once the project has its type there is no kind
+  // to ask, and "Add plan" goes on to the plan.
+  const asking = $derived(choosing && typeless);
+  const drafting = $derived(composing || (choosing && !typeless));
+  const close = (): void => void (composing = choosing = false);
   const choice = $derived(PLAN_MAKES.find((m) => m.value === chosen));
   const writing = $derived<PlanKind>(typeless ? (choice?.kind ?? 'Production') : kind);
   // A meetup plan: picked on a proposal, or any event plan of a meetup (ADR 0119).
@@ -65,8 +75,7 @@
 
   function add(): void {
     if (composing || choosing) {
-      composing = false;
-      choosing = false;
+      close();
     } else if (typeless) {
       choosing = true;
     } else {
@@ -82,7 +91,7 @@
 
   async function submit(plan: Plan): Promise<boolean> {
     const ok = await detail.submitPlan(plan);
-    if (ok) composing = false;
+    if (ok) close();
     return ok;
   }
 </script>
@@ -91,7 +100,7 @@
   <section class="phase-surface plan-phase">
     {#if canSubmit}
       <PlanWizard
-        open={composing}
+        open={drafting}
         kind={writing}
         {meetup}
         mode={writingMode ?? project.charter.mode}
@@ -105,13 +114,13 @@
         pending={detail.saving}
         message={detail.sheetMessage}
         onSubmit={submit}
-        onDismiss={() => (composing = false)}
+        onDismiss={close}
       />
     {/if}
 
     <!-- Creating Through Plans mockup: "Add a plan" is a small sheet asking the kind first. -->
     <OverlaySheet
-      open={choosing}
+      open={asking}
       title={t('Add a plan')}
       labelledById="plan-kind-title"
       rootClass="setting-sheet plan-kind-sheet"
@@ -132,15 +141,16 @@
           }))}
           onChange={(value) => (chosen = value)}
         />
-        <button
-          class="plan-kind-continue"
-          type="button"
-          onclick={() => {
+      </div>
+      {#snippet footer()}
+        <StepButtons
+          next={t('Next')}
+          onNext={() => {
             choosing = false;
             composing = true;
-          }}>{t('Continue')}</button
-        >
-      </div>
+          }}
+        />
+      {/snippet}
     </OverlaySheet>
 
     <div id="participation-plans">
@@ -165,7 +175,7 @@
               reveal={revealPlan === plan.id}
               {onRevealDone}
               onRate={(criterion, rating) => void detail.ratePlan(plan.id, criterion, rating)}
-              onVote={(choice) => void detail.votePlan(plan.id, choice)}
+              onVote={(choice) => detail.votePlan(plan.id, choice)}
             />
           {/each}
         </div>

@@ -4,11 +4,15 @@
 mod archivist;
 mod bundle;
 mod carrying;
+mod erasing;
+mod following;
 mod granting;
 mod hosting;
 mod installing;
 mod leaving;
 mod migrating;
+#[cfg(test)]
+mod moving_tests;
 mod network;
 mod public;
 mod read_cache;
@@ -58,6 +62,8 @@ pub struct Node {
     data_root: std::path::PathBuf,
     /// Guest reads of the commons, kept briefly (ADR 0157).
     read_cache: read_cache::ReadCache,
+    /// What moderators removed, held back from everyone (ADR 0184).
+    erasing: erasing::Erasing,
 }
 
 impl std::fmt::Debug for Node {
@@ -83,7 +89,7 @@ impl Node {
         .context("open keystore (is LAIR_PASSPHRASE right?)")?;
 
         let conductor = ConductorBuilder::default()
-            .passphrase(Some(passphrase))
+            .passphrase(Some(passphrase.clone()))
             .config(conductor_config(&data_root, config))
             .with_keystore(keystore.clone())
             .build()
@@ -101,6 +107,7 @@ impl Node {
             people: PeopleIndex::default(),
             data_root: data_root.clone(),
             read_cache: read_cache::ReadCache::default(),
+            erasing: erasing::Erasing::new(&data_root, passphrase),
         };
         node.ensure_app_interface(config.app_ws_port).await?;
         let removed = Box::pin(node.remove_stale_apps()).await?;

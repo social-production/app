@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { explain } from '#lib/services/errors.ts';
@@ -9,13 +10,16 @@
   /**
    * The installed app says when a newer one is out (ADR 0177), as it opens and when you come back
    * to it. "Not now" holds for that version for a day. A browser is always the newest version, and
-   * the app stores update theirs.
+   * the app stores update theirs. While you sign up or log in it waits: it would cover the 24 words,
+   * and updating halfway loses what you did.
    */
   const KEY = 'sp-update-later';
   const DAY_MS = 24 * 3_600_000;
   const CHECK_MS = 3_600_000;
 
   let version = $state('');
+  const joining = $derived(page.url.pathname === '/onboarding');
+  const offered = $derived(version !== '' && !joining);
   let busy = $state(false);
   let error = $state('');
   let checkedAt = 0;
@@ -89,7 +93,7 @@
   </svg>
 {/snippet}
 
-{#if version && wide}
+{#if offered && wide}
   <section class="update-card" aria-labelledby="update-offer-title">
     <span class="badge">{@render arrow()}</span>
     <h2 id="update-offer-title">{t('A new version is ready')}</h2>
@@ -104,7 +108,7 @@
 {/if}
 
 <OverlaySheet
-  open={version !== '' && !wide}
+  open={offered && !wide}
   title={t('A new version is ready')}
   labelledById="update-offer-title"
   rootClass="passkey-sheet"

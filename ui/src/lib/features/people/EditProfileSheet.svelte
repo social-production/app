@@ -1,12 +1,15 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
   import { BIO_MAX, HOME_AREA_MAX, type Person } from '#lib/domain/people.ts';
+  import { townOf } from '#lib/domain/homeCountry.ts';
   import { devicePlace } from '#lib/services/locations.ts';
+  import { keepHomeCountry } from '#lib/stores/homeCountry.svelte.ts';
   import { cropPhoto } from '#lib/stores/photoCrop.svelte.ts';
 
   import type { ProfileEditor } from './profileEdit.svelte.ts';
@@ -21,6 +24,7 @@
   let bio = $state('');
   let area = $state('');
   let locating = $state(false);
+  let removingCover = $state(false);
   let areaNote = $state('');
 
   /** The Area field's locate button (Profiles mockups §2): this device's place, once. */
@@ -33,14 +37,8 @@
       areaNote = devicePositionMessage(result.error);
       return;
     }
-    // "76, Greeves Street, Fitzroy, Melbourne, Victoria, 3065, Australia" → "Fitzroy, Melbourne":
-    // no numbers, no state or country, the two smallest places left.
-    const parts = result.place.displayLabel
-      .split(',')
-      .map((p) => p.trim())
-      .filter((p) => p && !/^\d/.test(p));
-    const local = parts.length > 3 ? parts.slice(0, -2) : parts;
-    area = local.slice(-2).join(', ') || result.place.displayLabel;
+    area = townOf(result.place.displayLabel);
+    keepHomeCountry({ area, country: result.place.country });
   }
   let coverInput = $state<HTMLInputElement>();
   let photoInput = $state<HTMLInputElement>();
@@ -86,7 +84,7 @@
         >{editor.cover ? t('Change cover') : t('Add a cover')}</button
       >
       {#if editor.cover}
-        <button class="edit-cover-remove" type="button" onclick={() => void editor.removeCover()}
+        <button class="edit-cover-remove" type="button" onclick={() => (removingCover = true)}
           >{t('Remove')}</button
         >
       {/if}
@@ -140,7 +138,7 @@
       <textarea bind:value={bio} maxlength={BIO_MAX} rows="3"></textarea>
     </label>
     <label class="edit-field">
-      <span>{t('Area')}</span>
+      <span>{t('Home area')}</span>
       <span class="edit-area">
         <input
           bind:value={area}
@@ -171,3 +169,15 @@
     </div>
   {/snippet}
 </OverlaySheet>
+
+<ConfirmDialog
+  open={removingCover}
+  title={t('Remove your cover?')}
+  body={t('It goes from your profile at once. You can add a cover again any time.')}
+  confirmLabel={t('Remove')}
+  danger
+  onSettle={(ok) => {
+    removingCover = false;
+    if (ok) void editor.removeCover();
+  }}
+/>

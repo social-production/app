@@ -150,6 +150,16 @@ impl Relay {
         }
     }
 
+    /// Everyone (base64 keys) with a device this relay can wake.
+    pub async fn people(&self) -> anyhow::Result<Vec<String>> {
+        devices::people(&self.pool).await
+    }
+
+    /// Forget every device of a person whose account is closed: how many there were.
+    pub async fn forget_person(&self, person: &str) -> anyhow::Result<u64> {
+        devices::forget_all(&self.pool, person).await
+    }
+
     async fn forward(&self, drop: &Drop, from: &[u8], now_secs: u64) -> anyhow::Result<usize> {
         let person = b64(&drop.to);
         let mut sent = 0;

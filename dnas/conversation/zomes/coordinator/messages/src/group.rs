@@ -103,6 +103,8 @@ pub fn admit(agent: AgentPubKey) -> ExternResult<SerializedBytes> {
         by,
         signature,
         device: acting::pass()?.map(|pass| (device, pass)),
+        pass: None,
+        grants: Vec::new(),
     };
     SerializedBytes::try_from(admission).map_err(|e| wasm_error!(e))
 }

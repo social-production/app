@@ -94,8 +94,15 @@
   function manage(agent: string, organizer: boolean) {
     if (!canManage || agent === project?.creator) return [];
     return organizer
-      ? [{ label: t('Remove'), icon: 'x', danger: true, run: () => void actions.demote(agent) }]
-      : [{ label: t('Make organiser'), icon: 'shield', run: () => void actions.promote(agent) }];
+      ? [
+          {
+            label: t('Remove as organizer'),
+            icon: 'x',
+            danger: true,
+            run: () => void actions.demote(agent),
+          },
+        ]
+      : [{ label: t('Make organizer'), icon: 'shield', run: () => void actions.promote(agent) }];
   }
 </script>
 
@@ -105,7 +112,7 @@
     name={nameOf(agent)}
     line={line(agent)}
     you={agent === me}
-    badge={organizer ? t('Organiser') : ''}
+    badge={organizer ? t('Organizer') : ''}
     actions={manage(agent, organizer)}
     busy={actions.pending === agent}
   />
@@ -159,7 +166,7 @@
       {/each}
     {:else}
       {#if isPrivate}
-        <h2>{t('Organisers')} · {organizers.length}</h2>
+        <h2>{t('Organizers')} · {organizers.length}</h2>
         {#each lead as agent (agent)}{@render row(agent, true)}{/each}
         <h2>
           {t('Members')} · {detail.members.filter((m) => !organizers.includes(m.agent)).length}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { copyLink } from '#lib/components/copyLink.ts';
   import { saveFile } from '#lib/components/qr/saveFile.ts';
   import type { Avatar } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
@@ -42,8 +43,7 @@
       await navigator.share({ title: name, url: code.url }).catch(() => {});
       return;
     }
-    await navigator.clipboard?.writeText(code.url).catch(() => {});
-    error = t('Link copied.');
+    error = (await copyLink(code.url)) ? t('Link copied.') : t('Copy failed');
   }
 </script>
 

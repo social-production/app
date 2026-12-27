@@ -37,7 +37,7 @@
     <LeaveSummary hosted />
     <p class="da-note">
       {t(
-        'The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once.',
+        'The 30 days are for people who used the website, where the seed holds a copy of their private chats. The phone and desktop apps remove theirs at once. Your other devices sign out when you next open them.',
       )}
     </p>
     <p class="da-note">

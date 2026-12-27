@@ -72,7 +72,7 @@ pub fn propose(link: LinkRequest) -> ExternResult<ActionHash> {
     }))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Proposals, ())?;
     if decides {
-        crate::write::decide_now(&hash)?;
+        crate::vote_write::decide_now(&hash)?;
     }
     Ok(hash)
 }

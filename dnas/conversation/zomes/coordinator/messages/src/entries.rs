@@ -1,6 +1,7 @@
 //! Reading one kind of chat entry: the caller's own chain (seen before gossip) plus what the
 //! network lists under an anchor, each once, oldest first.
 
+use std::cell::RefCell;
 use std::collections::BTreeSet;
 
 use acting::query;
@@ -22,15 +23,67 @@ pub fn path(name: &str) -> ExternResult<EntryHash> {
     Path::from(name).path_entry_hash()
 }
 
+/// The kinds [`all`] reads. Messages and file parts, of which there can be thousands, are not
+/// among them.
+const LISTED: [UnitEntryTypes; 12] = [
+    UnitEntryTypes::Invite,
+    UnitEntryTypes::Title,
+    UnitEntryTypes::Removal,
+    UnitEntryTypes::Leave,
+    UnitEntryTypes::Edit,
+    UnitEntryTypes::Pin,
+    UnitEntryTypes::Call,
+    UnitEntryTypes::Report,
+    UnitEntryTypes::ReportVote,
+    UnitEntryTypes::ServiceRequest,
+    UnitEntryTypes::RequestStatus,
+    UnitEntryTypes::Manager,
+];
+
+type Listed = Vec<(EntryType, ActionHash)>;
+
+thread_local! {
+    /// The caller's own entries of the `LISTED` kinds, and the chain head they were read at.
+    static OWN: RefCell<Option<(ActionHash, Listed)>> = const { RefCell::new(None) };
+}
+
+fn own_of(filter: ChainQueryFilter) -> ExternResult<Listed> {
+    Ok(query(filter.action_type(ActionType::Create))?
+        .iter()
+        .filter_map(|r| {
+            let kind = r.action().entry_type()?.clone();
+            Some((kind, r.action_address().clone()))
+        })
+        .collect())
+}
+
+/// The caller's own `unit` entries. Holochain reads the whole chain for every query, whatever the
+/// filter, and drawing a chat asks for seven kinds: they are read once and kept until the caller
+/// writes.
 fn own_hashes(unit: UnitEntryTypes) -> ExternResult<Vec<ActionHash>> {
-    Ok(query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(unit.try_into()?))
-            .action_type(ActionType::Create),
-    )?
-    .iter()
-    .map(|r| r.action_address().clone())
-    .collect())
+    let kind = EntryType::App(unit.try_into()?);
+    if !LISTED.contains(&unit) {
+        let own = own_of(ChainQueryFilter::new().entry_type(kind))?;
+        return Ok(own.into_iter().map(|(_, hash)| hash).collect());
+    }
+    let head = agent_info()?.chain_head.0;
+    let read = OWN.with(|o| o.borrow().as_ref().is_some_and(|(at, _)| at == &head));
+    if !read {
+        let mut filter = ChainQueryFilter::new();
+        for unit in LISTED {
+            filter = filter.entry_type(EntryType::App(unit.try_into()?));
+        }
+        let own = own_of(filter)?;
+        OWN.with(|o| *o.borrow_mut() = Some((head, own)));
+    }
+    Ok(OWN.with(|o| {
+        let own = o.borrow();
+        own.iter()
+            .flat_map(|(_, listed)| listed)
+            .filter(|(k, _)| k == &kind)
+            .map(|(_, hash)| hash.clone())
+            .collect()
+    }))
 }
 
 /// Every `unit` entry listed by `link` on the `anchor` path, plus the caller's own.
