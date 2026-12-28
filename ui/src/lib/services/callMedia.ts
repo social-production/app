@@ -78,11 +78,15 @@ class PeerAudio implements CallMedia {
     // In the page, not detached: some phone browsers only play an element that is.
     this.remoteAudio.hidden = true;
     document.body.append(this.remoteAudio);
-    this.peer.oniceconnectionstatechange = () => {
-      const state = this.peer.iceConnectionState;
-      if (state === 'failed') onPath?.('failed');
-      else if (state === 'connected' || state === 'completed') onPath?.('ok');
+    // Both states: where no route was ever found, Chrome's ICE state can stay "disconnected" while
+    // only the whole connection says "failed" (27 Dec 2026: a silent call that kept counting).
+    const look = (): void => {
+      const ice = this.peer.iceConnectionState;
+      if (ice === 'failed' || this.peer.connectionState === 'failed') onPath?.('failed');
+      else if (ice === 'connected' || ice === 'completed') onPath?.('ok');
     };
+    this.peer.oniceconnectionstatechange = look;
+    this.peer.onconnectionstatechange = look;
     this.peer.onicecandidate = (event) => {
       if (this.stopped || !event.candidate) return;
       onIceCandidate(event.candidate.toJSON());
@@ -177,6 +181,7 @@ class PeerAudio implements CallMedia {
     this.peer.onicecandidate = null;
     this.peer.ontrack = null;
     this.peer.oniceconnectionstatechange = null;
+    this.peer.onconnectionstatechange = null;
     for (const track of this.localStream?.getTracks() ?? []) {
       track.stop();
     }

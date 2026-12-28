@@ -112,11 +112,13 @@ impl Fcm {
 
 /// A data-only, high-priority message: the app wakes and opens the sealed notice itself.
 /// A call lives 30 seconds (a late ring is worse than none); anything else a day.
+/// Google keeps some names for itself and refuses the whole message over them: `from`,
+/// `message_type`, and any that start with `google.` or `gcm.`. So the sender is `sender`.
 pub(super) fn message(token: &str, wake: &Wake) -> serde_json::Value {
     serde_json::json!({ "message": {
         "token": token,
         "data": {
-            "from": wake.from, "id": wake.id, "call": if wake.call { "1" } else { "0" },
+            "sender": wake.from, "id": wake.id, "call": if wake.call { "1" } else { "0" },
             "nonce": wake.nonce, "data": wake.data,
         },
         "android": {
