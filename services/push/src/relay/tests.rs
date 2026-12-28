@@ -176,8 +176,14 @@ fn fcm_data_uses_no_name_google_keeps_and_the_app_reads_the_same_ones() {
     for (name, value) in data {
         assert!(value.is_string(), "{name}: Google takes only text");
         assert!(!["from", "message_type"].contains(&name.as_str()), "{name}");
-        assert!(!name.starts_with("google") && !name.starts_with("gcm"), "{name}");
-        assert!(app.contains(&format!("d[\"{name}\"]")), "the app reads {name}");
+        assert!(
+            !name.starts_with("google") && !name.starts_with("gcm"),
+            "{name}"
+        );
+        assert!(
+            app.contains(&format!("d[\"{name}\"]")),
+            "the app reads {name}"
+        );
     }
     assert_eq!(data["sender"], wake(true).from);
 }
