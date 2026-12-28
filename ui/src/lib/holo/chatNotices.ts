@@ -63,6 +63,7 @@ export function chatsOnScreen(chats: string[]): void {
 async function dropShown(chats: string[]): Promise<void> {
   if (!pushSupported()) return;
   const registration = await navigator.serviceWorker.getRegistration('/');
-  const tags = new Set(chats.map((c) => `chat:${c}`));
+  // `new`: the one for chats this device didn't know, which it does now.
+  const tags = new Set([...chats, 'new'].map((c) => `chat:${c}`));
   for (const n of (await registration?.getNotifications()) ?? []) if (tags.has(n.tag)) n.close();
 }

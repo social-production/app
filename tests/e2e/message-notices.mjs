@@ -137,6 +137,11 @@ await messageFromProfile(cat, bobName, 'you do not know me yet');
 [n] = await phoneOfBob.until('a chat the device does not know', (now) => now.length === 1);
 assert.deepEqual([n.title, n.body], ['Social Production', 'New message']);
 log('a new chat says there is a message, without its words');
+open = await openBob(n.link);
+await open.locator('.chat-log').getByText('you do not know me yet').waitFor({ timeout: 120_000 });
+await phoneOfBob.until('reading a new chat clears it', (now) => now.length === 0);
+await open.close();
+log('its link opens the chat, and that clears it');
 
 // Blocked.
 open = await openBob(`/profile/${annKey}`);

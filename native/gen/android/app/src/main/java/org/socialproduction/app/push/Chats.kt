@@ -40,10 +40,11 @@ object Chats {
 
     fun saveChoices(ctx: Context, choices: String) = save(ctx, "choices", choices)
 
-    /** These chats are on screen now, so their notifications go. */
+    /** These chats are on screen now, so their notifications go, and so does the one for chats this
+     *  phone didn't know: it knows them now. */
     fun onScreen(ctx: Context, chats: String) {
         open = runCatching { JSONArray(chats).strings() }.getOrDefault(emptyList())
-        for (chat in open) {
+        for (chat in if (open.isEmpty()) open else open + NEW) {
             Notifier.cancel(ctx, tag(chat))
             prefs(ctx).edit().remove(tag(chat)).apply()
         }

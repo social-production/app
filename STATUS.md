@@ -7,7 +7,28 @@ Everything below is on GitHub, except the words of the demo people: they are kep
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
+## START HERE. In flight (28 Dec 2026, scheduled cloud session): private messages tell closed apps (PR #646, **not merged: the owner's phone test comes first**, no reset)
+One branch, `claude/call-speaker-and-logo`, so there is one app to test and one restart. It also contains the notes of #645.
+- **Private messages (ADR 0199):** each message in a direct or group chat tells the others' closed apps, on Android, with UnifiedPush and in browsers. One notification for each chat, a sound at most once a minute, nothing from muted chats or blocked people. The device decides that itself, from a list of its own chats. Switch: Settings › Notifications › Messages.
+- **Found and fixed on the way:** the category switches and "Show what it's about" in Settings did nothing for pushes to a closed phone; an @mention in a private chat could be sent, with its words, to someone outside that chat.
+- **Speaker button (Android):** a review found that Bluetooth headsets were ignored, and that the sound could move to the loudspeaker during a call when something was plugged in. Both are changed. **Nobody has heard it yet**: only a real phone can tell.
+- **A slow vote:** on a phone, "Start the vote" showed "Working…" for about 40 seconds. It waits for `propose`, then for the page to load again. `propose` checks the move against every decision so far, and read their votes, outcomes and challenges one list after another, each a trip to the network on a phone (which keeps only its own things). The page's own reads have fetched them together since ADR 0193, but that was only for calls that write nothing. Now moves, returns and plans do too, until the moment they write (`reads::now_writing`).
+  - Measured with `vote_speed` (`how_long_a_phone_takes_to_start_a_vote`), a phone beside a seed, 12 decisions, no network delay: 1.1 s before, 0.58 s after. **How much it helps a real phone isn't known:** the 40 seconds were never reproduced, and a phone that was just updated also compiles each zome on first use.
+  - Casting a vote was already quick and is unchanged.
+- **Checked:**
+  - `tests/e2e/message-notices.mjs` on a local seed: a real sealed push into the browser's real service worker. Direct, ten quick messages, chat open, photo, group, mention, muted, a new chat, blocked, the Settings switch. A message shows about a second after Send there.
+  - Unit tests for sending, the list of chats and the service worker. The Android rules (`push/Chats.kt`) were run once by hand on a computer, 13 checks; no test in the repo runs them.
+- **Not checked:** any of this on a real phone, UnifiedPush, a browser's real push service, a computer's app.
+- **The phone test must cover** (install the app of the run named in the PR):
+  1. App closed: a private message, a photo, several quick messages, a group message, an @mention. Each chat is one notification, and a tap opens the chat.
+  2. Mute the chat, close the app: nothing. Block the person: nothing.
+  3. Chat open on the phone: no notification. Read a chat: its notification goes away.
+  4. A call: sound starts at the ear, Speaker makes it loud and back, then with wired and with Bluetooth headphones, also plugged in during the call.
+  5. The small icon beside the clock is the real logo.
+  6. Start a phase vote and time "Working…".
+- **The other phone or PC needs this version too**: an older app sends no notice for a message, and the server has to be the new one for browsers. Before the merge, two phones with this app (or this app twice) can test messages.
+
+## Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
 - **Live since 27 Dec, 9:30 pm Melbourne:** everything in #642 (with #643), on a new network that started empty. **The first moderators are two test founders.** That is only for testing: at the real launch there is one more fresh network, and the owner and one family member sign up on it first and become the founders.
 - **Also live with it:** the project bar the owner chose (option A: the percentage stays in the middle when back buttons are off), and the update pop-up that waits until sign-up or log-in is finished.
 - **#644 is live (merged 28 Dec, 12:14 pm Melbourne; edca5e58; no reset).** Google refused every wake-up for Android phones because of a key named `from`; it is `sender` now, in the server and in the app. A call where no sound can get through now says so.
@@ -20,12 +41,13 @@ and continue from Next."
   - A call with the app open rang in about 2 seconds, connected and hung up properly.
   - **No sound came through** while the PC was on the phone's own hotspot. No relay (TURN) is set up, and calls need one when two networks can't reach each other directly. Options and a recommendation for the owner: the comment on this update's PR.
   - **With the app closed the phone didn't ring.** #644 fixes the cause that was found. It still has to be proven with a real call.
-- **Still to test on a real phone, with the new Android version:**
-  - ringing with the app closed, and on the lock screen
-  - message notifications
-  - undoing a vote within 5 seconds, and changing a vote
-  - the text field staying above the buttons while the keyboard is open
-  - call sound between two separate networks
+- **Tried on a real phone with 0.1.167, 28 Dec:**
+  - Ringing works with the app closed (about 2 seconds) and locked (about 3 seconds).
+  - Answering from the lock screen works, but slowly: Accept took about 9 seconds to appear, and the call about 8 more to connect.
+  - Missed-call and @mention notices work (a mention in about 6 seconds). A plain private message said nothing; that is what PR #646 adds.
+  - Undoing a vote and changing one work. Starting a phase vote showed "Working…" for about 40 seconds (looked into in PR #646).
+  - **Call sound is still unproven between two separate connections:** in the only test the PC was behind the phone's own hotspot. The "No audio" message does show.
+- **Still to test on a real phone:** call sound between two separate networks, the text field staying above the buttons while the keyboard is open, and the list in the PR #646 section above.
 - **The fake data is only partly in: 3 people.** It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
 - **Next:** the phone tests above, the rest of the fake data, and the owner's choice of a relay.
 

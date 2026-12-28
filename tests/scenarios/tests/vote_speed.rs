@@ -9,7 +9,9 @@ use serde::{de::IgnoredAny, Serialize};
 
 mod common;
 
-use common::net::Net;
+use common::net::{Net, Scoped};
+use common::phones::World;
+use common::waiting::until;
 
 const PEOPLE: usize = 4;
 const DECISIONS: usize = 12;
@@ -17,7 +19,14 @@ const ROUNDS: usize = 15;
 
 #[derive(Serialize, Debug, Clone)]
 enum ProposalKind {
-    Update { body: String },
+    Update {
+        body: String,
+    },
+    Phase {
+        to: &'static str,
+        plan: Option<ActionHash>,
+        reason: String,
+    },
 }
 
 #[derive(Serialize, Debug, Clone)]
@@ -81,4 +90,48 @@ async fn how_long_decisions_take_to_read() {
         time(&net, "governance", "list_plans").await;
     }
     net.shut_down().await;
+}
+
+/// How long a phone, which keeps nothing of the project itself (ADR 0182), waits until its vote on
+/// a phase has started. On one computer a trip costs nothing, so give the network a delay:
+/// `unshare -n`, then `tc qdisc add dev lo root netem delay 50ms`.
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "a measurement, not a check"]
+async fn how_long_a_phone_takes_to_start_a_vote() {
+    let world = World::new("start-a-vote").await;
+    let seed = world.seed().await;
+    let space = seed.found_project().await.expect("project");
+    let ask = |kind| Scoped {
+        space: space.clone(),
+        input: kind,
+    };
+    for n in 0..DECISIONS {
+        let kind = ProposalKind::Update {
+            body: format!("News {n}"),
+        };
+        let _: ActionHash = seed
+            .try_call(&seed.commons, "governance", "propose", ask(kind))
+            .await
+            .expect("propose");
+    }
+    let phone = world.phone().await;
+    let joined = until(Duration::from_mins(2), || async {
+        phone.join_project(&space).await.map(|()| true)
+    });
+    assert!(joined.await.is_some(), "never joined");
+    for _ in 0..3 {
+        let kind = ProposalKind::Phase {
+            to: "plan",
+            plan: None,
+            reason: "We are ready.".into(),
+        };
+        let start = Instant::now();
+        let out: Result<ActionHash, String> = phone
+            .try_call(&phone.commons, "governance", "propose", ask(kind))
+            .await;
+        let answer = out.map_or_else(|e| e.chars().take(200).collect(), |_| "started".to_string());
+        println!("propose: {} ms, {answer}", start.elapsed().as_millis());
+    }
+    phone.close().await;
+    seed.close_last().await;
 }

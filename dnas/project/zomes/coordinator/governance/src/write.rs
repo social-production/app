@@ -44,6 +44,14 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
         }
         return propose_member(ProposalKind::Asset(motion));
     }
+    // Checking a move or a plan reads every decision so far. One list after another, that is
+    // several trips each on a phone (28 Dec 2026: 40 s until a vote had started).
+    if matches!(
+        kind,
+        ProposalKind::Phase { .. } | ProposalKind::Return { .. } | ProposalKind::Plan(_)
+    ) {
+        crate::reads::only_reading();
+    }
     if let ProposalKind::Arrival(a) = &kind {
         crate::stock::check_arrival(a)?;
     }
@@ -95,6 +103,7 @@ fn propose_member(kind: ProposalKind) -> ExternResult<ActionHash> {
         ProposalKind::Plan(_) | ProposalKind::Return { .. } | ProposalKind::Software(_)
     );
     let members = voters::snapshot(&roll, Some(&membership), now, &mut standing, votes)?;
+    crate::reads::now_writing();
     let hash = create_entry(EntryTypes::Proposal(Proposal {
         pass: None,
         space: space_scope::current()?,

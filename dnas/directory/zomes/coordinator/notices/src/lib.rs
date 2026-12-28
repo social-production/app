@@ -155,12 +155,10 @@ pub fn recv_remote_signal(incoming: Incoming) -> ExternResult<()> {
     // The call's payload is the sent value itself, so a signal that isn't one of these fails
     // to decode and never gets here.
     match incoming {
-        Incoming::Notice(Envelope { notice }) if problem(&notice).is_none() => {
-            emit_signal(Heard {
-                notice,
-                from: call_info()?.provenance,
-            })
-        }
+        Incoming::Notice(Envelope { notice }) if problem(&notice).is_none() => emit_signal(Heard {
+            notice,
+            from: call_info()?.provenance,
+        }),
         Incoming::Notice(_) => Ok(()),
         Incoming::Relay(r) => emit_signal(RelaySignal {
             relay_drop: r.relay,
