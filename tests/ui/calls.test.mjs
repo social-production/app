@@ -40,7 +40,7 @@ fake(
      startLocalAudio: async () => {}, stop() {}, setMuted() {}, setSpeaker: async () => true,
      createOffer: async () => ({ type: 'offer', sdp: 'o' }),
      acceptOffer: async () => ({ type: 'answer', sdp: 'a' }),
-     acceptAnswer: async () => {}, addIceCandidate: async () => {},
+     acceptAnswer: async () => {}, addIceCandidate: async () => {}, localCandidates: () => [], record() {},
    });`,
 );
 fake('#lib/services/messages.ts', `export const logChatCall = async (chat, id, outcome) => { globalThis.net.lines.push(outcome); };`);

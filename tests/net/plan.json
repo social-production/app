@@ -1,0 +1,56 @@
+[
+  { "a": "home", "b": "home", "lan": true },
+  { "a": "open", "b": "home" },
+  { "a": "mobile", "b": "open" },
+  { "a": "mobile", "b": "home" },
+  { "a": "mobile", "b": "home", "from": "b" },
+  { "a": "mobile", "b": "openfw" },
+  { "a": "mobile", "b": "mobile", "wait": 17 },
+  { "a": "mobile-busy", "b": "home", "wait": 17 },
+  { "a": "mobile-crowd", "b": "home", "wait": 17 },
+  { "a": "mobile-dport", "b": "home", "wait": 17 },
+  { "a": "mobile-random", "b": "home", "wait": 17 },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first candidates of both lost",
+    "wait": 12,
+    "rules": [{ "type": "ice", "do": "lose", "first": 3 }]
+  },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first candidates of the caller lost",
+    "wait": 12,
+    "rulesA": [{ "type": "ice", "do": "lose", "first": 3 }]
+  },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first candidates of the callee lost",
+    "wait": 12,
+    "rulesB": [{ "type": "ice", "do": "lose", "first": 3 }]
+  },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first answer lost",
+    "rules": [{ "type": "answer", "do": "lose", "first": 1 }],
+    "wait": 5
+  },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first offer lost",
+    "rules": [{ "type": "offer", "do": "lose", "first": 1 }],
+    "wait": 12
+  },
+  {
+    "a": "home",
+    "b": "home",
+    "name": "first accept lost",
+    "rules": [{ "type": "accept", "do": "lose", "first": 1 }],
+    "wait": 12
+  },
+  { "a": "home", "b": "home", "name": "the caller changes network mid-call", "wait": 12, "switch": "mobile" }
+]

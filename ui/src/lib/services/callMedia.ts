@@ -5,16 +5,26 @@
  */
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
+
+import { LikelyPorts } from '#lib/domain/callPorts.ts';
+
+import { PathRecorder } from './callPathRecord.ts';
+
 /** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once
  * it is (re)connected. */
 export type AudioPathHandler = (state: 'ok' | 'failed') => void;
 
 export interface CallMedia {
   startLocalAudio(): Promise<void>;
-  createOffer(): Promise<RTCSessionDescriptionInit>;
+  /** `again` looks for a new path in the same call (an ICE restart). */
+  createOffer(again?: boolean): Promise<RTCSessionDescriptionInit>;
   acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
+  /** This side's candidates for the present try, to say again (ADR 0200). */
+  localCandidates(): RTCIceCandidateInit[];
+  /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
+  record(what: 'look' | 'keep'): void;
   setMuted(muted: boolean): void;
   /** Route the other person's voice to the loudspeaker (true) or the default output. */
   setSpeaker(on: boolean): Promise<boolean>;
@@ -40,13 +50,15 @@ const list = (value: unknown): string[] =>
     .map((url) => url.trim())
     .filter(Boolean);
 
-/** web's VITE_CALL_* settings: STUN (Google's by default) and optional TURN relays. */
+/** Two servers on different ports, so that a network with a new outside port for every destination
+ * shows itself (`domain/callPorts.ts`). Each only tells a device its own outside address. */
+const STUN = ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'];
+
+/** web's VITE_CALL_* settings: STUN (the two above by default) and optional TURN relays. */
 export function configuredIceServers(): RTCIceServer[] {
   const env = import.meta.env;
   const stun = list(env.VITE_CALL_STUN_URLS);
-  const servers: RTCIceServer[] = (stun.length ? stun : ['stun:stun.l.google.com:19302']).map(
-    (urls) => ({ urls }),
-  );
+  const servers: RTCIceServer[] = (stun.length ? stun : STUN).map((urls) => ({ urls }));
   const username = String(env.VITE_CALL_TURN_USERNAME ?? '').trim();
   const credential = String(env.VITE_CALL_TURN_CREDENTIAL ?? '').trim();
   for (const urls of list(env.VITE_CALL_TURN_URLS)) {
@@ -65,6 +77,11 @@ class PeerAudio implements CallMedia {
   private localStream: MediaStream | null = null;
   private remoteDescriptionSet = false;
   private readonly pendingCandidates: RTCIceCandidateInit[] = [];
+  private mine: RTCIceCandidateInit[] = [];
+  /** Theirs, by their text: what is said again is added once. */
+  private theirs = new Map<string, RTCIceCandidateInit>();
+  private likely = new LikelyPorts();
+  private readonly recorder: PathRecorder;
   private stopped = false;
 
   constructor(
@@ -73,6 +90,7 @@ class PeerAudio implements CallMedia {
     onPath?: AudioPathHandler,
   ) {
     this.peer = new RTCPeerConnection({ iceServers });
+    this.recorder = new PathRecorder(this.peer);
     this.remoteAudio.autoplay = true;
     this.remoteAudio.setAttribute('playsinline', '');
     // In the page, not detached: some phone browsers only play an element that is.
@@ -89,7 +107,11 @@ class PeerAudio implements CallMedia {
     this.peer.onconnectionstatechange = look;
     this.peer.onicecandidate = (event) => {
       if (this.stopped || !event.candidate) return;
-      onIceCandidate(event.candidate.toJSON());
+      const candidate = event.candidate.toJSON();
+      for (const each of [candidate, ...this.likely.after(candidate)]) {
+        this.mine.push(each);
+        onIceCandidate(each);
+      }
     };
     this.peer.ontrack = (event) => {
       const [stream] = event.streams;
@@ -104,7 +126,8 @@ class PeerAudio implements CallMedia {
   private async flushCandidates(): Promise<void> {
     this.remoteDescriptionSet = true;
     for (const candidate of this.pendingCandidates.splice(0)) {
-      await this.peer.addIceCandidate(candidate);
+      // One this browser can't read leaves the others; it must not end the call.
+      await this.addNow(candidate).catch(() => undefined);
     }
   }
 
@@ -124,13 +147,21 @@ class PeerAudio implements CallMedia {
     });
   }
 
-  async createOffer(): Promise<RTCSessionDescriptionInit> {
-    const offer = await this.peer.createOffer();
+  private newTry(): void {
+    this.mine = [];
+    this.theirs = new Map();
+    this.likely = new LikelyPorts();
+  }
+
+  async createOffer(again = false): Promise<RTCSessionDescriptionInit> {
+    if (again) this.newTry();
+    const offer = await this.peer.createOffer({ iceRestart: again });
     await this.peer.setLocalDescription(offer);
     return this.peer.localDescription?.toJSON() ?? offer;
   }
 
   async acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit> {
+    if (this.remoteDescriptionSet) this.newTry();
     await this.peer.setRemoteDescription(offer);
     await this.flushCandidates();
     const answer = await this.peer.createAnswer();
@@ -148,7 +179,24 @@ class PeerAudio implements CallMedia {
       this.pendingCandidates.push(candidate);
       return;
     }
+    await this.addNow(candidate);
+  }
+
+  private async addNow(candidate: RTCIceCandidateInit): Promise<void> {
+    const text = candidate.candidate ?? '';
+    if (this.theirs.has(text)) return;
     await this.peer.addIceCandidate(candidate);
+    this.theirs.set(text, candidate);
+  }
+
+  localCandidates(): RTCIceCandidateInit[] {
+    return this.mine;
+  }
+
+  record(what: 'look' | 'keep'): void {
+    const { recorder, mine, theirs } = this;
+    const doing = what === 'look' ? recorder.look() : recorder.keep(mine, theirs.values());
+    void doing.catch(() => undefined);
   }
 
   setMuted(muted: boolean): void {

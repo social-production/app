@@ -8,6 +8,7 @@ import { ringClosedApps, type CallNotices } from '#lib/services/callNotices.ts';
 import { openCallChannel, rememberPeer } from '#lib/services/calls.ts';
 import { logChatCall } from '#lib/services/messages.ts';
 
+import { CallPath } from './callPath.ts';
 import { handleEnvelope } from './callSignals.ts';
 
 /** web/src/lib/calls/session.ts: one direct call at a time, signalled node to node (ADR 0050). */
@@ -47,6 +48,8 @@ export class CallSession {
   offer: Record<string, unknown> | null = null;
   /** Callee: the caller's offer is here. */
   answering = false;
+  /** What keeps looking for a way for the sound (ADR 0200). */
+  path = new CallPath(this);
   private declined: string[] = [];
   /** Calls that ended here, so a repeated invite still on its way doesn't ring again. */
   private finished: string[] = [];
@@ -87,6 +90,8 @@ export class CallSession {
     this.clearTimers();
     this.media?.stop();
     this.media = null;
+    this.path.stop();
+    this.path = new CallPath(this);
     this.role = null;
     this.ring = null;
     this.notices = null;
@@ -143,11 +148,12 @@ export class CallSession {
       // Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting
       // but not actually allowing talking"): say so instead of a silent timer.
       (state) => {
+        if (state === 'ok') this.path.found();
         if (this.view.phase !== 'active') return;
-        this.view = {
-          ...this.view,
+        this.patch({
           notice: state === 'failed' ? t("No audio: your networks can't reach each other") : null,
-        };
+        });
+        if (state === 'failed') this.path.failed();
       },
     );
     this.media = next;
