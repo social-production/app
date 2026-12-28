@@ -1,6 +1,6 @@
 # 0201. A relay for calls that can't connect directly
 
-Status: **proposed** (2026-12-28). Gateway and UI: no DNA hash change, no reset. Builds on
+Status: **accepted** (2026-12-28, tried on real phones 29 Dec). Gateway and UI: no DNA hash change, no reset. Builds on
 [0050](./0050-voice-calls-direct-signals.md), [0150](./0150-push-relays.md) and
 [0200](./0200-calls-find-a-way-without-a-relay.md). The whole plan: [docs/plans/CALL-RELAYS.md](../plans/CALL-RELAYS.md).
 
