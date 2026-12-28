@@ -10,7 +10,11 @@ and continue from Next."
 ## START HERE. Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
 - **Live since 27 Dec, 9:30 pm Melbourne:** everything in #642 (with #643), on a new network that started empty. **The first moderators are two test founders.** That is only for testing: at the real launch there is one more fresh network, and the owner and one family member sign up on it first and become the founders.
 - **Also live with it:** the project bar the owner chose (option A: the percentage stays in the middle when back buttons are off), and the update pop-up that waits until sign-up or log-in is finished.
-- **#644 is merged (28 Dec, 12:14 pm Melbourne).** Its restart and app builds are still being checked.
+- **#644 is live (merged 28 Dec, 12:14 pm Melbourne; edca5e58; no reset).** Google refused every wake-up for Android phones because of a key named `from`; it is `sender` now, in the server and in the app. A call where no sound can get through now says so.
+  - The server restarted at 12:27 pm and was away for less than a minute. `/readyz` answers 200 with the same three DNA hashes. The feed opens signed out at 1280 and 390 px without page errors.
+  - **Android 0.1.167 published at 1:15 pm Melbourne.** It opened on the virtual phones first, and the published file reads `sender`. **Older Android versions don't ring while closed**, so phones must update.
+  - Desktop 0.1.431 published for Windows, Mac and Linux. The iPhone job was cancelled because GitHub had no Mac free; it was started once more (`phones` run 52200804054 shows red only for that). The iPhone app isn't handed out yet.
+  - **Not checked:** a real ring, anything signed in on the live site, the update notice in an installed app.
 - **Phone and PC tests, 27 Dec** (one real Android phone and one PC):
   - Private chat worked both ways.
   - A call with the app open rang in about 2 seconds, connected and hung up properly.

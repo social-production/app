@@ -8,7 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
-- **Android phones ring and show messages while the app is closed: the fix is out, a real call still has to prove it (PR #644, merged 28 Dec, 12:14 pm Melbourne, no reset).** Google refused every wake-up our server sent to Android, because of one name in it. The name is changed in the server and in the app, so a phone needs the new version (version number to follow). A call where no sound can get through now says so; before, it just kept counting.
+- **Android phones ring and show messages while the app is closed: the fix is out, a real call still has to prove it (PR #644, live 28 Dec, 12:27 pm Melbourne, no reset).** Google refused every wake-up our server sent to Android, because of one name in it. The name is changed in the server and in the app, so a phone needs the new version (0.1.167 or later). A call where no sound can get through now says so; before, it just kept counting.
 - **Everything built since 24 Dec, on a fresh network (PR #642 with #643, live 27 Dec, 9:30 pm Melbourne, network reset).** Accounts stayed; what was written before stayed behind.
   - **Votes:** you can undo a vote for 5 seconds, and change it until the decision is made (10 times at most).
   - **Safety:** one moderator can remove child abuse material, and everyone can see who removed what. Enough reports of it hide something at once. Members can vote out any moderator. What the network's rules refuse counts for nobody.

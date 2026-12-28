@@ -35,7 +35,7 @@ recommendation are in a comment on the pull request that brought this page up to
 Say which one you want; Claude then builds our side and tells you which account to open.
 
 ## 4. On your phones (about 30 minutes)
-**First install the new Android version, from 28 Dec 2026 or later**, from About › Get the app: older ones don't ring
+**First install Android version 0.1.167 or later**, from About › Get the app: older ones don't ring
 while closed. Private chat both ways and a call with the app open already worked on 27 Dec. Still to try:
 - **Ringing:** close the app and have someone call you. Then again with the screen locked.
 - **Messages:** close the app and have someone write to you. A notification should come.
