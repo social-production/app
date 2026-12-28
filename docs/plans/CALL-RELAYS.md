@@ -1,6 +1,6 @@
 # Sound relays run by members (plan, 28 Dec 2026)
 
-**Status: a plan for the owner to read. Nothing is built.** It carries out the last line of
+**Status: agreed by the owner. Nothing is built.** It carries out the last line of
 [ADR 0150](../decisions/0150-push-relays.md): "audio relays for calls behind strict networks follow the same
 approved-relay idea later". It comes after the direct calls of PR #647 (ADR 0200), and doesn't replace them.
 
@@ -23,12 +23,11 @@ approved-relay idea later". It comes after the direct calls of PR #647 (ADR 0200
 The relay isn't told names or account keys. Someone who runs a relay **and** knows a person's address could still
 work out who calls whom, which is why members approve relays, and why a person can switch them off.
 
-## Decisions for the owner
-1. **Who may run one?** Recommended: only computers the members approved by vote, as for waking phones. The seed is
-   the first.
-2. **On for everybody?** Recommended: yes, with a switch in Settings, "Only call directly".
-3. **Should the call screen say so?** Recommended: a small "Through <name>'s computer" while a relay is used.
-4. **When to build?** Recommended: after real calls with PR #647 show how often direct calls fail.
+## The owner's decisions (28 Dec 2026)
+1. **Who may run one:** only computers the members approved by vote, as for waking phones. The seed is the first.
+2. **On for everybody,** with a switch in Settings, "Only call directly".
+3. **The call screen doesn't say** when a relay is used: not necessary.
+4. **When to build:** after real calls with PR #647 show how often direct calls fail.
 
 ## How it would work
 1. **The relay itself** is a TURN server, the kind browsers and the Android app already know how to use, so the
@@ -60,7 +59,7 @@ those, calls no longer need Google for that. The seed on Railway can't do this p
 | 1 | Trial: a relay in the network lab (`tests/net`), over UDP and over TCP | the pairs with no sound today, random ports included, have it within 5 s; sound still works with some packets lost |
 | 2 | The seed runs one, behind a switch, with passes and limits | a call between two mobile networks through the seed; attempts to reach any other address are refused, in a test |
 | 3 | The app uses it: direct first, relay after 3 s, back to direct when possible | the lab's table; hotspot and home calls never touch the relay |
-| 4 | Settings switch, call-screen line, all languages | the owner has approved a drawing |
+| 4 | Settings switch, all languages | the owner has approved a drawing |
 | 5 | Members' computers: approval, the directory's list, the desktop part, the UDP test | a call goes on through a second relay with the seed switched off |
 | 6 | Relays answer the address question; Google becomes the last resort | the lab's table with Google unreachable |
 
