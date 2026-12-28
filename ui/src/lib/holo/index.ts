@@ -114,6 +114,7 @@ export {
   setPhoneCallers,
   type PhoneCall,
 } from './phoneCalls.ts';
+export { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from './callSound.ts';
 export { saveCallers } from './relays.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';
 export { osNotificationsAllowed, osNotify } from './osNotify.ts';

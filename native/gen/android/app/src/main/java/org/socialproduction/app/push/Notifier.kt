@@ -41,7 +41,7 @@ object Notifier {
     private fun show(ctx: Context, id: String, notice: JSONObject) {
         channel(ctx)
         val notification = NotificationCompat.Builder(ctx, NOTICES)
-            .setSmallIcon(R.drawable.ic_notify)
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(notice.optString("title").ifEmpty { "Social Production" })
             .setContentText(notice.optString("body").ifEmpty { ctx.getString(R.string.push_new) })
             .setContentIntent(open(ctx, id, notice.optString("link").ifEmpty { "/notifications" }))

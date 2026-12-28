@@ -63,7 +63,7 @@ function show(notice) {
   return self.registration.showNotification(title, {
     body: notice.body || '',
     icon: '/icon-192.v5.png',
-    badge: '/badge-96.v1.png',
+    badge: '/badge-96.v2.png',
     tag: `${notice.link || notice.kind || 'sp'}|${notice.title || ''}`,
     data: { link: notice.link || '/notifications' },
   });

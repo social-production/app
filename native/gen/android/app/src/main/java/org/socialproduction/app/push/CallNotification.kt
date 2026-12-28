@@ -46,7 +46,7 @@ object CallNotification {
             caller, told(ctx, id, DECLINE), screen(ctx, id, answer = true),
         )
         val notification = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notify)
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(name)
             .setContentText(ctx.getString(R.string.push_call))
             .setStyle(style)
@@ -71,7 +71,7 @@ object CallNotification {
         Notifier.channel(ctx)
         val link = "/messages?conversation=${Uri.encode(chat)}"
         val notification = NotificationCompat.Builder(ctx, Notifier.NOTICES)
-            .setSmallIcon(R.drawable.ic_notify)
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(name)
             .setContentText(ctx.getString(R.string.push_missed))
             .setCategory(NotificationCompat.CATEGORY_MISSED_CALL)

@@ -1,13 +1,22 @@
 // The call screen is told when no sound can get through (27 Dec 2026: a silent call that kept counting).
-import assert from 'node:assert/strict';
-import { beforeEach, test } from 'node:test';
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
 
-import './load.mjs';
+import { fake } from "./load.mjs";
+
+/** The Android app's side of the Speaker button; `null` is a browser. */
+globalThis.phone = null;
+fake(
+  "#lib/holo/index.ts",
+  `export const phonePicksSpeaker = () => globalThis.phone !== null;
+   export const phoneSpeaker = (on) => (globalThis.phone.push(on ? 'loud' : 'ear'), true);
+   export const phoneSoundDone = () => globalThis.phone?.push('done');`,
+);
 
 let peer;
 globalThis.RTCPeerConnection = class {
-  iceConnectionState = 'new';
-  connectionState = 'new';
+  iceConnectionState = "new";
+  connectionState = "new";
   constructor() {
     peer = this;
   }
@@ -19,13 +28,19 @@ globalThis.Audio = class {
 };
 globalThis.document = { body: { append() {} } };
 
-const { createCallMedia } = await import('#lib/services/callMedia.ts');
+const { canSelectAudioOutput, createCallMedia } =
+  await import("#lib/services/callMedia.ts");
 
 let said;
 let media;
 beforeEach(() => {
   said = [];
-  media = createCallMedia([], () => {}, (state) => said.push(state));
+  globalThis.phone = null;
+  media = createCallMedia(
+    [],
+    () => {},
+    (state) => said.push(state),
+  );
 });
 
 const ice = (state) => {
@@ -37,23 +52,41 @@ const whole = (state) => {
   peer.onconnectionstatechange?.();
 };
 
-test('no route: the connection fails while its ICE state stays disconnected', () => {
-  ice('checking');
-  ice('disconnected');
-  whole('failed');
-  assert.deepEqual(said, ['failed']);
+test("no route: the connection fails while its ICE state stays disconnected", () => {
+  ice("checking");
+  ice("disconnected");
+  whole("failed");
+  assert.deepEqual(said, ["failed"]);
 });
 
-test('a short drop is not called a failure, and coming back is ok', () => {
-  ice('connected');
-  ice('disconnected');
-  whole('disconnected');
-  ice('connected');
-  assert.deepEqual(said, ['ok', 'ok']);
+test("a short drop is not called a failure, and coming back is ok", () => {
+  ice("connected");
+  ice("disconnected");
+  whole("disconnected");
+  ice("connected");
+  assert.deepEqual(said, ["ok", "ok"]);
 });
 
-test('a call that is over says nothing more', () => {
+test("a call that is over says nothing more", () => {
   media.stop();
-  whole('failed');
+  whole("failed");
   assert.deepEqual(said, []);
+});
+
+test("the Android app has a Speaker button; a page that cannot pick an output has none", async () => {
+  assert.equal(canSelectAudioOutput(), false);
+  assert.equal(await media.setSpeaker(true), false);
+  globalThis.phone = [];
+  assert.equal(canSelectAudioOutput(), true);
+  assert.equal(await media.setSpeaker(true), true);
+  assert.deepEqual(globalThis.phone, ["loud"]);
+});
+
+test("on the phone the sound starts at the ear, stays where you put it, and is let go at the end", async () => {
+  globalThis.phone = [];
+  ice("connected");
+  await media.setSpeaker(true);
+  ice("completed");
+  media.stop();
+  assert.deepEqual(globalThis.phone, ["ear", "loud", "loud", "done"]);
 });

@@ -40,6 +40,10 @@
 -keepclassmembers class org.socialproduction.app.ScreenEdges {
     @android.webkit.JavascriptInterface <methods>;
 }
+# A call's Speaker button: the page calls CallSound through window.SpSound.
+-keepclassmembers class org.socialproduction.app.CallSound {
+    @android.webkit.JavascriptInterface <methods>;
+}
 # The page takes Android's Back button through window.SpBack.
 -keepclassmembers class org.socialproduction.app.BackButton {
     @android.webkit.JavascriptInterface <methods>;
