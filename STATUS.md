@@ -18,6 +18,9 @@ One branch, `claude/call-speaker-and-logo`, so there is one app to test and one 
 - **Checked:**
   - `tests/e2e/message-notices.mjs` on a local seed: a real sealed push into the browser's real service worker. Direct, ten quick messages, chat open, photo, group, mention, muted, a new chat, blocked, the Settings switch. A message shows about a second after Send there.
   - Unit tests for sending, the list of chats and the service worker. The Android rules (`push/Chats.kt`) were run once by hand on a computer, 13 checks; no test in the repo runs them.
+  - Sending is as quick as on main (40 messages, two runs each in turns, in the page: 201/260 and 217/261 ms against 196/254 and 225/299).
+  - Browser tests: `message-notices`, `messages`, `mentions`, `notifications`, `group-options`, `delete-chat`, `governance`, `calls`, `calls-missed`. The full scenarios were started on GitHub (`ci` run 52221659580, on c420d0b3, the same zomes); the PR says how they ended.
+- **Traps:** a component's props are gone once it closes, also inside a function that was waiting: read them before `await`. A debug build of the seed pushes to `http://localhost`, so `tests/e2e/pushLib.mjs` can be the push service.
 - **Not checked:** any of this on a real phone, UnifiedPush, a browser's real push service, a computer's app.
 - **The phone test must cover** (install the app of the run named in the PR):
   1. App closed: a private message, a photo, several quick messages, a group message, an @mention. Each chat is one notification, and a tap opens the chat.
@@ -26,7 +29,7 @@ One branch, `claude/call-speaker-and-logo`, so there is one app to test and one 
   4. A call: sound starts at the ear, Speaker makes it loud and back, then with wired and with Bluetooth headphones, also plugged in during the call.
   5. The small icon beside the clock is the real logo.
   6. Start a phase vote and time "Working…".
-- **The other phone or PC needs this version too**: an older app sends no notice for a message, and the server has to be the new one for browsers. Before the merge, two phones with this app (or this app twice) can test messages.
+- **Whoever writes the message needs this version too:** older apps and the live website send no notice for one. So before the merge, item 1 to 3 need two Android phones with this app. With one phone, only 4 to 6 can be tested now, and the messages right after the merge. (A desktop build of the branch would do as well, but its workflow signs up a test account on the live site.)
 
 ## Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
 - **Live since 27 Dec, 9:30 pm Melbourne:** everything in #642 (with #643), on a new network that started empty. **The first moderators are two test founders.** That is only for testing: at the real launch there is one more fresh network, and the owner and one family member sign up on it first and become the founders.
