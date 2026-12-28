@@ -20,6 +20,7 @@ class MainActivity : TauriActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     HelpWork.window = true
+    here = WeakReference(this)
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
     edges.start()
@@ -101,6 +102,29 @@ class MainActivity : TauriActivity() {
       private set
 
     private var page: WeakReference<WebView>? = null
+    private var here: WeakReference<MainActivity>? = null
+
+    /**
+     * The app is still open behind a locked screen when a call comes in. Android then brings it to the
+     * front but keeps it hidden, and says nothing to it (`onNewIntent`) until it shows: so it has to be
+     * allowed over the lock screen before its notification asks for it. The page draws the call first;
+     * one that doesn't answer isn't waited for. `still`: whether the call is waiting by then.
+     */
+    fun ringOverLock(still: () -> Boolean) {
+      val activity = here?.get() ?: return
+      val show = Runnable { if (still()) activity.overLockScreen(true) }
+      val view = page?.get()
+      activity.runOnUiThread {
+        view?.evaluateJavascript("window.dispatchEvent(new Event('sp-call'))") { show.run() }
+        activity.window.decorView.postDelayed(show, 700)
+      }
+    }
+
+    /** The ringing ended without an answer here: nothing of the app may stay over the lock screen. */
+    fun quietOverLock() {
+      val activity = here?.get() ?: return
+      activity.runOnUiThread { activity.overLockScreen(false) }
+    }
 
     /** Tell the web app, if it is running, that something here changed. */
     fun tell(event: String) {
