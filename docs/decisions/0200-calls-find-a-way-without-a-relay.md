@@ -1,6 +1,6 @@
 # 0200. Calls find a way for the sound without a relay
 
-Status: **proposed** (2026-12-28). UI and the Android app: no DNA hash change, no reset.
+Status: **accepted** (2026-12-28, tried on real phones 29 Dec). UI and the Android app: no DNA hash change, no reset.
 Builds on [0050](./0050-voice-calls-direct-signals.md) and [0181](./0181-calls-ring-a-closed-app.md).
 The owner has ruled out a relay (TURN), so this is about direct paths only.
 

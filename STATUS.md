@@ -66,7 +66,17 @@ One branch, `claude/call-speaker-and-logo`, so there is one app to test and one 
 - **Open:** a second request for the same item and days says "Booked" though the first one gets it (already so on live). `helping_phone`'s "help again after removing the copy" failed once in three full runs on GitHub: not everything was there again within 3 minutes, where 10 s is normal. **Cause not found.** Ruled out as the usual cause: a record stored between looking and noting it (`process_incoming_ops`), widened to 400 ms, gave 80 s and passed. Next to look at: how soon gossip compares again after the network was reopened.
 - **Clashes that merged without a conflict,** worth knowing when joining branches: a call that got a new argument (`joining`), buttons renamed in one branch and clicked by another's test, validity checks that went around main's read-ahead (one trip per decision on phones again), a browser that forgot its old networks after the move, a reset that would have brought deleted chats back (`archive::deleted_chats`), hidden messages that showed again in the chat before a deleted one's successor, and in a saved copy.
 
-## Update (28 Dec 2026, scheduled cloud session): calls without sound (draft PR from `claude/call-sound`, no reset, not merged)
+## Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
+- **Real phones, Android app 0.1.175 to a phone on the website:** sound after 7 s with both on mobile data, 3 s over the hotspot. 0.1.172 was still silent both ways.
+- **What it took:** #647 (likely ports, retries, the hotspot door), #650 (Android 17's `ACCESS_LOCAL_NETWORK`, a line of codes under "No audio"), #651 (the seed's relay, ADR 0201). Which of #650 and #651 fixed the hotspot isn't known.
+- **Railway, `seed-node`:** a TCP proxy to port 3478, and `PORT=8080` set by hand. Without the second, Railway gave both the same port and the site was down for 19 minutes on 28 Dec. #652 keeps the relay from doing that again.
+- **Full-screen ringing** worked once "Full screen notifications" was allowed for the app in the phone's settings. #654 makes the app ask, shows the caller's picture, and (#653) lets a call over the lock when the app is still open behind it.
+- **Also merged:** #646 (Speaker, message notifications, new icons), #648 and #649 (Windows and iPhone build again, and every PR checks all systems).
+- **To test on phones:** everything in #646 and #654, and a web app on an iPhone's Home Screen while it is closed.
+- **Next:** the switch "Only call directly" (agreed), then members' own relays (`docs/plans/CALL-RELAYS.md`). A relay pass doesn't ask for an account yet.
+- **Trying calls without phones:** `tests/net/calls.mjs`, with `HOTSPOT=doors` and `RELAY=<port>`.
+
+## Update (28 Dec 2026, scheduled cloud session): calls without sound (#647, no reset)
 - **No commit broke calls.** The app of 24 Nov and today's give sound, and none, on the same networks. The owner has no Wi-Fi: calls are over one phone's hotspot, or both on mobile data.
 - **Hotspot:** the phone's replies to its own guest left over mobile data. The Android app now opens a door on the hotspot for the call (`native/hotspot`). **Mobile data both ends:** the likely next ports are offered, one side counting up and the other down. Also: lost messages are said again, and a failed path is tried again. No relay, and no new company (Cloudflare was tried and taken out). ADR 0200, tables in `docs/plans/CALL-SOUND.md`.
 - **New lab:** `tests/net/calls.mjs` runs the real app in two browsers on simulated networks and measures sound. An old version needs its own seed; sign its accounts up one after the other.
