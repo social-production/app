@@ -18,6 +18,7 @@ use std::{
     time::Duration,
 };
 
+#[cfg(any(target_os = "android", target_os = "linux"))]
 use nix::{ifaddrs::getifaddrs, net::if_::InterfaceFlags};
 
 /// A phone shares over one or two of these at once (Wi-Fi, USB).
@@ -70,6 +71,7 @@ impl Drop for Doors {
 
 /// This device's private IPv4 addresses on networks with neighbours: not the mobile network or a
 /// VPN (those have none), and not the one the call already uses.
+#[cfg(any(target_os = "android", target_os = "linux"))]
 fn other_networks(call: IpAddr) -> Vec<Ipv4Addr> {
     let Ok(all) = getifaddrs() else {
         return Vec::new();
@@ -79,6 +81,12 @@ fn other_networks(call: IpAddr) -> Vec<Ipv4Addr> {
         .filter_map(|i| Some(i.address?.as_sockaddr_in()?.ip()))
         .filter(|ip| ip.is_private() && IpAddr::V4(*ip) != call)
         .collect()
+}
+
+/// Elsewhere the page's own sound already reaches every network of the device.
+#[cfg(not(any(target_os = "android", target_os = "linux")))]
+fn other_networks(_call: IpAddr) -> Vec<Ipv4Addr> {
+    Vec::new()
 }
 
 type Guests = Arc<Mutex<HashMap<SocketAddr, UdpSocket>>>;

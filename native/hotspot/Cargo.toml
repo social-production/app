@@ -6,7 +6,9 @@ license.workspace = true
 version.workspace = true
 publish = false
 
-[dependencies]
+# Only Android needs doors (Linux for the tests and the network lab), and nix has no Windows side and
+# doesn't build for the iPhone.
+[target.'cfg(any(target_os = "android", target_os = "linux"))'.dependencies]
 nix = { version = "0.31", default-features = false, features = ["net"] }
 
 [lints]
