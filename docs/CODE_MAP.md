@@ -68,7 +68,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | A size limit (title length, photo size) | `crates/sp_core/src/limits.rs` (changes every DNA hash) |
 | The seed node | `services/gateway/src` (`node/` runs the conductor and hosted accounts, `routes/` the HTTP API, `auth/` passkeys, proof-of-work and link codes) |
 | Desktop / phone app | `native/src` (Tauri); builds in `.github/workflows/{desktop,phones}.yml` |
-| A call's sound | `services/callMedia.ts`; finding a way: `features/calls/callPath.ts`, `domain/callPorts.ts`; on the phone's own hotspot: `native/hotspot`; why there was none: `services/callPathRecord.ts`; tried on simulated networks: `tests/net/calls.mjs` (ADR 0200) |
+| A call's sound | `services/callMedia.ts`; finding a way: `features/calls/callPath.ts`, `domain/callPorts.ts`; on the phone's own hotspot: `native/hotspot`; why there was none: `services/callPathRecord.ts`; tried on simulated networks: `tests/net/calls.mjs` (ADR 0200); passed on by the seed: `services/call_relay` (ADR 0201) |
 | Helping while charging (Android, ADR 0183) | rules `crates/sp_charging`; `native/src/{charging,engine}.rs`; Android's side `native/gen/android/app/src/main/java/.../help`, called through `native/door`; page `ui/src/lib/features/network/PhoneStorage.svelte`; tests `tests/phone/helping.py`, `tests/e2e/charging.mjs`, scenario `helping_phone` |
 | Moving data to a new network after a rules change | `zomes/migrate`, `services/archive/src/{migrate,carry}.rs` (ADR 0131, 0146) |
 

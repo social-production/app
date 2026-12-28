@@ -116,6 +116,7 @@ async function answerAgain(
   session.path.answer = null;
   // The second new try: by now it is worth telling, as on the caller's side.
   if (round > 1) session.path.tell();
+  await session.path.withRelay();
   await answerWith(session, session.media, offer);
 }
 

@@ -64,6 +64,9 @@ table ip t {
   ip('deva', `nft -f ${lab}/nft`);
 }
 mkdirSync(`${lab}/s`);
+// RELAY=<port>: the node's relay for calls listens there, and tells phones it is at 198.18.0.1:3478
+// (CALL_RELAY_ADDRESS). Each device has a link of its own to that address, over which only this goes.
+const relayPort = process.env.RELAY;
 const sock = (n) => `${lab}/s/${n}${I}.sock`;
 for (const [n, port] of [
   ['site', site],
@@ -73,6 +76,26 @@ for (const [n, port] of [
   run('socat', ['-b', '65536', `UNIX-LISTEN:${sock(n)},fork,backlog=200`, `TCP:127.0.0.1:${port}`]);
 }
 await new Promise((r) => setTimeout(r, 300));
+if (relayPort) {
+  run('socat', [`UNIX-LISTEN:${sock('relay')},fork`, `TCP:127.0.0.1:${relayPort},nodelay`]);
+  for (const d of ['deva' + I, 'devb' + I]) {
+    const far = `relay-${d}`;
+    spawnSync('ip', ['netns', 'add', far]);
+    spawnSync('ip', `link add rl0 netns ${d} type veth peer name rl1 netns ${far}`.split(' '));
+    for (const [n, line] of [
+      [d, 'link set rl0 up'],
+      [far, 'link set rl1 up'],
+      [far, 'addr add 198.18.0.1/32 dev rl1'],
+      [far, 'route add default dev rl1'],
+      [d, 'route replace 198.18.0.1/32 dev rl0'],
+    ])
+      spawnSync('ip', ['netns', 'exec', n, 'ip', ...line.split(' ')]);
+    run('ip', [
+      ...['netns', 'exec', far, 'socat', 'TCP4-LISTEN:3478,fork,reuseaddr,nodelay'],
+      `UNIX-CONNECT:${sock('relay')}`,
+    ]);
+  }
+}
 for (const d of ['deva' + I, 'devb' + I])
   for (const [port, n] of [
     [4174, 'site'],
