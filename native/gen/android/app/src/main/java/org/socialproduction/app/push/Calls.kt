@@ -90,8 +90,12 @@ object Calls {
                 .put("at", System.currentTimeMillis()),
         )
         // In front, the page's own call screen rings.
-        if (!open) CallNotification.ring(ctx, id, caller.name)
-        MainActivity.tell("sp-call")
+        if (open) {
+            MainActivity.tell("sp-call")
+            return
+        }
+        MainActivity.ringOverLock { waiting(ctx, id) }
+        CallNotification.ring(ctx, id, caller.name)
     }
 
     private fun missed(ctx: Context, id: String, caller: Callers.Caller) {
@@ -105,7 +109,10 @@ object Calls {
     private fun over(ctx: Context, id: String) {
         val state = stateOf(ctx, id)
         end(ctx, id)
-        if (state == "ringing" || state == "shown") setState(ctx, id, "over")
+        if (state == "ringing" || state == "shown") {
+            setState(ctx, id, "over")
+            MainActivity.quietOverLock()
+        }
     }
 
     /** Answer on the notification: the app opens and takes the call. */
@@ -122,6 +129,7 @@ object Calls {
     fun decline(ctx: Context, id: String) {
         end(ctx, id)
         setState(ctx, id, "declined")
+        MainActivity.quietOverLock()
     }
 
     /** Nobody picked up in time, or the notification was swiped away. */
@@ -131,6 +139,7 @@ object Calls {
         val call = latest(ctx) ?: return
         end(ctx, id)
         setState(ctx, id, "over")
+        MainActivity.quietOverLock()
         CallNotification.missed(ctx, id, call.optString("name"), call.optString("chat"))
     }
 
