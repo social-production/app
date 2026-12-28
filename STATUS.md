@@ -1,21 +1,38 @@
-# Status: where the P2P app stands (updated 2026-12-27; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-28; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
-**The owner is travelling on 2026-10-20/21 and will work from cloud sessions only.** Everything
-below is on GitHub; nothing important lives only on the owner's PC.
+Everything below is on GitHub, except the words of the demo people: they are kept outside the repo.
 **Merging:** the owner approved cloud sessions merging a PR once its CI is green (CLAUDE.md).
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (draft PR #642, **needs a reset, not merged**)
-- **What it is:** `claude/release-reset` = main + #626 (with #625, #623, #618), #616, #639 (with #636, #631, #629, #628, #624, #617, #613, #612), #627 (with #614, #610), #620, #621, two commits of #608, #640, #641 (Delete chat). The PR says how each conflict was settled, every test and its result, and what the owner decides. Close the contained PRs once it is merged.
+## START HERE. Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
+- **Live since 27 Dec, 9:30 pm Melbourne:** everything in #642 (with #643), on a new network that started empty. **The first moderators are two test founders.** That is only for testing: at the real launch there is one more fresh network, and the owner and one family member sign up on it first and become the founders.
+- **Also live with it:** the project bar the owner chose (option A: the percentage stays in the middle when back buttons are off), and the update pop-up that waits until sign-up or log-in is finished.
+- **#644 is merged (28 Dec, 12:14 pm Melbourne).** Its restart and app builds are still being checked.
+- **Phone and PC tests, 27 Dec** (one real Android phone and one PC):
+  - Private chat worked both ways.
+  - A call with the app open rang in about 2 seconds, connected and hung up properly.
+  - **No sound came through** while the PC was on the phone's own hotspot. No relay (TURN) is set up, and calls need one when two networks can't reach each other directly. Options and a recommendation for the owner: the comment on this update's PR.
+  - **With the app closed the phone didn't ring.** #644 fixes the cause that was found. It still has to be proven with a real call.
+- **Still to test on a real phone, with the new Android version:**
+  - ringing with the app closed, and on the lock screen
+  - message notifications
+  - undoing a vote within 5 seconds, and changing a vote
+  - the text field staying above the buttons while the keyboard is open
+  - call sound between two separate networks
+- **The fake data is only partly in: 3 people.** It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
+- **Next:** the phone tests above, the rest of the fake data, and the owner's choice of a relay.
+
+## Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (PR #642, live; network reset)
+- **What it is:** `claude/release-reset` = main + #626 (with #625, #623, #618), #616, #639 (with #636, #631, #629, #628, #624, #617, #613, #612), #627 (with #614, #610), #620, #621, two commits of #608, #640, #641 (Delete chat). The PR says how each conflict was settled, and every test and its result. The contained PRs are closed.
 - **The owner's answers about reports** (comments of 26 Dec on #616) are built here: `sp_moderation::hiding`, `sp_board`, ADR 0184.
-- **The reset (ADR 0198, steps in `docs/DEPLOYMENT.md`):** all three hashes change. `GENERATION` stays `"devices"`, unlike what #623 had: no wipe, so accounts come across by themselves and the old version can be put back for 30 days. **The first two browser sign-ups on the new network become its founders:** the owner's two people sign up before any demo data. An account from before isn't one.
+- **The reset (ADR 0198, steps in `docs/DEPLOYMENT.md`):** all three hashes change. `GENERATION` stays `"devices"`, unlike what #623 had: no wipe, so accounts come across by themselves and the old version can be put back for 30 days. The first two browser sign-ups on a new network become its founders; an account from before a reset isn't one.
 - **Rehearse it again:** main in a second worktree, then `tests/e2e/reset-keeps-accounts.mjs` (its top says how). It goes there and back.
 - **Demo data, one command:** `scripts/demo-data.sh <site> <folder outside the repo>`. On live it refuses until there are two founders.
-- **Tests:** all 8 scenario groups on GitHub (run 51976105661 on 962748bb), all 60 browser tests, the phone build with sign-up and helping (run 51965298991, APK 54.3 MB), the reset there and back from f7815b8e with real browsers, a later reset (`kept-reset.mjs`), and the demo data (48 minutes). **Not tried:** a real phone, any desktop app, an installed app going through the reset.
-- **Tried on a real Android phone, 27 Dec** (comment on #642; the build of run 51965298991, on the new, empty network): signing up, a proposal, a phase vote, the Back button, project chat and reopening worked. Found: the project bar 10 px too wide (fixed in #643, stacked on this PR), a field hidden behind Next with the keyboard open (fixed here, `keyboard.mjs`; not tried on the phone again), and 1.2 GB of memory, which nobody has compared with the live version.
+- **Tests:** all 8 scenario groups on GitHub (run 51976105661 on 962748bb), all 60 browser tests, the phone build with sign-up and helping (run 51965298991, APK 54.3 MB), the reset there and back from f7815b8e with real browsers, a later reset (`kept-reset.mjs`), and the demo data (48 minutes). **Not tried before the release:** any desktop app, an installed app going through the reset.
+- **Tried on a real Android phone, 27 Dec** (comment on #642; the build of run 51965298991, on the new, empty network): signing up, a proposal, a phase vote, the Back button, project chat and reopening worked. Found: the project bar 10 px too wide (fixed in #643, live), a field hidden behind Next with the keyboard open (fixed, `keyboard.mjs`; not tried on the phone again), and 1.2 GB of memory, which nobody has compared with the live version.
 - **Running browser tests in a cloud session:** the seed's place search doesn't trust the proxy (`rustls` with its own certificates); a small local forwarder and `GEOCODING_PROVIDER_URL` solve it. `calls`, `moderator-merges` and `discover` each need a fresh seed.
 - **Open:** a second request for the same item and days says "Booked" though the first one gets it (already so on live). `helping_phone`'s "help again after removing the copy" failed once in three full runs on GitHub: not everything was there again within 3 minutes, where 10 s is normal. **Cause not found.** Ruled out as the usual cause: a record stored between looking and noting it (`process_incoming_ops`), widened to 400 ms, gave 80 s and passed. Next to look at: how soon gossip compares again after the network was reopened.
 - **Clashes that merged without a conflict,** worth knowing when joining branches: a call that got a new argument (`joining`), buttons renamed in one branch and clicked by another's test, validity checks that went around main's read-ahead (one trip per decision on phones again), a browser that forgot its old networks after the move, a reset that would have brought deleted chats back (`archive::deleted_chats`), hidden messages that showed again in the chat before a deleted one's successor, and in a saved copy.
