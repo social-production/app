@@ -168,4 +168,6 @@ export const part28: Record<string, Entry> = {
     'Este dispositivo ya tiene una cuenta. Cierra la app y vuelve a abrirla.',
   'New messages in your direct and group chats. Muted chats stay quiet.':
     'Mensajes nuevos en tus chats directos y de grupo. Los chats silenciados no avisan.',
+  'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
+    'Tu teléfono necesita tu permiso una vez. Hasta entonces, si está bloqueado suena, pero solo muestra un mensaje pequeño en lugar de la llamada.',
 };

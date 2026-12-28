@@ -84,7 +84,7 @@ self.spCalls = (() => {
     const chat = `/messages?conversation=${encodeURIComponent(caller.chat)}`;
     await registration.showNotification(caller.name, {
       body: ringing ? (list.words?.call ?? '') : (list.words?.missed ?? ''),
-      icon: '/icon-192.v5.png',
+      icon: caller.face ?? '/icon-192.v5.png',
       badge: '/badge-96.v2.png',
       tag,
       renotify: ringing,

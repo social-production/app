@@ -10,7 +10,8 @@ import org.json.JSONObject
  * (`ui/src/lib/services/callers.ts`); until it has, nobody rings.
  */
 object Callers {
-    class Caller(val chat: String, val name: String)
+    /** `face`: their picture, as a `data:image/jpeg;base64,` address. */
+    class Caller(val chat: String, val name: String, val face: String = "")
 
     private const val PREFS = "sp-callers"
 
@@ -30,7 +31,7 @@ object Callers {
         val callers = list(ctx).optJSONArray("callers") ?: return null
         return callers.objects()
             .firstOrNull { it.optString("chat") == chat && Keys.same(it.optString("person"), person) }
-            ?.let { Caller(chat, it.optString("name")) }
+            ?.let { Caller(chat, it.optString("name"), it.optString("face")) }
     }
 
     /** Whether you blocked this person, or this device of theirs. */

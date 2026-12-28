@@ -45,6 +45,7 @@ fake(
 fake(
   '#lib/services/people.ts',
   `export const myAgent = async () => 'me';
+   export const cachedPerson = async () => ({ profile: null });
    export const namesOf = async (all) => Object.fromEntries(all.map((a) => [a, a.toUpperCase()]));`,
 );
 

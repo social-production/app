@@ -1399,6 +1399,27 @@
    "sheet": "notify-offer/offer"
   },
   {
+   "id": "account.offer-lock-screen",
+   "area": "Account",
+   "name": "Offer: calls on the lock screen",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "On Android, opens the phone's page that lets a call fill a locked screen.",
+   "from": [
+    [
+     "home.feed",
+     "opens by itself, once, while Android doesn't allow it"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "on": "both",
+   "file": "features/account/LockScreenOffer.svelte",
+   "tests": [],
+   "nopic": "shows only in the Android app, while Android doesn't allow full-screen calls"
+  },
+  {
    "id": "account.not-saved-yet",
    "area": "Account",
    "name": "Signing out before the account is saved",
@@ -1480,6 +1501,7 @@
     "shell.new-version",
     "account.offer-passkey",
     "account.offer-notifications",
+    "account.offer-lock-screen",
     "home.mine",
     "home.region",
     "home.empty",

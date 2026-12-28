@@ -1658,7 +1658,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Only {left} is left to raise, so your gift is {left}. | `{left}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Only {l} left for them. | `{l}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | Open |  | ar bn es fr hi id pt ru zh | components/calendar/CalendarItem.svelte, domain/lockedPage.ts, features/map/LinksCard.svelte, features/map/MapPeek.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte, features/settings/FollowSettings.svelte |
-| Open Settings |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Open Settings |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte, features/account/LockScreenOffer.svelte |
 | Open Social Production and sign in. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | Open [access] |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Open [state] |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
@@ -2266,7 +2266,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Show all time |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Show availability on the calendar and let people request a slot. |  | ar bn es fr hi id pt ru zh | domain/projectTypes.ts |
 | Show back buttons |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Show calls on the lock screen |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
+| Show calls on the lock screen |  | ar bn es fr hi id pt ru zh | features/account/LockScreenOffer.svelte, features/settings/PushSettings.svelte |
 | Show comments ({n}) | `{n}` | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Show first |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
 | Show in my calendar |  | ar bn es fr hi id pt ru zh | components/cards/CardFacts.svelte, features/projects/detail/ContextPanel.svelte, features/projects/help/HelpRequestDetail.svelte |
@@ -3101,6 +3101,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your own things, plus a share of what’s public. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your phone downloads it and asks you to confirm. |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
+| Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call. |  | ar bn es fr hi id pt ru zh | features/account/LockScreenOffer.svelte |
 | Your phone will ask next. Calls go straight between you and the other person. |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
 | Your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte, features/projects/discussions/EditSpace.svelte |
 | Your post is up |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |

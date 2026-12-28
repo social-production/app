@@ -166,4 +166,6 @@ export const part28: Record<string, Entry> = {
     'Perangkat ini sudah punya akun. Tutup aplikasi, lalu buka lagi.',
   'New messages in your direct and group chats. Muted chats stay quiet.':
     'Pesan baru di obrolan langsung dan grup Anda. Obrolan yang dibisukan tetap senyap.',
+  'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
+    'Ponsel Anda perlu izin Anda satu kali. Sebelum itu, ponsel yang terkunci berdering, tetapi hanya menampilkan pesan kecil, bukan panggilannya.',
 };

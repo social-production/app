@@ -86,11 +86,12 @@ object Calls {
                 .put("id", id)
                 .put("chat", caller.chat)
                 .put("name", caller.name)
+                .put("face", caller.face)
                 .put("state", if (open) "shown" else "ringing")
                 .put("at", System.currentTimeMillis()),
         )
         // In front, the page's own call screen rings.
-        if (!open) CallNotification.ring(ctx, id, caller.name)
+        if (!open) CallNotification.ring(ctx, id, caller.name, caller.face)
         MainActivity.tell("sp-call")
     }
 
@@ -98,7 +99,7 @@ object Calls {
         val state = stateOf(ctx, id)
         over(ctx, id)
         if (live != id && state != "declined") {
-            CallNotification.missed(ctx, id, caller.name, caller.chat)
+            CallNotification.missed(ctx, id, caller)
         }
     }
 
@@ -131,7 +132,8 @@ object Calls {
         val call = latest(ctx) ?: return
         end(ctx, id)
         setState(ctx, id, "over")
-        CallNotification.missed(ctx, id, call.optString("name"), call.optString("chat"))
+        val caller = Callers.Caller(call.optString("chat"), call.optString("name"), call.optString("face"))
+        CallNotification.missed(ctx, id, caller)
     }
 
     /** The page answered (`live`), declined, or heard that the call ended: stop ringing. */

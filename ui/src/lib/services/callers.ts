@@ -3,6 +3,7 @@ import { t } from '#lib/i18n/index.ts';
 import { devicesOf, pushIsOn, saveCallers, setPhoneCallers } from '#lib/holo/index.ts';
 
 import { blockedNow } from './blocks.ts';
+import { faceOf, forgetFaces } from './callFaces.ts';
 import { directPeer, nameOf } from './calls.ts';
 import { myChats } from './messages.ts';
 import { myAgent } from './people.ts';
@@ -49,9 +50,9 @@ async function callerOf(chat: string, before: Caller | undefined): Promise<Calle
   const person = before?.person ?? (await directPeer(chat));
   if (!person) return null;
   if (before && fresh.has(person)) return before;
-  const name = await nameOf(person);
+  const [name, face] = await Promise.all([nameOf(person), faceOf(chat)]);
   fresh.add(person);
-  return { chat, person, name };
+  return { chat, person, name, ...(face ? { face } : {}) };
 }
 
 async function inBrowser(): Promise<boolean> {
@@ -91,6 +92,7 @@ export async function syncCallers(): Promise<number> {
 /** Signed out: nobody may ring this device. */
 export async function forgetCallers(): Promise<void> {
   written = '';
+  forgetFaces();
   try {
     localStorage.removeItem(KEY);
   } catch {
