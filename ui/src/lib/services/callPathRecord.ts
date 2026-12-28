@@ -1,4 +1,5 @@
-import { kindOf } from '#lib/domain/callPorts.ts';
+import { changedPort, kindOf } from '#lib/domain/callPorts.ts';
+import { nearbyAllowed } from '#lib/holo/callDoors.ts';
 
 /**
  * Why the last silent call had no path (ADR 0200), kept on this device only and sent nowhere: how
@@ -18,6 +19,27 @@ export interface PathRecord {
   pairs: Counts;
   /** Checks this side sent, those answered, and those that came in from the other side. */
   checks: { sent: number; answered: number; received: number };
+  /** How far the outside port moved from one try to the next; empty when no router changes it. */
+  moved: number[];
+  /** Android: whether it lets the app reach devices near it. */
+  nearby: string;
+}
+
+const list = (counts: Counts): string =>
+  Object.entries(counts)
+    .map(([kind, n]) => `${kind} ${n}`)
+    .join(' ') || '0';
+
+/** The record in one line, to read out or photograph. Codes, not sentences: for whoever repairs it. */
+export function recordLine({ sent, received, checks, moved, nearby }: PathRecord): string {
+  const parts = [
+    `> ${list(sent)}`,
+    `< ${list(received)}`,
+    `${checks.sent}/${checks.answered}/${checks.received}`,
+  ];
+  if (moved.length > 0) parts.push(`+ ${moved.join(' ')}`);
+  if (nearby) parts.push(`near=${nearby}`);
+  return parts.join(' | ');
 }
 
 const tally = (words: string[]): Counts => {
@@ -32,6 +54,8 @@ const NOTHING = { pairs: {} as Counts, checks: { sent: 0, answered: 0, received:
 
 export class PathRecorder {
   private last = NOTHING;
+  private port: number | null = null;
+  private readonly moved: number[] = [];
 
   constructor(private readonly peer: RTCPeerConnection) {}
 
@@ -53,12 +77,30 @@ export class PathRecorder {
   async keep(
     mine: Iterable<RTCIceCandidateInit>,
     theirs: Iterable<RTCIceCandidateInit>,
-  ): Promise<void> {
+  ): Promise<PathRecord> {
+    this.follow(mine);
     const seen = { sent: kinds(mine), received: kinds(theirs) };
     const state = `${this.peer.iceConnectionState} / ${this.peer.connectionState}`;
     await this.look();
-    const record: PathRecord = { ...seen, state, ...this.last };
+    const record: PathRecord = {
+      ...seen,
+      state,
+      ...this.last,
+      moved: this.moved,
+      nearby: nearbyAllowed(),
+    };
     this.last = NOTHING;
     localStorage.setItem(PATH_RECORD, JSON.stringify(record));
+    return record;
+  }
+
+  private follow(mine: Iterable<RTCIceCandidateInit>): void {
+    for (const candidate of mine) {
+      if (kindOf(candidate.candidate) !== 'srflx') continue;
+      const port = changedPort(candidate);
+      if (port !== null && this.port !== null) this.moved.push(port - this.port);
+      this.port = port;
+      return;
+    }
   }
 }

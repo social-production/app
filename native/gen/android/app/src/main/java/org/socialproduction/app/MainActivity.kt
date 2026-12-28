@@ -56,6 +56,7 @@ class MainActivity : TauriActivity() {
     webView.addJavascriptInterface(HelpBridge(this), "SpHelp")
     webView.addJavascriptInterface(edges, "SpTheme")
     webView.addJavascriptInterface(BackButton(this, webView), "SpBack")
+    webView.addJavascriptInterface(NearbyBridge(this), "SpNearby")
     page = WeakReference(webView)
   }
 

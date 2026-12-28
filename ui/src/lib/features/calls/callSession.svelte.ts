@@ -1,6 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import { CallerRing, CONNECT_MS, INVITE_REPEAT_MS, RING_MAX_MS } from '#lib/domain/callTiming.ts';
-import { micReady } from './micPrimer.svelte.ts';
+import { micReady, micWorked } from './micPrimer.svelte.ts';
 import type { CallChannel, CallEnvelope, CallPhase, CallView } from '#lib/domain/calls.ts';
 import type { CallLine } from '#lib/domain/chat.ts';
 import { configuredIceServers, createCallMedia, type CallMedia } from '#lib/services/callMedia.ts';
@@ -21,6 +21,7 @@ const idleView: CallView = {
   muted: false,
   connectedAt: null,
   notice: null,
+  detail: null,
   connecting: false,
   speaker: false,
   lastDurationMs: null,
@@ -149,7 +150,11 @@ export class CallSession {
       (state) => this.path.heard(state),
     );
     this.media = next;
-    await next.startLocalAudio();
+    await next.startLocalAudio().catch((e: unknown) => {
+      if (e instanceof DOMException) micWorked(false);
+      throw e;
+    });
+    micWorked(true);
     return next;
   }
 

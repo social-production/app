@@ -68,6 +68,8 @@ export interface CallView {
   muted: boolean;
   connectedAt: number | null;
   notice: string | null;
+  /** What this device saw of a path that failed, in codes (services/callPathRecord.ts). */
+  detail: string | null;
   /** True between Accept and audio flowing. */
   connecting: boolean;
   speaker: boolean;

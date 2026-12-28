@@ -61,7 +61,7 @@ export class CallPath {
     this.stop();
     this.over = false;
     this.triesLeft = TRIES;
-    if (this.session.view.phase === 'active') this.session.patch({ notice: null });
+    if (this.session.view.phase === 'active') this.session.patch({ notice: null, detail: null });
   }
 
   /** Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting but not
@@ -75,7 +75,11 @@ export class CallPath {
     if (this.over || this.waiting) return;
     this.over = true;
     this.stop();
-    this.session.media?.record('keep');
+    // For the owner to photograph: what each phone saw of a call without sound.
+    void this.session.media?.keep().then(
+      (detail) => this.session.view.phase === 'active' && this.session.patch({ detail }),
+      () => undefined,
+    );
     if (!quietly) this.tell();
     if (this.session.role !== 'caller' || this.triesLeft === 0) return;
     this.triesLeft -= 1;
@@ -100,7 +104,7 @@ export class CallPath {
       return this.failed(this.round === 0);
     if (++this.said > REPEATS) return this.stop();
     const { session } = this;
-    session.media?.record('look');
+    session.media?.look();
     if (this.waiting && session.offer) session.send('offer', session.offer);
     // All in one signal; an app from before this reads only `candidate`, so that one takes turns.
     const candidates = session.media?.localCandidates() ?? [];
