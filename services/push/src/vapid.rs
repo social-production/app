@@ -63,8 +63,15 @@ impl Vapid {
     }
 }
 
-/// `https://host[:port]` of a URL.
+/// `https://host[:port]` of a URL. A debug build, never a released one, also pushes to this
+/// computer without TLS, so that a browser test can be the push service
+/// (`tests/e2e/message-notices.mjs`).
 fn origin(url: &str) -> anyhow::Result<String> {
+    const LOCAL: &str = "http://localhost:";
+    if cfg!(debug_assertions) && url.starts_with(LOCAL) {
+        let port = url[LOCAL.len()..].split('/').next().unwrap_or_default();
+        return Ok(format!("{LOCAL}{port}"));
+    }
     let rest = url
         .strip_prefix("https://")
         .context("a push endpoint must be https")?;

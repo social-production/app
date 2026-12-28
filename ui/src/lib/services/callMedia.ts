@@ -168,8 +168,10 @@ class PeerAudio implements CallMedia {
 
   async setSpeaker(on: boolean): Promise<boolean> {
     if (phonePicksSpeaker()) {
-      this.loud = on;
-      return phoneSpeaker(on);
+      const taken = phoneSpeaker(on);
+      // A phone that refuses stays as it was, and so does the button.
+      if (taken) this.loud = on;
+      return taken;
     }
     if (!canSelectAudioOutput()) return false;
     const sinkable = this.remoteAudio as HTMLAudioElement & {

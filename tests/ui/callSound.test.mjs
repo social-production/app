@@ -9,7 +9,7 @@ globalThis.phone = null;
 fake(
   "#lib/holo/index.ts",
   `export const phonePicksSpeaker = () => globalThis.phone !== null;
-   export const phoneSpeaker = (on) => (globalThis.phone.push(on ? 'loud' : 'ear'), true);
+   export const phoneSpeaker = (on) => (globalThis.phone.push(on ? 'loud' : 'ear'), !globalThis.phone.refuses);
    export const phoneSoundDone = () => globalThis.phone?.push('done');`,
 );
 
@@ -89,4 +89,11 @@ test("on the phone the sound starts at the ear, stays where you put it, and is l
   ice("completed");
   media.stop();
   assert.deepEqual(globalThis.phone, ["ear", "loud", "loud", "done"]);
+});
+
+test("a phone that refuses the loudspeaker stays at the ear", async () => {
+  globalThis.phone = Object.assign([], { refuses: true });
+  assert.equal(await media.setSpeaker(true), false);
+  ice("connected");
+  assert.deepEqual([...globalThis.phone], ["loud", "ear"]);
 });
