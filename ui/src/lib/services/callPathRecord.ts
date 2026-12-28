@@ -1,0 +1,64 @@
+import { kindOf } from '#lib/domain/callPorts.ts';
+
+/**
+ * Why the last silent call had no path (ADR 0200), kept on this device only and sent nowhere: how
+ * many candidates of each kind went out and came in, and what became of the pairs. Never an
+ * address, a name, a time or anything said.
+ */
+export const PATH_RECORD = 'sp.call.last-no-path';
+
+type Counts = Record<string, number>;
+
+export interface PathRecord {
+  sent: Counts;
+  received: Counts;
+  /** The browser's own words, e.g. "failed / failed". */
+  state: string;
+  /** Pairs by state, a moment before the end: "in-progress", "waiting", "succeeded"… */
+  pairs: Counts;
+  /** Checks this side sent, those answered, and those that came in from the other side. */
+  checks: { sent: number; answered: number; received: number };
+}
+
+const tally = (words: string[]): Counts => {
+  const counts: Counts = {};
+  for (const word of words) counts[word] = (counts[word] ?? 0) + 1;
+  return counts;
+};
+const kinds = (list: Iterable<RTCIceCandidateInit>): Counts =>
+  tally([...list].map((c) => kindOf(c.candidate)));
+
+const NOTHING = { pairs: {} as Counts, checks: { sent: 0, answered: 0, received: 0 } };
+
+export class PathRecorder {
+  private last = NOTHING;
+
+  constructor(private readonly peer: RTCPeerConnection) {}
+
+  /** Look at the pairs while they are being tried: Chrome forgets them once all have failed. */
+  async look(): Promise<void> {
+    const states: string[] = [];
+    const checks = { sent: 0, answered: 0, received: 0 };
+    (await this.peer.getStats()).forEach((stat: Record<string, unknown>) => {
+      if (stat['type'] !== 'candidate-pair') return;
+      states.push(String(stat['state']));
+      checks.sent += Number(stat['requestsSent'] ?? 0);
+      checks.answered += Number(stat['responsesReceived'] ?? 0);
+      checks.received += Number(stat['requestsReceived'] ?? 0);
+    });
+    if (states.length > 0) this.last = { pairs: tally(states), checks };
+  }
+
+  /** The try has failed: keep what was seen, in place of the last such record. */
+  async keep(
+    mine: Iterable<RTCIceCandidateInit>,
+    theirs: Iterable<RTCIceCandidateInit>,
+  ): Promise<void> {
+    const seen = { sent: kinds(mine), received: kinds(theirs) };
+    const state = `${this.peer.iceConnectionState} / ${this.peer.connectionState}`;
+    await this.look();
+    const record: PathRecord = { ...seen, state, ...this.last };
+    this.last = NOTHING;
+    localStorage.setItem(PATH_RECORD, JSON.stringify(record));
+  }
+}

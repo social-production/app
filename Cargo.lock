@@ -4288,6 +4288,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hotspot"
+version = "0.0.1"
+dependencies = [
+ "nix",
+]
+
+[[package]]
 name = "html5ever"
 version = "0.39.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6115,6 +6122,7 @@ dependencies = [
  "holo_hash",
  "holochain",
  "holochain_types",
+ "hotspot",
  "kitsune2_bootstrap_srv",
  "log",
  "mr_bundle",
@@ -6351,6 +6359,7 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "libc",
+ "memoffset",
 ]
 
 [[package]]

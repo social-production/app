@@ -5,16 +5,27 @@
  */
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
+
+import { atDoor, guesses, likelyAfter, ownSocket } from '#lib/domain/callPorts.ts';
+import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
+
+import { PathRecorder } from './callPathRecord.ts';
+
 /** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once
  * it is (re)connected. */
 export type AudioPathHandler = (state: 'ok' | 'failed') => void;
 
 export interface CallMedia {
   startLocalAudio(): Promise<void>;
-  createOffer(): Promise<RTCSessionDescriptionInit>;
-  acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit>;
+  /** A `round` after the first looks for a new path in the same call (an ICE restart). */
+  createOffer(round?: number): Promise<RTCSessionDescriptionInit>;
+  acceptOffer(offer: RTCSessionDescriptionInit, round?: number): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
+  /** This side's candidates for the present try, to say again (ADR 0200). */
+  localCandidates(): RTCIceCandidateInit[];
+  /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
+  record(what: 'look' | 'keep'): void;
   setMuted(muted: boolean): void;
   /** Route the other person's voice to the loudspeaker (true) or the default output. */
   setSpeaker(on: boolean): Promise<boolean>;
@@ -65,6 +76,11 @@ class PeerAudio implements CallMedia {
   private localStream: MediaStream | null = null;
   private remoteDescriptionSet = false;
   private readonly pendingCandidates: RTCIceCandidateInit[] = [];
+  private mine: RTCIceCandidateInit[] = [];
+  /** Theirs, by their text: what is said again is added once. */
+  private theirs = new Map<string, RTCIceCandidateInit>();
+  private steps: number[] = [];
+  private readonly recorder: PathRecorder;
   private stopped = false;
 
   constructor(
@@ -73,6 +89,7 @@ class PeerAudio implements CallMedia {
     onPath?: AudioPathHandler,
   ) {
     this.peer = new RTCPeerConnection({ iceServers });
+    this.recorder = new PathRecorder(this.peer);
     this.remoteAudio.autoplay = true;
     this.remoteAudio.setAttribute('playsinline', '');
     // In the page, not detached: some phone browsers only play an element that is.
@@ -87,9 +104,25 @@ class PeerAudio implements CallMedia {
     };
     this.peer.oniceconnectionstatechange = look;
     this.peer.onconnectionstatechange = look;
+    const offer = (candidates: RTCIceCandidateInit[]): void => {
+      const [first] = candidates;
+      if (this.stopped || !first) return;
+      this.mine.push(...candidates);
+      // One signal for all of them: it carries `localCandidates()`.
+      onIceCandidate(first);
+    };
     this.peer.onicecandidate = (event) => {
       if (this.stopped || !event.candidate) return;
-      onIceCandidate(event.candidate.toJSON());
+      const candidate = event.candidate.toJSON();
+      offer([candidate, ...likelyAfter(candidate, this.steps)]);
+      const socket = ownSocket(candidate);
+      if (!socket) return;
+      const { mine } = this;
+      void openCallDoors(socket).then(
+        // Not for a try or a call that is over by now.
+        (doors) => void (this.mine === mine && offer(doors.map((d) => atDoor(candidate, d)))),
+        () => undefined,
+      );
     };
     this.peer.ontrack = (event) => {
       const [stream] = event.streams;
@@ -104,7 +137,8 @@ class PeerAudio implements CallMedia {
   private async flushCandidates(): Promise<void> {
     this.remoteDescriptionSet = true;
     for (const candidate of this.pendingCandidates.splice(0)) {
-      await this.peer.addIceCandidate(candidate);
+      // One this browser can't read leaves the others; it must not end the call.
+      await this.addNow(candidate).catch(() => undefined);
     }
   }
 
@@ -124,13 +158,24 @@ class PeerAudio implements CallMedia {
     });
   }
 
-  async createOffer(): Promise<RTCSessionDescriptionInit> {
-    const offer = await this.peer.createOffer();
+  private newTry(caller: boolean, round: number): void {
+    this.mine = [];
+    this.theirs = new Map();
+    this.steps = guesses(caller, round);
+  }
+
+  async createOffer(round = 0): Promise<RTCSessionDescriptionInit> {
+    this.newTry(true, round);
+    const offer = await this.peer.createOffer({ iceRestart: round > 0 });
     await this.peer.setLocalDescription(offer);
     return this.peer.localDescription?.toJSON() ?? offer;
   }
 
-  async acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit> {
+  async acceptOffer(
+    offer: RTCSessionDescriptionInit,
+    round = 0,
+  ): Promise<RTCSessionDescriptionInit> {
+    this.newTry(false, round);
     await this.peer.setRemoteDescription(offer);
     await this.flushCandidates();
     const answer = await this.peer.createAnswer();
@@ -148,7 +193,24 @@ class PeerAudio implements CallMedia {
       this.pendingCandidates.push(candidate);
       return;
     }
+    await this.addNow(candidate);
+  }
+
+  private async addNow(candidate: RTCIceCandidateInit): Promise<void> {
+    const text = candidate.candidate ?? '';
+    if (this.theirs.has(text)) return;
     await this.peer.addIceCandidate(candidate);
+    this.theirs.set(text, candidate);
+  }
+
+  localCandidates(): RTCIceCandidateInit[] {
+    return this.mine;
+  }
+
+  record(what: 'look' | 'keep'): void {
+    const { recorder, mine, theirs } = this;
+    const doing = what === 'look' ? recorder.look() : recorder.keep(mine, theirs.values());
+    void doing.catch(() => undefined);
   }
 
   setMuted(muted: boolean): void {
@@ -178,6 +240,7 @@ class PeerAudio implements CallMedia {
 
   stop(): void {
     this.stopped = true;
+    closeCallDoors();
     this.peer.onicecandidate = null;
     this.peer.ontrack = null;
     this.peer.oniceconnectionstatechange = null;

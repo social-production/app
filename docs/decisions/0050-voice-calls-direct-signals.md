@@ -46,6 +46,7 @@ capability grant, which `grantDirectSignalCapability` writes from the app socket
 - Audio needs a reachable path between the two devices. With only STUN, calls between some
   networks (symmetric NAT, strict firewalls) fail to connect; web has the same limit until a
   TURN relay is configured (`VITE_CALL_TURN_URLS`).
+  (Since [0200](./0200-calls-find-a-way-without-a-relay.md) most mobile networks work without one.)
 - A person signed in on two devices rings on both; the first to answer takes the call (the
   other keeps ringing until the caller hangs up), as on web.
 - Group calls, video, and a ring when the app is closed (push) are not ported; web has none.

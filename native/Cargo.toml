@@ -29,6 +29,8 @@ archive = { workspace = true }
 account = { workspace = true }
 # How Android calls the app, and the rules for helping while charging (ADR 0183).
 door = { path = "door" }
+# A call with a device on this phone's own hotspot (ADR 0200).
+hotspot = { path = "hotspot" }
 sp_charging = { workspace = true }
 anyhow = "1"
 futures = "0.3"
