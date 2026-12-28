@@ -66,6 +66,17 @@ class PushBridge(private val activity: MainActivity) {
     @JavascriptInterface
     fun setCallers(list: String) = Callers.save(ctx, list)
 
+    // Messages while the app is closed (ADR 0199): `ui/src/lib/holo/chatNotices.ts`.
+
+    @JavascriptInterface
+    fun setChats(list: String) = Chats.saveList(ctx, list)
+
+    @JavascriptInterface
+    fun setChoices(choices: String) = Chats.saveChoices(ctx, choices)
+
+    @JavascriptInterface
+    fun chatOpen(chats: String) = Chats.onScreen(ctx, chats)
+
     @JavascriptInterface
     fun call(): String? = Calls.json(ctx)
 

@@ -4,6 +4,8 @@ import type { NotificationKind } from './notifications.ts';
  * KIND_TO_CATEGORY). */
 export type NotificationCategory =
   | 'follows'
+  /** Private chats (ADR 0199): pushes only, they make no card. */
+  | 'messages'
   | 'comments'
   | 'shares_invites'
   | 'votes_needed'

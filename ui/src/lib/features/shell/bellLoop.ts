@@ -1,5 +1,7 @@
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
 import { isCallNotice } from '#lib/domain/callNotices.ts';
+import { isChatNotice } from '#lib/domain/chatNotices.ts';
+import { chatNoticeHere } from '#lib/services/chatNotices.ts';
 import { missedCall } from '#lib/services/callNotices.ts';
 import { sweepDeletedChats } from '#lib/services/deletedChats.ts';
 import { enableNotices, onNotice } from '#lib/services/notices.ts';
@@ -8,13 +10,16 @@ import { phonePush } from '#lib/services/phonePush.ts';
 import { unreadMessageCount } from '#lib/services/unread.ts';
 import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
 import * as bell from '#lib/stores/notifications.svelte.ts';
-import { showOnDesktop } from '#lib/stores/push.svelte.ts';
+import { keepChoices, showOnDesktop } from '#lib/stores/push.svelte.ts';
 
 /**
  * The bell's and the send icon's counts stay fresh while someone is signed in (every minute
  * while visible). The Messages page keeps the send icon's count itself, as on web.
  */
 export function startBell(onMessages: () => boolean): () => void {
+  const count = async (): Promise<void> => {
+    if (!onMessages()) messageBadge.unread = await unreadMessageCount();
+  };
   const refresh = async (): Promise<void> => {
     const [items, unread] = await Promise.allSettled([
       myNotifications(bell.notificationsOff.categories),
@@ -33,7 +38,8 @@ export function startBell(onMessages: () => boolean): () => void {
   // Other people's apps may now tell this one about new cards (ADR 0108); one arriving
   // refreshes the bell at once instead of at the next round, and the desktop app shows it.
   void enableNotices().catch(() => undefined);
-  const quiet = onNotice((notice) => {
+  void keepChoices();
+  const quiet = onNotice((notice, from) => {
     // An open app rings through the call screen; only a missed call leaves something behind, and
     // the Android app leaves its own (ADR 0181).
     if (isCallNotice(notice.kind)) {
@@ -42,6 +48,16 @@ export function startBell(onMessages: () => boolean): () => void {
         (missed) => missed && (void refresh(), showOnDesktop(missed)),
         () => undefined,
       );
+      return;
+    }
+    if (isChatNotice(notice)) {
+      // Only a mention makes a card. The Android app shows the rest itself (ADR 0199).
+      void (notice.kind === 'mention' ? refresh() : count().catch(() => undefined));
+      if (!phonePush())
+        void chatNoticeHere(notice, from, bell.notificationsOff.categories).then(
+          (message) => message && showOnDesktop(message),
+          () => undefined,
+        );
       return;
     }
     void refresh();

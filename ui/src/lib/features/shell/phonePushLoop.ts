@@ -1,5 +1,6 @@
 import { goto } from '$app/navigation';
 import { onBlocksChanged } from '#lib/services/blocks.ts';
+import { keepChats } from '#lib/services/chatList.ts';
 import { syncCallers } from '#lib/services/callers.ts';
 import {
   askPhoneNotifications,
@@ -45,6 +46,7 @@ export function startPhonePush(): () => void {
     open();
   };
   const callers = (): void => {
+    keepChats();
     void syncCallers().then(
       (n) => n > 0 && askOnce(),
       () => undefined,

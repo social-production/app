@@ -9,9 +9,9 @@ import { viewer } from './people.ts';
 /** The longest body a notice carries (the zome refuses more than 500 characters). */
 const BODY_MAX = 280;
 
-function clip(text: string): string {
+export function clip(text: string, max = BODY_MAX): string {
   const flat = text.replace(/\s+/g, ' ').trim();
-  return flat.length > BODY_MAX ? `${flat.slice(0, BODY_MAX - 1)}…` : flat;
+  return flat.length > max ? `${flat.slice(0, max - 1).toWellFormed()}…` : flat;
 }
 
 /**

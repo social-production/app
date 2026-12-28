@@ -54,6 +54,7 @@ class MainActivity : TauriActivity() {
     webView.addJavascriptInterface(PushBridge(this), "SpPush")
     webView.addJavascriptInterface(UpdateBridge(this), "SpUpdate")
     webView.addJavascriptInterface(HelpBridge(this), "SpHelp")
+    webView.addJavascriptInterface(CallSound(this), "SpSound")
     webView.addJavascriptInterface(edges, "SpTheme")
     webView.addJavascriptInterface(BackButton(this, webView), "SpBack")
     webView.addJavascriptInterface(NearbyBridge(this), "SpNearby")

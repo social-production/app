@@ -5,6 +5,7 @@ import {
   osNotify,
   pushIsOn,
   pushSupported,
+  saveNoticeChoices,
   turnPushOff,
   turnPushOn,
   updatePushChoices,
@@ -158,11 +159,20 @@ export function setPushDetails(details: boolean): Promise<void> {
   return pushChoicesChanged();
 }
 
-/** The categories or "Show what it's about" changed: tell the gateway. */
-export function pushChoicesChanged(): Promise<void> {
+/** Leave them where a push finds them while the app is closed (ADR 0199). */
+export async function keepChoices(): Promise<void> {
+  await saveNoticeChoices({ off: [...notificationsOff.categories], details: push.details }).catch(
+    () => undefined,
+  );
+}
+
+/** The categories or "Show what it's about" changed: tell this device's worker or app, and the
+ * gateway. */
+export async function pushChoicesChanged(): Promise<void> {
+  await keepChoices();
   // The desktop app reads the categories as each notice arrives.
-  if (!push.on || push.where === 'desktop') return Promise.resolve();
-  return busy(() => updatePushChoices(choices()));
+  if (!push.on || push.where === 'desktop') return;
+  await busy(() => updatePushChoices(choices()));
 }
 
 /** The Android app: open the system's page that lets calls cover the lock screen. */

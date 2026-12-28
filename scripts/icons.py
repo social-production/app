@@ -65,4 +65,7 @@ for name, scale in DENSITIES.items():
     save(drawn(round(108 * scale), LOGO * 72 / 108, None), folder / "ic_launcher_foreground.png")
     save(cut(drawn(round(48 * scale), LOGO), 0.2), folder / "ic_launcher.png")
     save(cut(drawn(round(48 * scale), MASKED), 0.5), folder / "ic_launcher_round.png")
+    # Beside the clock and on notices (owner, 28 Dec 2026: the logo itself, not a simpler drawing).
+    save(drawn(round(24 * scale), 22 / 24, None), RES / f"drawable-{name}/ic_stat_notify.png")
 save(cut(drawn(192, LOGO), 0.2), RES / "drawable-nodpi/notify_large.png")
+save(drawn(96, 22 / 24, None), "ui/static/badge-96.v2.png")

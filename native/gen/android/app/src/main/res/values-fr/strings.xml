@@ -3,5 +3,6 @@
     <string name="push_missed">"Appel manqué"</string>
     <string name="push_new">"Du nouveau"</string>
     <string name="channel_notices">"Notifications"</string>
+    <string name="channel_messages">"Messages"</string>
     <string name="channel_calls">"Appels"</string>
 </resources>

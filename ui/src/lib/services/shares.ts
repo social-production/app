@@ -2,7 +2,7 @@ import { shareNotice } from './pushNotices.ts';
 import type { Contact } from '#lib/domain/messages.ts';
 import { shareMessage } from '#lib/domain/share.ts';
 
-import { sendNewChat } from './newChat.ts';
+import { sendNewChat, shareInChat } from './newChat.ts';
 
 /**
  * shares.py `send_share_message` for a project or an event (`share_project_with_user`,
@@ -15,12 +15,7 @@ export async function shareSpace(
   title: string,
   url: string,
 ): Promise<void> {
-  await sendNewChat({
-    kind: 'direct',
-    members: [to],
-    title: '',
-    body: shareMessage(label, title, url),
-  });
+  await shareInChat(to, shareMessage(label, title, url));
   void shareNotice(to.agent, label, title, url);
 }
 
@@ -44,7 +39,10 @@ export async function shareTo(
   url: string,
 ): Promise<void> {
   if (kind === 'profile') return shareProfile(to, title, url);
-  const body = kind === 'comment' ? `${title}\n${url}` : shareMessage(kind, title, url);
-  await sendNewChat({ kind: 'direct', members: [to], title: '', body });
-  if (kind !== 'comment') void shareNotice(to.agent, kind, title, url);
+  if (kind === 'comment') {
+    await sendNewChat({ kind: 'direct', members: [to], title: '', body: `${title}\n${url}` });
+    return;
+  }
+  await shareInChat(to, shareMessage(kind, title, url));
+  void shareNotice(to.agent, kind, title, url);
 }

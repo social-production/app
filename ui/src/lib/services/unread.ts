@@ -1,5 +1,6 @@
 import { inBackground, readingBehind } from '#lib/holo/priority.ts';
 
+import { noteChats } from './chatList.ts';
 import { chatSummary, myChats } from './messages.ts';
 import { myProjectChats } from './publicChats.ts';
 
@@ -16,6 +17,10 @@ async function personalUnread(): Promise<number> {
   const invites = await myChats();
   const settled = await Promise.allSettled(
     invites.map((i) => inBackground(() => readingBehind(i.seed, () => chatSummary(i.seed, i.at)))),
+  );
+  noteChats(
+    settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+    invites.map((i) => i.seed),
   );
   return settled.reduce(
     (sum, r) =>

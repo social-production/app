@@ -1,21 +1,67 @@
-# Status: where the P2P app stands (updated 2026-12-27; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-28; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
-**The owner is travelling on 2026-10-20/21 and will work from cloud sessions only.** Everything
-below is on GitHub; nothing important lives only on the owner's PC.
+Everything below is on GitHub, except the words of the demo people: they are kept outside the repo.
 **Merging:** the owner approved cloud sessions merging a PR once its CI is green (CLAUDE.md).
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (draft PR #642, **needs a reset, not merged**)
-- **What it is:** `claude/release-reset` = main + #626 (with #625, #623, #618), #616, #639 (with #636, #631, #629, #628, #624, #617, #613, #612), #627 (with #614, #610), #620, #621, two commits of #608, #640, #641 (Delete chat). The PR says how each conflict was settled, every test and its result, and what the owner decides. Close the contained PRs once it is merged.
+## START HERE. In flight (28 Dec 2026, scheduled cloud session): private messages tell closed apps (PR #646, **not merged: the owner's phone test comes first**, no reset)
+One branch, `claude/call-speaker-and-logo`, so there is one app to test and one restart. It also contains the notes of #645.
+- **Private messages (ADR 0199):** each message in a direct or group chat tells the others' closed apps, on Android, with UnifiedPush and in browsers. One notification for each chat, a sound at most once a minute, nothing from muted chats or blocked people. The device decides that itself, from a list of its own chats. Switch: Settings › Notifications › Messages.
+- **Found and fixed on the way:** the category switches and "Show what it's about" in Settings did nothing for pushes to a closed phone; an @mention in a private chat could be sent, with its words, to someone outside that chat.
+- **Speaker button (Android):** a review found that Bluetooth headsets were ignored, and that the sound could move to the loudspeaker during a call when something was plugged in. Both are changed. **Nobody has heard it yet**: only a real phone can tell.
+- **A slow vote:** on a phone, "Start the vote" showed "Working…" for about 40 seconds. It waits for `propose`, then for the page to load again. `propose` checks the move against every decision so far, and read their votes, outcomes and challenges one list after another, each a trip to the network on a phone (which keeps only its own things). The page's own reads have fetched them together since ADR 0193, but that was only for calls that write nothing. Now moves, returns and plans do too, until the moment they write (`reads::now_writing`).
+  - Measured with `vote_speed` (`how_long_a_phone_takes_to_start_a_vote`), a phone beside a seed, 12 decisions, no network delay: 1.1 s before, 0.58 s after. **How much it helps a real phone isn't known:** the 40 seconds were never reproduced, and a phone that was just updated also compiles each zome on first use.
+  - Casting a vote was already quick and is unchanged.
+- **Checked:**
+  - `tests/e2e/message-notices.mjs` on a local seed: a real sealed push into the browser's real service worker. Direct, ten quick messages, chat open, photo, group, mention, muted, a new chat, blocked, the Settings switch. A message shows about a second after Send there.
+  - Unit tests for sending, the list of chats and the service worker. The Android rules (`push/Chats.kt`) were run once by hand on a computer, 13 checks; no test in the repo runs them.
+  - Sending is as quick as on main (40 messages, two runs each in turns, in the page: 201/260 and 217/261 ms against 196/254 and 225/299).
+  - Browser tests: `message-notices`, `messages`, `mentions`, `notifications`, `group-options`, `delete-chat`, `governance`, `calls`, `calls-missed`. The full scenarios were started on GitHub (`ci` run 52221659580, on c420d0b3, the same zomes); the PR says how they ended.
+- **Traps:** a component's props are gone once it closes, also inside a function that was waiting: read them before `await`. A debug build of the seed pushes to `http://localhost`, so `tests/e2e/pushLib.mjs` can be the push service.
+- **Not checked:** any of this on a real phone, UnifiedPush, a browser's real push service, a computer's app.
+- **The phone test must cover** (install the app of the run named in the PR):
+  1. App closed: a private message, a photo, several quick messages, a group message, an @mention. Each chat is one notification, and a tap opens the chat.
+  2. Mute the chat, close the app: nothing. Block the person: nothing.
+  3. Chat open on the phone: no notification. Read a chat: its notification goes away.
+  4. A call: sound starts at the ear, Speaker makes it loud and back, then with wired and with Bluetooth headphones, also plugged in during the call.
+  5. The small icon beside the clock is the real logo.
+  6. Start a phase vote and time "Working…".
+- **Whoever writes the message needs this version too:** older apps and the live website send no notice for one. So before the merge, item 1 to 3 need two Android phones with this app. With one phone, only 4 to 6 can be tested now, and the messages right after the merge. (A desktop build of the branch would do as well, but its workflow signs up a test account on the live site.)
+
+## Update (28 Dec 2026, scheduled cloud session): the big release is live, and so is the fix for phones that didn't ring
+- **Live since 27 Dec, 9:30 pm Melbourne:** everything in #642 (with #643), on a new network that started empty. **The first moderators are two test founders.** That is only for testing: at the real launch there is one more fresh network, and the owner and one family member sign up on it first and become the founders.
+- **Also live with it:** the project bar the owner chose (option A: the percentage stays in the middle when back buttons are off), and the update pop-up that waits until sign-up or log-in is finished.
+- **#644 is live (merged 28 Dec, 12:14 pm Melbourne; edca5e58; no reset).** Google refused every wake-up for Android phones because of a key named `from`; it is `sender` now, in the server and in the app. A call where no sound can get through now says so.
+  - The server restarted at 12:27 pm and was away for less than a minute. `/readyz` answers 200 with the same three DNA hashes. The feed opens signed out at 1280 and 390 px without page errors.
+  - **Android 0.1.167 published at 1:15 pm Melbourne.** It opened on the virtual phones first, and the published file reads `sender`. **Older Android versions don't ring while closed**, so phones must update.
+  - Desktop 0.1.431 published for Windows, Mac and Linux. The iPhone job was cancelled because GitHub had no Mac free; it was started once more (`phones` run 52200804054 shows red only for that). The iPhone app isn't handed out yet.
+  - **Not checked:** a real ring, anything signed in on the live site, the update notice in an installed app.
+- **Phone and PC tests, 27 Dec** (one real Android phone and one PC):
+  - Private chat worked both ways.
+  - A call with the app open rang in about 2 seconds, connected and hung up properly.
+  - **No sound came through** while the PC was on the phone's own hotspot. No relay (TURN) is set up, and calls need one when two networks can't reach each other directly. Options and a recommendation for the owner: the comment on this update's PR.
+  - **With the app closed the phone didn't ring.** #644 fixes the cause that was found. It still has to be proven with a real call.
+- **Tried on a real phone with 0.1.167, 28 Dec:**
+  - Ringing works with the app closed (about 2 seconds) and locked (about 3 seconds).
+  - Answering from the lock screen works, but slowly: Accept took about 9 seconds to appear, and the call about 8 more to connect.
+  - Missed-call and @mention notices work (a mention in about 6 seconds). A plain private message said nothing; that is what PR #646 adds.
+  - Undoing a vote and changing one work. Starting a phase vote showed "Working…" for about 40 seconds (looked into in PR #646).
+  - **Call sound is still unproven between two separate connections:** in the only test the PC was behind the phone's own hotspot. The "No audio" message does show.
+- **Still to test on a real phone:** call sound between two separate networks, the text field staying above the buttons while the keyboard is open, and the list in the PR #646 section above.
+- **The fake data is only partly in: 3 people.** It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
+- **Next:** the phone tests above, the rest of the fake data, and the owner's choice of a relay.
+
+## Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (PR #642, live; network reset)
+- **What it is:** `claude/release-reset` = main + #626 (with #625, #623, #618), #616, #639 (with #636, #631, #629, #628, #624, #617, #613, #612), #627 (with #614, #610), #620, #621, two commits of #608, #640, #641 (Delete chat). The PR says how each conflict was settled, and every test and its result. The contained PRs are closed.
 - **The owner's answers about reports** (comments of 26 Dec on #616) are built here: `sp_moderation::hiding`, `sp_board`, ADR 0184.
-- **The reset (ADR 0198, steps in `docs/DEPLOYMENT.md`):** all three hashes change. `GENERATION` stays `"devices"`, unlike what #623 had: no wipe, so accounts come across by themselves and the old version can be put back for 30 days. **The first two browser sign-ups on the new network become its founders:** the owner's two people sign up before any demo data. An account from before isn't one.
+- **The reset (ADR 0198, steps in `docs/DEPLOYMENT.md`):** all three hashes change. `GENERATION` stays `"devices"`, unlike what #623 had: no wipe, so accounts come across by themselves and the old version can be put back for 30 days. The first two browser sign-ups on a new network become its founders; an account from before a reset isn't one.
 - **Rehearse it again:** main in a second worktree, then `tests/e2e/reset-keeps-accounts.mjs` (its top says how). It goes there and back.
 - **Demo data, one command:** `scripts/demo-data.sh <site> <folder outside the repo>`. On live it refuses until there are two founders.
-- **Tests:** all 8 scenario groups on GitHub (run 51976105661 on 962748bb), all 60 browser tests, the phone build with sign-up and helping (run 51965298991, APK 54.3 MB), the reset there and back from f7815b8e with real browsers, a later reset (`kept-reset.mjs`), and the demo data (48 minutes). **Not tried:** a real phone, any desktop app, an installed app going through the reset.
-- **Tried on a real Android phone, 27 Dec** (comment on #642; the build of run 51965298991, on the new, empty network): signing up, a proposal, a phase vote, the Back button, project chat and reopening worked. Found: the project bar 10 px too wide (fixed in #643, stacked on this PR), a field hidden behind Next with the keyboard open (fixed here, `keyboard.mjs`; not tried on the phone again), and 1.2 GB of memory, which nobody has compared with the live version.
+- **Tests:** all 8 scenario groups on GitHub (run 51976105661 on 962748bb), all 60 browser tests, the phone build with sign-up and helping (run 51965298991, APK 54.3 MB), the reset there and back from f7815b8e with real browsers, a later reset (`kept-reset.mjs`), and the demo data (48 minutes). **Not tried before the release:** any desktop app, an installed app going through the reset.
+- **Tried on a real Android phone, 27 Dec** (comment on #642; the build of run 51965298991, on the new, empty network): signing up, a proposal, a phase vote, the Back button, project chat and reopening worked. Found: the project bar 10 px too wide (fixed in #643, live), a field hidden behind Next with the keyboard open (fixed, `keyboard.mjs`; not tried on the phone again), and 1.2 GB of memory, which nobody has compared with the live version.
 - **Running browser tests in a cloud session:** the seed's place search doesn't trust the proxy (`rustls` with its own certificates); a small local forwarder and `GEOCODING_PROVIDER_URL` solve it. `calls`, `moderator-merges` and `discover` each need a fresh seed.
 - **Open:** a second request for the same item and days says "Booked" though the first one gets it (already so on live). `helping_phone`'s "help again after removing the copy" failed once in three full runs on GitHub: not everything was there again within 3 minutes, where 10 s is normal. **Cause not found.** Ruled out as the usual cause: a record stored between looking and noting it (`process_incoming_ops`), widened to 400 ms, gave 80 s and passed. Next to look at: how soon gossip compares again after the network was reopened.
 - **Clashes that merged without a conflict,** worth knowing when joining branches: a call that got a new argument (`joining`), buttons renamed in one branch and clicked by another's test, validity checks that went around main's read-ahead (one trip per decision on phones again), a browser that forgot its old networks after the move, a reset that would have brought deleted chats back (`archive::deleted_chats`), hidden messages that showed again in the chat before a deleted one's successor, and in a saved copy.

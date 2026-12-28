@@ -166,4 +166,6 @@ export const part28: Record<string, Entry> = {
   'Check your connection, then try again.': 'Comprueba tu conexión y vuelve a intentarlo.',
   'This device already has an account. Close the app and open it again.':
     'Este dispositivo ya tiene una cuenta. Cierra la app y vuelve a abrirla.',
+  'New messages in your direct and group chats. Muted chats stay quiet.':
+    'Mensajes nuevos en tus chats directos y de grupo. Los chats silenciados no avisan.',
 };

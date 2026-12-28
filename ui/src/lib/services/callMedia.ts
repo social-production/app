@@ -1,8 +1,9 @@
 /**
  * Device audio for a one-to-one call, ported from web/src/lib/calls/media.ts (ADR 0050).
  * The call screen never calls getUserMedia or RTCPeerConnection itself; the native app's
- * WebView uses these same APIs.
+ * WebView uses these same APIs, except for picking the loudspeaker (`#lib/holo/callSound.ts`).
  */
+import { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from '#lib/holo/index.ts';
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
 
@@ -38,9 +39,10 @@ export interface CallMedia {
 
 /**
  * Browsers only let a page pick the audio output where `setSinkId` exists (Chrome, Edge,
- * Android Chrome). Safari on iPhone does not; that needs the native wrap.
+ * Android Chrome). The Android app does it for its page. Safari on iPhone does neither.
  */
 export function canSelectAudioOutput(): boolean {
+  if (phonePicksSpeaker()) return true;
   return (
     typeof window !== 'undefined' &&
     typeof HTMLMediaElement !== 'undefined' &&
@@ -86,6 +88,8 @@ class PeerAudio implements CallMedia {
   private steps: number[] = [];
   private readonly recorder: PathRecorder;
   private stopped = false;
+  /** The Android app: what the Speaker button says. */
+  private loud = false;
 
   constructor(
     iceServers: RTCIceServer[],
@@ -104,7 +108,11 @@ class PeerAudio implements CallMedia {
     const look = (): void => {
       const ice = this.peer.iceConnectionState;
       if (ice === 'failed' || this.peer.connectionState === 'failed') onPath?.('failed');
-      else if (ice === 'connected' || ice === 'completed') onPath?.('ok');
+      else if (ice === 'connected' || ice === 'completed') {
+        // The page's own sound starts here and may move to the loudspeaker: put it back.
+        if (phonePicksSpeaker()) phoneSpeaker(this.loud);
+        onPath?.('ok');
+      }
     };
     this.peer.oniceconnectionstatechange = look;
     this.peer.onconnectionstatechange = look;
@@ -154,6 +162,7 @@ class PeerAudio implements CallMedia {
       throw new Error('stopped');
     }
     this.localStream = stream;
+    if (phonePicksSpeaker()) phoneSpeaker(this.loud);
     for (const track of stream.getTracks()) {
       this.peer.addTrack(track, stream);
     }
@@ -231,6 +240,12 @@ class PeerAudio implements CallMedia {
   }
 
   async setSpeaker(on: boolean): Promise<boolean> {
+    if (phonePicksSpeaker()) {
+      const taken = phoneSpeaker(on);
+      // A phone that refuses stays as it was, and so does the button.
+      if (taken) this.loud = on;
+      return taken;
+    }
     if (!canSelectAudioOutput()) return false;
     const sinkable = this.remoteAudio as HTMLAudioElement & {
       setSinkId(id: string): Promise<void>;
@@ -263,6 +278,7 @@ class PeerAudio implements CallMedia {
     this.remoteAudio.srcObject = null;
     this.remoteAudio.remove();
     this.peer.close();
+    phoneSoundDone();
   }
 }
 

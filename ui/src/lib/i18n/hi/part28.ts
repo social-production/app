@@ -164,4 +164,6 @@ export const part28: Record<string, Entry> = {
   'Check your connection, then try again.': 'अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।',
   'This device already has an account. Close the app and open it again.':
     'इस डिवाइस पर पहले से एक खाता है। ऐप बंद करके फिर से खोलें।',
+  'New messages in your direct and group chats. Muted chats stay quiet.':
+    'आपकी सीधी और ग्रुप चैट के नए मैसेज। म्यूट की गई चैट शांत रहती हैं।',
 };

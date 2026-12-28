@@ -6,7 +6,12 @@
 // It only shows notifications and opens their links: no caching, no fetch handling.
 /* global importScripts */
 try {
-  importScripts('/sodium/libsodium.js', '/sodium/libsodium-wrappers.js', '/sw-calls.js');
+  importScripts(
+    '/sodium/libsodium.js',
+    '/sodium/libsodium-wrappers.js',
+    '/sw-calls.js',
+    '/sw-chats.js',
+  );
 } catch {
   // Without libsodium a relay's push still says something is new.
 }
@@ -18,7 +23,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(readPush(event.data).then((notice) => notice && show(notice)));
 });
 
-/** The notice to show; null when there is none to show, or it was a call (sw-calls.js). */
+/** The notice to show; null when there is none to show, or it was a call (sw-calls.js) or a private
+ *  chat's message (sw-chats.js). */
 async function readPush(data) {
   let payload;
   try {
@@ -26,17 +32,36 @@ async function readPush(data) {
   } catch {
     return {};
   }
-  if (!payload.relay) return payload;
+  // A chat's message counts only sealed, when its sender can be told.
+  if (!payload.relay) return self.spChats?.isChat(payload) ? null : payload;
   const opened = await openRelayed(payload.relay).catch(() => null);
   // A call that can't be opened can't be told from a stranger's.
   if (!opened) return payload.relay.call ? null : {};
   const { notice, from, person, list } = opened;
   const calls = self.spCalls;
   if (!person || calls.blocked(list, from, person, keyBytes)) return null;
-  if (!calls.isCall(notice.kind)) return notice;
+  if (self.spChats.isChat(notice) && !calls.isCall(notice.kind)) {
+    const [chats, choices] = [await kept('chats'), await kept('choices')];
+    const judged = self.spChats.judge(
+      chats,
+      choices,
+      notice,
+      (key) => calls.sameKey(keyBytes(key), person),
+      somethingNew(),
+    );
+    if (judged) await self.spChats.show(self.registration, judged);
+    return null;
+  }
+  if (!calls.isCall(notice.kind)) return asChosen(notice, await kept('choices'));
   const caller = calls.callerOf(list, notice, person, keyBytes);
   if (caller) await calls.show(self.registration, list, notice, caller);
   return null;
+}
+
+/** What Settings on this device says about it: a category switched off, or no details. */
+function asChosen(notice, choices) {
+  if (choices?.off?.includes(notice.category)) return null;
+  return choices?.details === false ? { ...notice, title: '', body: '' } : notice;
 }
 
 /** A push that can't be opened says this, in the device's language (ADR 0166): a service worker
@@ -63,7 +88,7 @@ function show(notice) {
   return self.registration.showNotification(title, {
     body: notice.body || '',
     icon: '/icon-192.v5.png',
-    badge: '/badge-96.v1.png',
+    badge: '/badge-96.v2.png',
     tag: `${notice.link || notice.kind || 'sp'}|${notice.title || ''}`,
     data: { link: notice.link || '/notifications' },
   });
@@ -90,8 +115,8 @@ async function openRelayed(relay) {
 /** A key as the app writes it ("uhCAk…"): its 39 bytes. */
 const keyBytes = (text) => fromBase64Url(text.slice(1));
 
-/** What the app keeps for this worker (`holo/relays.ts`): this browser's notice key (`me`), and
- *  who may ring it (`callers`). */
+/** What the app keeps for this worker (`holo/relays.ts`): this browser's notice key (`me`),
+ *  who may ring it (`callers`), its chats (`chats`) and what Settings says (`choices`). */
 function kept(name) {
   return new Promise((resolve) => {
     const open = indexedDB.open('sp-relay', 1);

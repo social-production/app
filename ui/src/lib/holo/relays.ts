@@ -51,7 +51,8 @@ async function stored(): Promise<DeviceKey | undefined> {
   });
 }
 
-async function store(value: unknown, name: string): Promise<void> {
+/** Keep something where the service worker can read it. */
+export async function saveForWorker(value: unknown, name: string): Promise<void> {
   const db = await openDb();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
@@ -64,7 +65,7 @@ async function store(value: unknown, name: string): Promise<void> {
 /** Who may ring this browser while the app is closed (ADR 0181), and what to say, for the
  *  service worker (`static/sw-calls.js`). Null: nobody. */
 export function saveCallers(list: object | null): Promise<void> {
-  return store(list, 'callers');
+  return saveForWorker(list, 'callers');
 }
 
 /** This device's notice key, made on first use. */
@@ -75,7 +76,7 @@ export async function deviceKey(): Promise<DeviceKey> {
   const pair = sodium.crypto_sign_keypair();
   const id = `web-${sodium.to_hex(sodium.randombytes_buf(5))}`;
   const key = { id, publicKey: pair.publicKey, secret: pair.privateKey };
-  await store(key, 'me');
+  await saveForWorker(key, 'me');
   return key;
 }
 
