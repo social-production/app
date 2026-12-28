@@ -96,5 +96,6 @@ self.spCalls = (() => {
     });
   }
 
-  return { isCall: (kind) => KINDS.includes(kind), personOf, blocked, callerOf, show };
+  const sameKey = (a, b) => same(core(a), core(b));
+  return { isCall: (kind) => KINDS.includes(kind), personOf, blocked, callerOf, sameKey, show };
 })();

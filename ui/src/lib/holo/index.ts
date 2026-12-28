@@ -104,7 +104,8 @@ export {
   type StoredCopy,
 } from './charging.ts';
 export { saveToDownloads } from './device.ts';
-export { acceptSignals, devicesOf, onSignal, sendSignal } from './signals.ts';
+export { acceptSignals, devicesOf, onSignal, personBehind, sendSignal } from './signals.ts';
+export { chatsOnScreen, saveChats, saveNoticeChoices } from './chatNotices.ts';
 export {
   askFullScreenCalls,
   onPhoneCall,

@@ -15,6 +15,11 @@
       description: t('Follow requests, new followers, and accepted requests.'),
     },
     {
+      id: 'messages',
+      title: t('Messages'),
+      description: t('New messages in your direct and group chats. Muted chats stay quiet.'),
+    },
+    {
       id: 'comments',
       title: t('Comments'),
       description: t('Replies and mentions on your posts and activity.'),

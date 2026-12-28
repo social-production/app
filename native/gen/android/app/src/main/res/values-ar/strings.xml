@@ -3,5 +3,6 @@
     <string name="push_missed">"مكالمة فائتة"</string>
     <string name="push_new">"هناك جديد"</string>
     <string name="channel_notices">"الإشعارات"</string>
+    <string name="channel_messages">"الرسائل"</string>
     <string name="channel_calls">"المكالمات"</string>
 </resources>

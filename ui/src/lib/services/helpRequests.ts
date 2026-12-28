@@ -7,7 +7,7 @@ import { shareMessage } from '#lib/domain/share.ts';
 
 import { createActivity, listActivities, setCommitment } from './activities.ts';
 import { addSpacePhotos } from './discussions.ts';
-import { sendNewChat } from './newChat.ts';
+import { shareInChat } from './newChat.ts';
 import { createProject, joinProject } from './projects.ts';
 
 /** What web's create-help-request page sends. */
@@ -93,11 +93,6 @@ export async function commitToRole(
  * (started if you have none), and their device shows it as an `hr-share` notification.
  */
 export async function shareHelpRequest(to: Contact, title: string, url: string): Promise<void> {
-  await sendNewChat({
-    kind: 'direct',
-    members: [to],
-    title: '',
-    body: shareMessage('help request', title, url),
-  });
+  await shareInChat(to, shareMessage('help request', title, url));
   void shareNotice(to.agent, 'help request', title, url);
 }

@@ -29,7 +29,7 @@ object Callers {
     fun find(ctx: Context, chat: String, person: ByteArray): Caller? {
         val callers = list(ctx).optJSONArray("callers") ?: return null
         return callers.objects()
-            .firstOrNull { it.optString("chat") == chat && same(it.optString("person"), person) }
+            .firstOrNull { it.optString("chat") == chat && Keys.same(it.optString("person"), person) }
             ?.let { Caller(chat, it.optString("name")) }
     }
 
@@ -38,12 +38,9 @@ object Callers {
         val blocked = list(ctx).optJSONArray("blocked") ?: return false
         return (0 until blocked.length()).any {
             val key = blocked.optString(it)
-            same(key, person) || same(key, from)
+            Keys.same(key, person) || Keys.same(key, from)
         }
     }
-
-    private fun same(agent: String, key: ByteArray): Boolean =
-        runCatching { Keys.core(Keys.agent(agent)).contentEquals(Keys.core(key)) }.getOrDefault(false)
 
     private fun JSONArray.objects() = (0 until length()).mapNotNull { optJSONObject(it) }
 }

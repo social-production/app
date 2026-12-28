@@ -11,6 +11,8 @@ use crate::Notice;
 
 /// The most recipients of one notice whose relays are told (each costs a route read).
 pub const RELAY_RECIPIENTS_MAX: usize = 30;
+/// A private chat's message wakes everyone in it (`sp_core::conversation::MEMBERS_MAX`).
+const CHAT_RECIPIENTS_MAX: usize = 50;
 
 /// A person's route as the `relays` zome returns it (`relays_integrity::Route`).
 #[derive(Serialize, Deserialize, Debug)]
@@ -111,7 +113,12 @@ fn payload(id: &str, notice: &Notice, pass: Option<Pass>) -> ExternResult<Vec<u8
 pub fn forward(me: &AgentPubKey, to: &[AgentPubKey], notice: &Notice) -> ExternResult<()> {
     let id = notice_id()?;
     let payload = payload(&id, notice, acting::own_pass()?)?;
-    for agent in to.iter().take(RELAY_RECIPIENTS_MAX) {
+    let most = if notice.kind == "message" {
+        CHAT_RECIPIENTS_MAX
+    } else {
+        RELAY_RECIPIENTS_MAX
+    };
+    for agent in to.iter().take(most) {
         let Ok(Some(route)) = route_of(agent) else {
             continue;
         };

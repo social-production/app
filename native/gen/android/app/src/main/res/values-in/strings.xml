@@ -3,5 +3,6 @@
     <string name="push_missed">"Panggilan tak terjawab"</string>
     <string name="push_new">"Ada yang baru"</string>
     <string name="channel_notices">"Notifikasi"</string>
+    <string name="channel_messages">"Pesan"</string>
     <string name="channel_calls">"Panggilan"</string>
 </resources>

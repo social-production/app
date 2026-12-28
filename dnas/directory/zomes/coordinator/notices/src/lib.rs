@@ -33,10 +33,18 @@ pub struct Notice {
     pub link: String,
 }
 
-/// What travels and what the receiver's app hears: `{ notice: … }`.
+/// What travels: `{ notice: … }`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Envelope {
     pub notice: Notice,
+}
+
+/// What the receiver's app hears: the notice, and the device it came from (as Holochain says, not
+/// the notice), so the app can tell whether its sender is in the chat it names (ADR 0199).
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct Heard {
+    pub notice: Notice,
+    pub from: AgentPubKey,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -147,7 +155,12 @@ pub fn recv_remote_signal(incoming: Incoming) -> ExternResult<()> {
     // The call's payload is the sent value itself, so a signal that isn't one of these fails
     // to decode and never gets here.
     match incoming {
-        Incoming::Notice(envelope) if problem(&envelope.notice).is_none() => emit_signal(&envelope),
+        Incoming::Notice(Envelope { notice }) if problem(&notice).is_none() => {
+            emit_signal(Heard {
+                notice,
+                from: call_info()?.provenance,
+            })
+        }
         Incoming::Notice(_) => Ok(()),
         Incoming::Relay(r) => emit_signal(RelaySignal {
             relay_drop: r.relay,

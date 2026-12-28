@@ -891,7 +891,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Grant or revoke merge capability |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Grant or revoke merge capability? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Green |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Group chat |  | ar bn es fr hi id pt ru zh | features/messages/inboxState.svelte.ts, services/chatCopy.ts |
+| Group chat |  | ar bn es fr hi id pt ru zh | features/messages/inboxState.svelte.ts, services/chatCopy.ts, services/chatList.ts |
 | Group info |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | Group name |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/NewGroupName.svelte |
 | Group name updated. |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
@@ -1305,7 +1305,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Message requests only |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Message the project... |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
 | Message {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/MessageButton.svelte |
-| Messages |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/messages/MessagesPage.svelte, features/shell/navTabs.ts |
+| Messages |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/messages/MessagesPage.svelte, features/settings/NotificationSettings.svelte, features/shell/navTabs.ts |
 | Messages tabs |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte |
 | Messages you sent stay with the people you sent them to. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Microphone unavailable |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
@@ -1390,7 +1390,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | New member |  | ar bn es fr hi id pt ru zh | components/people/standing.ts, domain/personLine.ts |
 | New members can start 10 a week ({n} left). Full members have no limit. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateProject.svelte |
 | New members can start 10 projects per 7 days; full members have no limit. |  | ar bn es fr hi id pt ru zh | services/projects.ts |
-| New message |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte, features/messages/NewMessagePage.svelte |
+| New message |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte, features/messages/NewMessagePage.svelte, services/chatList.ts |
+| New messages in your direct and group chats. Muted chats stay quiet. |  | ar bn es fr hi id pt ru zh | features/settings/NotificationSettings.svelte |
 | New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up. |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | New picture |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New picture and cover |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
@@ -1793,7 +1794,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Phase votes and approvals that need your input. |  | ar bn es fr hi id pt ru zh | features/settings/NotificationSettings.svelte |
 | Phase {n} of {total} | `{n}` `{total}` | ar bn es fr hi id pt ru zh | features/projects/detail/ParticipationPanel.svelte |
 | Phases |  | ar bn es fr hi id pt ru zh | components/governance/PhaseStepper.svelte |
-| Photo |  | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte, components/chat/ChatPanel.svelte, components/overlay/PhotoViewer.svelte, features/projects/assets/HandOverSheet.svelte, features/projects/assets/RecordGiftSheet.svelte |
+| Photo |  | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte, components/chat/ChatPanel.svelte, components/overlay/PhotoViewer.svelte, features/projects/assets/HandOverSheet.svelte, features/projects/assets/RecordGiftSheet.svelte, services/chatList.ts |
 | Photo or file |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Photo {n} | `{n}` | ar bn es fr hi id pt ru zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
 | Photo {n} of {total} | `{n}` `{total}` | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte, components/overlay/PhotoViewer.svelte |
@@ -2340,12 +2341,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code. |  | ar bn es fr hi id pt ru zh | domain/policy.ts |
 | Software {noun} | `{noun}` | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Some private chats may not come back when you sign in again. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
-| Someone |  | ar bn es fr hi id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts, services/calls.ts |
+| Someone |  | ar bn es fr hi id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts, services/calls.ts, services/chatList.ts |
 | Someone else has asked for this for overlapping dates. Both go to a vote; the first to pass gets it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Someone sets up a holding body |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | Something needs a moderator now. |  | ar bn es fr hi id pt ru zh | domain/urgent.ts |
 | Something new |  | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| Something new is waiting for you. |  | ar bn es fr hi id pt ru zh | stores/push.svelte.ts |
+| Something new is waiting for you. |  | ar bn es fr hi id pt ru zh | services/chatList.ts, stores/push.svelte.ts |
 | Something that was made, ready to share. Members confirm it. |  | ar bn es fr hi id pt ru zh | features/projects/phases/takePartAdds.ts |
 | Somewhere else |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhereStep.svelte |
 | Soonest |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
@@ -3520,6 +3521,7 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | Missed call from {me} | `{me}` | services/callNotices.ts |
 | Network software |  | domain/software.ts |
 | Open source |  | services/networkSoftware.ts |
+| Photo |  | services/chatNotices.ts |
 | Plan became leading |  | services/pushNotices.ts |
 | Project phase change executed |  | services/pushNotices.ts |
 | Pull request approved |  | services/pushNotices.ts |
@@ -3530,7 +3532,7 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | Reviewed changes |  | services/networkSoftware.ts |
 | Set by the organizers; this event takes no support signals. |  | domain/eventCreate.ts |
 | Shared a {shown}: {title}⏎Open {shown}: {href} | `{href}` `{shown}` `{title}` | domain/share.ts |
-| Someone |  | services/callNotices.ts, services/notices.ts |
+| Someone |  | services/callNotices.ts, services/chatNotices.ts, services/notices.ts |
 | Suggested for {role} | `{role}` | services/pushNotices.ts |
 | The organizers are ready. |  | services/events.ts |
 | The project phase changed to {to}. | `{to}` | services/pushNotices.ts |
@@ -3541,7 +3543,6 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | You've been suggested for {role} on {title}. | `{role}` `{title}` | services/pushNotices.ts |
 | a community |  | services/pushNotices.ts |
 | an event |  | services/pushNotices.ts |
-| in a chat |  | features/messages/ConversationView.svelte |
 | in a project chat |  | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
 | project |  | services/pushAsks.ts |
 | {legalName} assets | `{legalName}` | services/holding.ts |

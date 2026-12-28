@@ -56,10 +56,12 @@ function isNotice(value: unknown): value is Notice {
   return ['kind', 'category', 'title', 'body', 'link'].every((k) => typeof n[k] === 'string');
 }
 
-/** Notices as they arrive while the app is open. */
-export function onNotice(listener: (notice: Notice) => void): () => void {
+/** Notices as they arrive while the app is open, and the device each came from (Holochain vouches
+ * for it; empty from a node older than ADR 0199). */
+export function onNotice(listener: (notice: Notice, from: string) => void): () => void {
   return onNoticeSignal((payload) => {
-    const notice = (payload as { notice?: unknown } | null)?.notice;
-    if (isNotice(notice)) listener(notice);
+    const heard = payload as { notice?: unknown; from?: unknown } | null;
+    const from = heard?.from instanceof Uint8Array ? encodeHashToBase64(heard.from) : '';
+    if (isNotice(heard?.notice)) listener(heard.notice, from);
   });
 }

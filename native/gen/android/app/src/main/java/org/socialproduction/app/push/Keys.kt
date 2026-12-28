@@ -19,6 +19,10 @@ object Keys {
     /** The 32 bytes of the key itself, without its prefix and network location. */
     fun core(key: ByteArray): ByteArray = key.copyOfRange(3, 35)
 
+    /** Whether a key the web app wrote down is this one. */
+    fun same(text: String, key: ByteArray): Boolean =
+        runCatching { core(agent(text)).contentEquals(core(key)) }.getOrDefault(false)
+
     fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
 
     fun unhex(text: String) =

@@ -13,12 +13,13 @@ import org.socialproduction.app.MainActivity
 import org.socialproduction.app.R
 
 /**
- * Shows an opened notice (ADR 0150): who and what, never a message's text. Tapping it opens the
- * app on the notice's link. A call rings instead ([Calls], ADR 0181). Nothing is shown from
- * someone you blocked, whatever the notice is.
+ * Shows an opened notice (ADR 0150). Tapping it opens the app on the notice's link. A call rings
+ * instead ([Calls], ADR 0181), and a private chat's message is judged first ([Chats], ADR 0199).
+ * Nothing is shown from someone you blocked, or in a category switched off in Settings.
  */
 object Notifier {
     const val NOTICES = "notices"
+    private const val MESSAGES = "messages"
     private val CALLS = setOf("call", "missed-call", "call-over")
 
     fun wake(ctx: Context, from: String, id: String, call: Boolean, nonce: String, data: String) {
@@ -34,9 +35,39 @@ object Notifier {
         if (Callers.blocked(ctx, device, person)) return
         val notice = opened.optJSONObject("notice") ?: JSONObject()
         val kind = notice.optString("kind")
-        if (kind in CALLS) Calls.heard(ctx, kind, notice.optString("link"), person)
-        else show(ctx, id, notice)
+        when {
+            kind in CALLS -> Calls.heard(ctx, kind, notice.optString("link"), person)
+            Chats.isChat(notice) -> Chats.heard(ctx, notice, person)
+            Chats.off(ctx, notice.optString("category")) -> return
+            Chats.details(ctx) -> show(ctx, id, notice)
+            else -> show(ctx, id, JSONObject().put("link", notice.optString("link")))
+        }
     }
+
+    /** A private chat's message: one notification for each chat, with its newest words. */
+    fun message(ctx: Context, shown: Chats.Shown, loud: Boolean) {
+        channel(ctx)
+        val manager = NotificationManagerCompat.from(ctx)
+        // Changing one that is up without a sound; a new one that must be silent says so itself.
+        val up = runCatching { manager.activeNotifications.any { it.tag == shown.tag } }.getOrDefault(false)
+        val notification = NotificationCompat.Builder(ctx, MESSAGES)
+            .setSmallIcon(R.drawable.ic_stat_notify)
+            .setContentTitle(shown.title)
+            .setContentText(shown.body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(shown.body))
+            .setContentIntent(open(ctx, shown.tag, shown.link))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(!loud)
+            .setSilent(!loud && !up)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            .build()
+        if (manager.areNotificationsEnabled()) {
+            runCatching { manager.notify(shown.tag, 0, notification) }
+        }
+    }
+
+    fun cancel(ctx: Context, tag: String) = NotificationManagerCompat.from(ctx).cancel(tag, 0)
 
     private fun show(ctx: Context, id: String, notice: JSONObject) {
         channel(ctx)
@@ -67,8 +98,10 @@ object Notifier {
     fun channel(ctx: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = ctx.getSystemService(NotificationManager::class.java) ?: return
-        manager.createNotificationChannel(
-            NotificationChannel(NOTICES, ctx.getString(R.string.channel_notices), NotificationManager.IMPORTANCE_HIGH),
-        )
+        for ((id, name) in listOf(NOTICES to R.string.channel_notices, MESSAGES to R.string.channel_messages)) {
+            manager.createNotificationChannel(
+                NotificationChannel(id, ctx.getString(name), NotificationManager.IMPORTANCE_HIGH),
+            )
+        }
     }
 }

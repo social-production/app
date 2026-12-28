@@ -68,7 +68,7 @@ export async function devicesOf(person: string): Promise<string[]> {
 
 /** Whose device this is (ADR 0175); asked once for each. */
 const people = new Map<string, Promise<string>>();
-function personBehind(device: string): Promise<string> {
+export function personBehind(device: string): Promise<string> {
   let person = people.get(device);
   if (!person) {
     person = callZome<Uint8Array>(

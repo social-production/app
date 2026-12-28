@@ -154,4 +154,6 @@ export const part28: Record<string, Entry> = {
   'Check your connection, then try again.': '请检查网络连接，然后重试。',
   'This device already has an account. Close the app and open it again.':
     '此设备上已有账户。请关闭应用，然后重新打开。',
+  'New messages in your direct and group chats. Muted chats stay quiet.':
+    '你的私聊和群聊中的新消息。已静音的聊天不会提醒。',
 };
