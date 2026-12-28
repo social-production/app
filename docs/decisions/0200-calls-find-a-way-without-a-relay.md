@@ -60,3 +60,14 @@ on simulated networks, a tone in the microphone, and the sound measured where it
 - **A second STUN server (Cloudflare):** it would show this kind of network, but guessing whenever the port was changed
   does as well, and it was one more company to lean on (the owner, 28 Dec).
 - **Both sides counting up:** none of 8 calls between two busy mobile networks had sound.
+
+## Addendum (28 Dec 2026): the first real calls were still silent
+The owner called from the Android app (0.1.172) to a phone on the website: over the hotspot and with both on mobile data. "No audio"
+both times. The lab models Android's routing, not its permissions.
+- **Hotspot, the likely reason:** from Android 17, an app that targets it needs `ACCESS_LOCAL_NETWORK` to send to or receive from
+  devices near it, and blocked packets give no message. The app targets it (`targetSdk 37`) and never asked. It asks now, in the
+  first call that has a door (`NearbyBridge.kt`). Google's pages don't say whether a phone's own hotspot counts.
+- **Both on mobile data:** not explained. A silent call now shows its record in one line under the notice, on both phones:
+  `> sent | < received | checks sent/answered/received | + how far the outside port moved between tries | near=Android's permission`.
+- The microphone sheet came before every call, because Android's page is told "prompt" for ever. The app now
+  remembers that the microphone worked.

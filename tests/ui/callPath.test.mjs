@@ -28,7 +28,7 @@ fake(
 );
 fake('#lib/services/callNotices.ts', `export const ringClosedApps = () => ({ canWake: Promise.resolve(false), over() {}, missed() {} });`);
 fake('#lib/services/messages.ts', `export const logChatCall = async () => {};`);
-fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true;`);
+fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true; export const micWorked = () => {};`);
 fake(
   '#lib/services/callMedia.ts',
   `export const configuredIceServers = () => [];
@@ -46,7 +46,7 @@ fake(
          m.look();
        },
        addIceCandidate: async (c) => { m.theirs.add(c.candidate); m.look(); },
-       localCandidates: () => m.mine, kept: 0, record(what) { if (what === 'keep') m.kept++; },
+       localCandidates: () => m.mine, kept: 0, look() {}, keep: async () => { m.kept++; return 'seen'; },
        get through() { return m.described === m.round && m.theirs.has('c' + m.round); },
        look() { const all = globalThis.net.media; if (all.length === 2 && all.every((x) => x.through)) for (const x of all) x.onPath('ok'); },
      };

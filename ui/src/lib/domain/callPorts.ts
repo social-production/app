@@ -50,6 +50,15 @@ export function likelyAfter(
     });
 }
 
+/** The outside port of a candidate whose router changed it, else null. How far it moves between
+ * tries tells a network that counts from one that picks at random. */
+export function changedPort(candidate: RTCIceCandidateInit): number | null {
+  const words = (candidate.candidate ?? '').trim().split(/\s+/);
+  const [, , protocol, , ip, port, , type] = words;
+  if (type !== 'srflx' || protocol?.toLowerCase() !== 'udp' || ip?.includes(':')) return null;
+  return words[words.indexOf('rport') + 1] === port ? null : Number(port);
+}
+
 /** The device's own IPv4 address and port in a candidate, if it says. */
 export function ownSocket(candidate: RTCIceCandidateInit): string | null {
   const words = (candidate.candidate ?? '').trim().split(/\s+/);
