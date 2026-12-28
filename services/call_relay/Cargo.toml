@@ -1,0 +1,21 @@
+[package]
+name = "call_relay"
+description = "Passes a call's sound between its two people when they can't reach each other (ADR 0201)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+crc32fast = "1.5"
+hmac = "0.13"
+md-5 = "0.11"
+rand = "0.8"
+sha1 = "0.11"
+subtle = "2.6"
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tracing = "0.1"
+
+[lints]
+workspace = true

@@ -27,6 +27,7 @@ fake(
    }`,
 );
 fake('#lib/services/callNotices.ts', `export const ringClosedApps = () => ({ canWake: Promise.resolve(false), over() {}, missed() {} });`);
+fake('#lib/services/callRelay.ts', `export const callRelay = async (id) => globalThis.net.relay?.(id) ?? null;`);
 fake('#lib/services/messages.ts', `export const logChatCall = async () => {};`);
 fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true; export const micWorked = () => {};`);
 fake(
@@ -46,7 +47,7 @@ fake(
          m.look();
        },
        addIceCandidate: async (c) => { m.theirs.add(c.candidate); m.look(); },
-       localCandidates: () => m.mine, kept: 0, look() {}, keep: async () => { m.kept++; return 'seen'; },
+       localCandidates: () => m.mine, relays: [], addRelay(r) { m.relays.push(r); }, kept: 0, look() {}, keep: async () => { m.kept++; return 'seen'; },
        get through() { return m.described === m.round && m.theirs.has('c' + m.round); },
        look() { const all = globalThis.net.media; if (all.length === 2 && all.every((x) => x.through)) for (const x of all) x.onPath('ok'); },
      };
@@ -86,7 +87,7 @@ const count = (what) => net.sent.filter((s) => s === what).length;
 beforeEach(() => {
   mock.timers.reset();
   mock.timers.enable({ apis: ['setInterval', 'setTimeout', 'Date'] });
-  Object.assign(net, { devices: [], sent: [], media: [], lose: () => false });
+  Object.assign(net, { devices: [], sent: [], media: [], lose: () => false, relay: undefined });
 });
 
 test('candidates that got lost are said again until there is sound, and then no more', async () => {
@@ -193,4 +194,24 @@ test('the browser reports one failure twice: one new try, and one record of it o
   assert.equal(net.media[0].round, 1);
   for (const m of [...net.media]) m.onPath('failed');
   assert.deepEqual(net.media.map((m) => m.kept), [2, 2], 'the next try has its own');
+});
+
+test('with a relay: direct first, and after a moment both sides try again with it', async () => {
+  const asked = [];
+  net.relay = (id) => (asked.push(id), { urls: 'turn:x' });
+  net.lose = (who, e) => e.type === 'ice' && net.media[0].round === 0;
+  const { ann } = await talk();
+  assert.deepEqual(net.media.map((m) => m.relays.length), [0, 0], 'a direct call would not touch it');
+  await pass(4);
+  assert.equal(net.media[0].round, 1, 'sooner than without one');
+  assert.deepEqual(net.media.map((m) => m.relays.length), [1, 1]);
+  assert.deepEqual(asked, [ann.view.callId, ann.view.callId], 'each asks once, for the same call');
+  assert.equal(sound(), true);
+});
+
+test('a call that goes direct never uses the relay', async () => {
+  net.relay = () => ({ urls: 'turn:x' });
+  await talk();
+  await pass(30);
+  assert.deepEqual(net.media.map((m) => [m.round, m.relays.length]), [[0, 0], [0, 0]]);
 });

@@ -22,6 +22,8 @@ export interface CallMedia {
   acceptOffer(offer: RTCSessionDescriptionInit, round?: number): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
+  /** From the next try on, also through this relay (ADR 0201). */
+  addRelay(relay: RTCIceServer): void;
   /** This side's candidates for the present try, to say again (ADR 0200). */
   localCandidates(): RTCIceCandidateInit[];
   /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
@@ -203,6 +205,11 @@ class PeerAudio implements CallMedia {
     if (this.theirs.has(text)) return;
     await this.peer.addIceCandidate(candidate);
     this.theirs.set(text, candidate);
+  }
+
+  addRelay(relay: RTCIceServer): void {
+    const { iceServers = [], ...rest } = this.peer.getConfiguration();
+    this.peer.setConfiguration({ ...rest, iceServers: [...iceServers, relay] });
   }
 
   localCandidates(): RTCIceCandidateInit[] {

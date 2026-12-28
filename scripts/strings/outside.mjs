@@ -49,10 +49,11 @@ export function outsideTexts(root) {
   const found = new Map();
   for (const [dir, kind] of PLACES) {
     const base = path.join(root, dir);
+    // `call_relay` (ADR 0201) answers browsers' own calling code, never a person.
     for (const f of fs.readdirSync(base, { recursive: true }).sort()) {
       if (
         !f.endsWith('.rs') ||
-        /(^|\/)(tests?|\w+_tests|target|build|bin|dev_accounts|config|archivist)(\/|\.rs)|_tests\.rs$/.test(f)
+        /(^|\/)(tests?|\w+_tests|target|build|bin|dev_accounts|config|archivist|call_relay)(\/|\.rs)|_tests\.rs$/.test(f)
       )
         continue;
       const file = `${dir}/${f}`;

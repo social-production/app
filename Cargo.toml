@@ -11,6 +11,7 @@ members = [
   "dnas/*/zomes/integrity/*",
   "dnas/*/zomes/coordinator/*",
   "services/account",
+  "services/call_relay",
   "services/archive",
   "services/gateway",
   "services/geo",

@@ -1,5 +1,6 @@
 import { INVITE_REPEAT_MS } from '#lib/domain/callTiming.ts';
 import { t } from '#lib/i18n/index.ts';
+import { callRelay } from '#lib/services/callRelay.ts';
 
 import type { CallSession } from './callSession.svelte.ts';
 
@@ -16,6 +17,8 @@ const TRIES = 5;
 /** Networks that can meet do so within seconds. The browser takes 15 to give up, and what helps
  * then is another try, so the caller starts it sooner. */
 const TRY_MS = 6_000;
+/** With a relay ready, the first try gets only this long: a direct way is found by then, or rarely. */
+const DIRECT_MS = 2_000;
 
 export class CallPath {
   /** Which try this is; an app from before this never says, which is the first. */
@@ -31,11 +34,33 @@ export class CallPath {
   private over = false;
   private timer: ReturnType<typeof setInterval> | null = null;
 
+  /** Somebody who passes the sound on when the two can't reach each other (ADR 0201). Asked for at
+   * the start, used from the second try on, so a call that can go direct never touches it. */
+  private relay: Promise<RTCIceServer | null> | null = null;
+  private relayReady = false;
+
   constructor(private readonly session: CallSession) {}
+
+  /** The call is being set up: have a relay's pass at hand. */
+  private askRelay(): void {
+    const { callId } = this.session.view;
+    if (this.relay || !callId) return;
+    this.relay = callRelay(callId);
+    void this.relay.then((relay) => (this.relayReady = relay !== null));
+  }
+
+  /** Before a new try, on both sides. */
+  async withRelay(): Promise<void> {
+    const relay = await this.relay;
+    if (!relay || this.session.path !== this) return;
+    this.relay = Promise.resolve(null); // Once is enough.
+    this.session.media?.addRelay(relay);
+  }
 
   /** The offer or the answer of this round has just gone out. */
   begin(): void {
     this.stop();
+    this.askRelay();
     this.over = false;
     this.said = 0;
     this.timer = setInterval(() => this.again(), INVITE_REPEAT_MS);
@@ -90,6 +115,7 @@ export class CallPath {
 
   private async offerAgain(): Promise<void> {
     const { session, round } = this;
+    await this.withRelay();
     const offer = await session.media?.createOffer(round);
     if (!offer || session.path !== this) return;
     session.offer = { ...session.offer, type: offer.type, sdp: offer.sdp, round };
@@ -98,7 +124,8 @@ export class CallPath {
   }
 
   private again(): void {
-    const slow = !this.waiting && Date.now() - this.answeredAt > TRY_MS;
+    const enough = this.relayReady && this.round === 0 ? DIRECT_MS : TRY_MS;
+    const slow = !this.waiting && Date.now() - this.answeredAt > enough;
     // The first time it is only slow; the second is worth telling.
     if (slow && this.session.role === 'caller' && this.triesLeft > 0)
       return this.failed(this.round === 0);
