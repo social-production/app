@@ -79,8 +79,10 @@
       list: joined.list,
       older: joined.older,
       post: async (body, replyTo, files) => {
+        // Taken now: whoever leaves the page while it sends takes `chat` away with it.
+        const { title, members } = chat;
         const id = await inTurn(() => postChatMessage(seed, body, replyTo, files));
-        tellChat(chat, body, files, mentions.mentioned(body));
+        tellChat({ id: seed, title, members }, body, files, mentions.mentioned(body));
         return id;
       },
       file: joined.file,
