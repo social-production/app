@@ -70,6 +70,18 @@ jobs:
       - name: Everything but the scenarios (scripts/check-fast.sh)
         run: nix develop --accept-flake-config --command bash scripts/check-fast.sh
 
+  # The Windows, Mac and phone apps are only built after a merge; this catches code that
+  # can't compile for one of them before it (scripts/check-targets.sh says what it can't see).
+  systems:
+    needs: changes
+    if: needs.changes.outputs.check == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - run: bash scripts/check-targets.sh
+
   # The multi-conductor scenarios take ~680 min in one job; scripts/check-scenarios.sh deals the
   # files into 8 shards of ~85 min by their measured times (new files need no change here).
   scenarios:
