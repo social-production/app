@@ -34,7 +34,7 @@ to the JSON above.
 | `RELAY_NAME` / `RELAY_AREA` | how the seed lists itself as a push relay (ADR 0150); default "Social Production seed", "Worldwide" |
 | `RELAY_FCM_ACCOUNT` | the Firebase service-account JSON (whole file contents) this relay uses to wake Android phones. Unset: no Android pushes from this relay. **A secret** |
 | `RELAY_APNS_KEY`, `RELAY_APNS_KEY_ID`, `RELAY_APNS_TEAM_ID`, `RELAY_APNS_TOPIC`, `RELAY_APNS_SANDBOX` | Apple's `.p8` push key (PEM contents, **a secret**), its key id, the team id, the app's bundle id, and `1` for development builds. Unset: no iPhone pushes from this relay |
-| `PORT` | set by Railway. The gateway listens here and proxies the app websocket on `/ws` |
+| `PORT` | `8080`, **set by hand on `seed-node`**: with a TCP proxy for another port, Railway sets `PORT` to that one, and the site answers 502 (28 Dec 2026, 19 minutes). The gateway listens here and proxies the app websocket on `/ws` |
 | `CALL_RELAY_ADDRESS` | `host:port` where phones reach the relay for calls (ADR 0201). On Railway leave it out: Settings → Networking → TCP Proxy with port 3478 sets it. `CALL_RELAY_PORT` changes 3478 |
 
 The seed node is one process (ADR 0023). The conductor is embedded in the gateway, there is no

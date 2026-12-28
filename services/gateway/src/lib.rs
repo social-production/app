@@ -40,6 +40,9 @@ pub async fn serve(
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
     let relay = push_relay(&node, &store, &config).await?;
+    // Before the relay for calls takes its port: on 28 Dec 2026 Railway gave both the same one, the
+    // relay was first, and the site stayed down.
+    let listener = tokio::net::TcpListener::bind(config.bind_addr).await?;
     let state = routes::AppState {
         store,
         pusher,
@@ -77,7 +80,6 @@ pub async fn serve(
         state.store.clone(),
         state.config.sleep_after_minutes,
     ));
-    let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
     tracing::info!(addr = %bound, "gateway listening");
     on_bound(bound);
