@@ -85,3 +85,9 @@ inside the sealed part.
   you had next opened the app.
 - **Sending the call notice again and again:** each is a push, and the relay would see how long
   calls go unanswered.
+
+## Addendum (29 Dec 2026): an app still open behind the lock screen
+The owner's locked phone rang, but showed only the notification. The app was allowed over the lock screen in
+`onNewIntent`, which Android doesn't deliver to an activity that is hidden behind the lock: it stayed hidden. A closed app
+is started afresh and was fine. The phone now allows it as soon as the call arrives, after the page has drawn the call, and takes
+that back when the ringing ends.

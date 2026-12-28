@@ -15,6 +15,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
+import androidx.core.graphics.drawable.IconCompat
 import org.socialproduction.app.MainActivity
 import org.socialproduction.app.R
 
@@ -38,10 +39,12 @@ object CallNotification {
 
     fun tag(id: String) = "call:$id"
 
-    fun ring(ctx: Context, id: String, name: String) {
+    fun ring(ctx: Context, id: String, name: String, face: String) {
         channel(ctx)
         val open = screen(ctx, id, answer = false)
-        val caller = Person.Builder().setName(name.ifEmpty { "?" }).setImportant(true).build()
+        val picture = Face.round(face)
+        val caller = Person.Builder().setName(name.ifEmpty { "?" }).setImportant(true)
+            .setIcon(picture?.let(IconCompat::createWithBitmap)).build()
         val style = NotificationCompat.CallStyle.forIncomingCall(
             caller, told(ctx, id, DECLINE), screen(ctx, id, answer = true),
         )
@@ -50,6 +53,7 @@ object CallNotification {
             .setContentTitle(name)
             .setContentText(ctx.getString(R.string.push_call))
             .setStyle(style)
+            .setLargeIcon(picture)
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -67,12 +71,13 @@ object CallNotification {
         post(ctx, tag(id), notification)
     }
 
-    fun missed(ctx: Context, id: String, name: String, chat: String) {
+    fun missed(ctx: Context, id: String, caller: Callers.Caller) {
         Notifier.channel(ctx)
-        val link = "/messages?conversation=${Uri.encode(chat)}"
+        val link = "/messages?conversation=${Uri.encode(caller.chat)}"
         val notification = NotificationCompat.Builder(ctx, Notifier.NOTICES)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle(name)
+            .setContentTitle(caller.name)
+            .setLargeIcon(Face.round(caller.face))
             .setContentText(ctx.getString(R.string.push_missed))
             .setCategory(NotificationCompat.CATEGORY_MISSED_CALL)
             .setContentIntent(Notifier.open(ctx, "missed:$id", link))

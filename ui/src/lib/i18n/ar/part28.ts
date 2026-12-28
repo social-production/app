@@ -189,4 +189,6 @@ export const part28: Record<string, Entry> = {
     'يوجد حساب على هذا الجهاز بالفعل. أغلِق التطبيق ثم افتحه من جديد.',
   'New messages in your direct and group chats. Muted chats stay quiet.':
     'الرسائل الجديدة في دردشاتك المباشرة والجماعية. الدردشات المكتومة تبقى صامتة.',
+  'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
+    'يحتاج هاتفك إلى موافقتك مرة واحدة. وحتى ذلك الحين يرن الهاتف المقفل، لكنه يعرض رسالة صغيرة فقط بدلاً من المكالمة.',
 };

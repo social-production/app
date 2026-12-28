@@ -170,4 +170,6 @@ export const part28: Record<string, Entry> = {
     'Cet appareil a déjà un compte. Fermez l’application, puis rouvrez-la.',
   'New messages in your direct and group chats. Muted chats stay quiet.':
     'Nouveaux messages dans vos conversations directes et de groupe. Les conversations en sourdine restent silencieuses.',
+  'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
+    'Votre téléphone a besoin de votre accord une fois. En attendant, un téléphone verrouillé sonne, mais n’affiche qu’un petit message au lieu de l’appel.',
 };

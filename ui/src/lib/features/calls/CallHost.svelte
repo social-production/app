@@ -5,6 +5,7 @@
   import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
   import { callStatusLine, formatElapsed } from '#lib/domain/calls.ts';
   import { canSelectAudioOutput } from '#lib/services/callMedia.ts';
+  import { faceOf, keptFace } from '#lib/services/callFaces.ts';
   import { startCallTone, type CallTone } from '#lib/services/callTones.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
@@ -37,6 +38,17 @@
       .slice(0, 2)
       .toUpperCase() || '?',
   );
+
+  /** Their picture: the kept one at once, then as it is now. */
+  let face = $state<string | null>(null);
+  const chat = $derived(view.conversationId);
+  $effect(() => {
+    if (!chat) return;
+    let here = true;
+    face = keptFace(chat);
+    void faceOf(chat).then((now) => here && (face = now));
+    return () => (here = false);
+  });
 
   const unfollow = followPhoneRing(calls);
   $effect(() => unfollow);
@@ -152,7 +164,15 @@
           class:pulsing={view.phase === 'calling' || view.phase === 'ringing'}
           aria-hidden="true"
         >
-          {initials}
+          {#if face}
+            <img
+              alt=""
+              src={face}
+              style="width: 100%; height: 100%; border-radius: inherit; object-fit: cover"
+            />
+          {:else}
+            {initials}
+          {/if}
         </div>
         <h2 id="call-title">{view.peerName || t('Someone')}</h2>
         <p class="call-status" aria-live="polite">{t(status)}</p>

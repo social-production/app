@@ -86,26 +86,34 @@ object Calls {
                 .put("id", id)
                 .put("chat", caller.chat)
                 .put("name", caller.name)
+                .put("face", caller.face)
                 .put("state", if (open) "shown" else "ringing")
                 .put("at", System.currentTimeMillis()),
         )
         // In front, the page's own call screen rings.
-        if (!open) CallNotification.ring(ctx, id, caller.name)
-        MainActivity.tell("sp-call")
+        if (open) {
+            MainActivity.tell("sp-call")
+            return
+        }
+        MainActivity.ringOverLock { waiting(ctx, id) }
+        CallNotification.ring(ctx, id, caller.name, caller.face)
     }
 
     private fun missed(ctx: Context, id: String, caller: Callers.Caller) {
         val state = stateOf(ctx, id)
         over(ctx, id)
         if (live != id && state != "declined") {
-            CallNotification.missed(ctx, id, caller.name, caller.chat)
+            CallNotification.missed(ctx, id, caller)
         }
     }
 
     private fun over(ctx: Context, id: String) {
         val state = stateOf(ctx, id)
         end(ctx, id)
-        if (state == "ringing" || state == "shown") setState(ctx, id, "over")
+        if (state == "ringing" || state == "shown") {
+            setState(ctx, id, "over")
+            MainActivity.quietOverLock()
+        }
     }
 
     /** Answer on the notification: the app opens and takes the call. */
@@ -122,6 +130,7 @@ object Calls {
     fun decline(ctx: Context, id: String) {
         end(ctx, id)
         setState(ctx, id, "declined")
+        MainActivity.quietOverLock()
     }
 
     /** Nobody picked up in time, or the notification was swiped away. */
@@ -131,7 +140,9 @@ object Calls {
         val call = latest(ctx) ?: return
         end(ctx, id)
         setState(ctx, id, "over")
-        CallNotification.missed(ctx, id, call.optString("name"), call.optString("chat"))
+        MainActivity.quietOverLock()
+        val caller = Callers.Caller(call.optString("chat"), call.optString("name"), call.optString("face"))
+        CallNotification.missed(ctx, id, caller)
     }
 
     /** The page answered (`live`), declined, or heard that the call ended: stop ringing. */
