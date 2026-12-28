@@ -7,7 +7,7 @@
 //   node tests/net/calls.mjs . 4174 8080 tests/net/plan.json /tmp/out.json [n]
 // `repo` may be another checkout, to try an older version with its own seed; `n` (1 to 9) lets
 // several run side by side. The plan's fields: a, b (networks in internet.py), lan, from, rules
-// (probe.js), reload, woken, second, quick, switch, wait, long, name.
+// (probe.js), same, hairpin, reload, woken, second, quick, switch, wait, long, name.
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -37,6 +37,32 @@ for (const d of ['deva' + I, 'devb' + I]) {
   writeFileSync(`${lab}/chrome-${d}`, `#!/bin/sh\nexec ip netns exec ${d} ${CHROMIUM} "$@"\n`);
   chmodSync(`${lab}/chrome-${d}`, 0o755);
 }
+// HOTSPOT=1: b is on a's own hotspot, and a's page behaves like Android's: it knows only its mobile
+// address, and what it sends leaves over mobile. HOTSPOT=doors also gives a the app's doors
+// (native/hotspot, built with `cargo build -p hotspot --example door`).
+const hotspot = process.env.HOTSPOT ?? '';
+const ip = (d, line) => spawnSync('ip', ['netns', 'exec', d + I, ...line.split(' ')]);
+if (hotspot) {
+  spawnSync('ip', `link add ap0 netns deva${I} type veth peer name wl0 netns devb${I}`.split(' '));
+  ip('deva', 'ip addr add 192.168.43.1/24 dev ap0');
+  ip('deva', 'ip link set ap0 up');
+  ip('devb', 'ip addr add 192.168.43.57/24 dev wl0');
+  ip('devb', 'ip link set wl0 up');
+  ip('devb', 'ip route add default via 192.168.43.1');
+  ip(
+    'deva',
+    'sysctl -qw net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0',
+  );
+  writeFileSync(
+    `${lab}/nft`,
+    `flush ruleset
+table ip t {
+  chain post { type nat hook postrouting priority 100; oifname "wan0" ip saddr 192.168.43.0/24 masquerade; }
+  chain out { type filter hook output priority 0; ip saddr 192.168.43.1 meta skuid 0 meta l4proto udp drop; }
+}`,
+  );
+  ip('deva', `nft -f ${lab}/nft`);
+}
 mkdirSync(`${lab}/s`);
 const sock = (n) => `${lab}/s/${n}${I}.sock`;
 for (const [n, port] of [
@@ -60,7 +86,9 @@ for (const d of ['deva' + I, 'devb' + I])
       `TCP-LISTEN:${port},fork,reuseaddr,bind=127.0.0.1,backlog=200`,
       `UNIX-CONNECT:${sock(n)}`,
     ]);
-const net = run('python3', [`${here}/internet.py`, I], { stdio: ['pipe', 'pipe', 'inherit'] });
+const net = run('python3', [`${here}/internet.py`, I, ...(hotspot ? ['hotspot'] : [])], {
+  stdio: ['pipe', 'pipe', 'inherit'],
+});
 const lines = createInterface({ input: net.stdout })[Symbol.asyncIterator]();
 await lines.next();
 const ask = async (o) => {
@@ -78,9 +106,22 @@ const probe = readFileSync(`${here}/probe.js`, 'utf8');
 const stamp = Date.now().toString(36).slice(-4) + (I || '0');
 const names = { a: `ann${stamp}`, b: `bob${stamp}` };
 const phone = { width: 390, height: 844 };
+const doorsFor = (call) =>
+  new Promise((done) => {
+    const door = `${resolve(import.meta.dirname, '../..')}/target/debug/examples/door`;
+    const k = run('ip', ['netns', 'exec', `deva${I}`, 'setpriv', '--reuid=1234', door, call], {
+      stdio: ['ignore', 'pipe', 'inherit'],
+    });
+    k.stdout.once('data', (all) => done(String(all).trim().split('\n')));
+  });
+async function asAndroid(context) {
+  await context.exposeFunction('labDoors', (call) => (hotspot === 'doors' ? doorsFor(call) : []));
+  await context.addInitScript(() => (window.__hotspot = true));
+}
 const make = async (d, lib) => {
   const p = await lib.device({ viewport: phone });
   await p.context().grantPermissions(['microphone']);
+  if (d === 'a' && hotspot) await asAndroid(p.context());
   await p.context().addInitScript(probe);
   return p;
 };
@@ -109,7 +150,7 @@ const extra = {};
 const results = [];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const s of plan) {
-  await ask({ a: s.a, b: s.b, lan: !!s.lan });
+  await ask({ a: s.a, b: s.b, lan: !!s.lan, same: !!s.same, hairpin: !!s.hairpin });
   if (!s.quick) await new Promise((r) => setTimeout(r, 2500));
   const [caller, callee] = s.from === 'b' ? [b, a] : [a, b];
   const calleeName = s.from === 'b' ? names.a : names.b;

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """A small internet for two devices: each device namespace has one TUN; this process is its
 router (NAT), the path between them, and the STUN servers. Commands on stdin, one JSON per line:
-  {"a": <network>, "b": <network>, "lan": bool}  sets up fresh networks (and clears counters)
+  {"a": <network>, "b": <network>, "lan": bool}  sets up fresh networks (and clears counters);
+    "same": both are customers of one carrier address, "hairpin": the carrier passes on what one
+    customer sends to that address
   {"stats": true}                                prints what passed and what was dropped
 Networks: see NETS."""
 import json, os, random, select, socket, struct, subprocess, sys, time, fcntl
@@ -83,7 +85,7 @@ class Router:
         else: p = sport; self.back[p] = sport
         self.seen[(p, dst, dport)] = self.seen[(p, dst)] = now
         self.sent += 1
-        return DEV[self.dev]["pub"], p
+        return outside(self.dev), p
     def inward(self, p, src, sport):
         """The inside port, or None when the filter drops it."""
         f = self.cfg["filter"]
@@ -95,16 +97,27 @@ class Router:
         return self.back[p]
 
 I = sys.argv[1] if len(sys.argv) > 1 else ""
-fds = {"a": tun("deva" + I), "b": tun("devb" + I)}
-routers, lan = {}, False
+# "hotspot": b has no network of its own but is a guest of a's hotspot (made by calls.mjs), so the
+# phone's kernel sends b's packets out here as its own.
+HOTSPOT = "hotspot" in sys.argv[2:]
+DEVICES = "a" if HOTSPOT else "ab"
+fds = {d: tun("dev" + d + I) for d in DEVICES}
+routers, lan, same, hairpin = {}, False, False, False
+pool = [0]
+
+class Shared(Router):
+    """Two customers of one carrier address: one sequence of ports."""
+    next = property(lambda self: pool[0], lambda self, port: pool.__setitem__(0, port))
+
+def outside(d): return DEV["a" if same else d]["pub"]
 
 def sh(ns, *cmd): subprocess.run(["ip", "netns", "exec", ns, "ip", *cmd], check=True, stderr=subprocess.DEVNULL)
 
 def setup(cmd):
-    global lan
-    lan = cmd.get("lan", False)
-    for d in "ab":
-        routers[d] = Router(d, cmd[d], d)
+    global lan, same, hairpin
+    lan, same, hairpin = (cmd.get(k, False) for k in ("lan", "same", "hairpin"))
+    for d in DEVICES:
+        routers[d] = (Shared if same else Router)(d, cmd[d], d)
         inside = DEV[d]["pub"] if not NETS[cmd[d]]["nat"] else ("192.168.1.24" if lan and d == "a" else DEV[d]["priv"])
         routers[d].inside = inside
         ns = "dev" + d + I
@@ -112,6 +125,11 @@ def setup(cmd):
         sh(ns, "addr", "add", inside + "/32", "dev", "wan0")
         sh(ns, "link", "set", "wan0", "up", "mtu", "1400")
         sh(ns, "route", "replace", "default", "dev", "wan0")
+        if HOTSPOT:
+            # As on Android: what the page sends from the mobile address leaves over mobile only.
+            sh(ns, "route", "replace", "default", "dev", "wan0", "table", "7")
+            sh(ns, "rule", "flush", "table", "7")
+            sh(ns, "rule", "add", "from", inside, "iif", "lo", "table", "7")
 
 def stun(data, addr, port):
     if len(data) < 20 or data[:2] != b"\0\1": return None
@@ -138,7 +156,7 @@ def handle(d, pkt):
     dst = socket.inet_ntoa(pkt[16:20])
     sport, dport = struct.unpack("!HH", pkt[h:h + 4])
     data = pkt[h + 8:]
-    me, o = routers[d], "b" if d == "a" else "a"
+    me, o = routers[d], d if HOTSPOT else "b" if d == "a" else "a"
     if dport == 53: return later(.01, d, packet(dst, 53, me.inside, sport, dns(data)))
     if lan and dst == routers[o].inside:
         return later(.002, o, packet(me.inside, sport, dst, dport, data))
@@ -150,7 +168,7 @@ def handle(d, pkt):
             q = me.inward(p, dst, dport)
             if r and q: later(.04, d, packet(dst, dport, me.inside, q, r))
         return
-    if dst == DEV[o]["pub"] and not (lan and o != d):
+    if dst == outside(o) and not lan and (hairpin or not (same or HOTSPOT)):
         q = routers[o].inward(dport, src, p)
         if q: later(.04, o, packet(src, p, routers[o].inside, q, data))
 

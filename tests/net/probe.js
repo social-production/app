@@ -30,6 +30,30 @@
       return super.setRemoteDescription(d);
     }
   };
+  if (window.__hotspot) {
+    // The Android page doesn't know its hotspot address, and asks the app for doors there.
+    const real = Object.getOwnPropertyDescriptor(Real.prototype, 'onicecandidate');
+    Object.defineProperty(window.RTCPeerConnection.prototype, 'onicecandidate', {
+      set(f) {
+        real.set.call(this, f && ((e) => / 192\.168\.43\.1 /.test(e.candidate?.candidate) || f(e)));
+      },
+    });
+    // holo/callDoors.ts reads the two in this order; to everything else this is a browser.
+    const agent = navigator.userAgent;
+    let asked = false;
+    Object.defineProperty(navigator, 'userAgent', {
+      get() {
+        asked = true;
+        queueMicrotask(() => (asked = false));
+        return `${agent} Android`;
+      },
+    });
+    const invoke = async (command, args) =>
+      command === 'open_call_doors' ? window.labDoors(args.call) : undefined;
+    Object.defineProperty(window, '__TAURI_INTERNALS__', {
+      get: () => (asked ? { invoke } : undefined),
+    });
+  }
   const text = (d) =>
     new TextDecoder('latin1').decode(
       d instanceof ArrayBuffer ? d : new Uint8Array(d.buffer ?? d, d.byteOffset ?? 0, d.byteLength),

@@ -17,24 +17,28 @@ The simulated networks:
   measured through the phone's hotspot. "Busy" and "crowded" are the same with other customers
   taking 5 or 50 ports a second. "By port" gives a new one only for a new destination port.
 - **mobile, random:** a random outside port for every destination.
+- **hotspot:** the other device is a guest of the phone's own hotspot. The phone is a real Linux kernel that shares its
+  mobile connection, and what the page sends leaves over mobile only, as on Android. The page sees only the
+  phone's mobile address, as was seen on the real phone.
 
 ## Which networks give sound
 
 | Between | November | Now | Fixed |
 |---|---|---|---|
+| **a phone and a guest on its hotspot** | not run | **none** (2 calls) | **sound**, 1–2 s (6 of 6) |
+| **mobile and mobile** | none | none | sound in 8 of 9 calls, 3–33 s |
+| **busy mobile and busy mobile** | not run | none (3 calls) | sound in 7 of 7 calls, 2–18 s |
+| mobile and home | none | none | sound, 1 s (3 of 3) |
+| crowded mobile and home | none | none | sound, 2–3 s (2 of 2) |
+| mobile (by port) and mobile (by port) | not run | not run | sound in 3 of 3 calls, 3–23 s |
 | two devices on the same Wi-Fi | sound | sound | sound |
 | home and home | sound | sound | sound |
 | open and home | sound | sound | sound |
 | mobile and open | sound | sound | sound |
-| **mobile and home** | **none** | **none** | **sound**, 2–3 s |
-| the same, called from home | none | none | sound, 3 s |
-| mobile and firewall | none | none | sound, 2 s |
-| mobile (by port) and home | none | none | sound, 2 s |
-| busy mobile and home | none | none | sound, 2 s |
-| crowded mobile and home | none | none | sound after 17 s, on a second try |
-| mobile and mobile | none | none | sometimes: 4 of 7 calls |
-| busy mobile and busy mobile | not run | not run | none in 60 s (1 call) |
 | mobile, random, and home | none | none | none |
+
+Four of the "mobile and mobile" calls were two customers of one carrier address, and count on the carrier
+passing traffic back to itself. Many do; without it those two can't meet. The "by port" row was run with three new tries instead of five.
 
 In November a failed call showed a running timer and no message. Now it says "No audio".
 
@@ -62,10 +66,12 @@ Each cell is one call unless it says otherwise.
 
 | Part | Gains |
 |---|---|
-| a second STUN server alone | nothing (bare WebRTC test: mobile and home still none) |
-| offering the likely next ports | every "mobile" row but the crowded and random ones |
+| a door on the hotspot | the hotspot row; nothing else does |
+| offering the likely next ports | mobile and home |
+| counting in opposite directions | two busy mobile networks: from 0 of 8 to 6 of 6 calls in a bare WebRTC test |
+| new tries, sooner and with other numbers | the mobile calls that miss at first, and changing networks in a call |
 | repeating until there is a path | the lost candidates and the lost answer |
-| trying again after a failure | the crowded mobile row, and changing networks in a call |
+| a second STUN server | nothing the rest doesn't do; not used |
 
 ## The suspects, one by one
 - **Candidates sent once and never repeated:** true, in November too. It gives exactly a call that connects
@@ -77,22 +83,21 @@ Each cell is one call unless it says otherwise.
 - **The microphone, the track and the offer in the wrong order:** no. It is the same in both versions.
 - **Every signal asks the network first** (since d095c552): it can delay them, and late signals did no harm. It is asked
   once per burst now.
-- **Only one STUN server:** it hid what kind of network this is.
+- **Only one STUN server:** no. A second one changed nothing.
 
 ## What this doesn't show
-- **Not proven:** that the two real phones failed for this reason. It fits: the measured hotspot path behaves like
-  "mobile", and the phone offered one host and one outside address. The other person's network isn't known.
-- **Why it worked in November** isn't in the notes. The Android app closed at once until 24 Dec, so
-  those calls were between browsers. A comment in the code from 23 Nov already quotes the owner on "calls connecting but
-  not actually allowing talking".
+- **Not proven on the real phones.** The hotspot failure fits the measurement on one, down to the checks that were never
+  answered. Android's routing was modelled, not run.
+- **Why it worked in November.** The Android app closed at once until 24 Dec, so those calls were between browsers.
+  A comment in the code from 23 Nov already quotes the owner on "calls connecting but not actually allowing talking".
 - **Not tested:** real phones, the Android app's WebView, Safari on the iPhone, a page in the background,
   IPv6, two separate Holochain nodes (both browsers used one seed), and an account asleep on the seed.
 
 ## What settles it
-One call between two phones on the **same Wi-Fi**, then the same call with one on **mobile data**. Sound in the first and none
-in the second means the networks. No sound in either means something this didn't find.
+Two calls with the new version, neither with Wi-Fi: the other phone on the hotspot of the phone that has the app, and then
+both on their own mobile data (hotspot off).
 
 ## Showing the record (needs a design, not built)
 After a silent call the device keeps the kinds and states under `sp.call.last-no-path`. Proposal: on the call
-screen, tapping "No audio" opens a small sheet with three plain lines ("Your phone offered 1 local and 18 outside addresses",
+screen, tapping "No audio" opens a small sheet with three plain lines ("Your phone offered 1 local and 33 outside addresses",
 "The other phone's arrived: yes", "Answers to 81 tries: none") and Copy.

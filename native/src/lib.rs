@@ -8,6 +8,7 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod call_doors;
 mod carrying;
 mod charging;
 mod clones;
@@ -71,6 +72,8 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            call_doors::close_call_doors,
+            call_doors::open_call_doors,
             charging::charging_help,
             charging::remove_network_copy,
             downloads::save_to_downloads,

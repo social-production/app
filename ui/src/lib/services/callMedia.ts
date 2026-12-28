@@ -6,7 +6,8 @@
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
 
-import { LikelyPorts } from '#lib/domain/callPorts.ts';
+import { atDoor, guesses, likelyAfter, ownSocket } from '#lib/domain/callPorts.ts';
+import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
 
 import { PathRecorder } from './callPathRecord.ts';
 
@@ -16,9 +17,9 @@ export type AudioPathHandler = (state: 'ok' | 'failed') => void;
 
 export interface CallMedia {
   startLocalAudio(): Promise<void>;
-  /** `again` looks for a new path in the same call (an ICE restart). */
-  createOffer(again?: boolean): Promise<RTCSessionDescriptionInit>;
-  acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit>;
+  /** A `round` after the first looks for a new path in the same call (an ICE restart). */
+  createOffer(round?: number): Promise<RTCSessionDescriptionInit>;
+  acceptOffer(offer: RTCSessionDescriptionInit, round?: number): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
   /** This side's candidates for the present try, to say again (ADR 0200). */
@@ -50,15 +51,13 @@ const list = (value: unknown): string[] =>
     .map((url) => url.trim())
     .filter(Boolean);
 
-/** Two servers on different ports, so that a network with a new outside port for every destination
- * shows itself (`domain/callPorts.ts`). Each only tells a device its own outside address. */
-const STUN = ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'];
-
-/** web's VITE_CALL_* settings: STUN (the two above by default) and optional TURN relays. */
+/** web's VITE_CALL_* settings: STUN (Google's by default) and optional TURN relays. */
 export function configuredIceServers(): RTCIceServer[] {
   const env = import.meta.env;
   const stun = list(env.VITE_CALL_STUN_URLS);
-  const servers: RTCIceServer[] = (stun.length ? stun : STUN).map((urls) => ({ urls }));
+  const servers: RTCIceServer[] = (stun.length ? stun : ['stun:stun.l.google.com:19302']).map(
+    (urls) => ({ urls }),
+  );
   const username = String(env.VITE_CALL_TURN_USERNAME ?? '').trim();
   const credential = String(env.VITE_CALL_TURN_CREDENTIAL ?? '').trim();
   for (const urls of list(env.VITE_CALL_TURN_URLS)) {
@@ -80,7 +79,7 @@ class PeerAudio implements CallMedia {
   private mine: RTCIceCandidateInit[] = [];
   /** Theirs, by their text: what is said again is added once. */
   private theirs = new Map<string, RTCIceCandidateInit>();
-  private likely = new LikelyPorts();
+  private steps: number[] = [];
   private readonly recorder: PathRecorder;
   private stopped = false;
 
@@ -105,13 +104,25 @@ class PeerAudio implements CallMedia {
     };
     this.peer.oniceconnectionstatechange = look;
     this.peer.onconnectionstatechange = look;
+    const offer = (candidates: RTCIceCandidateInit[]): void => {
+      const [first] = candidates;
+      if (this.stopped || !first) return;
+      this.mine.push(...candidates);
+      // One signal for all of them: it carries `localCandidates()`.
+      onIceCandidate(first);
+    };
     this.peer.onicecandidate = (event) => {
       if (this.stopped || !event.candidate) return;
       const candidate = event.candidate.toJSON();
-      for (const each of [candidate, ...this.likely.after(candidate)]) {
-        this.mine.push(each);
-        onIceCandidate(each);
-      }
+      offer([candidate, ...likelyAfter(candidate, this.steps)]);
+      const socket = ownSocket(candidate);
+      if (!socket) return;
+      const { mine } = this;
+      void openCallDoors(socket).then(
+        // Not for a try or a call that is over by now.
+        (doors) => void (this.mine === mine && offer(doors.map((d) => atDoor(candidate, d)))),
+        () => undefined,
+      );
     };
     this.peer.ontrack = (event) => {
       const [stream] = event.streams;
@@ -147,21 +158,24 @@ class PeerAudio implements CallMedia {
     });
   }
 
-  private newTry(): void {
+  private newTry(caller: boolean, round: number): void {
     this.mine = [];
     this.theirs = new Map();
-    this.likely = new LikelyPorts();
+    this.steps = guesses(caller, round);
   }
 
-  async createOffer(again = false): Promise<RTCSessionDescriptionInit> {
-    if (again) this.newTry();
-    const offer = await this.peer.createOffer({ iceRestart: again });
+  async createOffer(round = 0): Promise<RTCSessionDescriptionInit> {
+    this.newTry(true, round);
+    const offer = await this.peer.createOffer({ iceRestart: round > 0 });
     await this.peer.setLocalDescription(offer);
     return this.peer.localDescription?.toJSON() ?? offer;
   }
 
-  async acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit> {
-    if (this.remoteDescriptionSet) this.newTry();
+  async acceptOffer(
+    offer: RTCSessionDescriptionInit,
+    round = 0,
+  ): Promise<RTCSessionDescriptionInit> {
+    this.newTry(false, round);
     await this.peer.setRemoteDescription(offer);
     await this.flushCandidates();
     const answer = await this.peer.createAnswer();
@@ -226,6 +240,7 @@ class PeerAudio implements CallMedia {
 
   stop(): void {
     this.stopped = true;
+    closeCallDoors();
     this.peer.onicecandidate = null;
     this.peer.ontrack = null;
     this.peer.oniceconnectionstatechange = null;

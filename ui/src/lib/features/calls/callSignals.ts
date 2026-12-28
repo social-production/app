@@ -99,7 +99,7 @@ async function answerWith(
 ): Promise<void> {
   const { path } = session;
   const { round } = path;
-  const { type, sdp } = await media.acceptOffer(offer);
+  const { type, sdp } = await media.acceptOffer(offer, round);
   if (session.path !== path || path.round !== round) return;
   path.answer = { type, sdp, round };
   session.send('answer', path.answer);
@@ -114,6 +114,8 @@ async function answerAgain(
   if (!session.media) return;
   session.path.round = round;
   session.path.answer = null;
+  // The second new try: by now it is worth telling, as on the caller's side.
+  if (round > 1) session.path.tell();
   await answerWith(session, session.media, offer);
 }
 
@@ -128,7 +130,7 @@ function answered(session: CallSession, envelope: CallEnvelope): void {
   const answer = descriptionFrom(envelope.payload);
   const { media, path } = session;
   if (!answer || !media || !path.waiting || roundIn(envelope.payload) !== path.round) return;
-  path.waiting = false;
+  path.answered();
   if (session.view.phase === 'active') {
     void media.acceptAnswer(answer).catch(() => path.stop());
     return;

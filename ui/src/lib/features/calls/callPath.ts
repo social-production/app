@@ -1,4 +1,5 @@
 import { INVITE_REPEAT_MS } from '#lib/domain/callTiming.ts';
+import { t } from '#lib/i18n/index.ts';
 
 import type { CallSession } from './callSession.svelte.ts';
 
@@ -11,7 +12,10 @@ import type { CallSession } from './callSession.svelte.ts';
 /** Twelve repeats outlast a try: ICE gives up after about 15 s. */
 const REPEATS = 12;
 /** New tries after a path has failed; a path that works sets this back. */
-const TRIES = 3;
+const TRIES = 5;
+/** Networks that can meet do so within seconds. The browser takes 15 to give up, and what helps
+ * then is another try, so the caller starts it sooner. */
+const TRY_MS = 6_000;
 
 export class CallPath {
   /** Which try this is; an app from before this never says, which is the first. */
@@ -22,6 +26,7 @@ export class CallPath {
   answer: Record<string, unknown> | null = null;
   private triesLeft = TRIES;
   private said = 0;
+  private answeredAt = 0;
   /** This try has failed; browsers say so more than once. */
   private over = false;
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -41,19 +46,37 @@ export class CallPath {
     this.timer = null;
   }
 
-  /** There is sound. */
-  found(): void {
+  /** Caller: the answer to this round is here. */
+  answered(): void {
+    this.waiting = false;
+    this.answeredAt = Date.now();
+  }
+
+  /** What the browser says about the path. */
+  heard(state: 'ok' | 'failed'): void {
+    if (state === 'failed') {
+      if (this.session.view.phase === 'active') this.failed();
+      return;
+    }
     this.stop();
     this.over = false;
     this.triesLeft = TRIES;
+    if (this.session.view.phase === 'active') this.session.patch({ notice: null });
+  }
+
+  /** Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting but not
+   * actually allowing talking"): say so instead of a silent timer. */
+  tell(): void {
+    this.session.patch({ notice: t("No audio: your networks can't reach each other") });
   }
 
   /** No way through: the caller starts the next round. A failure while that is under way is old. */
-  failed(): void {
+  private failed(quietly = false): void {
     if (this.over || this.waiting) return;
     this.over = true;
     this.stop();
     this.session.media?.record('keep');
+    if (!quietly) this.tell();
     if (this.session.role !== 'caller' || this.triesLeft === 0) return;
     this.triesLeft -= 1;
     this.round += 1;
@@ -63,7 +86,7 @@ export class CallPath {
 
   private async offerAgain(): Promise<void> {
     const { session, round } = this;
-    const offer = await session.media?.createOffer(true);
+    const offer = await session.media?.createOffer(round);
     if (!offer || session.path !== this) return;
     session.offer = { ...session.offer, type: offer.type, sdp: offer.sdp, round };
     session.send('offer', session.offer);
@@ -71,6 +94,10 @@ export class CallPath {
   }
 
   private again(): void {
+    const slow = !this.waiting && Date.now() - this.answeredAt > TRY_MS;
+    // The first time it is only slow; the second is worth telling.
+    if (slow && this.session.role === 'caller' && this.triesLeft > 0)
+      return this.failed(this.round === 0);
     if (++this.said > REPEATS) return this.stop();
     const { session } = this;
     session.media?.record('look');
@@ -93,6 +120,6 @@ export function candidatesIn(
   payload: Record<string, unknown> | null | undefined,
 ): RTCIceCandidateInit[] {
   const all = payload?.['candidates'];
-  const list: unknown[] = Array.isArray(all) ? all.slice(0, 64) : [payload?.['candidate']];
+  const list: unknown[] = Array.isArray(all) ? all.slice(0, 128) : [payload?.['candidate']];
   return list.filter((c): c is RTCIceCandidateInit => !!c && typeof c === 'object');
 }

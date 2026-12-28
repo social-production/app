@@ -1,0 +1,10 @@
+[
+  { "a": "mobile", "b": "open", "wait": 17, "name": "b on the hotspot of a" },
+  {
+    "a": "mobile",
+    "b": "open",
+    "wait": 17,
+    "from": "b",
+    "name": "b on the hotspot of a"
+  }
+]

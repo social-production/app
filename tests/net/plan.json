@@ -52,5 +52,20 @@
     "rules": [{ "type": "accept", "do": "lose", "first": 1 }],
     "wait": 12
   },
-  { "a": "home", "b": "home", "name": "the caller changes network mid-call", "wait": 12, "switch": "mobile" }
+  {
+    "a": "home",
+    "b": "home",
+    "name": "the caller changes network mid-call",
+    "wait": 12,
+    "switch": "mobile"
+  },
+  { "a": "mobile-busy", "b": "mobile-busy", "wait": 48, "long": true },
+  {
+    "a": "mobile",
+    "b": "mobile",
+    "same": true,
+    "hairpin": true,
+    "wait": 48,
+    "long": true
+  }
 ]

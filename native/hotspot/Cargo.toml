@@ -1,0 +1,13 @@
+[package]
+name = "hotspot"
+description = "A call's sound between a phone and the devices on its own hotspot (ADR 0200)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+nix = { version = "0.31", default-features = false, features = ["net"] }
+
+[lints]
+workspace = true

@@ -37,7 +37,7 @@ fake(
        mine: [], theirs: new Set(), round: 0, described: null, onPath,
        gather(sdp) { m.round = Number(sdp.slice(1)); m.mine = [{ candidate: 'c' + m.round }]; onCandidate(m.mine[0]); },
        startLocalAudio: async () => {}, stop() {}, setMuted() {}, setSpeaker: async () => true,
-       createOffer: async (again) => { const sdp = 'o' + (m.round + (again ? 1 : 0)); m.gather(sdp); return { type: 'offer', sdp }; },
+       createOffer: async (round = 0) => { const sdp = 'o' + round; m.gather(sdp); return { type: 'offer', sdp }; },
        acceptOffer: async (offer) => { m.gather(offer.sdp); m.described = m.round; m.look(); return { type: 'answer', sdp: 'a' + m.round }; },
        acceptAnswer: async (answer) => {
          const round = Number(answer.sdp.slice(1));
@@ -144,7 +144,7 @@ test('networks that never reach each other: a few tries, the notice stays, then 
     for (const m of [...net.media]) m.onPath('failed');
     await pass(15);
   }
-  assert.equal(net.media[0].round, 3, 'three more tries');
+  assert.equal(net.media[0].round, 5, 'five more tries');
   assert.deepEqual([ann.view.phase, bob.view.phase], ['active', 'active'], 'nobody is hung up on');
   assert.match(ann.view.notice, /No audio/);
   const said = net.sent.length;
@@ -159,6 +159,17 @@ test('an app from before this ignores the new tries, and is not hung up on', asy
   await pass(90);
   assert.deepEqual([ann.view.phase, bob.view.phase], ['active', 'active']);
   assert.ok(count('ann offer') < 40, 'and it stops asking');
+});
+
+test('no path after some seconds: the caller tries again without waiting for the browser', async () => {
+  net.lose = (who, e) => e.type === 'ice' && net.media[0].round === 0;
+  const { ann } = await talk();
+  await pass(4);
+  assert.equal(net.media[0].round, 0);
+  await pass(5);
+  assert.equal(net.media[0].round, 1);
+  assert.equal(sound(), true);
+  assert.equal(ann.view.notice, null);
 });
 
 test('hanging up stops everything', async () => {

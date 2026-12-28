@@ -1429,7 +1429,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No additional message was provided. |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte |
 | No always-on computer heard this week |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | No answer |  | ar bn es fr hi id pt ru zh | domain/callText.ts, features/calls/callSession.svelte.ts |
-| No audio: your networks can't reach each other |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
+| No audio: your networks can't reach each other |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | No bot marks yet. |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | No bugs reported yet |  | ar bn es fr hi id pt ru zh | domain/feedback.ts |
 | No camera here. Read a code from a photo instead. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |

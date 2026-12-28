@@ -144,17 +144,9 @@ export class CallSession {
     if (this.media) return this.media;
     const next = createCallMedia(
       configuredIceServers(),
-      (candidate) => this.send('ice', { candidate }),
-      // Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting
-      // but not actually allowing talking"): say so instead of a silent timer.
-      (state) => {
-        if (state === 'ok') this.path.found();
-        if (this.view.phase !== 'active') return;
-        this.patch({
-          notice: state === 'failed' ? t("No audio: your networks can't reach each other") : null,
-        });
-        if (state === 'failed') this.path.failed();
-      },
+      (candidate) =>
+        this.send('ice', { candidate, candidates: this.media?.localCandidates() ?? [candidate] }),
+      (state) => this.path.heard(state),
     );
     this.media = next;
     await next.startLocalAudio();
