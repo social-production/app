@@ -25,6 +25,24 @@ last answer the page needed. "Far" adds 200 ms to each question, about what the 
 - A project page asks 26 things; about 8 are for the page. The rest (chats, calendar, bell, reports) go at the same moment.
 - **Not measured yet:** an account in 30 or more spaces like the owner's, on a slowed phone. That is where the long waits were.
 
+## Step A: an account in 30+ spaces, 29 Dec (agent 1's figures)
+Local seed, optimised gateway, main 757babb6, 390 px, CPU 4x slower, 50 ms round trip. Until the page is complete.
+Two runs each on a busy machine, so rough. The small account, the 200 ms run and notifications are still to come.
+
+| | Started on the page | Calls before it was complete | Tapped from the feed |
+|---|---|---|---|
+| Project | 6.9 / 7.1 s | 189 / 177 | 5.5 s |
+| Thread | 7.0 / 6.8 s | 162 / 193 | 5.2 s |
+| Profile | 6.5 / 6.2 s | 149 / 152 | 0.5 to 0.8 s |
+| Messages | 6.3 / 18.1 s | 144 / 630 | 8.6 / 1.1 s |
+| Feed | 3.8 / 3.5 s | 94 / 86 | |
+| Links | 3.3 / 3.5 s | 52 / 56 | 1.2 to 1.8 s |
+| Chat | 2.8 / 2.7 s | 56 / 56 | 1.1 s |
+| Post | 2.4 / 2.5 s | 31 / 27 | 0.6 s |
+
+Main cause: the bell, unread counts, activity rail and loans start with the page. A project's text is there at about
+2.4 s, its names and faces at 6 to 7 s. The first call leaves at 1.4 to 1.7 s: that part is the app starting.
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.
