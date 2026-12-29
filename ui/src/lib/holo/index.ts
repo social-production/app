@@ -66,6 +66,7 @@ export {
 } from './devices.ts';
 export { inNativeApp } from './nodes.ts';
 export { guestRead as publicRead } from './guest.ts';
+export { openLinksOutside } from './outside.ts';
 export { openPaymentWindow } from './payWindow.ts';
 export { stripePaid, type StripePaid } from './stripe.ts';
 export {

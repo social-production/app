@@ -6,6 +6,8 @@ export interface DirectionsApp {
   id: 'google' | 'apple' | 'waze' | 'phone' | 'osm';
   name: string;
   href: string;
+  /** What to open when nothing on the phone opens `href` (holo/outside.ts). */
+  instead?: string;
 }
 
 export interface DirectionsTarget {
@@ -45,6 +47,7 @@ export function directionsApps(to: DirectionsTarget, platform: Platform): Direct
     id: 'phone',
     name: t('Your map app'),
     href: `geo:${at}?q=${at}(${encodeURIComponent(to.label)})`,
+    instead: google.href,
   };
   const osm: DirectionsApp = {
     id: 'osm',

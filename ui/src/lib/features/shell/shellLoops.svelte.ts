@@ -10,6 +10,7 @@ import { page } from '$app/state';
 import { connect, finishSignUp } from '#lib/services/account.ts';
 import { forgetChats } from '#lib/services/chatList.ts';
 import { forgetCallers } from '#lib/services/callers.ts';
+import { openLinksOutside } from '#lib/services/outside.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
@@ -41,6 +42,7 @@ export function startShellLoops(): void {
   });
 
   $effect(startAndroidBack);
+  $effect(openLinksOutside);
 
   // Connect in the background on every page; public pages work signed out.
   $effect(() => {

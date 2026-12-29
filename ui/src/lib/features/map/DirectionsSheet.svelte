@@ -44,7 +44,13 @@
   <ul class="directions-list">
     {#each apps as app (app.id)}
       <li>
-        <a href={app.href} target="_blank" rel="noopener noreferrer" onclick={onClose}>
+        <a
+          href={app.href}
+          data-instead={app.instead}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick={onClose}
+        >
           <span class="directions-mark" style={`--app: ${TONES[app.id]}`} aria-hidden="true">
             {#if app.id === 'phone'}
               <svg viewBox="0 0 24 24"
