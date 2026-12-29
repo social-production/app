@@ -1440,6 +1440,7 @@ impl DhtStore<DbWrite<Dht>> {
 
 pub(crate) mod action_indexes;
 mod cache;
+mod chain_query;
 mod reads;
 mod refused;
 pub use refused::author_sends;
