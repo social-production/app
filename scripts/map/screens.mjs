@@ -51,6 +51,9 @@ export const SCREENS = {
   'account.this-device': guest('/link-device', (t) => t.page.getByText('Waiting for your other device').waitFor({ timeout: 30_000 })),
   'account.add-device': at('/link-device', (t) => t.page.getByRole('radio', { name: 'Enter a code' }).click()),
   'account.how-to-delete': guest('/delete-account'),
+  'about.privacy': guest('/privacy'),
+  'about.child-safety': guest('/child-safety'),
+  'about.agreement': guest('/agreement'),
 
   'home.feed': home(undefined, 'guest'),
   'home.mine': at('/', async (t) => (await t.tab('Home'), await t.settle(2500))),
@@ -156,6 +159,7 @@ export const SCREENS = {
   'settings.privacy': part('settings-privacy'),
   'settings.blocked': part('settings-blocked'),
   'settings.account': part('settings-account'),
+  'settings.rules': part('settings-rules'),
 
   'about.page': guest('/about'),
   'about.how': guest('/about', (t) => t.tab(/How/)),

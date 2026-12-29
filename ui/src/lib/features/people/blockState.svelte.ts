@@ -5,6 +5,8 @@ import { blockedSet, blockPerson, unblockPerson } from '#lib/services/blocks.ts'
 export class ProfileBlock {
   blocked = $state(false);
   asking = $state(false);
+  /** The Report sheet beside it, which can lead here. */
+  reporting = $state(false);
   busy = $state(false);
   error = $state<string>();
 
