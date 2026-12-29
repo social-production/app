@@ -1,8 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import DetailPhaseContext from '#lib/components/governance/DetailPhaseContext.svelte';
   import PhaseStepper from '#lib/components/governance/PhaseStepper.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import PhaseWorkToolbar from '#lib/components/governance/PhaseWorkToolbar.svelte';
   import { phaseProgressLabel, phaseSummary } from '#lib/domain/phaseCopy.ts';
   import { planKindFor, planPhaseOf } from '#lib/domain/plans.ts';
@@ -65,7 +65,7 @@
     />
     <section class="phase-panel overview-phase-work">
       {#if !detail.whole}
-        <LoadingLine />
+        <Loading />
       {:else if planKind}
         <PlanPhase {detail} kind={planKind} {revealPlan} {onRevealDone} />
       {:else if activityPhase}

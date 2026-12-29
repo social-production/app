@@ -43,12 +43,16 @@ const PREVIEW_MAX = 200;
  * web's Public tab (linked_chats.py `get_linked_chats`, projects only): the chats of projects
  * you're a member of (and private events opened on this node; ADR 0044, 0065).
  */
-export async function myProjectChats(): Promise<PublicChat[]> {
+export async function myProjectChats(page = false): Promise<PublicChat[]> {
   const seeds = await myProjectSeeds();
   if (seeds.length === 0) return [];
   const me = await myAgent();
-  const settled = await glanceEach(seeds, CHAT_READS, inBackground, (seed) =>
-    projectChat(seed, me),
+  const settled = await glanceEach(
+    seeds,
+    CHAT_READS,
+    inBackground,
+    (seed) => projectChat(seed, me),
+    page,
   );
   return settled.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
 }

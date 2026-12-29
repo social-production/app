@@ -29,6 +29,7 @@ import {
 
 import { listedAt, rememberListings, type ListedAt } from './listingSeeds.ts';
 import { myStances, withMine } from './myVotes.ts';
+import { noteName } from './nameBook.ts';
 import { myAgent } from './people.ts';
 import { charterIn, charterOut, type CharterWire } from './scopeImages.ts';
 
@@ -97,6 +98,8 @@ export async function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; to
     ...(personal ? { me: personal.me, popular: String(personal.popular) } : {}),
   });
   rememberListings(page.items.map((p) => [p.id, { seed: p.networkSeed, title: p.title }]));
+  // Its page then opens with the name its card showed.
+  for (const p of page.items) noteName(p.creator, p.creatorName);
   return { ...page, items: withMine(page.items, await mine) };
 }
 

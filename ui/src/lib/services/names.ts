@@ -1,32 +1,56 @@
 import { displayName, unread, type Person } from '#lib/domain/people.ts';
+import { t } from '#lib/i18n/index.ts';
 
+import { pageStillOpening, pageWaits } from '#lib/holo/index.ts';
+
+import { knownName } from './nameBook.ts';
 import { getPerson } from './people.ts';
 
-/** When to ask again for a name that couldn't be read. */
-const WAITS_MS = [2_000, 5_000, 10_000, 20_000];
+/** When to ask again for a name that couldn't be read, and on a page that is open already. */
+const WAITS_MS = [1_000, 2_000, 4_000, 8_000];
+const OPEN_WAITS_MS = [1_000];
 
 /**
- * Names for `agents`, each given to `show` as it comes, so one that is slow or can't be read
- * holds nobody else's up (ADR 0193). Until then a page has none and shows its placeholder.
- * Settles once each was shown or failed for the first time; a failed one is still asked again.
+ * Names for `agents`, given to `show`. Whoever shows them waits for this first (ADR 0205), so
+ * nothing is on screen before its name; "Someone" is only for a person who can't be read by
+ * then, and stays until the next look.
  */
-export async function namesAsTheyCome(
+export async function namesFor(
   agents: string[],
   show: (agent: string, name: string) => void,
 ): Promise<void> {
-  const read = (agent: string) => getPerson(agent).then((p) => show(agent, displayName(p)));
+  const opening = pageStillOpening();
+  let given = false;
+  const everyone = [...new Set(agents)];
+  for (const agent of everyone) {
+    const known = knownName(agent);
+    if (known) show(agent, known);
+  }
+  const named = new Set<string>();
+  const read = async (agent: string): Promise<void> => {
+    const person = await getPerson(agent);
+    if (given) return;
+    named.add(agent);
+    const known = person.profile ? undefined : knownName(agent);
+    show(agent, known ?? displayName(person));
+  };
   const again = async (agent: string): Promise<void> => {
-    for (const wait of WAITS_MS) {
+    for (const wait of opening ? WAITS_MS : OPEN_WAITS_MS) {
       await new Promise((done) => setTimeout(done, wait));
-      const shown = await read(agent).then(
-        () => true,
-        () => false,
-      );
-      if (shown) return;
+      if (given || (await read(agent).then(isTrue, () => false))) return;
     }
   };
-  await Promise.all([...new Set(agents)].map((a) => read(a).catch(() => void again(a))));
+  const nobody = (): void => {
+    for (const agent of everyone)
+      if (!named.has(agent) && !knownName(agent)) show(agent, t('Someone'));
+  };
+  const all = everyone.map((a) => read(a).catch(() => again(a)));
+  await pageWaits(Promise.all(all)).catch(() => undefined);
+  given = true;
+  nobody();
 }
+
+const isTrue = (): boolean => true;
 
 /** Everyone in a list, as they were in `before`, or not read yet. */
 export function soFar(agents: string[], before: Person[]): Person[] {

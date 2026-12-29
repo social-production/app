@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { untrack, type Snippet } from 'svelte';
@@ -6,15 +8,16 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CountBadge from '#lib/components/icons/CountBadge.svelte';
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
   import PublicChatList from './PublicChatList.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { chatWith } from '#lib/domain/oneChat.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import ChatMenus, { type MenuAt } from './ChatMenus.svelte';
   import ConversationView from './ConversationView.svelte';
@@ -59,7 +62,7 @@
     const existing = inbox.directWith(agent);
     if (existing) return open(existing.id, 'conversation', true);
     if (draft?.agent === agent) return;
-    draft = { agent, name: inbox.names[agent] ?? '…' };
+    draft = { agent, name: nameIn(inbox.names, agent) };
     void inbox.everyone().then(
       (all) => {
         const found = all.find((c) => c.agent === agent);
@@ -69,11 +72,12 @@
     );
   });
 
+  $effect(() => onPull(() => Promise.all([inbox.refresh(), publicChats.refresh()])));
   // untrack: a refresh reads list state, which must not re-run (and so stop) this effect.
   $effect(() => {
     untrack(() => {
-      inbox.start();
-      publicChats.start();
+      inbox.start(openId);
+      publicChats.start(!!openProject);
     });
     return () => {
       inbox.dispose();
@@ -83,7 +87,12 @@
 
   $effect(() => {
     if (openProject) tab = 'public';
+    if (tab === 'public') untrack(() => publicChats.start(true));
   });
+
+  const publicUnread = $derived(
+    publicChats.loaded ? publicChats.unreadTotal : messageBadge.projects,
+  );
 
   // While the lists are here, the send icon counts what they show.
   $effect(() => {
@@ -190,54 +199,56 @@
         <div class="surface-tabs" role="tablist" aria-label={t('Messages tabs')}>
           <div class="surface-tab-list">
             {@render tabButton('personal', t('Personal'), inbox.unreadTotal)}
-            {@render tabButton('public', t('Public'), publicChats.unreadTotal)}
+            {@render tabButton('public', t('Public'), publicUnread)}
           </div>
         </div>
 
         {#if menuError}<p class="pin-error" role="alert">{menuError}</p>{/if}
-        <div class="conversation-list">
-          {#if tab === 'public'}
-            <PublicChatList
-              {publicChats}
-              waiting={!!openProject}
-              onOpen={(id) => open(id, 'project')}
-              onMenu={(id, x, y) => openMenu('public', id, x, y)}
-            />
-          {:else if (openId || toAgent) && !inbox.loaded}
-            <SkeletonRows kind="row" count={5} />
-          {:else if inbox.error && inbox.chats.length === 0}
-            <EmptyState icon="info" title={t("Your chats didn't load")} text={inbox.error} />
-          {:else if inbox.chats.length === 0}
-            {#if inbox.loaded}
-              <EmptyState
-                icon="send"
-                title={t('No messages yet')}
-                text={t('Start a chat with someone you work with.')}
-              >
-                <a class="empty-action" href={`${resolve('/messages')}?new=message`}
-                  >{t('New message')}</a
-                >
-              </EmptyState>
-            {:else}
-              <SkeletonRows kind="row" count={5} />
-            {/if}
-          {:else}
-            {#each inbox.chats as chat (chat.id)}
-              <ChatRow
-                title={inbox.title(chat)}
-                agent={inbox.partner(chat)}
-                picture={chat.picture}
-                preview={inbox.preview(chat)}
-                time={relativeCompact(chat.last?.createdAt ?? chat.invitedAt)}
-                unread={chat.unread}
-                pinned={chat.pinned}
-                muted={chat.muted}
-                onOpen={() => open(chat.id)}
-                onMenu={(x, y) => openMenu('personal', chat.id, x, y)}
+        <TabGate at={tab}>
+          <div class="conversation-list">
+            {#if tab === 'public'}
+              <PublicChatList
+                {publicChats}
+                waiting={!!openProject}
+                onOpen={(id) => open(id, 'project')}
+                onMenu={(id, x, y) => openMenu('public', id, x, y)}
               />
-            {/each}
-          {/if}
-        </div>
+            {:else if (openId || toAgent) && !inbox.loaded}
+              <Loading />
+            {:else if inbox.error && inbox.chats.length === 0}
+              <EmptyState icon="info" title={t("Your chats didn't load")} text={inbox.error} />
+            {:else if inbox.chats.length === 0}
+              {#if inbox.loaded}
+                <EmptyState
+                  icon="send"
+                  title={t('No messages yet')}
+                  text={t('Start a chat with someone you work with.')}
+                >
+                  <a class="empty-action" href={`${resolve('/messages')}?new=message`}
+                    >{t('New message')}</a
+                  >
+                </EmptyState>
+              {:else}
+                <Loading />
+              {/if}
+            {:else}
+              {#each inbox.chats as chat (chat.id)}
+                <ChatRow
+                  title={inbox.title(chat)}
+                  agent={inbox.partner(chat)}
+                  picture={chat.picture}
+                  preview={inbox.preview(chat)}
+                  time={relativeCompact(chat.last?.createdAt ?? chat.invitedAt)}
+                  unread={chat.unread}
+                  pinned={chat.pinned}
+                  muted={chat.muted}
+                  onOpen={() => open(chat.id)}
+                  onMenu={(x, y) => openMenu('personal', chat.id, x, y)}
+                />
+              {/each}
+            {/if}
+          </div>
+        </TabGate>
 
         <button
           class="message-fab"
@@ -282,6 +293,6 @@
     onclick={() => (tab = id)}
   >
     <span class="surface-tab-label">{t(label)}</span>
-    {#if unread > 0}<CountBadge count={unread} />{/if}
+    {#if unread > 0}<span class="surface-tab-count"><CountBadge count={unread} /></span>{/if}
   </button>
 {/snippet}

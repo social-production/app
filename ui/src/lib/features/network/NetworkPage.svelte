@@ -1,14 +1,15 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import NetworkOverview from '#lib/components/network/NetworkOverview.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import type { NetworkSummary } from '#lib/domain/network.ts';
   import { explain } from '#lib/services/errors.ts';
   import { inNativeApp, networkSummary } from '#lib/services/network.ts';
   import { canHelpWhileCharging } from '#lib/services/charging.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import DeviceStorageCard from './DeviceStorageCard.svelte';
   import HelpTab from './HelpTab.svelte';
@@ -30,11 +31,14 @@
   let error = $state<string>();
   const hosted = $derived(!native && connection.current.status === 'connected');
 
-  $effect(() => {
+  const load = (): Promise<unknown> =>
     networkSummary().then(
       (s) => (summary = s),
       (e: unknown) => (error = explain(e)),
     );
+  $effect(() => {
+    void load();
+    return onPull(load);
   });
 
   const tabs: { value: Tab; label: string }[] = [
@@ -77,7 +81,7 @@
         {error}
       </p>
     {:else}
-      <SkeletonRows count={3} />
+      <Loading />
     {/if}
   {:else if tab === 'device'}
     {#if canHelpWhileCharging()}

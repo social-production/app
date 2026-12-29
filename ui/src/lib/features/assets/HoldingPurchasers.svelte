@@ -1,5 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
+  import { untrack } from 'svelte';
+  import { nameIn } from '#lib/domain/people.ts';
   import { resolve } from '$app/paths';
   import PeoplePicker from '#lib/components/create/PeoplePicker.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
@@ -8,7 +11,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { changePurchasers } from '#lib/services/holding.ts';
   import { contacts } from '#lib/services/messages.ts';
-  import { namesOf } from '#lib/services/people.ts';
+  import { namesFor } from '#lib/services/names.ts';
 
   /**
    * A holding body's purchasers (approved mockup): they spend from its bank account. Any
@@ -30,15 +33,13 @@
   let pending = $state<{ change: 'remove' | 'hand_over'; agent: string } | null>(null);
 
   $effect(() => {
-    namesOf(body.purchasers).then(
-      (n) => (names = n),
-      () => undefined,
-    );
+    const { purchasers } = body;
+    untrack(() => void namesFor(purchasers, (agent, name) => (names[agent] = name)));
   });
 
   const founder = $derived(body.founder === me);
   const purchaser = $derived(body.purchasers.includes(me));
-  const nameOf = (a: string) => names[a] ?? `${a.slice(0, 10)}…`;
+  const nameOf = (a: string) => nameIn(names, a);
 
   async function search(query: string): Promise<Contact[]> {
     const needle = query.trim().toLowerCase();
@@ -65,27 +66,27 @@
     'They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others.',
   )}
 </p>
-<ul class="hb-people">
-  {#each body.purchasers as agent (agent)}
-    <li>
-      <a href={resolve('/profile/[agent]', { agent })}>{nameOf(agent)}</a>
-      {#if agent === body.founder}<span class="assets-soft">{t('founder')}</span>{/if}
-      <span class="assets-soft hb-buys">{t('{n} purchases', { n: purchases[agent] ?? 0 })}</span>
-      {#if founder && agent !== me}
-        <span class="hb-people-actions">
-          <button type="button" onclick={() => (pending = { change: 'hand_over', agent })}
-            >{t('Make founder')}</button
-          >
-          <button
-            type="button"
-            class="danger"
-            onclick={() => (pending = { change: 'remove', agent })}>{t('Remove')}</button
-          >
-        </span>
-      {/if}
-    </li>
-  {/each}
-</ul>
+{#if !body.purchasers.every((a) => a in names)}<Loading />{:else}<ul class="hb-people">
+    {#each body.purchasers as agent (agent)}
+      <li>
+        <a href={resolve('/profile/[agent]', { agent })}>{nameOf(agent)}</a>
+        {#if agent === body.founder}<span class="assets-soft">{t('founder')}</span>{/if}
+        <span class="assets-soft hb-buys">{t('{n} purchases', { n: purchases[agent] ?? 0 })}</span>
+        {#if founder && agent !== me}
+          <span class="hb-people-actions">
+            <button type="button" onclick={() => (pending = { change: 'hand_over', agent })}
+              >{t('Make founder')}</button
+            >
+            <button
+              type="button"
+              class="danger"
+              onclick={() => (pending = { change: 'remove', agent })}>{t('Remove')}</button
+            >
+          </span>
+        {/if}
+      </li>
+    {/each}
+  </ul>{/if}
 {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
 {#if purchaser}
   {#if adding}

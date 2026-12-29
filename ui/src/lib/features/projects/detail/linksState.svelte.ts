@@ -10,7 +10,7 @@ import { linksAnswered } from '#lib/domain/heldAnswers.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { listLinks, proposeLink, proposeSever, searchProjects } from '#lib/services/links.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** The Links tab of one project (ADR 0042): read when the tab first opens, as on web. */
@@ -25,21 +25,31 @@ export class LinksState {
   saving = $state(false);
   composerMessage = $state<string>();
 
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
+  private readonly asked = new Set<string>();
+
   constructor(private readonly project: () => Project | undefined) {}
 
   async load(): Promise<void> {
     const here = this.project();
     if (!here) return;
     try {
-      const frame = await listLinks(here);
-      const people = allRequests(frame).map((r) => r.proposedBy);
-      const missing = people.filter((a) => !(a in this.names));
-      void namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
-      this.#read = frame;
+      const frame = await listLinks(here, (after) => void this.show(after));
+      await this.show(frame);
       this.error = undefined;
     } catch (e) {
       this.error = explain(e);
     }
+  }
+
+  /** The list with everybody's name in it, in one go. */
+  private async show(frame: LinksFrame): Promise<void> {
+    const missing = allRequests(frame)
+      .map((r) => r.proposedBy)
+      .filter((a) => !this.asked.has(a));
+    for (const agent of missing) this.asked.add(agent);
+    await namesFor(missing, (agent, name) => (this.names[agent] = name));
+    this.#read = frame;
   }
 
   search = (q: string) => searchProjects(q, this.project()?.id ?? '');

@@ -147,7 +147,7 @@
           {#if url}
             <img alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })} src={url} />
           {:else}
-            <span class="post-photo-wait sk" aria-hidden="true"></span>
+            <span class="post-photo-wait" aria-hidden="true"></span>
           {/if}
           {#if hidden > 0 && i === shown.length - 1}
             <span

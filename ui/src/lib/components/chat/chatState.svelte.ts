@@ -1,5 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
+import { nameIn } from '#lib/domain/people.ts';
 import type {
   ChatAttachment,
   ChatLine,
@@ -28,8 +29,8 @@ export interface ChatSource {
   pin?: (id: string, pinned: boolean) => Promise<void>;
   /** The viewer: their key, name, and whether their account is paused. */
   viewer: () => Promise<{ agent: string; name: string; paused: boolean }>;
-  /** Display names for these agents. */
-  names: (agents: string[]) => Promise<Record<string, string>>;
+  /** Display names for these agents, each given to `show` as it comes. */
+  names: (agents: string[], show: (agent: string, name: string) => void) => Promise<void>;
   explain: (e: unknown) => string;
   /** Called after each load that brought something. `theirs`: some of it is from someone else
    * (a direct or group chat then marks itself read; your own message leaves nothing to mark). */
@@ -82,7 +83,7 @@ export class ChatState {
   ]);
 
   private nameOf(agent: string | null): string {
-    return agent ? (this.names[agent] ?? '…') : t('Message');
+    return agent ? nameIn(this.names, agent) : t('Message');
   }
 
   private line(m: ChatMessage): ChatLine {
@@ -190,23 +191,25 @@ export class ChatState {
     try {
       const newest = this.messages.at(-1)?.id;
       const known = lookup(this.messages.map((m) => m.id));
-      this.messages = this.history.with(await this.source.list());
+      const messages = this.history.with(await this.source.list());
+      // Who wrote what is known before it shows (ADR 0205).
+      await Promise.all([this.loadNames(messages), this.ready]);
+      this.messages = messages;
       this.loaded = true;
       const theirs = this.messages.some((m) => m.author !== this.me && !known.has(m.id));
       if (theirs || this.messages.at(-1)?.id !== newest) this.source.seen?.(theirs);
-      await this.loadNames();
     } catch {
       // Keep what is shown until the next successful refresh.
     }
   }
 
-  async loadNames(): Promise<void> {
-    const agents = this.messages.flatMap((m) => [m.author, m.replyTo?.author ?? null]);
+  async loadNames(messages: ChatMessage[]): Promise<void> {
+    const agents = messages.flatMap((m) => [m.author, m.replyTo?.author ?? null]);
     const missing = agents.filter(
       (a, i): a is string => !!a && agents.indexOf(a) === i && !(a in this.names),
     );
     if (missing.length === 0) return;
-    this.names = { ...this.names, ...(await this.source.names(missing)) };
+    await this.source.names(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** Show a copy at once, write it, then reload; a failure removes the copy and keeps the draft. */

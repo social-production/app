@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import { canVoteOn } from '#lib/domain/board.ts';
   import PlanCard from '#lib/components/plans/PlanCard.svelte';
@@ -164,7 +165,7 @@
           {#each plans as plan (plan.id)}
             <PlanCard
               {plan}
-              authorName={detail.names[plan.author] ?? '…'}
+              authorName={nameIn(detail.names, plan.author)}
               makes={typeless
                 ? planMakesLine(
                     plan.plan.kind,

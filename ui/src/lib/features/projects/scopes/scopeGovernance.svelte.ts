@@ -1,11 +1,11 @@
 import { t } from '#lib/i18n/index.ts';
 import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
 import { proposalsAnswered } from '#lib/domain/heldAnswers.ts';
-import { displayName } from '#lib/domain/people.ts';
+import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { addCommunityOrganizer } from '#lib/services/closedCommunities.ts';
 import { closeProposal, listProposals, propose } from '#lib/services/governance.ts';
-import { getPerson } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** A scope decision with its proposer's name (web's ScopeProposal). */
@@ -15,10 +15,16 @@ export interface ScopeDecision extends Proposal {
 
 /** web's ScopeSettings for one channel or community: its open and past decisions (ADR 0068). */
 export class ScopeGovernance {
-  #open = $state.raw<ScopeDecision[]>([]);
+  #read = $state.raw<Proposal[]>([]);
+  /** Proposers' names, here before their decisions show. */
+  private names = $state<Record<string, string>>({});
+  readonly #named = $derived(
+    this.#read.map((p) => ({ ...p, proposer: nameIn(this.names, p.author) })),
+  );
+  readonly #open = $derived(this.#named.filter((p) => p.status === 'Open'));
   /** With your own votes, also those still waiting for Undo (ADR 0190). */
   readonly open = $derived(proposalsAnswered(this.#open, heldVotes.answers));
-  past = $state<ScopeDecision[]>([]);
+  readonly past = $derived(this.#named.filter((p) => p.status !== 'Open'));
   loaded = $state(false);
   busy = $state(false);
   message = $state<string>();
@@ -42,14 +48,11 @@ export class ScopeGovernance {
         await Promise.all(settled.map((p) => closeProposal(this.id, p.id)));
         proposals = await listProposals(this.id);
       }
-      const named = await Promise.all(
-        proposals.map(async (p) => ({
-          ...p,
-          proposer: await getPerson(p.author).then(displayName, () => t('Someone')),
-        })),
+      await namesFor(
+        proposals.map((p) => p.author),
+        (agent, name) => (this.names[agent] = name),
       );
-      this.#open = named.filter((p) => p.status === 'Open');
-      this.past = named.filter((p) => p.status !== 'Open');
+      this.#read = proposals;
     } catch (e) {
       this.message = explain(e);
     } finally {

@@ -4,6 +4,9 @@ import {
   type NotificationCategory,
 } from '#lib/domain/notificationCategories.ts';
 import type { NotificationItem } from '#lib/domain/notifications.ts';
+import { rememberedAccount } from '#lib/holo/index.ts';
+
+import { readNotificationCopy, saveNotificationCopy } from './notificationCopies.ts';
 
 /**
  * The notifications list and the bell's unread count (web's unreadCounts.notifications). The
@@ -43,7 +46,20 @@ export const notificationsOff = $state<{ categories: NotificationCategory[] }>({
 
 let latest: NotificationItem[] = [];
 
+/** The list this device showed last, until the first one of this start is read. */
+export function showKeptNotifications(): void {
+  const viewer = rememberedAccount();
+  const kept = viewer && !latest.length ? readNotificationCopy(viewer) : [];
+  if (kept.length) show(kept);
+}
+
 export function showNotifications(items: NotificationItem[]): void {
+  show(items);
+  const viewer = rememberedAccount();
+  if (viewer && items.length) saveNotificationCopy(viewer, items);
+}
+
+function show(items: NotificationItem[]): void {
   latest = items;
   notifications.invites = items.filter((n) => n.subject === 'invites').length;
   const shown = items.filter((n) => !notificationsOff.categories.includes(categoryOf[n.kind]));
@@ -61,5 +77,5 @@ export function setNotificationCategory(category: NotificationCategory, on: bool
   } catch {
     // Private windows: the choice holds until the page closes.
   }
-  showNotifications(latest);
+  show(latest);
 }

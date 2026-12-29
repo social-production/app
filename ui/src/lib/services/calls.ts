@@ -68,10 +68,12 @@ export function directPeer(seed: string): Promise<string | null> {
 export function nameOf(agent: string): Promise<string> {
   let found = names.get(agent);
   if (!found) {
-    found = namesOf([agent]).then(
-      (all) => all[agent] ?? t('Someone'),
-      () => t('Someone'),
-    );
+    found = namesOf([agent]).then((all) => {
+      const name = all[agent];
+      // One failed read doesn't make them "Someone" for as long as the app is open.
+      if (!name) names.delete(agent);
+      return name ?? t('Someone');
+    });
     names.set(agent, found);
   }
   return found;

@@ -140,7 +140,9 @@
           onJump(message.replyToId);
         }}
       >
-        <strong>{message.replyAuthor || t('Message')}</strong>
+        <strong
+          >{#if message.replyAuthor}{message.replyAuthor}{:else}{t('Message')}{/if}</strong
+        >
         <span>{message.replyPreview || ''}</span>
       </button>
     {/if}

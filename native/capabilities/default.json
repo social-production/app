@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window: Holochain plugin defaults (zome-call signing, App API over IPC), plus saving a bootstrap server from Settings (ADR 0091), and the OS notifications for notices (ADR 0108).",
+  "description": "Main window: Holochain plugin defaults (zome-call signing, App API over IPC), plus saving a bootstrap server from Settings (ADR 0091), the OS notifications for notices (ADR 0108), and links that leave the app, opened by the system.",
   "windows": [
     "main"
   ],
@@ -9,6 +9,16 @@
     "core:default",
     "hc:default",
     "hc:allow-set-user-network-config",
-    "notification:default"
+    "notification:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://*" },
+        { "url": "http://*" },
+        { "url": "mailto:*" },
+        { "url": "tel:*" },
+        { "url": "geo:*" }
+      ]
+    }
   ]
 }

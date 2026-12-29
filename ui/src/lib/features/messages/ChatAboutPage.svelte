@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { locale, msg, plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { bodyParts, formatByteSize } from '#lib/components/chat/chatFormat.ts';
@@ -207,10 +208,8 @@
     {#if tab === 'Members'}
       {#each p.chat.members as agent (agent)}
         <a class="about-row" href={resolve('/profile/[agent]', { agent })}>
-          <AvatarBadge size="md" name={p.names[agent] ?? '…'} {agent} />
-          <span class="about-row-copy"
-            ><b>{agent === p.me ? t('You') : (p.names[agent] ?? '…')}</b></span
-          >
+          <AvatarBadge size="md" name={nameIn(p.names, agent)} {agent} />
+          <span class="about-row-copy"><b>{agent === p.me ? t('You') : p.names[agent]}</b></span>
           {#if agent === p.chat.manager}<span class="about-chip">{t('Manager')}</span>{/if}
         </a>
       {/each}

@@ -7,7 +7,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { sendEventInvite } from '#lib/services/events.ts';
   import { shareSpace } from '#lib/services/shares.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -24,7 +24,7 @@
   const project = $derived(detail.project);
   const event = $derived(isEvent(project?.charter?.mode));
   const isPrivate = $derived(event && project?.audience !== 'public');
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const shown = $derived(signedIn && !!project && (!isPrivate || !!project.amOrganizer));
   const url = $derived(`${location.origin}${location.pathname}`);
   const title = $derived(project?.charter?.title ?? '');

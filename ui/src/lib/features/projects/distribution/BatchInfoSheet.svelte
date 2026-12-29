@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { resolve } from '$app/paths';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import VoteChoiceBar from '#lib/components/governance/VoteChoiceBar.svelte';
@@ -66,7 +67,7 @@
       <p>
         <b>{amountLabel(item.batch.amount, item.batch.unit)} {item.batch.item}</b>
         <small>
-          {t('Added by {name}', { name: names[item.author] ?? t('a member') })}
+          {t('Added by {name}', { name: nameIn(names, item.author) })}
           {#if item.batch.useBy}
             · {t('use by {when}', { when: shareWhen(item.batch.useBy) })}{/if}
           {#if item.batch.method}· {ruleLabel(item.batch.method)}{/if}

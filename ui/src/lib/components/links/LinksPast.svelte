@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import type { LinkRequest, ProjectLink } from '#lib/domain/links.ts';
   import { pastRows } from '#lib/domain/linksPast.ts';
@@ -53,7 +54,10 @@
             onToggle={() => toggle(row.key)}
           >
             {#if row.request}
-              <LinkVoteCard request={row.request} proposer={names[row.request.proposedBy] ?? '…'} />
+              <LinkVoteCard
+                request={row.request}
+                proposer={nameIn(names, row.request.proposedBy)}
+              />
             {:else if row.link}
               <p class="detail-description">
                 {row.link.create.target.description || row.link.create.summary}

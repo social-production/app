@@ -87,6 +87,7 @@
     ]
    ],
    "leads": [
+    "shell.look-guest",
     "shell.networks",
     "shell.activity",
     "shell.search",
@@ -185,6 +186,106 @@
    "picture": "pictures/shell.create-menu.webp"
   },
   {
+   "id": "shell.pull-to-reload",
+   "area": "Everywhere",
+   "name": "Pull down to reload",
+   "type": "part",
+   "kind": "screen",
+   "form": false,
+   "for": "A round arrow comes down with the page; it turns green when letting go reads the page again.",
+   "from": [
+    [
+     "home.feed",
+     "pull down at the very top"
+    ],
+    [
+     "notifications.page",
+     "pull down at the very top"
+    ],
+    [
+     "messages.list",
+     "pull down at the very top"
+    ],
+    [
+     "project.details",
+     "pull down at the very top"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Not on maps, forms, open chats and pages with a fixed text.",
+   "on": "phone",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "features/shell/PullToReload.svelte",
+   "also": [
+    "features/shell/pullGesture.ts",
+    "features/shell/reloadPage.ts"
+   ],
+   "data": "stores/returns.ts",
+   "tests": [
+    "pull-to-reload"
+   ],
+   "nopic": "shows only while a finger pulls"
+  },
+  {
+   "id": "shell.sign-in-prompt",
+   "area": "Everywhere",
+   "name": "Sign in to take part",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "Asks someone signed out to log in or sign up, then brings them back to the same page, tab and open sheet.",
+   "from": [
+    [
+     "project.history",
+     "Yes or No, while signed out"
+    ],
+    [
+     "project.dock-guest",
+     "Sign up to join"
+    ],
+    [
+     "home.card",
+     "Support, while signed out"
+    ],
+    [
+     "thread.page",
+     "Vote or comment, while signed out"
+    ],
+    [
+     "shell.discover",
+     "Join, while signed out"
+    ]
+   ],
+   "leads": [
+    "account.sign-up"
+   ],
+   "who": "anyone",
+   "but": "Only while signed out.",
+   "on": "both",
+   "liveNear": {
+    "id": "search.results",
+    "url": "https://ui-production-333c.up.railway.app/search"
+   },
+   "file": "components/account/SignInPrompt.svelte",
+   "also": [
+    "features/shell/AuthActionNotice.svelte",
+    "features/shell/memberPages.ts",
+    "stores/signInPlace.ts"
+   ],
+   "data": "stores/authNotice.svelte.ts",
+   "tests": [
+    "sign-in-prompt",
+    "guests",
+    "sheets"
+   ],
+   "picture": "pictures/shell.sign-in-prompt.webp",
+   "sheet": "sign-in-prompt/open"
+  },
+  {
    "id": "shell.sign-in-to-create",
    "area": "Everywhere",
    "name": "Sign in to create",
@@ -250,6 +351,38 @@
    ],
    "picture": "pictures/shell.more.webp",
    "sheet": "more/signed in"
+  },
+  {
+   "id": "shell.look-guest",
+   "area": "Everywhere",
+   "name": "Light, dark and language, signed out",
+   "type": "popup",
+   "kind": "popup",
+   "form": false,
+   "for": "Changes between light and dark, and the language, before signing in.",
+   "from": [
+    [
+     "shell.top-bar",
+     "the half-dark circle beside Sign in / Sign up"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Only while signed out; members have Settings.",
+   "on": "computer",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "components/shell/GuestLook.svelte",
+   "also": [
+    "components/shell/ThemeChoice.svelte"
+   ],
+   "data": "stores/appearance.svelte.ts",
+   "tests": [
+    "guest-look"
+   ],
+   "nopic": "shows only on a computer, and these pictures are a phone's"
   },
   {
    "id": "shell.more-guest",
@@ -342,6 +475,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "create.channel",
     "create.community",
     "channel.page",
@@ -1037,12 +1171,8 @@
      "Sign in / Sign up"
     ],
     [
-     "project.dock-guest",
-     "Sign up to join"
-    ],
-    [
-     "thread.page",
-     "Vote or comment, while signed out"
+     "shell.sign-in-prompt",
+     "Sign up"
     ],
     [
      "shell.signed-out-notice",
@@ -1499,6 +1629,7 @@
     "shell.top-bar",
     "shell.bottom-bar",
     "shell.create-menu",
+    "shell.pull-to-reload",
     "shell.sign-in-to-create",
     "shell.signed-out-notice",
     "shell.new-version",
@@ -1509,6 +1640,7 @@
     "home.region",
     "home.empty",
     "home.filters",
+    "home.look",
     "home.card"
    ],
    "who": "anyone",
@@ -1541,7 +1673,8 @@
     ]
    ],
    "leads": [
-    "home.filters"
+    "home.filters",
+    "home.look"
    ],
    "who": "member",
    "on": "both",
@@ -1659,6 +1792,49 @@
    "sheet": "feed-filter/open"
   },
   {
+   "id": "home.look",
+   "area": "Home",
+   "name": "Feed layout",
+   "type": "popup",
+   "kind": "popup",
+   "form": false,
+   "for": "On a computer: one, two or three columns, how wide, and plain rows or cards. The feed changes behind it, and this device remembers.",
+   "from": [
+    [
+     "home.feed",
+     "the button beside the filter button"
+    ],
+    [
+     "home.mine",
+     "the button beside the filter button"
+    ],
+    [
+     "channel.page",
+     "the button beside the filter button"
+    ],
+    [
+     "profile.page",
+     "the button beside the filter button"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "on": "computer",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "features/projects/feed/FeedLook.svelte",
+   "also": [
+    "features/projects/feed/feedColumns.svelte.ts"
+   ],
+   "data": "stores/feedLook.svelte.ts",
+   "tests": [
+    "feed-look"
+   ],
+   "nopic": "shows only on a computer, and these pictures are a phone's"
+  },
+  {
    "id": "home.region-filters",
    "area": "Home",
    "name": "Filter the feed, with place and distance",
@@ -1712,6 +1888,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "shell.share",
     "shell.photo",
     "shell.options",
@@ -2500,6 +2677,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "shell.photo",
     "shell.options",
     "project.take-part",
@@ -2650,6 +2828,7 @@
     "commons.things",
     "commons.borrow",
     "commons.borrow-for-project",
+    "commons.asked",
     "commons.hand-over",
     "commons.start-fund",
     "commons.donate"
@@ -2662,6 +2841,7 @@
     "url": "https://ui-production-333c.up.railway.app/search"
    },
    "file": "features/projects/assets/AssetsTab.svelte",
+   "data": "features/projects/detail/detailState.svelte.ts",
    "tests": [
     "borrow",
     "sheets"
@@ -2689,6 +2869,7 @@
    ],
    "leads": [
     "commons.thing",
+    "commons.asked",
     "commons.hand-over",
     "commons.gift",
     "commons.start-fund",
@@ -2701,6 +2882,7 @@
     "url": "https://ui-production-333c.up.railway.app/assets"
    },
    "file": "features/projects/assets/AssetsTab.svelte",
+   "data": "features/projects/detail/detailState.svelte.ts",
    "tests": [
     "borrow",
     "sheets"
@@ -2812,6 +2994,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "plan.read",
     "vote.history-sheet"
    ],
@@ -2879,7 +3062,7 @@
     ]
    ],
    "leads": [
-    "account.sign-up"
+    "shell.sign-in-prompt"
    ],
    "who": "anyone",
    "but": "Only while signed out.",
@@ -5212,6 +5395,44 @@
    "sheet": "borrow/from a project"
   },
   {
+   "id": "commons.asked",
+   "area": "Commons",
+   "name": "Something asked for",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "What someone wants to borrow, who it is for and why, and No and Yes.",
+   "from": [
+    [
+     "project.commons",
+     "tapping something that waits for a vote"
+    ],
+    [
+     "project.commons-manager",
+     "tapping something that waits for a vote"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Voting is for members.",
+   "on": "both",
+   "liveNear": {
+    "id": "search.results",
+    "url": "https://ui-production-333c.up.railway.app/search"
+   },
+   "file": "features/projects/assets/AskedSheet.svelte",
+   "also": [
+    "features/projects/assets/AskedItem.svelte"
+   ],
+   "data": "features/projects/detail/detailState.svelte.ts",
+   "tests": [
+    "borrow",
+    "sheets"
+   ],
+   "picture": "pictures/commons.asked.webp",
+   "sheet": "asked/vote"
+  },
+  {
    "id": "commons.hand-over",
    "area": "Commons",
    "name": "Hand-over",
@@ -5822,8 +6043,8 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "shell.options",
-    "account.sign-up",
     "thread.actions",
     "thread.sort-menu",
     "thread.comment"
@@ -6111,6 +6332,7 @@
    "leads": [
     "shell.are-you-sure",
     "home.filters",
+    "home.look",
     "home.card",
     "create.thread",
     "channel.members",
@@ -7019,6 +7241,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "messages.public",
     "messages.chat",
     "messages.new",
@@ -7740,6 +7963,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "moderators.urgent",
     "invites.page"
    ],
@@ -7822,6 +8046,7 @@
    ],
    "leads": [
     "shell.photo",
+    "home.look",
     "home.card",
     "project.details",
     "post.page",

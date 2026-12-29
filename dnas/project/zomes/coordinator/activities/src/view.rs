@@ -78,6 +78,9 @@ pub fn list() -> ExternResult<Vec<ActivityView>> {
         LinkTypes::Activities,
         UnitEntryTypes::Activity,
     )?;
+    if all.is_empty() {
+        return Ok(Vec::new());
+    }
     // What a removed organizer added afterwards doesn't count (ADR 0073).
     let ends = if project_integrity::organized()? {
         calls::organizer_ends()?
@@ -94,6 +97,10 @@ pub fn list() -> ExternResult<Vec<ActivityView>> {
         }
     }
     let all = here;
+    // Who the members are takes the whole project to read; most spaces have nothing planned.
+    if all.is_empty() {
+        return Ok(Vec::new());
+    }
     let members = calls::glance()?.members;
     let me = acting::me()?;
     let now = sys_time()?.as_micros();

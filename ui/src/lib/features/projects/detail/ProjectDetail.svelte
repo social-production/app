@@ -1,8 +1,8 @@
 <script lang="ts">
   import { msg, t } from '#lib/i18n/index.ts';
   import { standsIn } from '#lib/domain/moderation.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
+  import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import UpdateSheet from '#lib/components/overlay/UpdateSheet.svelte';
@@ -10,7 +10,7 @@
   import { slugOf } from '#lib/domain/scopes.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
-  import { linkVotesWaiting } from '#lib/services/links.ts';
+  import { linkVotesWaiting, readLinksAhead } from '#lib/services/links.ts';
   import { eventInvites, type EventInvite } from '#lib/services/eventInvites.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
@@ -71,7 +71,8 @@
 
   $effect(() => {
     void detail.open();
-    return onReturn(detail.check);
+    if (landing.tab === 'links') readLinksAhead(id);
+    return onReturn(detail.check, detail.renew);
   });
 
   // A channel or community is a space too, but it has its own page (owner, 17 Dec: the
@@ -177,7 +178,7 @@
     {:else if detail.error && !detail.project}
       <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
     {:else if !detail.project?.charter}
-      <LoadingLine /><SkeletonDetail />
+      <Loading />
     {:else}
       {@const project = detail.project}
       {@const charter = detail.project.charter}
@@ -190,74 +191,74 @@
           onSelect={(t) => (tab = t)}
           badges={{ links: linkVotes }}
         />
-        <TabPanel shown={tab === 'context'} className="context-tab">
-          <ContextPanel
-            {project}
-            {charter}
-            plans={detail.plans}
-            fund={detail.fund}
-            names={detail.names}
-            moderation={moderation.value}
-            onModeration={(next) => moderation.set(next, (m) => tellRemoved(detail, m))}
-            onMembers={() => (sheet = 'members')}
-            onPhase={() => (tab = 'participation')}
-          />
-        </TabPanel>
-        <TabPanel shown={tab === 'participation'} className="participation-tab">
-          <ParticipationDock
-            {detail}
-            active={tab === 'participation'}
-            revealVote={detailsVote || planVote ? null : voteLink}
-            onRevealDone={clearVoteLink}
-          />
-          <ParticipationPanel {detail} {revealPlan} onRevealDone={clearVoteLink} />
-        </TabPanel>
-        {#if tab === 'assets'}
-          <div class="tab-panel"><AssetsTab {project} {charter} /></div>
-        {/if}
-        {#if chatOpened}
-          <TabPanel shown={tab === 'chat'} className="chat-tab">
-            <ProjectChat
-              projectId={id}
-              seed={project.networkSeed}
-              names={detail.names}
-              fullscreen={compact}
-              active={tab === 'chat'}
-              highlighted={commentLink}
-              onWrote={clearCommentLink}
-              copy={event ? eventChat() : undefined}
-            />
-          </TabPanel>
-        {/if}
-        {#if linksOpened}
-          <TabPanel shown={tab === 'links'}>
-            <LinksTab {detail} highlight={linkRequest} />
-          </TabPanel>
-        {/if}
-        {#if tab === 'history' && !detail.whole}
-          <LoadingLine />
-        {:else if tab === 'history'}
-          <div class="tab-panel">
-            <ProjectHistory
-              {detail}
+        <TabGate at={tab}>
+          <TabPanel shown={tab === 'context'} className="context-tab">
+            <ContextPanel
               {project}
               {charter}
-              onOpenPlan={(plan) => ((revealPlan = plan.id), (tab = 'participation'))}
+              plans={detail.plans}
+              fund={detail.fund}
+              names={detail.names}
+              moderation={moderation.value}
+              onModeration={(next) => moderation.set(next, (m) => tellRemoved(detail, m))}
+              onMembers={() => (sheet = 'members')}
+              onPhase={() => (tab = 'participation')}
             />
-          </div>
-        {/if}
-        <!-- Details, Assets, Links and History share the dock (owner, 2026-11-24); Assets
+          </TabPanel>
+          <TabPanel shown={tab === 'participation'} className="participation-tab">
+            <ParticipationDock
+              {detail}
+              active={tab === 'participation'}
+              revealVote={detailsVote || planVote ? null : voteLink}
+              onRevealDone={clearVoteLink}
+            />
+            <ParticipationPanel {detail} {revealPlan} onRevealDone={clearVoteLink} />
+          </TabPanel>
+          {#if tab === 'assets'}
+            <div class="tab-panel"><AssetsTab {detail} {project} {charter} /></div>
+          {/if}
+          {#if chatOpened}
+            <TabPanel shown={tab === 'chat'} className="chat-tab">
+              <ProjectChat
+                projectId={id}
+                seed={project.networkSeed}
+                names={detail.names}
+                fullscreen={compact}
+                active={tab === 'chat'}
+                highlighted={commentLink}
+                onWrote={clearCommentLink}
+                copy={event ? eventChat() : undefined}
+              />
+            </TabPanel>
+          {/if}
+          {#if linksOpened}
+            <TabPanel shown={tab === 'links'}>
+              <LinksTab {detail} highlight={linkRequest} />
+            </TabPanel>
+          {/if}
+          {#if tab === 'history'}
+            <div class="tab-panel">
+              <ProjectHistory
+                {detail}
+                {project}
+                {charter}
+                onOpenPlan={(plan) => ((revealPlan = plan.id), (tab = 'participation'))}
+              />
+            </div>
+          {/if}
+          <!-- Details, Assets, Links and History share the dock (owner, 2026-11-24); Assets
              showed the app's own nav instead (walkthrough, 2026-12-15). -->
-        {#if tab === 'context' || tab === 'assets' || tab === 'links' || tab === 'history'}
-          <ProjectDock
-            {detail}
-            onOpenMembers={() => (sheet = 'members')}
-            onEdit={() => (sheet = 'edit')}
-            onUpdate={() => (sheet = 'update')}
-            revealVote={detailsVote ? voteLink : null}
-            onRevealDone={clearVoteLink}
-          />
-        {/if}
+          {#if tab === 'context' || tab === 'assets' || tab === 'links' || tab === 'history'}
+            <ProjectDock
+              {detail}
+              onOpenMembers={() => (sheet = 'members')}
+              onEdit={() => (sheet = 'edit')}
+              onUpdate={() => (sheet = 'update')}
+              revealVote={detailsVote ? voteLink : null}
+              onRevealDone={clearVoteLink}
+            />
+          {/if}
+        </TabGate>
       </section>
 
       {#if sheet === 'members'}

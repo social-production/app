@@ -6,6 +6,7 @@
   import { resultNote, type LinkHalf, type LinkRequest, type LinkSide } from '#lib/domain/links.ts';
 
   import '#lib/components/styles/links.css';
+  import '#lib/components/styles/ux/loading.css';
 
   /**
    * One open link vote as a single card (Polish Pass mockups, 2026-11-16): what is asked, who

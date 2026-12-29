@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ActivityAgenda from '#lib/components/activities/ActivityAgenda.svelte';
   import ActivityCalendar from '#lib/components/activities/ActivityCalendar.svelte';
   import ActivityWizard from '#lib/components/activities/ActivityWizard.svelte';
@@ -10,7 +10,7 @@
   import { dayWindow, planOpen, scheduleDays } from '#lib/domain/eventSchedule.ts';
   import { inProgress, isSoftwareProject } from '#lib/domain/software.ts';
   import { placeSearch } from '#lib/services/locations.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { page } from '$app/state';
   import { tick } from 'svelte';
@@ -37,7 +37,7 @@
    * its plan's days and takes activities only on them, until the plan ends. */
   let { detail, current }: { detail: DetailState; current: boolean } = $props();
 
-  const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
+  const me = $derived(personHere());
   // svelte-ignore state_referenced_locally
   const state = new ActivitiesState(detail.id, () => me, tellActivity(detail));
   const project = $derived(detail.project);
@@ -213,7 +213,7 @@
           <p class="validation-copy" role="alert">{state.error}</p>
         {/if}
         {#if !state.loaded}
-          <SkeletonRows count={2} />
+          <Loading />
         {:else if state.live.length === 0}
           <div class="empty-card">
             {!canCreate

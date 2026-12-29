@@ -1,8 +1,7 @@
 <script lang="ts">
   import { msg, t } from '#lib/i18n/index.ts';
   import { isCovered } from '#lib/domain/moderation.ts';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import FeedSurface from '#lib/components/cards/FeedSurface.svelte';
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import DiscussionPanel from '#lib/components/discussion/DiscussionPanel.svelte';
@@ -17,7 +16,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { deleteSpace } from '#lib/services/spaceEdits.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
@@ -50,7 +49,7 @@
   $effect(() => {
     void state.open();
   });
-  $effect(() => onReturn(() => void state.fetch().catch(() => undefined)));
+  $effect(() => onReturn(state.check, state.renew));
 
   /** Delete your post or thread (ADR 0151), then go to your profile. */
   async function settleSpaceDelete(ok: boolean): Promise<void> {
@@ -87,7 +86,7 @@
 
   // web's comment @mentions: people in this discussion come first (as in project chats).
   let me = ''; // read when a search runs, so it needn't be reactive
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const mentions = new MentionSource(
     () => mentionPool(),
     () => ({ me, agents: Object.keys(state.names), names: state.names }),
@@ -122,7 +121,7 @@
         {kind === 'post' ? t('This post was deleted.') : t('This thread was deleted.')}
       </p>
     {:else if !state.project?.charter}
-      <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
+      <Loading />
     {:else}
       <FeedSurface
         tone={kind === 'post' ? 'personal' : 'public'}

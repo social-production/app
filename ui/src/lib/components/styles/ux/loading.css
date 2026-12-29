@@ -1,117 +1,4 @@
-/* Owner's fixes 3b and 3c (2026-11-17, mockup approved): a thin line under the top bar while
-   a page loads, grey skeletons in the shape of what is coming, and the opening screen. */
-
-.loading-line {
-  position: fixed;
-  top: var(--topbar-height, 0px);
-  right: 0;
-  left: 0;
-  z-index: calc(var(--z-topbar, 50) + 1);
-  height: 3px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.loading-line::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, transparent, var(--brand) 30%, var(--brand) 70%, transparent);
-  animation: loading-line 1.3s ease-in-out infinite;
-  content: '';
-}
-
-@keyframes loading-line {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(260%);
-  }
-}
-
-.sk {
-  display: block;
-  height: 11px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text-main) 9%, transparent);
-  animation: sk-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes sk-pulse {
-  50% {
-    opacity: 0.55;
-  }
-}
-
-.sk-line {
-  width: 100%;
-}
-
-.sk-title {
-  height: 16px;
-}
-
-.sk-title.big {
-  height: 22px;
-}
-
-.sk-face {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-}
-
-.sk-face.big {
-  width: 48px;
-  height: 48px;
-}
-
-.sk-icon {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-
-.skeleton-list {
-  display: grid;
-  gap: 12px;
-}
-
-.skeleton-list.rows {
-  gap: 4px;
-}
-
-.skeleton-card,
-.skeleton-facts {
-  display: grid;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--panel);
-}
-
-.skeleton-head,
-.skeleton-row,
-.skeleton-fact {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.skeleton-row {
-  padding: 10px 4px;
-}
-
-.skeleton-row > div,
-.skeleton-fact > div {
-  display: grid;
-  flex: 1;
-  gap: 8px;
-}
+/* What shows while something loads (ADR 0205), and the opening screen (owner's fix 3c). */
 
 .starting-note {
   margin: 0;
@@ -126,141 +13,82 @@
   color: var(--text-main);
 }
 
-/* A detail page while it loads (SkeletonDetail): each shape where its content lands. */
-.skeleton-detail {
+/* A page or tab that is loading, and a small part of one (Loading.svelte, ADR 0205). */
+.loading-mark {
   display: grid;
-  padding: 0 16px;
+  justify-items: center;
+  gap: 13px;
+  padding: 24px 16px;
 }
 
-.skeleton-detail .skd-tabs {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 48px;
-  margin: 0 -16px;
-  padding: 0 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--panel-border) 60%, transparent);
+.loading-mark.page {
+  position: fixed;
+  inset: var(--topbar-height, 0px) var(--right-width, 0px) var(--shell-bottom-nav-height, 0px)
+    var(--left-width, 0px);
+  z-index: 5;
+  align-content: center;
+  padding-bottom: 60px;
+  pointer-events: none;
+  /* A page that is here at once doesn't flash it. */
+  animation: loading-in 0.15s 0.15s both;
 }
 
-.skeleton-detail .skd-tabs .sk {
-  height: 12px;
+.page-gate {
+  display: contents;
 }
 
-.skeleton-detail .skd-head,
-.skeleton-detail .skd-author,
-.skeleton-detail .skd-row {
-  display: flex;
-  align-items: center;
+.page-gate.closed {
+  visibility: hidden;
 }
 
-.skeleton-detail .skd-head {
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.skeleton-detail .skd-lines {
+.loading-tile {
   display: grid;
-  flex: 1;
-  gap: 7px;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--brand);
+  animation: loading-breathe 1.6s ease-in-out infinite;
 }
 
-.skeleton-detail .skd-h {
-  height: 12px;
-}
-
-.skeleton-detail .skd-h.small {
-  height: 10px;
-}
-
-.skeleton-detail .skd-tile {
-  flex: none;
+.loading-tile i {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  background: var(--page-bg);
+  mask: var(--logo) center / contain no-repeat;
 }
 
-.skeleton-detail .skd-title {
-  height: 24px;
-  margin-top: 20px;
+.loading-dots {
+  display: flex;
+  gap: 6px;
 }
 
-.skeleton-detail .skd-author {
-  gap: 8px;
-  margin-top: 16px;
+.loading-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.25;
+  animation: opening-dot 1.2s ease-in-out infinite;
 }
 
-.skeleton-detail .skd-dot {
-  flex: none;
-  width: 24px;
-  height: 24px;
+.loading-dots i:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-.skeleton-detail .skd-card {
-  display: grid;
-  margin-top: 16px;
-  border-radius: 18px;
-  background: var(--panel-hover);
+.loading-dots i:nth-child(3) {
+  animation-delay: 0.4s;
 }
 
-.skeleton-detail .skd-card .sk {
-  background: color-mix(in srgb, var(--text-main) 9%, transparent);
-}
-
-.skeleton-detail .skd-row {
-  gap: 14px;
-  padding: 14px 16px;
-}
-
-.skeleton-detail .skd-row + .skd-row {
-  border-top: 1px solid var(--panel-border);
-}
-
-.skeleton-detail .skd-icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-}
-
-.skeleton-detail .skd-text {
-  display: grid;
-  gap: 14px;
-  margin-top: 18px;
-}
-
-/* The back button and dock, where the page's will be; the nav makes way as it does for them. */
-.skd-dock {
-  position: fixed;
-  right: 16px;
-  bottom: calc(12px + var(--shell-safe-bottom, 0px));
-  left: 16px;
-  display: grid;
-  grid-template-columns: 54px 1fr 54px;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.skd-dock .skd-back {
-  width: 52px;
-  height: 52px;
-}
-
-.skd-dock .skd-capsule {
-  justify-self: center;
-  width: 190px;
-  height: 52px;
-}
-
-@media (max-width: 1080px) {
-  .shell:has(.skd-dock) .mobile-bottom-nav {
-    display: none;
+@keyframes loading-in {
+  from {
+    opacity: 0;
   }
 }
 
-@media (min-width: 1081px) {
-  .skd-dock {
-    display: none;
+@keyframes loading-breathe {
+  50% {
+    transform: scale(1.12);
   }
 }
 
@@ -351,8 +179,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-line::before,
-  .sk,
+  .loading-tile,
+  .loading-dots i,
   .opening-logo,
   .opening-dots i {
     animation: none;

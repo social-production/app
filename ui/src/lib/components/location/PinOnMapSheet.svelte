@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import { createMapAdapter, type MapAdapter } from '#lib/maps/adapter.ts';
+  import type { MapAdapter } from '#lib/maps/adapter.ts';
   import type { PlaceValue } from '#lib/domain/places.ts';
 
   import { placeNames } from './placeNames.ts';
@@ -36,6 +36,7 @@
   let naming = $state(false);
   let locating = $state(false);
   let locateFailed = $state(false);
+  let mapFailed = $state(false);
   let nameTimer: ReturnType<typeof setTimeout> | null = null;
   let nameToken = 0;
 
@@ -60,17 +61,29 @@
     const from = start ?? { latitude: 0, longitude: 0 };
     centre = start;
     nameSoon(start);
-    const m = createMapAdapter(() => undefined);
-    map = m;
-    m.onViewportChange?.((change) => {
-      centre = change.center;
-      nameSoon(change.center);
-    });
-    void m.mount(box, { center: from, zoom: start ? 16 : 2 });
+    const at = box;
+    let gone = false;
+    mapFailed = false;
+    // The map's code (1 MB) comes when the sheet opens: this sheet is part of every page with a
+    // place field, and a project page waited for it before showing anything.
+    import('#lib/maps/adapter.ts').then(
+      ({ createMapAdapter }) => {
+        if (gone) return;
+        const m = createMapAdapter(() => undefined);
+        map = m;
+        m.onViewportChange?.((change) => {
+          centre = change.center;
+          nameSoon(change.center);
+        });
+        void m.mount(at, { center: from, zoom: start ? 16 : 2 });
+      },
+      () => (mapFailed = !gone),
+    );
     return () => {
+      gone = true;
       if (nameTimer) clearTimeout(nameTimer);
+      map?.destroy();
       map = null;
-      m.destroy();
     };
   });
 
@@ -122,7 +135,9 @@
     </button>
   </div>
   <p class="pin-name" aria-live="polite">
-    {#if locateFailed}
+    {#if mapFailed}
+      {t('The map could not be loaded. Reload the page to try again.')}
+    {:else if locateFailed}
       {t("Couldn't find your location. Check location access, or move the map yourself.")}
     {:else if named}
       <strong>{named.displayLabel}</strong>

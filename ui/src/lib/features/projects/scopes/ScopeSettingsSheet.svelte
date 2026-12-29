@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { APPROVAL_PERCENT } from '#lib/domain/governance.ts';
@@ -145,7 +145,7 @@
     {#if tab === 'decisions'}
       <section class="decisions" aria-label={t('Decisions')}>
         {#if !gov.loaded}
-          <SkeletonRows count={2} kind="row" />
+          <Loading />
         {:else if gov.open.length === 0 && gov.past.length === 0}
           <p class="empty-card">{t('No decisions yet.')}</p>
         {/if}

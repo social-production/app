@@ -6,6 +6,8 @@ export interface DirectionsApp {
   id: 'google' | 'apple' | 'waze' | 'phone' | 'osm';
   name: string;
   href: string;
+  /** The Android app: what to open when nothing on the phone opens `href` (holo/outside.ts). */
+  instead?: string;
 }
 
 export interface DirectionsTarget {
@@ -23,8 +25,14 @@ export function platformOf(userAgent: string): Platform {
 }
 
 /** The apps to offer, the phone's own first: Apple Maps on Apple devices, the default map
- * app (a `geo:` link, which Android hands to whatever app the person chose) on Android. */
-export function directionsApps(to: DirectionsTarget, platform: Platform): DirectionsApp[] {
+ * app (a `geo:` link, which Android hands to whatever app the person chose) on Android. With no
+ * map app, a browser opens an empty tab for `geo:`, so there it gets Android's `intent:` form of
+ * the same link, which names a page to open instead. */
+export function directionsApps(
+  to: DirectionsTarget,
+  platform: Platform,
+  inApp: boolean,
+): DirectionsApp[] {
   const at = `${to.latitude},${to.longitude}`;
   const google: DirectionsApp = {
     id: 'google',
@@ -41,10 +49,14 @@ export function directionsApps(to: DirectionsTarget, platform: Platform): Direct
     name: 'Waze',
     href: `https://waze.com/ul?ll=${at}&navigate=yes`,
   };
+  const place = `${at}?q=${at}(${encodeURIComponent(to.label)})`;
   const phone: DirectionsApp = {
     id: 'phone',
     name: t('Your map app'),
-    href: `geo:${at}?q=${at}(${encodeURIComponent(to.label)})`,
+    href: inApp
+      ? `geo:${place}`
+      : `intent:${place}#Intent;scheme=geo;S.browser_fallback_url=${encodeURIComponent(google.href)};end`,
+    instead: google.href,
   };
   const osm: DirectionsApp = {
     id: 'osm',

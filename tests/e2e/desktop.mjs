@@ -1,6 +1,6 @@
 // The app on a big screen (approved drawings, 24 Dec 2026). At 1280, 1440 and 1920 px, with the
-// left rail open and closed: the feed, #platform, a channel, a profile and every tab of a project stay in a
-// centred column of 720 px, and no action button is wider than 360 px. A popup has a round × at
+// left rail open and closed: every tab of a project stays in a centred column of 720 px, a feed nobody
+// changed (the feed, #platform, a channel, a profile; feed-look.mjs has the rest) in one of 960 px, and no action button is wider than 360 px. A popup has a round × at
 // its top right and its buttons at the bottom right; Escape and a click outside close it. The
 // map's search is at the top left and its controls at the bottom right.
 //   node tests/e2e/desktop.mjs http://localhost:4174 [screens dir]
@@ -14,6 +14,7 @@ import { advance, createEvent, signInFounders, until } from './event-flow.mjs';
 const out = process.argv[3] ?? 'screens';
 mkdirSync(out, { recursive: true });
 const COLUMN = 720;
+const FEED = 960;
 const BUTTON = 360;
 const title = `Wide screen ${Date.now().toString(36).slice(-5)}`;
 
@@ -71,7 +72,7 @@ for (const [name, address] of pages) {
       await bob.waitForTimeout(150);
       const m = await measure(bob);
       const at = `${name} at ${width} px, rail ${open ? 'open' : 'closed'}`;
-      if (m.width > COLUMN) wrong.push(`${at}: the page is ${m.width} px wide`);
+      if (m.width > (TABS.includes(name) ? COLUMN : FEED)) wrong.push(`${at}: the page is ${m.width} px wide`);
       if (m.off > 10) wrong.push(`${at}: the page is ${m.off} px off centre`);
       for (const [label, w] of m.wide) wrong.push(`${at}: "${label}" is ${w} px wide`);
     }

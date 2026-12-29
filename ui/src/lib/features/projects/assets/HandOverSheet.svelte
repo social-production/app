@@ -1,5 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
+  import { untrack } from 'svelte';
   import HandOverTimeline from '#lib/components/assets/HandOverTimeline.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { toCover } from '#lib/components/people/avatar.ts';
@@ -10,7 +12,7 @@
   import { signHandOver, writeOffLoan } from '#lib/services/assetWrites.ts';
   import { signReceivedForMe } from '#lib/services/borrow.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesOf } from '#lib/services/people.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import { putScopeImage, scopeImageUrl } from '#lib/services/scopeImages.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
@@ -45,10 +47,8 @@
 
   $effect(() => {
     const steps = request?.steps ?? [];
-    namesOf([...new Set(steps.map((s) => s.signer))]).then(
-      (n) => (names = n),
-      () => undefined,
-    );
+    const signers = steps.map((s) => s.signer);
+    untrack(() => void namesFor(signers, (agent, name) => (names[agent] = name)));
     for (const p of steps.flatMap((s) => s.photos))
       scopeImageUrl(p).then((url) => url && (photos = { ...photos, [p]: url }));
   });
@@ -128,7 +128,8 @@
         ? ` · ${t('{n} days late', { n: request.daysOverdue })}`
         : ''}
     </p>
-    <HandOverTimeline {rows} {names} {photos} />
+    {#if request.steps.every((s) => s.signer in names)}<HandOverTimeline {rows} {names} {photos} />
+    {:else}<Loading />{/if}
     {#if next}
       <div class="ho-sign">
         <b

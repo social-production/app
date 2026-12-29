@@ -1,10 +1,11 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { toCover } from '#lib/components/people/avatar.ts';
   import { THING_KINDS } from '#lib/domain/assetTable.ts';
-  import { assetManagers } from '#lib/services/assetRequests.ts';
+  import { holdingBodyOf } from '#lib/services/assetRequests.ts';
   import { recordGift } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
   import { putScopeImage } from '#lib/services/scopeImages.ts';
@@ -38,8 +39,8 @@
 
   $effect(() => {
     if (!open || holder !== undefined) return;
-    assetManagers().then(
-      (m) => (holder = m.find((x) => x.id === space)?.body.id ?? null),
+    holdingBodyOf(space).then(
+      (body) => (holder = body?.id ?? null),
       (e: unknown) => (error = explain(e)),
     );
   });
@@ -75,6 +76,9 @@
 </script>
 
 {#snippet actions()}
+  {#if holder === undefined && !error}
+    <Loading />
+  {/if}
   <div class="sheet-actions">
     <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}
       >{t('Send for votes')}</button

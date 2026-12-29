@@ -68,6 +68,8 @@ interface GlanceWire {
  */
 export async function myNotifications(
   off: NotificationCategory[] = [],
+  /** For the Notifications page itself: it waits for nothing in the background. */
+  page = false,
 ): Promise<{ items: NotificationItem[] }> {
   const planLeads = !off.includes('plan_leading');
   const prs = !off.includes('votes_needed');
@@ -76,16 +78,21 @@ export async function myNotifications(
     myProjectSeeds(),
     myChats(),
   ]);
-  // A few spaces at a time, after the page you're on (ADR 0161), read together (ADR 0163).
-  const gate = inBackground;
+  // For the bell, a few spaces at a time after the page you're on (ADR 0161, 0163).
+  const gate = page ? atOnce : inBackground;
+  const behind = page ? <T>(_: string, task: () => Promise<T>) => task() : readingBehind;
   const reads = planLeads
     ? [...BELL_READS, ['governance', 'plan_lead_changes'] as const]
     : BELL_READS;
-  const projects = glanceEach(seeds, reads, gate, (seed) =>
-    fromProject(seed, me, name, { planLeads, prs }),
+  const projects = glanceEach(
+    seeds,
+    reads,
+    gate,
+    (seed) => fromProject(seed, me, name, { planLeads, prs }),
+    page,
   );
   const direct = Promise.allSettled(
-    chats.map((c) => gate(() => readingBehind(c.seed, () => fromChat(c.seed, c.at, me, name)))),
+    chats.map((c) => gate(() => behind(c.seed, () => fromChat(c.seed, c.at, me, name)))),
   );
   const spaces = Promise.all([projects, direct]).then((all) =>
     all.flat().flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
@@ -105,6 +112,8 @@ export async function myNotifications(
     .filter((n) => !blocked.has(n.actor));
   return { items: withReadMarks(all, marksOf(me)) };
 }
+
+const atOnce = <T>(task: () => Promise<T>): Promise<T> => task();
 
 /** A project's or chat's cards, and its members (for `bot-review-vote`). */
 interface Space {

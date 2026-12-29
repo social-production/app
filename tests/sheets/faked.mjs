@@ -3,7 +3,7 @@ export const FAKED = {
   'holo/index.ts': ['callZome', 'callCell', 'publicRead', 'connect', 'inNativeApp', 'checkUpdate', 'updatesByDownload', 'installUpdate', 'locationLookup'],
   'services/account.ts': ['devicePasskeysAvailable', 'addPasskey', 'createAccount', 'signInWithPhrase'],
   'services/activities.ts': ['lastSessionEnd'],
-  'services/assetRequests.ts': ['assetManagers', 'myFlags', 'requestAsset'],
+  'services/assetRequests.ts': ['assetManagers', 'holdingBodyOf', 'myFlags', 'requestAsset'],
   'features/projects/assets/assetsLoad.ts': ['loadAssets'],
   'services/assets.ts': ['assetRequests', 'inventory', 'projectFunds'],
   'services/assetWrites.ts': ['recordGift', 'recordPayment', 'startFund', 'signHandOver', 'writeOffLoan', 'myPurchasing'],

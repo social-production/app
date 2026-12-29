@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { untrack } from 'svelte';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { ruleLabel, shareWhen, type ShareRule } from '#lib/domain/distribution.ts';
   import {
@@ -10,7 +11,7 @@
     pickups,
     type Pickup,
   } from '#lib/domain/stock.ts';
-  import { cachedPerson } from '#lib/services/people.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import type { Here } from '#lib/services/stock.ts';
 
   import BatchInfoSheet from './BatchInfoSheet.svelte';
@@ -63,14 +64,8 @@
     register(stock.methods.length > 0 ? () => (stock.registering = true) : null);
   });
   $effect(() => {
-    const authors = [...new Set(stock.items.map((s) => s.author))];
-    void Promise.all(authors.map(cachedPerson)).then(
-      (people) =>
-        (names = Object.fromEntries(
-          people.filter((p) => p.profile?.name).map((p) => [p.agent, p.profile?.name ?? '']),
-        )),
-      () => undefined,
-    );
+    const authors = stock.items.map((s) => s.author);
+    untrack(() => void namesFor(authors, (agent, name) => (names[agent] = name)));
   });
 
   const shown = $derived(

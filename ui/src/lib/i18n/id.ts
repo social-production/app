@@ -36,6 +36,9 @@ import { deleteChat } from './id/deleteChat.ts';
 import { oddities } from './id/oddities.ts';
 import { steps } from './id/steps.ts';
 import { store } from './id/store.ts';
+import { feedLook } from './id/feedLook.ts';
+import { guestLook } from './id/guestLook.ts';
+import { signInPrompt } from './id/signInPrompt.ts';
 import { storeScreens } from './id/storeScreens.ts';
 import { charging } from './id/charging.ts';
 
@@ -79,5 +82,8 @@ export const id: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...signInPrompt,
+  ...guestLook,
+  ...feedLook,
   ...charging,
 };

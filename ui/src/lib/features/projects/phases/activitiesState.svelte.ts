@@ -27,7 +27,8 @@ import {
 } from '#lib/services/activities.ts';
 import { explain } from '#lib/services/errors.ts';
 import { mentionPool } from '#lib/services/messages.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
+import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 /** A linked plan stage: web's `production:<stage>` id, its label and its plan's group. */
 export interface StageOption {
@@ -89,8 +90,7 @@ export class ActivitiesState {
         ...a.ratings.map((r) => r.author),
         ...(a.booking ? [a.booking.requester] : []),
       ]);
-      const unique = people.filter((a, i) => people.indexOf(a) === i);
-      this.names = { ...this.names, ...(await namesOf(unique)) };
+      await namesFor(people, (agent, name) => (this.names[agent] = name));
       this.activities = all;
       this.error = '';
     } catch (e) {
@@ -101,6 +101,7 @@ export class ActivitiesState {
   }
 
   private write(task: () => Promise<unknown>): Promise<void> {
+    if (!requireViewer()) return Promise.resolve();
     const run = this.queue.then(task).then(
       () => this.load(),
       (e: unknown) => {

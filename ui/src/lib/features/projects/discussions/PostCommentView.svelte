@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import type { CommentMentions } from '#lib/components/discussion/commentMentions.ts';
   import DiscussionComment from '#lib/components/discussion/DiscussionComment.svelte';
@@ -46,7 +47,8 @@
 </script>
 
 {#if !opened}
-  <p class="tab-loading">{state.comments.length ? t('This comment is gone.') : t('Loading…')}</p>
+  {#if state.commentsRead}<p class="tab-loading">{t('This comment is gone.')}</p>{:else}<Loading
+    />{/if}
 {:else}
   <div class="post-comment-chain">
     {#each above as comment (comment.id)}

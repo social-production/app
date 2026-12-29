@@ -40,6 +40,13 @@ const HARMLESS = new Set([
   'space_loans',
   'loan_flags',
   'privacy_of',
+  // Reads whose names don't say so. Each made the open page read everything else again.
+  ...['arrived_from', 'bot_review_vote_notices', 'comments_of', 'deactivated_since'],
+  ...['declined_invites', 'distribution', 'event_invites', 'find_listing', 'follow_requests'],
+  ...['founders', 'fund_payments', 'inventory', 'message_moderation', 'message_photos'],
+  ...['message_votes', 'older_messages', 'post_version', 'project_allowance', 'requests'],
+  ...['route_of', 'scope_items', 'service_requests', 'takedowns', 'urgent_reports'],
+  ...['use_by_check'],
   // Many spaces' reads at once (glance.ts): it primes the answers below itself.
   'glance',
 ]);

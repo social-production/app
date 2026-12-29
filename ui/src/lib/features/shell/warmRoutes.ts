@@ -20,6 +20,10 @@ const ROUTES: RouteId[] = [
   '/map',
 ];
 
+/** From when the first page is whole (ADR 0205). */
+const PAGES_AFTER_MS = 300;
+const MAP_AFTER_MS = 8_000;
+
 export function warmRoutes(): () => void {
   const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 1500));
   const cancel = window.cancelIdleCallback ?? window.clearTimeout;
@@ -27,10 +31,15 @@ export function warmRoutes(): () => void {
     handle = idle(
       () => void Promise.all(ROUTES.map((route) => preloadCode(route))).catch(() => undefined),
     );
-  }, 2000);
+  }, PAGES_AFTER_MS);
+  // The map's own code is as large as all of these together, so it comes well after them.
+  const later = window.setTimeout(() => {
+    handle = idle(() => void import('#lib/maps/adapter.ts').catch(() => undefined));
+  }, MAP_AFTER_MS);
   let handle: number | undefined;
   return () => {
     window.clearTimeout(id);
+    window.clearTimeout(later);
     if (handle !== undefined) cancel(handle);
   };
 }

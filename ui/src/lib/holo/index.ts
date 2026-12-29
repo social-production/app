@@ -32,9 +32,10 @@ export {
   projectFeed,
   scopeIndex,
 } from './feed.ts';
+export { callCell, callZome, keptApart } from './calls.ts';
+export { dropWritten } from './keptAnswers.ts';
+export { askPageAgain, pageStillOpening, pageWaits } from './pageReads.ts';
 export {
-  callCell,
-  callZome,
   connect,
   isGuest,
   onConnectionChange,
@@ -66,6 +67,7 @@ export {
 } from './devices.ts';
 export { inNativeApp } from './nodes.ts';
 export { guestRead as publicRead } from './guest.ts';
+export { openLinksOutside } from './outside.ts';
 export { openPaymentWindow } from './payWindow.ts';
 export { stripePaid, type StripePaid } from './stripe.ts';
 export {

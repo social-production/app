@@ -20,6 +20,7 @@
   import NearToggle from '#lib/components/calendar/NearToggle.svelte';
   import WeekStrip from '#lib/components/calendar/WeekStrip.svelte';
   import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import '#lib/components/styles/ux/calendar.css';
 
   /** My calendar (ADR 0155, approved mockups "Calendar" and "Month"): the month first, with the
@@ -44,6 +45,9 @@
       if (cal.near) void cal.loadNear();
     });
   });
+
+  // What you're in comes from the side panel's own read (features/shell/reloadPage.ts).
+  $effect(() => onPull(() => (cal.near ? cal.loadNear() : undefined)));
 
   // The chosen day stays in the address, so a reload or a re-created page keeps it.
   $effect(() => {

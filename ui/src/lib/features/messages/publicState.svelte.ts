@@ -2,21 +2,29 @@ import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
 import type { ListPrefs, PublicChat } from '#lib/domain/messages.ts';
 import { explain } from '#lib/services/errors.ts';
 import { myProjectChats, setProjectChatPrefs } from '#lib/services/publicChats.ts';
+import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 
-/** web's INBOX_REFRESH_MS. */
-const INBOX_REFRESH_MS = 8_000;
+/** Each round reads every project you're in, so it runs less often than the Personal list's. */
+const REFRESH_MS = 30_000;
+
+/** The list as last read, until the app closes (as inboxState.svelte.ts keeps Personal's). */
+let last: PublicChat[] | undefined;
 
 /** web's Public chat list: your projects' chats, newest first, refreshed while visible. */
 export class PublicState {
-  chats = $state<PublicChat[]>([]);
-  loaded = $state(false);
+  chats = $state<PublicChat[]>(last ?? []);
+  loaded = $state(!!last);
   error = $state('');
+  private shown = false;
   private stop: (() => void) | undefined;
 
-  start(): void {
+  /** `now`: the list, or a chat of it, is what the page shows. */
+  start(now: boolean): void {
+    this.shown ||= now;
+    if (now && !this.loaded) void this.refresh();
     if (this.stop) return;
-    this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: INBOX_REFRESH_MS });
-    void this.refresh();
+    this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: REFRESH_MS });
+    if (this.loaded || !now) pageGate.whenWhole(() => void this.refresh());
   }
 
   dispose(): void {
@@ -26,9 +34,10 @@ export class PublicState {
 
   async refresh(): Promise<void> {
     try {
-      const rows = await myProjectChats();
+      const rows = await myProjectChats(this.shown && !this.loaded);
       // web's byPinnedThenRecent.
       this.chats = rows.sort((a, b) => +b.pinned - +a.pinned || b.activeAt - a.activeAt);
+      last = this.chats;
       this.error = '';
     } catch (e) {
       this.error = explain(e);

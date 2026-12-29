@@ -36,6 +36,16 @@ impl DbRead<Dht> {
         action::get_actions_by_author(&mut *conn, author).await
     }
 
+    /// Social Production (ADR 0205): [`Self::get_actions_by_author`], only those of `types`.
+    pub async fn get_actions_by_author_of(
+        &self,
+        author: AgentPubKey,
+        types: &[holochain_integrity_types::prelude::ActionType],
+    ) -> sqlx::Result<Vec<SignedActionHashed>> {
+        let mut conn = self.timed_conn().await?;
+        action::get_actions_by_author_of(&mut *conn, author, types).await
+    }
+
     /// Fetch an exclusive page of accepted actions authored by `author`.
     ///
     /// # Errors

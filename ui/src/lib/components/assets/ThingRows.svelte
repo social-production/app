@@ -31,7 +31,12 @@
   {#each things as a (a.id)}
     {@const free = a.frozen ? { label: t('Frozen holding body'), tone: 'off' } : availability(a)}
     <li>
-      <button type="button" class="thing-row" onclick={() => onOpen(a.id)}>
+      <button
+        type="button"
+        class="thing-row"
+        data-opens={`thing-${a.id}`}
+        onclick={() => onOpen(a.id)}
+      >
         <ThingPic category={a.category} photo={a.photo} load={photoUrl} />
         <span class="thing-copy">
           <b>{a.name}</b>

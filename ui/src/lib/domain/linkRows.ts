@@ -19,8 +19,8 @@ export interface LinkRow {
 
 /**
  * Everything `id` is linked to, one row a place (drawing "Links and commons, tidied", owner
- * 23 Dec 2026: the same name was listed five times). `links` is null while the tab's own read is
- * on its way; the index's voted links show meanwhile.
+ * 23 Dec 2026: the same name was listed five times). `links` is null when the space's own votes
+ * couldn't be read; the index's voted links show instead.
  */
 export function linkRows(
   id: string,
@@ -52,8 +52,8 @@ export function linkRows(
   }
   for (const edge of page?.edges ?? []) {
     if (edge.a !== id && edge.b !== id) continue;
-    if (edge.kind === 'voted' && (links || !edge.active)) continue;
     const other = edge.a === id ? edge.b : edge.a;
+    if (edge.kind === 'voted' && (links || !edge.active)) continue;
     const node = page?.nodes.find((n) => n.id === other);
     if (!node || other === id) continue;
     const row = rowOf(other, node.title, node.mode);

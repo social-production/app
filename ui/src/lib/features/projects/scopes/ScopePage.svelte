@@ -1,10 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { msg, t } from '#lib/i18n/index.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import StartingNote from '#lib/components/loading/StartingNote.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import SpaceCard from '#lib/components/cards/SpaceCard.svelte';
   import InfiniteSentinel from '#lib/components/InfiniteSentinel.svelte';
   import PeopleSheet from '#lib/components/overlay/PeopleSheet.svelte';
@@ -115,7 +112,10 @@
   );
   // The cards show once the feed, its pins and their photos are all in.
   const ready = $derived(s.settled && (pin.loaded || !s.scope));
-  const gate: { readonly rows: typeof items } = photoGate(() => (ready ? items : []));
+  const gate: { readonly rows: typeof items } = photoGate(
+    () => (ready ? items : []),
+    () => kept.kept,
+  );
   const shown = $derived(gate.rows);
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
   const title = $derived(s.platform ? t('Platform') : (s.scope?.handle ?? slug));
@@ -134,7 +134,7 @@
         void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
       else void s.open();
     });
-    return onReturn(s.check);
+    return onReturn(s.check, s.renew);
   });
 
   $effect(() => {
@@ -165,7 +165,7 @@
 
 <section class="directory-page">
   {#if !s.loaded}
-    <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
+    <Loading />
   {:else if !s.scope}
     <section class="info-card">
       <p>
@@ -200,7 +200,7 @@
       {/each}
       {#if pin.notice}<p class="scope-pin-notice" role="status">{pin.notice}</p>{/if}
       {#if !ready || (s.feed.loading && items.length === 0) || (items.length > 0 && shown.length === 0)}
-        <StartingNote on={indexWait.on} /><SkeletonRows count={3} />
+        <Loading note={indexWait.on} />
       {:else if items.length === 0 && narrowed}
         <EmptyState
           icon="filter"

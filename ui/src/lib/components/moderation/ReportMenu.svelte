@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { portal } from '#lib/components/actions/portal.ts';
@@ -230,7 +231,7 @@
               <p>{voteCountLine(report)}</p>
             </div>
           {:else if loading}
-            <p class="menu-label">{t('Loading…')}</p>
+            <Loading />
           {:else if !blocked}
             <button class="menu-item menu-danger" role="menuitem" type="button" onclick={onCompose}>
               <svg aria-hidden="true" viewBox="0 0 24 24"

@@ -8,7 +8,7 @@ import { softwareAnswered } from '#lib/domain/heldAnswers.ts';
 import { softwareDockVotes, softwareHistory } from '#lib/domain/softwareVotes.ts';
 import { explain } from '#lib/services/errors.ts';
 import { closeProposal } from '#lib/services/governance.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { joinProject } from '#lib/services/projects.ts';
 import { loadSoftware, proposeSoftware } from '#lib/services/software.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
@@ -64,8 +64,8 @@ export class SoftwareState {
         ...g.capabilityRequests.flatMap((c) => [c.author, c.agent]),
         ...g.repositoryRequests.map((r) => r.author),
       ];
-      const missing = people.filter((a, i) => people.indexOf(a) === i && !this.names[a]);
-      if (missing.length > 0) this.names = { ...this.names, ...(await namesOf(missing)) };
+      const missing = people.filter((a) => !this.names[a]);
+      await namesFor(missing, (agent, name) => (this.names[agent] = name));
       this.#read = g;
       this.error = '';
       // A pull request this device's vote or close just approved tells its author (push).

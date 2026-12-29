@@ -1,11 +1,11 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import type { Person } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import PersonChip from '#lib/components/PersonChip.svelte';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson, listPeople } from '#lib/services/people.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/profile.css';
 
@@ -36,6 +36,7 @@
 
   $effect(() => {
     void load();
+    return onPull(load);
   });
 </script>
 
@@ -55,7 +56,7 @@
     </header>
     {#if error}<p class="warning-card">{error}</p>{/if}
     {#if !loaded}
-      <LoadingLine /><SkeletonRows kind="row" count={6} />
+      <Loading />
     {:else}
       <div class="people-list people">
         {#each shown as person (person.agent)}

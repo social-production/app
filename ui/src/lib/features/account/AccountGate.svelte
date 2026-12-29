@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import { connect } from '#lib/services/account.ts';
+  import { connect, rememberedAccount } from '#lib/services/account.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { leaving } from '#lib/stores/leaving.svelte.ts';
 
@@ -10,7 +10,6 @@
   import { page } from '$app/state';
 
   import LeaveDialogs from '#lib/components/account/LeaveDialogs.svelte';
-  import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
   import ConnectionError from '#lib/components/loading/ConnectionError.svelte';
   import OpeningScreen from '#lib/components/loading/OpeningScreen.svelte';
 
@@ -21,23 +20,18 @@
   let {
     children,
     guests = false,
-    early,
   }: {
     children: Snippet;
     guests?: boolean;
-    /** Whether this page has something of yours to show before the connection is made (a copy
-     * kept on this device, ADR 0160). What it does meanwhile waits for the connection. */
-    early?: () => boolean;
   } = $props();
 
+  // Whoever was signed in here last: the page starts before the connection is made. What it asks
+  // waits for it, or is answered from what this device kept (ADR 0205).
   const ready = $derived(
     connection.current.status === 'connected' ||
       (guests && connection.current.status === 'signed-out') ||
-      (connection.current.status === 'connecting' && !!early?.()),
+      (connection.current.status === 'connecting' && !!rememberedAccount()),
   );
-  $effect(() => {
-    if (ready) dropBootSplash();
-  });
 
   // Leaving the page is changing your mind: nothing signs you out behind another one.
   $effect(() => () => leaving.stay());

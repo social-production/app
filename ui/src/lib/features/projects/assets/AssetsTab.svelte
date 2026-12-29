@@ -1,12 +1,12 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import { resolve } from '$app/paths';
+  import { untrack } from 'svelte';
   import { page } from '$app/state';
   import FundRows from '#lib/components/assets/FundRows.svelte';
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
   import ThingFilters from '#lib/components/assets/ThingFilters.svelte';
   import ThingRows from '#lib/components/assets/ThingRows.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { EMPTY_FILTER, matches, type AssetFilter } from '#lib/domain/assetTable.ts';
   import {
     byNeed,
@@ -16,7 +16,8 @@
     type FundItem,
   } from '#lib/domain/assets.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { openBorrow } from '#lib/services/borrow.ts';
   import { nextFor } from '#lib/domain/handOver.ts';
@@ -25,6 +26,9 @@
   import { scopeImageUrl } from '#lib/services/scopeImages.ts';
   import { syncStripe } from '#lib/services/stripeSync.ts';
 
+  import type { DetailState } from '../detail/detailState.svelte.ts';
+  import AskedItem from './AskedItem.svelte';
+  import AssetsNote from './AssetsNote.svelte';
   import CommonsItem from './CommonsItem.svelte';
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
@@ -42,12 +46,12 @@
    * or what any other project has borrowed, and the funds.
    */
   interface Props {
+    detail: DetailState;
     project: Project;
     charter: Charter;
   }
 
-  let { project, charter }: Props = $props();
-
+  let { detail, project, charter }: Props = $props();
   let assets = $state<AssetItem[]>([]);
   let funds = $state<FundItem[]>([]);
   let requests = $state<AssetRequestItem[]>([]);
@@ -61,15 +65,12 @@
   let donating = $state<FundItem | null>(null);
   let askedDonate = false;
   let loan = $state<AssetRequestItem | null>(null);
+  let asked = $state<AssetRequestItem | null>(null);
   let buyFor = $state(new Set<string>());
 
-  $effect(() => {
-    myPurchasing().then(
-      (s) => (buyFor = s),
-      () => undefined,
-    );
-  });
+  $effect(() => void myPurchasing().then((s) => (buyFor = s), console.warn));
   let reload = $state(0);
+  $effect(() => onPull(() => reload++));
   // A purchaser's desktop records the body's paid Stripe donations, once a visit (ADR 0140).
   let synced = '';
   $effect(() => {
@@ -85,7 +86,7 @@
   $effect(() => {
     const id = project.id;
     const round = reload;
-    const signedIn = connection.current.status === 'connected';
+    const signedIn = !!personHere();
     loadAssets(
       id,
       { manager, first: round === 0, signedIn },
@@ -109,6 +110,14 @@
     !manager && project.governance === 'organizer_controlled' && !project.amOrganizer,
   );
   const { urgent, withUs, lent } = $derived(byNeed(requests, Date.now()));
+  // Decided while this tab is open: it moves out of Needs attention.
+  const decided = $derived(
+    requests.filter(
+      (r) =>
+        r.status === 'open' && detail.proposals.some((p) => p.id === r.id && p.status !== 'Open'),
+    ).length,
+  );
+  $effect(() => void (decided && untrack(() => reload++)));
   const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
   const shown = $derived(assets.filter((a) => matches(a, filter)));
   // Asked for from an item here (BorrowHost): show it among what waits for a vote.
@@ -141,8 +150,6 @@
         sheet = 'fund';
       },
     });
-  const voteHref = (id: string) =>
-    `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
 
 {#snippet head(title: string, n: number)}
@@ -153,7 +160,8 @@
     requests={list}
     {things}
     photoUrl={scopeImageUrl}
-    {voteHref}
+    votes={detail.openProposals}
+    onAsked={(r) => (asked = r)}
     onLoan={(r) => (loan = r)}
     canLoan={signs}
   />
@@ -161,7 +169,7 @@
 
 <section class="assets-tab">
   {#if !loaded}
-    <SkeletonRows count={3} />
+    <Loading />
   {:else if error}
     <p class="assets-error" role="alert">
       {error}
@@ -234,16 +242,7 @@
           : t('No funds under way.')}
       </p>
     {/if}
-    <p class="assets-soft small">
-      {#if project.amMember}{manager
-          ? t(
-              'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.',
-            )
-          : t(
-              'Look for what the network already has first. What you ask to borrow is voted on in Take part.',
-            )}<br />{/if}
-      <a class="assets-link" href={resolve('/assets')}>{t('See everything the network holds')} ›</a>
-    </p>
+    <AssetsNote member={project.amMember} {manager} />
   {/if}
 </section>
 
@@ -285,6 +284,9 @@
   onClose={() => (loan = null)}
   onDone={done}
 />
+{#if asked}
+  <AskedItem {detail} request={asked} onClose={() => (asked = null)} />
+{/if}
 {#if thing}
   <CommonsItem
     {thing}

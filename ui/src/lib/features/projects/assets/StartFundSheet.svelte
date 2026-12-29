@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
@@ -40,6 +41,7 @@
   }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
+  let asked = false;
   let manager = $state<string | null>(null);
   let title = $state('');
   let link = $state('');
@@ -58,15 +60,17 @@
   });
 
   $effect(() => {
-    if (!open || managers) return;
-    assetManagers().then(
-      (m) => {
-        managers = isManager ? m.filter((x) => x.id === space) : m;
-        if (managers.length === 1 && managers[0]) manager = managers[0].id;
-      },
-      (e: unknown) => (error = explain(e)),
-    );
+    if (!open || asked) return;
+    asked = true;
+    assetManagers().then(take, (e: unknown) => (error = explain(e)));
   });
+
+  /** The only one is picked for you. */
+  function take(found: Manager[]): void {
+    const mine = isManager ? found.filter((x) => x.id === space) : found;
+    managers = mine;
+    if (mine.length === 1 && mine[0]) manager = mine[0].id;
+  }
 
   $effect(() => {
     const keeper = prefill.keeper;
@@ -108,6 +112,9 @@
 </script>
 
 {#snippet actions()}
+  {#if !managers && !error}
+    <Loading />
+  {/if}
   <div class="sheet-actions">
     <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}
       >{t('Send for votes')}</button

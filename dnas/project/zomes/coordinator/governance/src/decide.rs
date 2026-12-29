@@ -116,6 +116,10 @@ pub fn eligible<'v>(
 /// Passed proposals whose recount passes too, in the order they were decided.
 pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision>> {
     let mut passed = Vec::new();
+    let proposals = reads::proposals()?;
+    if proposals.is_empty() {
+        return Ok(passed);
+    }
     let organized = project_integrity::organized()?;
     let ends = if organized {
         calls::organizer_ends()?
@@ -124,7 +128,6 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
     };
     // Everyone on the roll in one directory call; anyone else (a voter who left) on first use.
     standing.know(roll.agents())?;
-    let proposals = reads::proposals()?;
     reads::ahead_of(&proposals)?;
     for proposal in proposals {
         let mut count = count(&proposal, roll)?;

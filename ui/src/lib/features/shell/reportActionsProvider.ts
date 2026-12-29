@@ -9,12 +9,12 @@ import {
 } from '#lib/services/moderation.ts';
 import { VISIBLE } from '#lib/domain/moderation.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-import { connection } from '#lib/stores/connection.svelte.ts';
+import { personHere } from '#lib/stores/connection.svelte.ts';
 
 /** Give every ⋮ report menu below the shell its service calls (ADR 0071). */
 export function provideReports(): void {
   provideReportActions({
-    me: () => (connection.current.status === 'connected' ? connection.current.agent : ''),
+    me: () => personHere(),
     requireViewer,
     load: async (id, message) =>
       message

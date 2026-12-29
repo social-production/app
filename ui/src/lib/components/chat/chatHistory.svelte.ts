@@ -16,7 +16,7 @@ interface Chat {
     explain: (e: unknown) => string;
   };
   fileUrl: (a: ChatAttachment) => Promise<string>;
-  loadNames: () => Promise<void>;
+  loadNames: (messages: ChatMessage[]) => Promise<void>;
 }
 
 const placeOf = (m: ChatMessage): ChatPlace => ({ at: m.createdAt, id: m.id });
@@ -86,11 +86,12 @@ export class ChatHistory {
     this.error = '';
     try {
       const page = await older(this.next ?? placeOf(oldest));
-      // Its photos first, so nothing jumps under the reader as they arrive.
-      await warmPhotos(
-        this.chat.fileUrl,
-        page.messages.flatMap((m) => m.attachments ?? []),
-      );
+      // Its photos and names first, so nothing changes under the reader as they arrive.
+      const photos = page.messages.flatMap((m) => m.attachments ?? []);
+      await Promise.all([
+        warmPhotos(this.chat.fileUrl, photos),
+        this.chat.loadNames(page.messages).catch(() => undefined),
+      ]);
       if (round !== this.round) return;
       const ids = lookup(this.chat.messages.map((m) => m.id));
       this.next = page.next;
@@ -101,7 +102,6 @@ export class ChatHistory {
       this.chat.messages = [...page.messages.filter((m) => !ids.has(m.id)), ...this.chat.messages];
       await tick();
       settle?.();
-      await this.chat.loadNames().catch(() => undefined);
     } catch (e) {
       if (round === this.round) this.error = this.chat.source.explain(e);
     } finally {

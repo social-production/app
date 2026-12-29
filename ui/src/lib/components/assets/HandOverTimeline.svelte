@@ -1,5 +1,6 @@
 <script lang="ts">
   import { locale, t } from '#lib/i18n/index.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { TimelineRow } from '#lib/domain/handOver.ts';
 
@@ -35,7 +36,7 @@
         <b>{t(row.label)}</b>
         {#if row.step}
           <small
-            >{names[row.step.signer] ?? t('A member')} · {time(row.step.at)}{row.step.photos.length
+            >{nameIn(names, row.step.signer)} · {time(row.step.at)}{row.step.photos.length
               ? ` · ${t('photo')}`
               : ''}</small
           >

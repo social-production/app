@@ -8,7 +8,7 @@ import {
   type ServiceRequest,
 } from '#lib/domain/serviceRequests.ts';
 import { explain } from '#lib/services/errors.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
 import {
   decideServiceRequest,
   myServiceRequests,
@@ -78,11 +78,12 @@ export class ServiceRequestsState {
       return;
     }
     try {
-      this.requests = await myServiceRequests(this.project);
-      const agents = this.requests
-        .map((r) => r.requester)
-        .filter((a, i, all) => all.indexOf(a) === i);
-      this.names = { ...this.names, ...(await namesOf(agents)) };
+      const requests = await myServiceRequests(this.project);
+      await namesFor(
+        requests.map((r) => r.requester),
+        (agent, name) => (this.names[agent] = name),
+      );
+      this.requests = requests;
     } catch (e) {
       this.error = explain(e);
     } finally {

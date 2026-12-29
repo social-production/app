@@ -12,14 +12,21 @@ import {
   type DiscussionComment,
   type VoteDirection,
 } from '#lib/domain/discussions.ts';
-import { callCell, hashToString, stringToHash, type ActionHash } from '#lib/holo/index.ts';
+import {
+  callCell,
+  dropWritten,
+  hashToString,
+  stringToHash,
+  type ActionHash,
+} from '#lib/holo/index.ts';
 
 import { projectAttachmentBlob, uploadProjectFiles } from './attachments.ts';
 import { listMessages, postMessage, queued, type AttachmentWire } from './chat.ts';
 import { allBefore, inGroups, olderProjectMessages } from './olderMessages.ts';
+import { standsIn } from '#lib/domain/moderation.ts';
 import { getMessageModeration } from './moderation.ts';
 import { shareInChat } from './newChat.ts';
-import { cellFor, createProject } from './projects.ts';
+import { cellFor, cellOf, createProject } from './projects.ts';
 
 /** Threads and posts (ADR 0070): commons spaces whose chat holds their comments. */
 function charter(mode: string, title: string, body: string, tags: string[]): Charter {
@@ -139,7 +146,7 @@ export async function listComments(id: string): Promise<DiscussionComment[]> {
   const votes: Record<string, CommentVotes> = {};
   if (!messages.length) return [];
   const ids = messages.map((m) => m.id);
-  const cell = await cellFor(id);
+  const { cell, seed } = await cellOf(id);
   const [wire, moderation] = await Promise.all([
     Promise.all(
       inGroups(ids).map((g) =>
@@ -149,6 +156,8 @@ export async function listComments(id: string): Promise<DiscussionComment[]> {
     // An unreadable report leaves the comments shown as they are.
     getMessageModeration(id, ids).catch(() => ({})),
   ]);
+  // The words of a comment that is covered or taken down don't stay on the device.
+  if (Object.values(moderation).some((m) => standsIn(m))) dropWritten(seed);
   for (const v of wire) votes[hashToString(v.id)] = { count: v.count, mine: v.mine };
   return commentTree(messages, votes, moderation);
 }

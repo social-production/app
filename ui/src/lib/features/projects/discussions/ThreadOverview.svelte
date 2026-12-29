@@ -1,5 +1,6 @@
 <script lang="ts">
   import { locale, msg, t } from '#lib/i18n/index.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import FeedCardTop from '#lib/components/cards/FeedCardTop.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
@@ -24,7 +25,7 @@
 
   const project = $derived(state.project);
   const charter = $derived(state.project?.charter);
-  const name = $derived(project ? (state.names[project.creator] ?? '…') : '…');
+  const name = $derived(nameIn(state.names, project?.creator ?? ''));
   const started = $derived(
     project
       ? new Date(project.createdAt / 1000).toLocaleDateString(locale(), {

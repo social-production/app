@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 import {
   commentPath,
   type CommentSort,
@@ -10,9 +12,9 @@ import { deleteMessage, queued } from '#lib/services/chat.ts';
 import { blockedSet } from '#lib/services/blocks.ts';
 import { addComment, listComments, voteComment } from '#lib/services/discussions.ts';
 import { explain } from '#lib/services/errors.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { myAgent } from '#lib/services/people.ts';
-import { pageFirst } from '#lib/services/priority.ts';
+import { pageFirst, untilRead } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { noteComment, unnoteComment } from '#lib/services/profileNotes.ts';
 import {
@@ -51,13 +53,15 @@ function authors(list: DiscussionComment[]): string[] {
   return list.flatMap((c) => [c.author, ...authors(c.replies)]);
 }
 
-/** One thread or post page (web's ThreadPageData / PostPageData, ADR 0070). */
 const NO_ONE: ReadonlySet<string> = new Set();
 
+/** One thread or post page (web's ThreadPageData / PostPageData, ADR 0070). */
 export class DiscussionState {
   project = $state<Project>();
   #held: HeldSignal | null = null;
   comments = $state<DiscussionComment[]>([]);
+  /** The comments are here, even if there are none. */
+  commentsRead = $state(false);
   names = $state<Record<string, string>>({});
   sortMode = $state<CommentSort>('oldest');
   error = $state<string>();
@@ -86,33 +90,33 @@ export class DiscussionState {
   /** First load: a thread or post just created may take a few seconds to reach this node. */
   async open(): Promise<void> {
     void this.moderation.load();
-    void blockedSet().then((b) => (this.blocked = b));
-    void this.readVersion();
-    void spaceDeleted(this.id).then((gone) => (this.deleted = gone));
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await this.fetch();
-        return;
-      } catch (e) {
-        if (attempt >= 15) {
-          this.error = explain(e);
-          return;
-        }
-      }
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      await untilRead(() => this.fetch());
+    } catch (e) {
+      this.error = explain(e);
     }
   }
 
+  /** Back in the app, or a newer answer is here: a failure leaves the page as it is. */
+  check = (): void => void this.renew().catch(() => undefined);
+  renew = (): Promise<unknown> => Promise.all([this.moderation.load(), this.fetch()]);
+
+  /** Reads the page and shows it in one go, with everybody's name (ADR 0205). */
   async fetch(): Promise<void> {
-    const [project, comments] = await pageFirst(this.id, () =>
+    const aside = Promise.all([blockedSet(), this.readVersion(), spaceDeleted(this.id)]);
+    const [read, comments] = await pageFirst(this.id, () =>
       Promise.all([getProject(this.id), listComments(this.id)]),
     );
-    [this.project, this.#held] = overHeld(project, this.#held);
-    this.comments = comments;
+    const [project, held] = overHeld(read, this.#held);
+    const names: Record<string, string> = { ...untrack(() => this.names) };
+    const people = [project.creator, ...authors(comments)];
+    const [[blocked, , deleted]] = await Promise.all([
+      aside,
+      namesFor(people, (agent, name) => (names[agent] = name)),
+    ]);
+    this.#held = held;
+    Object.assign(this, { project, comments, names, blocked, deleted, commentsRead: true });
     this.error = undefined;
-    const agents = [project.creator, ...authors(comments)];
-    const missing = agents.filter((a) => !(a in this.names));
-    await namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** Re-read the edits and photos (after opening, and after the author saves). */

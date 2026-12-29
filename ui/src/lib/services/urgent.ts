@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { ChatAttachment } from '#lib/domain/chat.ts';
 import { NO_WORDS, VISIBLE, type Moderation } from '#lib/domain/moderation.ts';
 import type { UrgentReport } from '#lib/domain/urgent.ts';
@@ -75,7 +76,7 @@ export async function urgentReports(): Promise<UrgentReport[]> {
   const names = await namesOf([...new Set(open.map((u) => u.author))]).catch(
     (): Record<string, string> => ({}),
   );
-  return open.map((u) => ({ ...u, authorName: names[u.author] ?? '…' }));
+  return open.map((u) => ({ ...u, authorName: names[u.author] ?? t('Someone') }));
 }
 
 /** What a moderator uncovers: the item's words, and its photos with the space they are read from. */

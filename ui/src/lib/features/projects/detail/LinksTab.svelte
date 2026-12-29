@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import LinkComposer from '#lib/components/links/LinkComposer.svelte';
   import LinkRequestsSection from '#lib/components/links/LinkRequestsSection.svelte';
   import LinksSection from '#lib/components/links/LinksSection.svelte';
@@ -10,6 +10,7 @@
   import type { LinksPage } from '#lib/domain/linkWeb.ts';
   import type { Project } from '#lib/domain/projects.ts';
   import { listMapLinks } from '#lib/services/mapLinks.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import QrCardSheet from '../qrcard/QrCardSheet.svelte';
   import { LinksState } from './linksState.svelte.ts';
   import LinksOnMap from './LinksOnMap.svelte';
@@ -38,6 +39,7 @@
 
   $effect(() => {
     void links.load();
+    return onPull(() => links.load());
   });
 
   const frame = $derived(links.frame);
@@ -77,8 +79,8 @@
   {#if detail.project && rows.length > 0}<LinksOnMap project={detail.project} />{/if}
   {#if links.error}<p class="tab-loading" role="alert">{links.error}</p>{/if}
 
-  {#if !frame && rows.length === 0}
-    <SkeletonRows count={2} kind="row" />
+  {#if !frame && !links.error}
+    <Loading />
   {:else}
     <LinksSection
       space={detail.project?.id ?? ''}
@@ -101,8 +103,6 @@
       onVote={(side, choice) => links.vote(side, choice)}
     />
     <LinksPast links={frame.historical} votes={frame.past} names={links.names} />
-  {:else if rows.length > 0}
-    <p class="links-quick-note">{t('Loading open votes…')}</p>
   {/if}
   {#if detail.project?.charter}
     <button class="qr-card-row" type="button" onclick={() => (qrOpen = true)}>

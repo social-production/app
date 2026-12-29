@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { untrack } from 'svelte';
 
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
@@ -156,7 +156,7 @@
 
   <div class="scope-list">
     {#if loading}
-      <SkeletonRows count={4} kind="row" />
+      <Loading />
     {:else if loadError}
       <p class="empty-row">{loadError}</p>
     {:else if filtered.length === 0}

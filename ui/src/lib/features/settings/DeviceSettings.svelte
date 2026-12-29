@@ -3,6 +3,7 @@
   import { t } from '#lib/i18n/index.ts';
   import { myDevices } from '#lib/services/devices.ts';
   import { explain } from '#lib/services/errors.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { resolve } from '$app/paths';
 
@@ -26,6 +27,7 @@
 
   $effect(() => {
     void load();
+    return onPull(load);
   });
 </script>
 

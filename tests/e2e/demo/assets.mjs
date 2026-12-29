@@ -2,6 +2,8 @@
 // the real screens, so a run is also a walk through the asset flows.
 import { BASE } from "../lib.mjs";
 
+// The button waits for the holding bodies to load, minutes on a busy seed.
+const patient = { timeout: 240_000 };
 const slow = { timeout: 120_000 };
 
 /** Apply as a holding body from the set-up guide; returns the body page's URL. */
@@ -123,7 +125,7 @@ export async function recordGift(
     await sheet
       .getByLabel("Who gave it, and its condition (optional)")
       .fill(note);
-  await sheet.getByRole("button", { name: "Send for votes" }).click();
+  await sheet.getByRole("button", { name: "Send for votes" }).click(patient);
   await closed(sheet);
 }
 
@@ -147,7 +149,7 @@ export async function startFund(
   const keeper = sheet.getByLabel("Kept by (commons management project)");
   if (manager && (await keeper.count()))
     await keeper.selectOption({ label: manager });
-  await sheet.getByRole("button", { name: "Send for votes" }).click();
+  await sheet.getByRole("button", { name: "Send for votes" }).click(patient);
   await closed(sheet);
 }
 

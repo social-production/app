@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-288 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+293 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -146,6 +146,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `shell.top-bar` | Top bar | `c/shell/Topbar.svelte` |  | shell |
 | `shell.bottom-bar` | Bottom bar | `c/shell/MobileBottomNav.svelte`, `f/shell/navTabs.ts` |  | shell |
+| `shell.pull-to-reload` | Pull down to reload | `f/shell/PullToReload.svelte`, `f/shell/pullGesture.ts`, `f/shell/reloadPage.ts` | `stores/returns.ts` | pull-to-reload |
 | `shell.activity-coming-up` | My activity: Coming up | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
 | `shell.activity-votes` | My activity: Votes | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
 | `shell.activity-requests` | My activity: Requests | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
@@ -157,8 +158,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
 | `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell |
+| `shell.sign-in-prompt` | Sign in to take part | `c/account/SignInPrompt.svelte`, `f/shell/AuthActionNotice.svelte`, `f/shell/memberPages.ts`, `stores/signInPlace.ts` | `stores/authNotice.svelte.ts` | sign-in-prompt, guests, sheets |
 | `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
 | `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
+| `shell.look-guest` | Light, dark and language, signed out | `c/shell/GuestLook.svelte`, `c/shell/ThemeChoice.svelte` | `stores/appearance.svelte.ts` | guest-look |
 | `shell.more-guest` | The More menu, signed out | `c/shell/MobileMoreSheet.svelte` |  | guests, sheets |
 | `shell.networks` | Channels and communities panel | `c/shell/LeftRail.svelte`, `c/shell/RailLinkRow.svelte` |  | shell, rail |
 | `shell.discover` | Discover channels and communities | `f/shell/ScopeDiscoverSheet.svelte` |  | discover, sheets |
@@ -216,6 +219,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region, discover, oddities |
 | `home.filters` | Filter the feed | `f/projects/feed/FeedFilterSheet.svelte`, `f/projects/feed/FeedFilterBar.svelte` | `f/projects/feed/feedState.svelte.ts` | shell, sheets |
+| `home.look` | Feed layout | `f/projects/feed/FeedLook.svelte`, `f/projects/feed/feedColumns.svelte.ts` | `stores/feedLook.svelte.ts` | feed-look |
 | `home.region-filters` | Filter the feed, with place and distance | `f/projects/feed/RegionControls.svelte`, `f/projects/feed/FeedFilterSheet.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
 
 ### Starting something
@@ -256,8 +260,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `project.details` | Project page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte`, `c/DetailTopTabs.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, guests |
 | `project.event` | Event page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | events, private-events |
 | `project.take-part` | Project page: Take part | `f/projects/detail/ParticipationPanel.svelte`, `c/governance/PhaseStepper.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
-| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
-| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
+| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
+| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
 | `project.chat` | Project page: Chat | `f/projects/detail/ProjectChat.svelte`, `c/chat/ChatPanel.svelte` | `c/chat/chatState.svelte.ts` | public-chats, chat |
 | `project.links` | Project page: Links | `f/projects/detail/LinksTab.svelte` | `f/projects/detail/linksState.svelte.ts` | links |
 | `project.history` | Project page: History | `f/projects/detail/ProjectHistory.svelte`, `c/governance/HistoryTab.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
@@ -369,6 +373,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `commons.thing` | One thing in the commons | `c/assets/ThingSheet.svelte`, `f/projects/assets/CommonsItem.svelte` |  | borrow, sheets |
 | `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte`, `f/borrow/BorrowWho.svelte`, `f/borrow/BorrowDates.svelte` |  | borrow, oddities, sheets |
+| `commons.asked` | Something asked for | `f/projects/assets/AskedSheet.svelte`, `f/projects/assets/AskedItem.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
 | `commons.hand-over` | Hand-over | `f/projects/assets/HandOverSheet.svelte`, `c/assets/HandOverTimeline.svelte` |  | borrow, sheets |
 | `commons.gift` | Record a gift | `f/projects/assets/RecordGiftSheet.svelte` |  | borrow, sheets |
 | `commons.start-fund` | Start a fund | `f/projects/assets/StartFundSheet.svelte` |  | sheets |
@@ -684,6 +689,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `JoinTicks.svelte`: The two ticks before joining, or before the first log-in on a device:
 - `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
+- `SignInPrompt.svelte`: "Sign in to take part" (owner's drawing 6, 29 Dec 2026; ADR 0204):
 
 #### `ui/src/lib/components/activities/`
 
@@ -719,8 +725,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
-- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open. The whole row opens the vote, or the hand-over once it passed (owner, 24 Dec 2…
+- `RequestRows.svelte`: Requests to use assets: what, when, and Vote while one is open. The whole row opens the thing with its vote (owner, 29 Dec 2026), or the hand-over on…
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
+- `ThingAbout.svelte`: What one commons item is: its photo and description, how many there are, then who manages it and who legally holds it, each opening its own page.
 - `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
 - `ThingPic.svelte`: A commons item's own photo, or the picture for its kind while it has none (approved drawing "A project's Commons tab", 24 Dec 2026).
 - `ThingRows.svelte`: Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the network's list) or how its description starts, and in words wh…
@@ -790,7 +797,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `BubbleMenu.svelte`: web LiveChatPanel's bubble menu: profile, reply, copy, pin, edit and delete your own, and in a space's chat Report and the open report's votes (ADR 0…
 - `ChatBubble.svelte`: One message of web's LiveChatPanel (text, photos and files, reply quote, time, read receipt, hover reply), with web's "Removed for …" and serious-har…
 - `ChatComposer.svelte`: web LiveChatPanel's composer card: the reply bar, photos and files to send, the growing textarea and Send.
-- `ChatEmpty.svelte`: A chat with no messages: its empty line, or skeleton rows while it loads (no copy yet).
+- `ChatEmpty.svelte`: A chat with no messages: its empty line, or the loading mark (no copy yet).
 - `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051), a leave ("<name> left the group."), or where one of the two deleted the ch…
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
@@ -880,11 +887,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/loading/`
 
 - `ConnectionError.svelte`: Can't reach the network, after the quiet retries (option B, owner 2026-12-02):
-- `LoadingLine.svelte`: Owner's fix 3b: a thin brand line under the top bar while a page's data loads. Render it beside a skeleton; several at once draw as one (they share t…
+- `Loading.svelte`: The app's logo pulsing over three dots (drawing A, owner, 28 Dec 2026):
 - `OpeningScreen.svelte`: Owner's fix 3c (option A), without the status line (owner, 2026-12-15):
-- `SkeletonDetail.svelte`: A detail page while it loads (owner, 2026-11-18:
-- `SkeletonRows.svelte`: Owner's fix 3b: grey rows in the shape of what is coming, so the page doesn't jump when it arrives. `card` is a feed card (header, title, two lines);…
-- `StartingNote.svelte`: Above a skeleton: why it is taking minutes, when the server has just restarted (`on` is the `indexWait` store's).
+- `PageGate.svelte`: Keeps a page (or a tab) out of sight, under the loading animation, until all of it is here (ADR 0205).
+- `TabGate.svelte`: A page's tabs: one opened for the first time stays out of sight, under the loading animation, until all of it is here (ADR 0205). With the page itsel…
 
 #### `ui/src/lib/components/location/`
 
@@ -997,12 +1003,14 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/shell/`
 
 - `CreateFab.svelte`: A short tag after the label ("NEW"); the item is tinted.
+- `GuestLook.svelte`: Signed out on a computer there is no Settings, so light, dark and the language are behind one round button beside "Sign in / Sign up" (owner's drawin…
 - `LeftRail.svelte`: Invites waiting for an answer (web's unreadCounts.invites).
 - `MobileBottomNav.svelte`: Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126).
 - `MobileMoreSheet.svelte`: The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with web's MobileMoreSheet links (profile or sign in, Settings, About)…
 - `RailLinkRow.svelte`: (no description)
 - `SignInToCreate.svelte`: Signed out, the create + explains instead of jumping to sign-up (owner, 2026-11-23):
 - `SvgGlyph.svelte`: eslint-disable-next-line svelte/no-at-html-tags -- static, trusted markup from panelIcons.ts
+- `ThemeChoice.svelte`: System, Light or Dark as one joined control (the owner prefers it joined, 29 Dec 2026):
 - `Topbar.svelte`: Top bar ported from web/src/lib/app/shell/AppShell.svelte; styles live in shell.css.
 
 #### `ui/src/lib/components/values/`
@@ -1023,7 +1031,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `DeletingHost.svelte`: Shows an account being deleted over the app, and carries on with one that was interrupted.
 - `LockScreenOffer.svelte`: The Android app, once: Android doesn't let it ring over a locked screen yet (ADR 0181). The way there is deep in the phone's settings (owner, 29 Dec…
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
-- `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
+- `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only, or the place kept for them)…
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):
 - `PhraseSignIn.svelte`: A device that hasn't accepted this wording of the agreement asks once (ADR 0133).
 - `ProgressSteps.svelte`: Sign-up's step dots.
@@ -1148,6 +1156,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 #### `ui/src/lib/features/projects/assets/`
 
+- `AskedItem.svelte`: What one request asks for, read from the project that keeps it (the borrowing side has no list of its own), with this page's vote on it.
+- `AskedSheet.svelte`: Something asked for, from "Needs attention" (owner, 29 Dec 2026:
+- `AssetsNote.svelte`: The Commons tab's last lines: how things get here, and the way to the network's commons.
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `CommonsItem.svelte`: An item opened in the Commons tab of the project that keeps it:
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
@@ -1218,6 +1229,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `FeedFilterBar.svelte`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
 - `FeedFilterSheet.svelte`: The feed's filter sheet (Polish Pass §2, Scope Filters §1):
 - `FeedHeader.svelte`: The top of the public feed (ADR 0102): Home, Global and Region as word tabs, and one button opening a sheet with web's other four menus (audience, fi…
+- `FeedLook.svelte`: On a computer, beside a feed's filter button:
 - `HomeFeedEmpty.svelte`: What Home, Global and Region say when they have nothing to show (Scope Filters mockups §2), most specific first:
 - `NewPosts.svelte`: Over a feed while newer posts wait: they come in when you ask, never while you read.
 - `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
@@ -1318,13 +1330,15 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/features/shell/`
 
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
-- `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
+- `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; and "Sign in to take part" for a guest who tries something that needs an account,…
 - `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
+- `PullToReload.svelte`: Pull down at the top of a page to load it again (owner's drawing 7, 29 Dec 2026; ADR 0206):
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).
+- `ShellPage.svelte`: The page in the shell: out of sight until all of it is here (ADR 0205).
 
 #### `ui/src/lib/features/urgent/`
 
@@ -1437,6 +1451,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `feed.css`: Feed rows (ADR 0097): overrides of the ported cards.css, never edits to it. Twitter's phone rows: no type stripe, larger type, a spread row of bare i…
 - `feedback.css`: Feedback (Plan, Phase and Feedback Screens, 7):
 - `feedhead.css`: The top of the feed (ADR 0102): word tabs for the scope, one button for the other menus, and the filter sheet's segmented choices.
+- `feedlook.css`: A computer's choice of how feeds look (ADR 0203):
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
@@ -1454,7 +1469,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `linkcomposer.css`: Link a project in the create flows' look (Owner Notes Mockups §5):
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
-- `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `loading.css`: What shows while something loads (ADR 0205), and the opening screen (owner's fix 3c).
 - `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):

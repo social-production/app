@@ -1,5 +1,8 @@
 //! The caller as a person (ADR 0175). Use `me` for who someone is; keep `agent_info` for what
 //! belongs to this device: its own chain, encryption, signals.
+//!
+//! Every zome writes through this crate, so a call that said it only reads (`only_reading`) and writes
+//! after all forgets what it had found.
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -10,7 +13,7 @@ use pass_proof::{Cites, Joining, Letterbox};
 mod chains;
 mod sealed;
 mod shown;
-pub use chains::{carried, query};
+pub use chains::{carried, now_writing, only_reading, query, query_shared};
 pub use sealed::{keep, keep_again, kept, opened, seal, Note, Opener};
 pub use shown::{own_pass, person_of};
 
@@ -86,18 +89,21 @@ where
     ScopedLinkType: TryFrom<T, Error = E>,
     WasmError: From<E>,
 {
+    now_writing();
     hdk::prelude::create_link(base, target, link_type, tag(own.into().0)?)
 }
 
 /// `hdk`'s `delete_link`, for a link any of the caller's devices made.
 pub fn delete_link(link: ActionHash, options: GetOptions) -> ExternResult<ActionHash> {
     say_who(&link)?;
+    now_writing();
     hdk::prelude::delete_link(link, options)
 }
 
 /// `hdk`'s `delete_entry`, for an entry any of the caller's devices made.
 pub fn delete_entry(entry: ActionHash) -> ExternResult<ActionHash> {
     say_who(&entry)?;
+    now_writing();
     hdk::prelude::delete_entry(entry)
 }
 
@@ -197,6 +203,7 @@ where
     WasmError: From<E> + From<E2>,
 {
     entry.cite(pass()?);
+    now_writing();
     hdk::prelude::create_entry(entry)
 }
 
@@ -208,6 +215,7 @@ where
     WasmError: From<E>,
 {
     entry.cite(pass()?);
+    now_writing();
     hdk::prelude::update_entry(original, entry)
 }
 

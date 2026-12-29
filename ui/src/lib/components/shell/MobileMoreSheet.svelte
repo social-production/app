@@ -6,17 +6,15 @@
   import type { Avatar } from '#lib/domain/people.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import LanguagePicker from '#lib/components/language/LanguagePicker.svelte';
+
+  import ThemeChoice from './ThemeChoice.svelte';
+
   import '#lib/components/styles/ux/menus.css';
 
   /** The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with
    * web's MobileMoreSheet links (profile or sign in, Settings, About), the theme and the
    * language (ADR 0114: here so people who aren't signed in can change it too). */
   type Theme = 'system' | 'light' | 'dark';
-  const THEMES: [Theme, string][] = [
-    ['system', t('System')],
-    ['light', t('Light')],
-    ['dark', t('Dark')],
-  ];
 
   interface Props {
     open: boolean;
@@ -210,17 +208,7 @@
       </a>
       <LanguagePicker />
       <div class="float-panel-sep"></div>
-      <div class="more-panel-theme" role="radiogroup" aria-label={t('Theme')}>
-        {#each THEMES as [value, label] (value)}
-          <button
-            type="button"
-            role="radio"
-            aria-checked={theme === value}
-            class:on={theme === value}
-            onclick={() => onTheme(value)}>{t(label)}</button
-          >
-        {/each}
-      </div>
+      <ThemeChoice {theme} {onTheme} />
     </div>
   </div>
 {/if}

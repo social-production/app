@@ -6,6 +6,7 @@
   import type { PlanView } from '#lib/domain/plans.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
   import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import type { DetailState } from './detailState.svelte.ts';
   import { LinksState } from './linksState.svelte.ts';
@@ -28,6 +29,7 @@
 
   $effect(() => {
     void links.load();
+    return onPull(() => links.load());
   });
 
   const requests = $derived(linkRequestsById(links.frame));

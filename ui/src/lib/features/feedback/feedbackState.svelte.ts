@@ -3,7 +3,7 @@ import type { FeedbackInput, FeedbackItem, FeedbackVote } from '#lib/domain/feed
 import { withVote } from '#lib/domain/feedback.ts';
 import { explain } from '#lib/services/errors.ts';
 import { createFeedback, listFeedback, voteFeedback } from '#lib/services/feedback.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 /** web's FeedbackPage state: the list, the compose sheet, and votes shown at once
@@ -20,9 +20,10 @@ export class FeedbackState {
 
   async load(): Promise<void> {
     try {
-      this.items = await listFeedback();
+      const items = await listFeedback();
+      await this.learnNames(items);
+      this.items = items;
       this.error = '';
-      void this.learnNames();
     } catch {
       this.error = t('Could not load feedback right now.');
     } finally {
@@ -41,9 +42,9 @@ export class FeedbackState {
     this.composeMessage = '';
     try {
       const item = await createFeedback(input);
+      await this.learnNames([item]);
       this.items = [item, ...this.items.filter((i) => i.id !== item.id)];
       this.composeOpen = false;
-      void this.learnNames();
     } catch (e) {
       this.composeMessage = explain(e) || t('Could not submit feedback.');
     } finally {
@@ -71,9 +72,8 @@ export class FeedbackState {
     this.items = this.items.map((i) => (i.id === item.id ? item : i));
   }
 
-  private async learnNames(): Promise<void> {
-    const missing = this.items.map((i) => i.author).filter((a, n, all) => all.indexOf(a) === n);
-    const unknown = missing.filter((a) => !(a in this.names));
-    if (unknown.length > 0) this.names = { ...this.names, ...(await namesOf(unknown)) };
+  private async learnNames(items: FeedbackItem[]): Promise<void> {
+    const unknown = items.map((i) => i.author).filter((a) => !(a in this.names));
+    await namesFor(unknown, (agent, name) => (this.names[agent] = name));
   }
 }

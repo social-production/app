@@ -10,6 +10,7 @@
   import { portal } from '#lib/components/actions/portal.ts';
 
   import LeaveDialog from './LeaveDialog.svelte';
+  import { sheetOpened } from './sheetWatch.ts';
 
   import '#lib/components/styles/sheets.css';
 
@@ -93,6 +94,9 @@
   const onTop = (): boolean =>
     [...document.querySelectorAll('.overlay-root, .wizard-backdrop, .confirm-root')].at(-1) ===
     rootEl;
+
+  // What opened it, to open it again after signing in (ADR 0204).
+  $effect(() => (open ? sheetOpened() : undefined));
 
   // Lock page scroll while open, keeping the scrollbar's width so nothing shifts.
   $effect(() => {

@@ -20,13 +20,24 @@ import { moveLateMessages } from '#lib/services/lateMessages.ts';
 import { chatWith, joinChats, seedsOf } from '#lib/domain/oneChat.ts';
 import { blockedSince } from '#lib/services/blocks.ts';
 import { chatTurnedAway } from '#lib/domain/blocks.ts';
+import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
-import { myAgent, namesOf } from '#lib/services/people.ts';
+import { namesFor } from '#lib/services/names.ts';
+import { myAgent } from '#lib/services/people.ts';
+import { pageLists } from '#lib/services/priority.ts';
+
+import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 
 import { inTurn } from './writes.ts';
 
 /** web's INBOX_REFRESH_MS. */
 const INBOX_REFRESH_MS = 8_000;
+
+type ReadInbox = Pick<InboxState, 'all' | 'names' | 'me'> & { read: ChatSummary[] };
+
+/** The list as last read, until the app closes: signing out reloads the page. Messages are
+ * private, so nothing of it is written to the device. */
+let last: ReadInbox | undefined;
 
 const lastActivity = (c: ChatSummary): number => c.last?.createdAt ?? c.invitedAt;
 
@@ -49,13 +60,28 @@ export class InboxState {
   error = $state('');
   /** Each chat as it was last read, by its own address (several may show as one). */
   private read: ChatSummary[] = [];
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
+  private asked = new Set<string>();
   private people: Promise<Contact[]> | undefined;
   private stop: (() => void) | undefined;
 
-  start(): void {
+  /** Opened again: the list as it was last read shows at once, and the fresh one replaces it. */
+  constructor() {
+    if (!last) return;
+    const { read, all, names, me } = last;
+    Object.assign(this, { read, all, names: { ...names }, me, loaded: true });
+  }
+
+  /** `only`: the chat this page opens on. It shows without waiting for the others, which aren't
+   * on screen; they are read once it is whole. */
+  start(only: string | null = null): void {
     if (this.stop) return;
     this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: INBOX_REFRESH_MS });
-    void this.refresh();
+    // The list as last read shows whole at once; the fresh one follows it (ADR 0205).
+    if (this.loaded) pageGate.whenWhole(() => void this.refresh());
+    else if (only)
+      void this.refresh(only).then(() => pageGate.whenWhole(() => void this.refresh()));
+    else void this.refresh();
   }
 
   dispose(): void {
@@ -63,10 +89,13 @@ export class InboxState {
     this.stop = undefined;
   }
 
-  async refresh(): Promise<void> {
+  async refresh(only: string | null = null): Promise<void> {
     try {
-      this.me ||= await myAgent();
-      const invites = await myChats();
+      const [me, every, blocked] = await Promise.all([myAgent(), myChats(), blockedSince()]);
+      const one = only ? every.filter((i) => i.seed === only) : [];
+      const invites = one.length > 0 ? one : every;
+      this.me = me;
+      pageLists(invites.map((i) => i.seed));
       const settled = await Promise.allSettled(invites.map((i) => chatSummary(i.seed, i.at)));
       // A chat that didn't answer this time keeps its last row.
       const rows = settled.flatMap((r, i) => {
@@ -74,26 +103,19 @@ export class InboxState {
         const old = this.read.find((c) => c.id === invites[i]?.seed);
         return old ? [old] : [];
       });
-      // A collective request's holder chat is reached from its service, not Messages (ADR 0113);
-      // chats from people you blocked are turned away (ADR 0133).
-      const blocked = await blockedSince();
-      const shown = rows.filter(
-        (c) =>
-          !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)) &&
-          !chatTurnedAway(c, this.me, blocked),
-      );
       this.read = rows;
-      noteChats(
-        settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
-        invites.map((i) => i.seed),
-      );
-      // web's byPinnedThenRecent.
-      this.all = joinChats(shown, this.me).sort(
-        (a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a),
-      );
+      if (invites === every)
+        noteChats(
+          settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+          invites.map((i) => i.seed),
+        );
+      const all = this.listed(rows, blocked);
+      await this.loadNames(all);
+      this.all = all;
       this.loaded = true;
+      if (invites !== every) return;
+      last = { read: this.read, all: this.all, names: this.names, me };
       this.error = '';
-      await this.loadNames();
       void moveLateMessages(this.all, this.me, inTurn).catch(() => undefined);
     } catch (e) {
       this.error = explain(e);
@@ -101,10 +123,25 @@ export class InboxState {
     }
   }
 
-  private async loadNames(): Promise<void> {
-    const agents = this.all.flatMap((c) => [...c.members, ...(c.last ? [c.last.author] : [])]);
-    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in this.names));
-    if (missing.length > 0) this.names = { ...this.names, ...(await namesOf(missing)) };
+  private listed(rows: ChatSummary[], blocked: Map<string, number>): ChatSummary[] {
+    // A collective request's holder chat is reached from its service, not Messages (ADR 0113);
+    // chats from people you blocked are turned away (ADR 0133).
+    const shown = rows.filter(
+      (c) =>
+        !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)) &&
+        !chatTurnedAway(c, this.me, blocked),
+    );
+    // web's byPinnedThenRecent.
+    return joinChats(shown, this.me).sort(
+      (a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a),
+    );
+  }
+
+  private async loadNames(all: ChatSummary[]): Promise<void> {
+    const agents = all.flatMap((c) => [...c.members, ...(c.last ? [c.last.author] : [])]);
+    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !this.asked.has(a));
+    for (const agent of missing) this.asked.add(agent);
+    await namesFor(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** web's conversationDisplayTitle. */
@@ -112,7 +149,7 @@ export class InboxState {
     if (chat.title?.trim()) return chat.title.trim();
     if (chat.kind === 'direct') {
       const partner = chat.members.find((m) => m !== this.me) ?? chat.members[0];
-      return partner ? (this.names[partner] ?? '…') : t('Direct message');
+      return partner ? nameIn(this.names, partner) : t('Direct message');
     }
     return t('Group chat');
   }
@@ -126,7 +163,7 @@ export class InboxState {
   /** The list's preview line; a leave reads "<name> left the group." */
   preview(chat: ChatSummary): string {
     if (chat.last?.kind === 'system')
-      return t('{name} left the group.', { name: this.names[chat.last.author] ?? '…' });
+      return t('{name} left the group.', { name: nameIn(this.names, chat.last.author) });
     return chat.last?.preview ?? '';
   }
 

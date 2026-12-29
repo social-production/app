@@ -1,10 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
   import { tick, untrack } from 'svelte';
-
-  import StartingNote from '#lib/components/loading/StartingNote.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
   import PersonalSpaceCard from '#lib/components/cards/PersonalSpaceCard.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
@@ -22,12 +20,13 @@
   } from '#lib/domain/profileFeed.ts';
   import type { FeedSort } from '#lib/domain/projects.ts';
 
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { onReturn } from '#lib/stores/returns.ts';
   import { CatchUp } from './catchUp.svelte.ts';
   import { FeedPlace, keptFeed, photoGate, photoWarmer } from './feedPlace.svelte.ts';
+  import FeedLook from './FeedLook.svelte';
   import { lookAtCards } from './lookAtCards.ts';
   import NewPosts from './NewPosts.svelte';
   import { ProfileFeedState } from './profileFeedState.svelte.ts';
@@ -40,7 +39,7 @@
   let { agent }: { agent?: string } = $props();
 
   // Your own profile (/profile) passes no key: it is the signed-in person's.
-  const me = connection.current.status === 'connected' ? connection.current.agent : '';
+  const me = personHere();
   // The page is re-created per person ({#key}), so reading `agent` once is intended.
   // svelte-ignore state_referenced_locally
   const who = agent ?? me;
@@ -122,7 +121,10 @@
     forAudience(profileRows(cards, profile.comments, tab, feed.sort), own ? audience : 'all'),
   );
   // Rows show once everything is read and their photos are in.
-  const gate: { readonly rows: typeof rows } = photoGate(() => (profile.settled ? rows : []));
+  const gate: { readonly rows: typeof rows } = photoGate(
+    () => (profile.settled ? rows : []),
+    () => kept.kept,
+  );
   const shown = $derived(gate.rows);
 
   $effect(() => {
@@ -138,7 +140,12 @@
     () => lookAtCards(feed, me, warm),
     () => feed.loadedAt,
   );
-  $effect(() => onReturn(() => void news.check()));
+  $effect(() =>
+    onReturn(
+      () => void news.check(),
+      () => news.renew(),
+    ),
+  );
 </script>
 
 <header class="feed-header profile-feed-header">
@@ -154,6 +161,7 @@
         >
       {/each}
     </div>
+    <FeedLook />
     <button
       type="button"
       class="feed-tune"
@@ -173,7 +181,7 @@
   {#if feed.error}
     <EmptyState icon="info" title={t("This profile didn't load")} text={feed.error} />
   {:else if !profile.settled || (feed.loading && rows.length === 0) || (rows.length > 0 && shown.length === 0)}
-    <StartingNote on={indexWait.on} /><SkeletonRows count={2} />
+    <Loading note={indexWait.on} />
   {:else if rows.length === 0 && feed.window !== 'all'}
     <EmptyState icon="filter" title={t('Nothing in this time')} text={t('Try a longer time.')}>
       <button

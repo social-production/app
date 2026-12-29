@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { locale, t } from '#lib/i18n/index.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
   import StanceChip from '#lib/components/StanceChip.svelte';
@@ -11,7 +12,7 @@
   import { searchShareContacts } from '#lib/services/shareContacts.ts';
   import { explain } from '#lib/services/errors.ts';
   import { shareHelpRequest } from '#lib/services/helpRequests.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import type { HelpState } from './helpState.svelte.ts';
   import GuestShare from '../detail/GuestShare.svelte';
@@ -24,7 +25,7 @@
    */
   let { help }: { help: HelpState } = $props();
 
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const url = $derived(`${location.origin}${location.pathname}`);
 
   const search = (query: string): Promise<Contact[]> => searchShareContacts(query);
@@ -90,7 +91,7 @@
               {slotsOf(role.maximum) > 0
                 ? `${t('{n} needed', { n: slotsOf(role.maximum) })} · `
                 : ''}{role.people.length
-                ? role.people.map((a) => help.names[a] ?? '…').join(', ')
+                ? role.people.map((a) => nameIn(help.names, a)).join(', ')
                 : t('nobody yet')}
             </span>
           </div>

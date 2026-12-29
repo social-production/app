@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
@@ -67,6 +68,7 @@
     <button
       class="history-toggle"
       type="button"
+      data-opens={`decision-${entry.id}`}
       aria-label={`${entry.kindLabel}, ${statusLabel(entry.status)}`}
       onclick={open}
     >
@@ -74,7 +76,7 @@
       <span class="history-copy">
         <span class="history-kicker">{t(entry.kindLabel)}</span>
         <span class="history-meta"
-          >{names[entry.author] ?? '…'} · {relativeTime(entry.createdAt)} · {t(
+          >{nameIn(names, entry.author)} · {relativeTime(entry.createdAt)} · {t(
             '{yes} yes, {no} no',
             {
               yes: entry.yes,
@@ -118,7 +120,7 @@
           : sheet.status === 'Open'
             ? null
             : t("Didn't pass")}
-        meta={`${names[sheet.author] ?? '…'} · ${relativeTime(sheet.createdAt)}`}
+        meta={`${nameIn(names, sheet.author)} · ${relativeTime(sheet.createdAt)}`}
       />
     {/if}
   {/snippet}

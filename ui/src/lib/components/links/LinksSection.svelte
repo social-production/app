@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { VoteChoice } from '#lib/domain/governance.ts';
@@ -105,7 +106,7 @@
           {#if sever}
             <LinkVoteCard
               request={sever}
-              proposer={names[sever.proposedBy] ?? '…'}
+              proposer={nameIn(names, sever.proposedBy)}
               pending={pendingId === sever.id}
               {onVote}
             />

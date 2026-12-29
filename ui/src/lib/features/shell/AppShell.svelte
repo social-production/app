@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { untrack, type Snippet } from 'svelte';
+  import type { Snippet } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
@@ -26,12 +26,15 @@
   import { startShellLoops } from './shellLoops.svelte.ts';
   import { MapToggle } from './mapToggle.svelte.ts';
   import { createLinks, surfaceLinks } from './createLinks.ts';
-  import { frameWidth } from './frameWidth.ts';
+  import { feedLook, setFeedRoom } from '#lib/stores/feedLook.svelte.ts';
+  import { feedAttributes, frameWidth } from './frameWidth.ts';
   import { navTabs } from './navTabs.ts';
+  import { RailChoice } from './railChoice.svelte.ts';
   import { railSwipe } from './railSwipe.ts';
   import { provideShellContexts } from './shellContexts.ts';
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
+  import ShellPage from './ShellPage.svelte';
   import { isFeedSurface, ScrollChrome, slidesBars } from './scrollChrome.svelte.ts';
   import '#lib/components/shell/shell.css';
   import '#lib/components/styles/additions.css';
@@ -72,8 +75,15 @@
   const immersive = $derived(compact && chatChrome.immersive);
   // Sign-up has its own logo, so the top bar goes as it does for an open chat.
   const shellTopbarHeight = $derived(immersive || authSurface ? 0 : topbarHeight);
+  // On a computer a feed is as wide, and in as many columns, as this person chose (ADR 0203).
+  let mainWidth = $state(0);
+  $effect.pre(() => setFeedRoom(mainWidth, compact));
   const frameMaxWidth = $derived(
-    frameWidth(page.url.pathname, { compact, rails: leftOpen || rightOpen }),
+    frameWidth(page.url.pathname, {
+      compact,
+      rails: leftOpen || rightOpen,
+      feed: feedLook.width,
+    }),
   );
   const bottomNav = $derived(compact && !immersive ? 'var(--shell-bottom-nav-height)' : '0px');
   // Known to be signed out (not still connecting): no Notifications or Messages to offer.
@@ -94,19 +104,15 @@
 
   startShellLoops();
 
-  // The activity rail's badge counts cards you haven't opened or cleared, and the first
-  // desktop load opens it when there is something to do (until you toggle it yourself).
+  // The activity rail's badge counts cards you haven't opened or cleared.
   const railCount = $derived(
     countActionable(activityRail.items, activityRail.dismissed, activityRail.seen),
   );
-  let railPreferenceApplied = false;
-  $effect(() => {
-    if (railPreferenceApplied || compact || !activityRail.loaded) return;
-    railPreferenceApplied = true;
-    if (railCount > 0 && !authSurface && !guest && !page.url.pathname.startsWith('/messages')) {
-      untrack(() => (rightOpen = true));
-    }
-  });
+  const railChoice = new RailChoice(
+    () => railCount > 0 && !authSurface && !guest && !page.url.pathname.startsWith('/messages'),
+    () => compact,
+    () => (rightOpen = true),
+  );
 
   // web's isFeedDiscoveryPath: the "+" sits on feeds, never on onboarding or over the map.
   const feed = $derived(!authSurface && !map.open && isFeedSurface(page.url.pathname));
@@ -115,12 +121,13 @@
   const docksCreate = $derived(compact && signedIn && !immersive && !authSurface);
   let createOpen = $state(false);
   const toggleCreate = (): void => void ((moreOpen = false), (createOpen = !createOpen));
-  // Phone feeds slide the bars away while you scroll down (scrollChrome.svelte.ts).
+  // Scrolling down slides the bars away on phones, and a page's own floating bar everywhere
+  // (scrollChrome.svelte.ts).
   const scroll = new ScrollChrome(() => ({
-    on: compact && !authSurface && !map.open && slidesBars(page.url.pathname) && !immersive,
+    on: !authSurface && !map.open && slidesBars(page.url.pathname) && !immersive,
     path: page.url.pathname,
   }));
-  const slid = $derived(scroll.hidden && !leftOpen && !rightOpen && !moreOpen);
+  const slid = $derived(compact && scroll.hidden && !leftOpen && !rightOpen && !moreOpen);
 
   function isActive(href: string): boolean {
     const path = page.url.pathname;
@@ -144,7 +151,7 @@
 
   function toggleRight(): void {
     rightOpen = guest ? false : !rightOpen;
-    railPreferenceApplied = true;
+    railChoice.made = true;
     if (compact && rightOpen) leftOpen = false;
     if (rightOpen) refreshActivityRail();
   }
@@ -172,6 +179,7 @@
   class:shell-map-page={mapPage}
   class:feed-chrome-collapsed={immersive}
   class:shell-chrome-slid={slid}
+  class:shell-page-bar-slid={slid || (!compact && scroll.hidden)}
   style={`--left-width: ${leftOpen && !compact && !authSurface ? '262px' : '0px'}; --right-width: ${rightOpen && !compact && !authSurface ? '292px' : '0px'}; --topbar-height: ${shellTopbarHeight}px; --topbar-natural-height: ${topbarHeight}px; --compact-content-offset: 0px; --shell-bottom-nav-offset: ${bottomNav}; --install-banner-offset: 0px; --shell-scroll-pad: ${bottomNav}; --shell-dock-safe-bottom: ${bottomNav === '0px' ? 'var(--shell-safe-bottom)' : '0px'}; --main-frame-max-width: ${frameMaxWidth};`}
 >
   <Topbar
@@ -193,6 +201,8 @@
     onSearch={openSearch}
     onSignIn={() => goto(resolve('/onboarding'))}
     auth={authSurface}
+    theme={appearance.theme}
+    onTheme={(theme) => setAppearance({ theme })}
   />
 
   {#if compact && (leftOpen || rightOpen)}
@@ -221,9 +231,14 @@
       {/if}
     </aside>
 
-    <main class="main-content" class:main-content-compact={compact}>
+    <main
+      class="main-content"
+      class:main-content-compact={compact}
+      bind:clientWidth={mainWidth}
+      {...feedAttributes(page.url.pathname)}
+    >
       <div class="main-frame">
-        {@render children()}
+        <ShellPage>{@render children()}</ShellPage>
       </div>
       {#if showCreateFab || docksCreate}
         <CreateFab

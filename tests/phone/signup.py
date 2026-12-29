@@ -82,8 +82,8 @@ def fill_in(phone, name):
     for i, number in enumerate(asked):
         phone.write(i, words[number])
     phone.go_on("Next", to="Before you join")
-    phone.tap(phone.find(ADULT))
-    phone.tap(phone.find(AGREE))
+    phone.tap(phone.find_clear(ADULT))
+    phone.tap(phone.find_clear(AGREE))
     phone.picture("3-agree")
     return list(words.values())
 

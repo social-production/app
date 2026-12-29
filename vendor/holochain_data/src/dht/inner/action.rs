@@ -3,7 +3,7 @@
 use crate::models::dht::{ActionRow, AgentActivityItem, AgentActivityRow, ValidatedActionRow};
 use holo_hash::{ActionHash, AgentPubKey, AnyLinkableHash, EntryHash, HoloHashed};
 use holochain_integrity_types::prelude::{
-    Action, ActionData, ActionHeader, Entry, EntryVisibility, RecordValidity, Signature,
+    Action, ActionData, ActionHeader, ActionType, Entry, EntryVisibility, RecordValidity, Signature,
     SignedHashed,
 };
 use holochain_zome_types::prelude::{ChainOpType, SignedActionHashed};
@@ -136,6 +136,36 @@ where
     .bind(i64::from(RecordValidity::Accepted))
     .fetch_all(executor)
     .await?;
+    rows.into_iter().map(row_to_signed_action_hashed).collect()
+}
+
+/// Social Production (ADR 0205): [`get_actions_by_author`], only the actions of `types`.
+pub(crate) async fn get_actions_by_author_of<'e, E>(
+    executor: E,
+    author: AgentPubKey,
+    types: &[ActionType],
+) -> sqlx::Result<Vec<SignedActionHashed>>
+where
+    E: Executor<'e, Database = Sqlite>,
+{
+    let mut query = QueryBuilder::<Sqlite>::new(
+        "SELECT hash, author, seq, prev_hash, timestamp, action_type,
+                action_data, signature, entry_hash, private_entry, record_validity
+         FROM Action WHERE author = ",
+    );
+    query.push_bind(author.get_raw_36());
+    query.push(" AND record_validity = ");
+    query.push_bind(i64::from(RecordValidity::Accepted));
+    query.push(" AND action_type IN (");
+    let mut listed = query.separated(", ");
+    for kind in types {
+        listed.push_bind(i64::from(*kind));
+    }
+    query.push(") ORDER BY seq ASC");
+    let rows = query
+        .build_query_as::<ActionRow>()
+        .fetch_all(executor)
+        .await?;
     rows.into_iter().map(row_to_signed_action_hashed).collect()
 }
 

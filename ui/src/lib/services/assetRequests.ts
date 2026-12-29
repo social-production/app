@@ -3,7 +3,7 @@ import type { HoldingBody } from '#lib/domain/holding.ts';
 import type { LoanItem } from '#lib/domain/loans.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
-import { listHoldingBodies } from './holding.ts';
+import { listHoldingBodies, listHoldingBodiesFast } from './holding.ts';
 import { isPrivateSeed } from '#lib/domain/projects.ts';
 import { loanFlags, loanKey, PRIVATE_EVENT } from './loans.ts';
 import { myAgent } from './people.ts';
@@ -51,16 +51,27 @@ export function managerTitle(body: HoldingBody & { project: string }): Promise<s
   );
 }
 
-/** The asset management projects of approved holding bodies (each body opens one). */
+/**
+ * The asset management projects of approved holding bodies (each body opens one), from the seed's quick
+ * copy when it has any: your own cell can take minutes to list them on a busy node (ADR 0202).
+ */
 export async function assetManagers(): Promise<Manager[]> {
+  const quick = await listHoldingBodiesFast().then(managingBodies, () => []);
+  const bodies = quick.length > 0 ? quick : managingBodies(await listHoldingBodies());
   const found = await Promise.all(
-    managingBodies(await listHoldingBodies()).map(async (body) => ({
-      id: body.project,
-      title: await managerTitle(body),
-      body,
-    })),
+    bodies.map(async (body) => ({ id: body.project, title: await managerTitle(body), body })),
   );
   return found.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+/** The body that opened this asset management project, or null: from the seed's quick copy, else (it was
+ * opened a moment ago) from your own cell. */
+export async function holdingBodyOf(project: string): Promise<HoldingBody | null> {
+  const here = (all: HoldingBody[]) => managingBodies(all).find((b) => b.project === project);
+  const own = listHoldingBodies().then(here);
+  own.catch(() => undefined); // only matters when the quick copy doesn't know it
+  const quick = await listHoldingBodiesFast().then(here, () => undefined);
+  return quick ?? (await own) ?? null;
 }
 
 const micros = (ms: number) => ms * 1000;

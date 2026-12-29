@@ -2,9 +2,11 @@ import { CellType, setSigningCredentials, type ActionHash, type CellId } from '@
 
 import { freshNonce } from '#lib/domain/oneChat.ts';
 
-import { callZome, connect, connection, isGuest, personHere } from './connection.ts';
+import { callZome, connect, connection, isConnecting, isGuest, personHere } from './connection.ts';
 import { grantCell } from './browserSession.ts';
 import { guestCell } from './guest.ts';
+import { rememberCommons, rememberedCommons } from './earlySocket.ts';
+import { pageWaits } from './pageReads.ts';
 import { spaceInSeed, tagSeed, tagSpace } from './spaces.ts';
 
 /** Cell ids resolved (or being resolved) this page view, by network seed. Two reads of a
@@ -24,7 +26,15 @@ export const admitWith = (seed: string, proof: Uint8Array): void =>
  * hash>` names the space, and calls through the returned cell id name it (`spaceOf`). A
  * private event is still its own network (a clone seeded `<creator>.private.<nonce>`).
  */
-export async function projectCell(networkSeed: string, title: string): Promise<CellId> {
+export function projectCell(networkSeed: string, title: string): Promise<CellId> {
+  return pageWaits(cellFor(networkSeed, title));
+}
+
+async function cellFor(networkSeed: string, title: string): Promise<CellId> {
+  // A page this device kept shows before the connection is made: its cell is known too.
+  const early = isConnecting() ? rememberedCommons() : null;
+  const kept = early && spaceInSeed(networkSeed);
+  if (kept) return spaceIn(early, networkSeed, kept);
   // A guest reads the project through the gateway's archivist instead (guest.ts).
   if (!(await connect()) && isGuest()) return guestCell(networkSeed);
   const space = spaceInSeed(networkSeed);
@@ -55,18 +65,21 @@ async function findCommons(): Promise<CellId> {
   if (base?.type !== CellType.Provisioned) throw new Error('This account has no project cell.');
   const cellId = base.value.cell_id;
   if (session) setSigningCredentials(cellId, session);
+  rememberCommons([cellId[0], cellId[1]]);
   return cellId;
+}
+
+function spaceIn(commons: CellId, networkSeed: string, space: ActionHash): CellId {
+  const cell: CellId = [commons[0], commons[1]];
+  tagSpace(cell, space);
+  tagSeed(cell, networkSeed);
+  return cell;
 }
 
 function spaceCell(networkSeed: string, space: ActionHash): Promise<CellId> {
   const cached = known.get(networkSeed);
   if (cached) return cached;
-  const resolving = commonsCell().then((base) => {
-    const cell: CellId = [base[0], base[1]];
-    tagSpace(cell, space);
-    tagSeed(cell, networkSeed);
-    return cell;
-  });
+  const resolving = commonsCell().then((base) => spaceIn(base, networkSeed, space));
   known.set(networkSeed, resolving);
   resolving.catch(() => known.delete(networkSeed));
   return resolving;
@@ -77,7 +90,7 @@ function spaceCell(networkSeed: string, space: ActionHash): Promise<CellId> {
  * `<creator key>.<direct|group>.<nonce>`, ADR 0043). Only the seed's holders can find it.
  */
 export function conversationCell(networkSeed: string): Promise<CellId> {
-  return cloneOf('conversation', networkSeed, 'chat');
+  return pageWaits(cloneOf('conversation', networkSeed, 'chat'));
 }
 
 /** The network seeds of every clone of `role` on this node: the private events this person

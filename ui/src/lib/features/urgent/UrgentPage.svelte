@@ -1,9 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
   import BackButton from '#lib/components/BackButton.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import { relativeTime } from '#lib/domain/time.ts';
@@ -24,7 +23,7 @@
   const s = new UrgentState();
   $effect(() => {
     void s.load();
-    return onReturn(() => void s.load());
+    return onReturn(() => s.load());
   });
 </script>
 
@@ -47,7 +46,7 @@
   {#if s.error}<p class="urgent-error" role="alert">{s.error}</p>{/if}
 
   {#if !s.loaded}
-    <LoadingLine /><SkeletonRows kind="row" count={3} />
+    <Loading />
   {:else if !s.current}
     {#if !s.error}
       <EmptyState

@@ -1,10 +1,11 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import FeedbackCard from '#lib/components/feedback/FeedbackCard.svelte';
   import FeedbackComposeSheet from '#lib/components/feedback/FeedbackComposeSheet.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import { onPull } from '#lib/stores/returns.ts';
   import {
     emptyFeedbackCopy,
     shownFeedback,
@@ -38,6 +39,7 @@
 
   $effect(() => {
     void fb.load();
+    return onPull(() => fb.load());
   });
 </script>
 
@@ -71,7 +73,7 @@
   {#if fb.error}
     <p class="feedback-note warning">{fb.error}</p>
   {:else if fb.loading}
-    <SkeletonRows count={3} />
+    <Loading />
   {:else if items.length === 0}
     {@const empty = emptyFeedbackCopy(filter)}
     <EmptyState icon="message" title={empty.title} text={empty.text} />

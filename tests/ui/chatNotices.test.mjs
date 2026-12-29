@@ -26,6 +26,7 @@ const view = (state) => {
 fake(
   '#lib/holo/index.ts',
   `const node = globalThis.node;
+   export const rememberedAccount = () => 'me';
    export const enableNotices = null, onNotice = null;
    export const sendNotice = async (to, notice) => {
      node.sent.push([notice.kind, to.join(), notice.title, notice.body]);

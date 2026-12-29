@@ -5,6 +5,7 @@
 //! the project's existing domain types. The parent module holds the
 //! corresponding write operations.
 
+use super::chain_query::{entry_asked, kinds_asked};
 use super::DhtStore;
 use crate::prelude::ActionSequenceAndHash;
 use crate::query::{StateQueryError, StateQueryResult};
@@ -2156,13 +2157,25 @@ impl DhtStore<DbRead<Dht>> {
     /// redacted (`None`) under `public_only`. The private entry itself is
     /// resolved via `get_entry(.., Some(author))`, so an author always sees
     /// their own private entries and never another agent's.
+    ///
+    /// Social Production (ADR 0205): of what `query` asks for by kind, only that is read (see
+    /// `chain_query.rs`). Upstream reads the whole chain with all its entries each time.
     pub async fn source_chain_records(
         &self,
         author: &AgentPubKey,
-        include_entries: bool,
+        query: &ChainQueryFilter,
         public_only: bool,
     ) -> StateQueryResult<Vec<Record>> {
-        let sahs: Vec<SignedActionHashed> = self.db().get_actions_by_author(author.clone()).await?;
+        let include_entries = query.include_entries;
+        let sahs: Vec<SignedActionHashed> = match kinds_asked(query) {
+            Some(kinds) if kinds.is_empty() => Vec::new(),
+            Some(kinds) => {
+                self.db()
+                    .get_actions_by_author_of(author.clone(), &kinds)
+                    .await?
+            }
+            None => self.db().get_actions_by_author(author.clone()).await?,
+        };
 
         // Decide which entries to attach. Collect the entry hashes that
         // actually need fetching so they can be read in a single batch rather
@@ -2176,7 +2189,8 @@ impl DhtStore<DbRead<Dht>> {
                 let action = &sah.hashed.content;
                 let private_entry = action_entry_is_private(action);
 
-                if include_entries && (!private_entry || !public_only) {
+                let asked = include_entries && entry_asked(query, action);
+                if asked && (!private_entry || !public_only) {
                     if let Some(entry_hash) = action.data.entry_hash() {
                         wanted_entry_hashes.push(entry_hash.clone());
                         return Some(entry_hash.clone());

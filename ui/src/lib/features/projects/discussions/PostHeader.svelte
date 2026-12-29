@@ -5,6 +5,7 @@
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
   import { isHidden } from '#lib/domain/moderation.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { postedAt } from '#lib/domain/time.ts';
   import { msg, t } from '#lib/i18n/index.ts';
 
@@ -24,7 +25,7 @@
 
   const project = $derived(state.project);
   const charter = $derived(state.project?.charter);
-  const name = $derived(project ? (state.names[project.creator] ?? '…') : '…');
+  const name = $derived(nameIn(state.names, project?.creator ?? ''));
 </script>
 
 {#if project && charter}

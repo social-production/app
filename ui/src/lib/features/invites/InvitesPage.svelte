@@ -1,8 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
   import { endedAgo } from '#lib/domain/activityHistory.ts';
   import { zoneOf } from '#lib/domain/activityTime.ts';
@@ -12,6 +11,7 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { answerInvite, pendingInvites, type PendingInvite } from '#lib/services/events.ts';
   import { notifications } from '#lib/stores/notifications.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -25,11 +25,14 @@
   let error = $state('');
   let busyId = $state<string | null>(null);
 
-  $effect(() => {
+  const load = (): Promise<unknown> =>
     pendingInvites()
       .then((found) => (invites = found))
       .catch((e: unknown) => (error = explain(e)))
       .finally(() => (loading = false));
+  $effect(() => {
+    void load();
+    return onPull(load);
   });
 
   async function answer(invite: PendingInvite, accept: boolean): Promise<void> {
@@ -60,7 +63,7 @@
   </header>
   {#if error}<p class="muted" role="alert">{error}</p>{/if}
   {#if loading}
-    <LoadingLine /><SkeletonRows kind="row" count={3} />
+    <Loading />
   {:else if invites.length === 0}
     <EmptyState
       icon="people"

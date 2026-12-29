@@ -3,6 +3,7 @@ import { t } from '#lib/i18n/index.ts';
 import { deviceIndex, deviceLocations } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { homeGateway, inNativeApp } from './nodes.ts';
+import { pageRead } from './pageReads.ts';
 
 const NO_NODE = 'No node configured (VITE_SP_GATEWAYS).';
 
@@ -10,6 +11,16 @@ const NO_NODE = 'No node configured (VITE_SP_GATEWAYS).';
  * home gateway. A device refusal of the request itself (4xx) is final; one that says the
  * device has no index ready (5xx) falls back to the gateway, or stands when there is none. */
 function fromIndex<T>(
+  route: string,
+  query: Record<string, string>,
+  gateway: (g: string) => Promise<T>,
+): Promise<T> {
+  // Where you are looking around stays off the device's storage.
+  const read = { cell: 'index', fn: route, payload: query, open: route !== 'region' };
+  return pageRead(read, () => onceRead(() => fromNode(route, query, gateway)));
+}
+
+function fromNode<T>(
   route: string,
   query: Record<string, string>,
   gateway: (g: string) => Promise<T>,
@@ -70,7 +81,7 @@ async function onceRead<T>(ask: () => Promise<T>): Promise<T> {
 
 /** The public project feed (GET /index/projects). */
 export function projectFeed<T>(query: Record<string, string>): Promise<T> {
-  return onceRead(() => fromIndex('projects', query, (g) => gatewayApi.projects<T>(g, query)));
+  return fromIndex('projects', query, (g) => gatewayApi.projects<T>(g, query));
 }
 
 /** People whose name or bio matches (GET /index/people). */
@@ -80,7 +91,7 @@ export function peopleIndex<T>(query: Record<string, string>): Promise<T> {
 
 /** Channels and communities, first handle first (GET /index/scopes, ADR 0068). */
 export function scopeIndex<T>(query: Record<string, string>): Promise<T> {
-  return onceRead(() => fromIndex('scopes', query, (g) => gatewayApi.scopes<T>(g, query)));
+  return fromIndex('scopes', query, (g) => gatewayApi.scopes<T>(g, query));
 }
 
 /** Agents a bot review paused (GET /index/paused, ADR 0074). */
@@ -110,5 +121,5 @@ export function placeIndex<T>(
   route: 'map-markers' | 'region' | 'links',
   query: Record<string, string>,
 ): Promise<T> {
-  return onceRead(() => fromIndex(route, query, (g) => gatewayApi.places<T>(g, route, query)));
+  return fromIndex(route, query, (g) => gatewayApi.places<T>(g, route, query));
 }

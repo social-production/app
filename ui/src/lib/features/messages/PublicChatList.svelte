@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
   import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
@@ -24,11 +24,11 @@
 </script>
 
 {#if waiting && !publicChats.loaded}
-  <SkeletonRows kind="row" count={5} />
+  <Loading />
 {:else if publicChats.error && publicChats.chats.length === 0}
   <div class="empty-state">{publicChats.error}</div>
 {:else if !publicChats.loaded}
-  <SkeletonRows count={4} kind="row" />
+  <Loading />
 {:else if publicChats.chats.length === 0}
   <EmptyState
     icon="message"

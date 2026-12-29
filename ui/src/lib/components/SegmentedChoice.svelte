@@ -8,7 +8,7 @@
     value: V;
     ariaLabel: string;
     /** `count` shows as a small number after the label (Take part's Activities | Code). */
-    options: { value: V; label: string; count?: number }[];
+    options: { value: V; label: string; count?: number; disabled?: boolean }[];
     onChange: (value: V) => void;
   }
 
@@ -22,6 +22,7 @@
       role="radio"
       aria-checked={option.value === value}
       class:on={option.value === value}
+      disabled={option.disabled}
       onclick={() => onChange(option.value)}
       >{t(option.label)}{#if option.count !== undefined}<span class="segmented-count"
           >{option.count}</span

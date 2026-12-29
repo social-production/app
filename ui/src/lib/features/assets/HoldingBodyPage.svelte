@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
@@ -6,7 +7,6 @@
   import BackButton from '#lib/components/BackButton.svelte';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import StandingDot from '#lib/components/assets/StandingDot.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { purchasesBy } from '#lib/domain/assets.ts';
   import { markSide, supportShare, type HoldingBody } from '#lib/domain/holding.ts';
   import type { Place } from '#lib/domain/places.ts';
@@ -17,7 +17,9 @@
     markHoldingBody,
     openHoldingProject,
   } from '#lib/services/holding.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
@@ -45,7 +47,7 @@
   let busy = $state(false);
   let purchases = $state<Record<string, number>>({});
 
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
 
   /** The seed's quick copy first, then your own cell's: only that knows your vote and what you
    * just changed (the buttons never lit up, 19–23 Dec). */
@@ -67,6 +69,8 @@
     );
   });
 
+  $effect(() => onPull(() => load()));
+
   async function run(task: () => Promise<unknown>): Promise<void> {
     busy = true;
     error = undefined;
@@ -80,8 +84,8 @@
     }
   }
 
-  const mark = (m: 'support' | 'oppose') =>
-    run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
+  const mark = async (m: 'support' | 'oppose') =>
+    requireViewer() && run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
 
   async function openProject(b: HoldingBody, place: Place, tags: string[]): Promise<void> {
     await run(async () => {
@@ -97,7 +101,7 @@
 <section class="assets-page hb-page">
   <BackButton />
   {#if body === undefined}
-    {#if !error}<SkeletonRows count={4} />{/if}
+    {#if !error}<Loading />{/if}
   {:else if body === null}
     <p class="assets-empty">{t('This holding body isn’t listed (yet).')}</p>
   {:else}

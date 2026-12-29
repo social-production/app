@@ -21,7 +21,17 @@ const scaleText = {
   },
 };
 
+/** Code that several pages use comes in one file. Each file is a request and work of its own for
+ *  the browser: a project page took 159 of them, and started late on a phone (ADR 0205). */
+const shared = {
+  name: 'shared',
+  minShareCount: 3,
+  test: (id: string) =>
+    /\/ui\/src\/|\/node_modules\/(svelte|@sveltejs)\//.test(id) && !/\.css/.test(id),
+};
+
 export default defineConfig({
+  build: { rolldownOptions: { output: { codeSplitting: { groups: [shared] } } } },
   css: { postcss: { plugins: [scaleText, rightToLeft] } },
   plugins: [
     sodiumForWorker,

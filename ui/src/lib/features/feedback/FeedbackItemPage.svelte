@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { copyLink } from '#lib/components/copyLink.ts';
   import BackButton from '#lib/components/BackButton.svelte';
@@ -12,7 +12,8 @@
   import { approvalPercent } from '#lib/domain/feedback.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { resolve } from '$app/paths';
 
@@ -30,16 +31,17 @@
 
   // svelte-ignore state_referenced_locally
   const fb = new FeedbackItemState(id);
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   let draft = $state('');
   let replyTo = $state<string | null>(null);
   let shared = $state('');
 
   $effect(() => {
     void fb.load();
+    return onPull(() => fb.load());
   });
 
-  const name = (agent: string): string => fb.names[agent] ?? '…';
+  const name = (agent: string): string => nameIn(fb.names, agent);
   const replyName = $derived(
     replyTo ? name(fb.comments.find((c) => c.id === replyTo)?.author ?? '') : '',
   );
@@ -180,7 +182,7 @@
     {#if fb.loaded}
       <p class="feedback-note">{fb.error}</p>
     {:else}
-      <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
+      <Loading />
     {/if}
   {/if}
   {#if fb.item && fb.error}<p class="feedback-note warning" role="alert">{fb.error}</p>{/if}

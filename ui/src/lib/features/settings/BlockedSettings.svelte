@@ -5,7 +5,8 @@
   import type { BlockRow } from '#lib/domain/blocks.ts';
   import { myBlocks, unblockPerson } from '#lib/services/blocks.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesOf } from '#lib/services/people.ts';
+  import { namesFor } from '#lib/services/names.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/ux/blocking.css';
 
@@ -16,14 +17,21 @@
 
   async function load(): Promise<void> {
     try {
-      rows = await myBlocks();
-      names = await namesOf(rows.map((r) => r.agent));
+      const read = await myBlocks();
+      await namesFor(
+        read.map((r) => r.agent),
+        (agent, name) => (names[agent] = name),
+      );
+      rows = read;
     } catch (e) {
       error = explain(e);
     }
   }
 
-  $effect(() => void load());
+  $effect(() => {
+    void load();
+    return onPull(load);
+  });
 
   async function unblock(agent: string): Promise<void> {
     error = undefined;
@@ -47,9 +55,7 @@
         {#each rows as row (row.agent)}
           <li>
             <div>
-              <a href={resolve('/profile/[agent]', { agent: row.agent })}
-                >{names[row.agent] ?? `${row.agent.slice(0, 10)}…`}</a
-              >
+              <a href={resolve('/profile/[agent]', { agent: row.agent })}>{names[row.agent]}</a>
               <small>{t('Blocked {date}', { date: shortDate(row.at) })}</small>
             </div>
             <button class="set-pill" type="button" onclick={() => void unblock(row.agent)}

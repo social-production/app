@@ -1,17 +1,16 @@
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
 import { myActivityRail } from '#lib/services/activityRail.ts';
-import { clearRail, setRail, useRailViewer } from '#lib/stores/activityRail.svelte.ts';
+import { clearRail, setRail } from '#lib/stores/activityRail.svelte.ts';
 
 let refreshNow: (() => Promise<void>) | null = null;
 
 /**
- * Keep the right rail's cards fresh while `agent` is signed in (web reloads its bootstrap
+ * Keep the right rail's cards fresh while someone is signed in (web reloads its bootstrap
  * rail on focus and after changes): every 3 minutes, and at once when the rail opens. Each
  * round reads every project you're in, so it isn't run more often. A failed round keeps the
  * old cards.
  */
-export function startActivityRail(agent: string): () => void {
-  useRailViewer(agent);
+export function startActivityRail(): () => void {
   const refresh = async (): Promise<void> => {
     try {
       const rail = await myActivityRail();
@@ -31,6 +30,4 @@ export function startActivityRail(agent: string): () => void {
 }
 
 /** web's requestActivityRailRefresh: opening the rail reloads it. */
-export function refreshActivityRail(): void {
-  void refreshNow?.();
-}
+export const refreshActivityRail = async (): Promise<void> => refreshNow?.();

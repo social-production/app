@@ -5,12 +5,11 @@ import type { Project } from '#lib/domain/projects.ts';
 import type { ProjectValue } from '#lib/domain/values.ts';
 import { projectFunds } from '#lib/services/assets.ts';
 import { listProposals } from '#lib/services/governance.ts';
+import { linkVotesWaiting } from '#lib/services/links.ts';
+import { askForPictures } from '#lib/services/pictures.ts';
 import { listPlans } from '#lib/services/plans.ts';
 import { getProject } from '#lib/services/projects.ts';
 import { listValues } from '#lib/services/values.ts';
-
-/** The most a slow fund may hold back the rest of the page, once that is here. */
-const FUND_WAIT_MS = 1_500;
 
 /** What a removed project has left (ADR 0184). The copy this device kept is replaced by it. */
 const NOTHING: [Proposal[], PlanBoard, ProjectValue[]] = [
@@ -33,29 +32,18 @@ async function liveFund(id: string): Promise<FundItem | null> {
   return live.sort((a, b) => a.deadline - b.deadline)[0] ?? null;
 }
 
-/**
- * Everything the Details tab shows, asked for at once. The fund goes to `onFund` as it comes,
- * and the rest waits a moment for it, so its row doesn't push in later (owner, 23 Dec 2026).
- * The project itself goes to `onProject` as it comes: a page never opened here shows it at once
- * instead of waiting for the votes and plans too (ADR 0193).
- */
-export async function readDetail(
-  id: string,
-  onProject: (project: Project) => void,
-  onFund: (fund: FundItem | null) => void,
-) {
+/** Everything the Details tab shows, asked for at once. A fund that can't be read is left out. */
+export async function readDetail(id: string) {
   const project = getProject(id);
-  project.then(onProject, () => undefined); // a failure is thrown below
   const others = Promise.all([listProposals(id), listPlans(id), listValues(id)]);
   others.catch(() => undefined); // awaited below, unless the project turns out to be removed
-  // Asked last: a new phone prepares code in the order it is asked for, and the text needs none of
-  // the fund's. A fund that can't be read leaves the row as it was.
-  const fund = liveFund(id).then(onFund, () => undefined);
+  const fund = liveFund(id).catch(() => null);
   const read = await project;
+  if (read.charter) askForPictures(read.charter);
+  // The Links tab's number; the page itself asks for it once it is drawn.
+  if (read.amMember) void linkVotesWaiting(id).catch(() => undefined);
   const [proposals, plans, values] = read.removed ? NOTHING : await others;
-  const rest = [read, proposals, plans, values] as const;
-  await Promise.race([fund, new Promise((done) => setTimeout(done, FUND_WAIT_MS))]);
-  return rest;
+  return { project: read, proposals, plans, values, fund: await fund };
 }
 
 /** Everyone a project page names. */

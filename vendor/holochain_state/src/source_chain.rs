@@ -867,7 +867,7 @@ where
         let mut records = self
             .dht_store
             .as_read()
-            .source_chain_records(self.author.as_ref(), query.include_entries, public_only)
+            .source_chain_records(self.author.as_ref(), &query, public_only)
             .await?;
 
         // The store returns committed records in ascending sequence order.

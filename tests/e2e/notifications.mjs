@@ -75,8 +75,9 @@ await bubble(bob, hello).waitFor({ timeout: 30_000 });
 await sent(bob);
 log('bob joined and wrote in the chat');
 
-const toAnn = await notified(ann, 'Replied to your proposal');
-assert.match(await toAnn.innerText(), new RegExp(hello));
+// By what was said: an earlier run's card has the same title.
+const toAnn = await notified(ann, hello);
+assert.match(await toAnn.innerText(), /Replied to your proposal/);
 await bell(ann).waitFor({ timeout: 60_000 });
 await shots(ann, `${out}/phone390-notifications`);
 await toAnn.click();

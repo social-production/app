@@ -1,7 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { LIVE_STAGES } from '#lib/domain/assets.ts';
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
   import { guideFor } from '#lib/domain/holdingGuides.ts';
@@ -13,8 +14,9 @@
   } from '#lib/services/holding.ts';
   import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
-  import { goto } from '$app/navigation';
+  import { onPull } from '#lib/stores/returns.ts';
   import { page } from '$app/state';
 
   import { homeArea, type HomeArea } from './homeArea.ts';
@@ -56,7 +58,10 @@
     }
   }
 
+  let round = $state(0);
+  $effect(() => onPull(() => round++));
   $effect(() => {
+    void round;
     // One read of the holding bodies feeds both the list and the network's assets.
     // The bodies tab needs your own marks; the commons only needs who manages what, which the
     // seed's short cache answers at once (ADR 0157).
@@ -95,7 +100,7 @@
   });
 
   async function mark(body: HoldingBody, m: 'support' | 'oppose' | 'neutral'): Promise<void> {
-    if (guest) return void goto(`${resolve('/onboarding')}?next=${encodeURIComponent('/assets')}`);
+    if (!requireViewer()) return;
     busy = body.id;
     try {
       await markHoldingBody(body.id, m);
@@ -186,26 +191,26 @@
   {#if error}
     <p class="assets-error" role="alert">{error}</p>
   {/if}
-  {#if shownTab === 'mine'}
-    {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<SkeletonRows
-        count={3}
-      />{/if}
-  {:else if shownTab === 'bodies'}
-    {#if bodies === null}
-      {#if !error}<SkeletonRows count={3} />{/if}
-    {:else}
-      <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
-      {#if !uncovered}
-        <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+  <TabGate at={shownTab}>
+    {#if shownTab === 'mine'}
+      {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<Loading />{/if}
+    {:else if shownTab === 'bodies'}
+      {#if bodies === null}
+        {#if !error}<Loading />{/if}
+      {:else}
+        <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
+        {#if !uncovered}
+          <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+        {/if}
       {/if}
+    {:else if net === null}
+      <Loading />
+    {:else if shownTab === 'assets'}
+      <NetworkAssetsTab assets={net.assets} managers={net.managers} />
+    {:else if shownTab === 'managers'}
+      <ManagersTab managers={net.managers} />
+    {:else}
+      <NetworkFundsTab funds={openFunds} bodies={bodies ?? []} />
     {/if}
-  {:else if net === null}
-    <SkeletonRows count={4} />
-  {:else if shownTab === 'assets'}
-    <NetworkAssetsTab assets={net.assets} managers={net.managers} />
-  {:else if shownTab === 'managers'}
-    <ManagersTab managers={net.managers} />
-  {:else}
-    <NetworkFundsTab funds={openFunds} bodies={bodies ?? []} />
-  {/if}
+  </TabGate>
 </section>

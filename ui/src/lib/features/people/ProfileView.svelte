@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { cropPhoto, type CropShape } from '#lib/stores/photoCrop.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import type { Snippet } from 'svelte';
 
   import PeopleSheet from '#lib/components/overlay/PeopleSheet.svelte';
@@ -9,10 +9,11 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { acceptedCount, shownRows } from '#lib/domain/follows.ts';
   import { profileHidden } from '#lib/domain/privacy.ts';
-  import { VOUCHES_FOR_FULL, type Person, type Standing } from '#lib/domain/people.ts';
+  import { VOUCHES_FOR_FULL, type Person } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { claimFullStanding, getPerson, getProfileOnly, vouchFor } from '#lib/services/people.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { claimFullStanding, getPerson, vouchFor } from '#lib/services/people.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import ProfileBlockSheet from './ProfileBlockSheet.svelte';
   import { ProfileBlock } from './blockState.svelte.ts';
@@ -33,14 +34,11 @@
   let { agent, children }: { agent: string; children?: Snippet | undefined } = $props();
 
   let person = $state<Person>();
-  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [], deactivated: false };
   let me = $state<Person>();
   let busy = $state(false);
   let error = $state<string>();
 
-  const myAgent = $derived(
-    connection.current.status === 'connected' ? connection.current.agent : '',
-  );
+  const myAgent = $derived(personHere());
   const own = $derived(agent === myAgent);
   const canClaim = $derived(
     own && person?.standing.level === 'New' && person.standing.vouchers.length >= VOUCHES_FOR_FULL,
@@ -61,12 +59,6 @@
   });
 
   async function load(): Promise<void> {
-    // Name and picture first: standing reads can take a minute on a slow network (2026-12-10).
-    void getProfileOnly(agent)
-      .then((profile) => {
-        if (!person && profile) person = { agent, profile, standing: PENDING };
-      })
-      .catch(() => undefined);
     try {
       const [p, mine] = await Promise.all([
         getPerson(agent),
@@ -103,6 +95,7 @@
   $effect(() => {
     void editor.loadCover();
   });
+  $effect(() => onPull(() => Promise.all([load(), follows.load(), editor.loadCover()])));
 
   /** A chosen photo is placed in its frame first (Owner Notes Mockups §3). */
   async function placed(
@@ -256,7 +249,7 @@
         </section>
       {/if}
     {:else if !error}
-      <SkeletonRows count={2} />
+      <Loading />
     {/if}
     {#if error}<p class="warning-card">{error}</p>{/if}
     {#if hidden}
