@@ -218,6 +218,7 @@ pub fn mark_read(call: In<Timestamp>) -> ExternResult<()> {
 #[hdk_extern]
 pub fn read_at(call: In<()>) -> ExternResult<Option<Timestamp>> {
     enter(call)?;
+    acting::only_reading();
     own::read_at()
 }
 
@@ -231,6 +232,7 @@ pub fn my_chat_spaces(_: ()) -> ExternResult<Vec<ActionHash>> {
 #[hdk_extern]
 pub fn list_messages(call: In<()>) -> ExternResult<Vec<MessageView>> {
     enter(call)?;
+    acting::only_reading();
     reads::list()
 }
 
@@ -276,6 +278,7 @@ pub fn vote_report(call: In<ReportVoteInput>) -> ExternResult<ModerationView> {
 #[hdk_extern]
 pub fn moderation(call: In<()>) -> ExternResult<ModerationView> {
     enter(call)?;
+    acting::only_reading();
     reports::status()
 }
 

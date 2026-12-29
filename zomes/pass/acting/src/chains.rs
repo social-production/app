@@ -2,6 +2,7 @@
 //! on the chains of people who carried their records through a network reset (ADR 0175, 0188).
 
 use std::cell::RefCell;
+use std::rc::Rc;
 
 use hdk::prelude::*;
 use migrate_origin::KnownHere;
@@ -18,6 +19,31 @@ struct Elsewhere {
 thread_local! {
     /// Asked for once per zome call.
     static ELSEWHERE: RefCell<Option<Elsewhere>> = const { RefCell::new(None) };
+    /// In a call that writes nothing: what `query` found, by what was asked.
+    static FOUND: RefCell<Option<Vec<(ChainQueryFilter, Rc<Vec<Record>>)>>> =
+        const { RefCell::new(None) };
+}
+
+/// Start a call that writes nothing: [`query`] then reads the caller's chain once for each
+/// question. Each reading goes through everything they ever wrote here, and one project page
+/// asked for all their links six times over (ADR 0205).
+pub fn only_reading() {
+    FOUND.with(|f| {
+        f.borrow_mut().get_or_insert_with(Vec::new);
+    });
+}
+
+/// From here on the call writes, so its questions are asked anew.
+pub fn now_writing() {
+    FOUND.with(|f| *f.borrow_mut() = None);
+}
+
+fn found_before(filter: &ChainQueryFilter) -> Option<Rc<Vec<Record>>> {
+    FOUND.with(|f| {
+        let found = f.borrow();
+        let (_, records) = found.as_ref()?.iter().find(|(asked, _)| asked == filter)?;
+        Some(records.clone())
+    })
 }
 
 /// Where else the caller's records are; nowhere when their key is the person.
@@ -108,8 +134,26 @@ fn own(records: Vec<Record>) -> ExternResult<Vec<Record>> {
 /// private entries stay on the device that wrote them. For what belongs to this device's chain
 /// alone, use `hdk::prelude::query`.
 pub fn query(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
+    Ok(Rc::unwrap_or_clone(query_shared(filter)?))
+}
+
+/// [`query`], for a caller that only looks at what it finds: a call that writes nothing keeps it.
+pub fn query_shared(filter: ChainQueryFilter) -> ExternResult<Rc<Vec<Record>>> {
     // Without its entry a record can't say whose it is.
     let filter = filter.include_entries(true);
+    if let Some(records) = found_before(&filter) {
+        return Ok(records);
+    }
+    let records = Rc::new(read(filter.clone())?);
+    FOUND.with(|f| {
+        if let Some(found) = f.borrow_mut().as_mut() {
+            found.push((filter, records.clone()));
+        }
+    });
+    Ok(records)
+}
+
+fn read(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
     let records = own(hdk::prelude::query(filter.clone())?)?;
     let Elsewhere { devices, carried } = elsewhere()?;
     let mut inputs = Vec::new();

@@ -90,6 +90,7 @@ thread_local! {
 /// Start a call that only reads: what it will need of every proposal is then asked for at once,
 /// not one proposal and one list after another (ADR 0193).
 pub fn only_reading() {
+    acting::only_reading();
     READING.with(|r| r.set(true));
 }
 
@@ -97,12 +98,18 @@ pub fn only_reading() {
 /// ahead stay: a call that proposes adds nothing to the proposals it read before.
 pub fn now_writing() {
     READING.with(|r| r.set(false));
+    acting::now_writing();
+}
+
+/// Whether this call writes nothing (yet).
+pub fn reading() -> bool {
+    READING.with(Cell::get)
 }
 
 /// Read `lists` hanging off each of `bases` at once, with the records in them, if this call
 /// writes nothing.
 pub fn ahead(bases: &[ActionHash], lists: &[LinkTypes]) -> ExternResult<()> {
-    if !READING.with(Cell::get) {
+    if !reading() {
         return Ok(());
     }
     let mut queries = Vec::with_capacity(bases.len() * lists.len());

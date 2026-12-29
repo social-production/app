@@ -1,6 +1,9 @@
 //! Calls this zome makes: the project zome of the same cell (membership, signals, charter)
 //! and the agent's directory cell (standing, ADR 0033).
 
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+
 use hdk::prelude::*;
 use project_integrity::Charter;
 use serde::de::DeserializeOwned;
@@ -17,15 +20,32 @@ fn decode<T: DeserializeOwned + std::fmt::Debug>(
     }
 }
 
+thread_local! {
+    /// What the project zome answered in a call that writes nothing: the charter is asked for by
+    /// the roll and again for what was decided, each time a call of its own (ADR 0205).
+    static ANSWERS: RefCell<BTreeMap<String, ZomeCallResponse>> = const { RefCell::new(BTreeMap::new()) };
+}
+
 fn project<T: DeserializeOwned + std::fmt::Debug>(func: &str) -> ExternResult<T> {
-    let response = call(
+    if !crate::reads::reading() {
+        return decode(ask_project(func)?, func);
+    }
+    if let Some(known) = ANSWERS.with(|a| a.borrow().get(func).cloned()) {
+        return decode(known, func);
+    }
+    let response = ask_project(func)?;
+    ANSWERS.with(|a| a.borrow_mut().insert(func.into(), response.clone()));
+    decode(response, func)
+}
+
+fn ask_project(func: &str) -> ExternResult<ZomeCallResponse> {
+    call(
         CallTargetCell::Local,
         ZomeName::from("project"),
         func.into(),
         None,
         space_scope::pass(())?,
-    )?;
-    decode(response, func)
+    )
 }
 
 /// Whether an asset may move to the holding body `to` (`assets/check_transfer`, ADR 0136).

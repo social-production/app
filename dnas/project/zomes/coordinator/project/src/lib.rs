@@ -101,6 +101,7 @@ pub fn my_organizer_role(call: In<()>) -> ExternResult<Option<OrganizerRole>> {
 #[hdk_extern]
 pub fn my_membership(call: In<()>) -> ExternResult<Option<ActionHash>> {
     enter(call)?;
+    acting::only_reading();
     people::my_membership()
 }
 
@@ -150,6 +151,7 @@ pub fn link_lineage(call: In<LineageInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
     enter(call)?;
+    acting::only_reading();
     let space = space_scope::current()?;
     if space_scope::removed(std::slice::from_ref(&space))?.contains(&space) {
         return view::removed(&space).map(Some);

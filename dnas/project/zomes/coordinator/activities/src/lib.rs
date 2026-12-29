@@ -34,6 +34,7 @@ pub fn create_activity(call: In<NewActivity>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn list_activities(call: In<()>) -> ExternResult<Vec<ActivityView>> {
     enter(call)?;
+    acting::only_reading();
     view::list()
 }
 
