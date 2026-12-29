@@ -68,7 +68,7 @@ test('a public space is kept on the device; private ones, chats and your own lis
   for (const one of secret)
     for (const fn of ['get_project', 'list_messages', 'summary', 'list_comments', 'list_activities'])
       await callCell(one, 'any', fn, null);
-  for (const fn of ['inbox', 'my_spaces', 'my_blocks', 'my_loans']) await callZome('directory', 'identity', fn, null);
+  for (const fn of ['inbox', 'my_spaces', 'my_loans']) await callZome('directory', 'identity', fn, null);
   for (const fn of [
     ...['service_requests', 'urgent_reports', 'event_invites', 'requests', 'my_loans', 'space_loans', 'loan_flags'],
     ...['fund_payments', 'distribution', 'read_at', 'my_membership', 'my_signals', 'get_something_new'],

@@ -31,6 +31,8 @@ const PUBLIC = new Set([
   'list_feedback',
   'list_feedback_comments',
   'comments_of',
+  // Yours alone, but every page needs it to leave out whom you blocked, also before the connection.
+  'my_blocks',
 ]);
 /** A commons space's, which its page shows to anyone, signed out too. Not here: requests and who won
  * them, urgent reports, invites, loans, payments, who gets what of a batch, and what is only yours

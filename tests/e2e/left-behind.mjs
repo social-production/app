@@ -27,7 +27,19 @@ log('bob wrote a post with a comment, and followed ann');
 
 const KEPT = ['sp_names', 'notification-copy:', 'project-page:', 'sp.resume', 'sp.account', 'feed-copy:'];
 const kept = () =>
-  ann.evaluate((all) => all.filter((k) => Object.keys(localStorage).some((key) => key.startsWith(k))), KEPT);
+  ann.evaluate(async (all) => {
+    const found = all.filter((k) => Object.keys(localStorage).some((key) => key.startsWith(k)));
+    // What the server answered (ADR 0205).
+    const answers = await new Promise((done) => {
+      const opening = indexedDB.open('sp-answers', 1);
+      opening.onupgradeneeded = () => opening.result.createObjectStore('answers');
+      opening.onsuccess = () => {
+        const count = opening.result.transaction('answers').objectStore('answers').count();
+        count.onsuccess = () => (opening.result.close(), done(count.result));
+      };
+    });
+    return answers > 0 ? [...found, 'answers'] : found;
+  }, KEPT);
 
 /** Look at everything that keeps a copy. */
 async function lookAround() {
@@ -37,12 +49,14 @@ async function lookAround() {
   await ann.getByText(`Take a bag ${stamp}`).waitFor({ timeout: 120_000 });
   await ann.goto(BASE);
   await ann.waitForFunction(
-    () => ['sp_names', 'notification-copy:', 'project-page:', 'sp.resume'].every((k) =>
+    () => ['sp_names', 'notification-copy:', 'sp.resume'].every((k) =>
       Object.keys(localStorage).some((key) => key.startsWith(k))),
     null,
     { timeout: 120_000 },
   );
-  log('kept while signed in:', (await kept()).join(' '));
+  const here = await kept();
+  assert.ok(here.includes('answers'), 'answers are kept while signed in');
+  log('kept while signed in:', here.join(' '));
 }
 
 await lookAround();

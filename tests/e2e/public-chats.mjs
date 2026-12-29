@@ -30,7 +30,7 @@ async function publicRow(page, unread) {
     await page.getByRole('tab', { name: /^Public/ }).click();
     for (let j = 0; j < 4; j++) {
       const r = row(page);
-      if (await r.count()) {
+      if (await r.isVisible()) {
         const pill = await r.locator('.unread-pill').count();
         const n = pill ? Number(await r.locator('.unread-pill').innerText()) : 0;
         if (n === unread) return r;

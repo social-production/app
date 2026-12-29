@@ -190,15 +190,17 @@ log('a New member with most of the week left sees no limit note');
 // read it over and over, which also kept the bell and the activity panel waiting for ever.
 await ann.goto(projectUrl);
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 60_000 });
-const lastRead = () =>
-  ann.evaluate(() => {
-    const key = Object.keys(localStorage).find((k) => k.startsWith('project-page:'));
-    return JSON.parse(localStorage.getItem(key)).at;
-  });
+let reads = 0;
+ann.on('console', (m) => (reads += /^\[sp-trace\] \S*get_project /.test(m.text())));
+await ann.evaluate(() => localStorage.setItem('sp-trace', '1'));
+await ann.reload();
+await ann.getByRole('heading', { name: title }).waitFor({ timeout: 60_000 });
 await ann.waitForTimeout(10_000);
-const restedAt = await lastRead();
+assert.ok(reads > 0, 'the page is read again behind its copy');
+reads = 0;
 await ann.waitForTimeout(5000);
-assert.equal(await lastRead(), restedAt, 'an open project page is not read again and again');
+assert.equal(reads, 0, 'an open project page is not read again and again');
+await ann.evaluate(() => localStorage.removeItem('sp-trace'));
 log('a project page seen before rests once it is read');
 
 assert.deepEqual(errors, [], 'no page errors');
