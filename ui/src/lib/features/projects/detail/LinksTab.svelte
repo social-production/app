@@ -52,7 +52,9 @@
       () => (page = null),
     );
   });
-  const rows = $derived(linkRows(detail.project?.id ?? '', page, frame?.active ?? null));
+  const rows = $derived(
+    linkRows(detail.project?.id ?? '', page, frame?.active ?? null, frame?.waiting),
+  );
 
   async function submit(targetId: string, summary: string): Promise<void> {
     if (await links.propose(targetId, summary)) composing = false;
@@ -77,7 +79,7 @@
   {#if detail.project && rows.length > 0}<LinksOnMap project={detail.project} />{/if}
   {#if links.error}<p class="tab-loading" role="alert">{links.error}</p>{/if}
 
-  {#if !frame && rows.length === 0}
+  {#if (!frame || frame.waiting) && rows.length === 0}
     <SkeletonRows count={2} kind="row" />
   {:else}
     <LinksSection
