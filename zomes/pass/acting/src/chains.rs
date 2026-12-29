@@ -16,12 +16,14 @@ struct Elsewhere {
     carried: Vec<CarriedRecord>,
 }
 
+/// A question, and what it found.
+type Found = (ChainQueryFilter, Rc<Vec<Record>>);
+
 thread_local! {
     /// Asked for once per zome call.
     static ELSEWHERE: RefCell<Option<Elsewhere>> = const { RefCell::new(None) };
     /// In a call that writes nothing: what `query` found, by what was asked.
-    static FOUND: RefCell<Option<Vec<(ChainQueryFilter, Rc<Vec<Record>>)>>> =
-        const { RefCell::new(None) };
+    static FOUND: RefCell<Option<Vec<Found>>> = const { RefCell::new(None) };
 }
 
 /// Start a call that writes nothing: [`query`] then reads the caller's chain once for each

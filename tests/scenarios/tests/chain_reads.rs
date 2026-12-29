@@ -174,6 +174,8 @@ fn private_entries(records: &[Record]) -> usize {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn reading_only_what_is_asked_finds_what_the_whole_chain_holds() {
+    use ActionType::{Create, CreateLink, Delete, DeleteLink, Update};
+
     let mut conductors = SweetConductorBatch::standard(1).await;
     let seed = format!("{}chain-reads", common::COMMONS);
     let cells = common::project_with_directory(&mut conductors, 1, &seed).await;
@@ -186,7 +188,6 @@ async fn reading_only_what_is_asked_finds_what_the_whole_chain_holds() {
             kinds.extend(compare(cell, public_only).await);
         }
     }
-    use ActionType::{Create, CreateLink, Delete, DeleteLink, Update};
     for kind in [Create, Update, CreateLink] {
         assert!(kinds.contains(&kind), "no {kind:?} among them");
     }
