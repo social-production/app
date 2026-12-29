@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-290 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+291 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -159,6 +159,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell |
 | `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
 | `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
+| `shell.look-guest` | Light, dark and language, signed out | `c/shell/GuestLook.svelte`, `c/shell/ThemeChoice.svelte` | `stores/appearance.svelte.ts` | guest-look |
 | `shell.more-guest` | The More menu, signed out | `c/shell/MobileMoreSheet.svelte` |  | guests, sheets |
 | `shell.networks` | Channels and communities panel | `c/shell/LeftRail.svelte`, `c/shell/RailLinkRow.svelte` |  | shell, rail |
 | `shell.discover` | Discover channels and communities | `f/shell/ScopeDiscoverSheet.svelte` |  | discover, sheets |
@@ -1000,12 +1001,14 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/shell/`
 
 - `CreateFab.svelte`: A short tag after the label ("NEW"); the item is tinted.
+- `GuestLook.svelte`: Signed out on a computer there is no Settings, so light, dark and the language are behind one round button beside "Sign in / Sign up" (owner's drawin…
 - `LeftRail.svelte`: Invites waiting for an answer (web's unreadCounts.invites).
 - `MobileBottomNav.svelte`: Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126).
 - `MobileMoreSheet.svelte`: The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with web's MobileMoreSheet links (profile or sign in, Settings, About)…
 - `RailLinkRow.svelte`: (no description)
 - `SignInToCreate.svelte`: Signed out, the create + explains instead of jumping to sign-up (owner, 2026-11-23):
 - `SvgGlyph.svelte`: eslint-disable-next-line svelte/no-at-html-tags -- static, trusted markup from panelIcons.ts
+- `ThemeChoice.svelte`: System, Light or Dark as one joined control (the owner prefers it joined, 29 Dec 2026):
 - `Topbar.svelte`: Top bar ported from web/src/lib/app/shell/AppShell.svelte; styles live in shell.css.
 
 #### `ui/src/lib/components/values/`

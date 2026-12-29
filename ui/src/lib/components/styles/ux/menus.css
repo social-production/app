@@ -258,6 +258,21 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
 }
 
+/* Signed out on a computer: the same choice under a round button in the top bar. */
+.shell .guest-look {
+  display: grid;
+  place-items: center;
+}
+
+.shell .guest-look-panel {
+  position: fixed;
+  inset: calc(var(--topbar-height) + 4px) 60px auto auto;
+  width: 300px;
+  margin: 0;
+  color: var(--text-main);
+  transform-origin: top right;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .float-panel,
   .shell .create-fab .create-menu {

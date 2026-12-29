@@ -87,6 +87,7 @@
     ]
    ],
    "leads": [
+    "shell.look-guest",
     "shell.networks",
     "shell.activity",
     "shell.search",
@@ -250,6 +251,38 @@
    ],
    "picture": "pictures/shell.more.webp",
    "sheet": "more/signed in"
+  },
+  {
+   "id": "shell.look-guest",
+   "area": "Everywhere",
+   "name": "Light, dark and language, signed out",
+   "type": "popup",
+   "kind": "popup",
+   "form": false,
+   "for": "Changes between light and dark, and the language, before signing in.",
+   "from": [
+    [
+     "shell.top-bar",
+     "the half-dark circle beside Sign in / Sign up"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Only while signed out; members have Settings.",
+   "on": "computer",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "components/shell/GuestLook.svelte",
+   "also": [
+    "components/shell/ThemeChoice.svelte"
+   ],
+   "data": "stores/appearance.svelte.ts",
+   "tests": [
+    "guest-look"
+   ],
+   "nopic": "shows only on a computer, and these pictures are a phone's"
   },
   {
    "id": "shell.more-guest",

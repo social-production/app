@@ -37,6 +37,7 @@ import { oddities } from './hi/oddities.ts';
 import { steps } from './hi/steps.ts';
 import { store } from './hi/store.ts';
 import { feedLook } from './hi/feedLook.ts';
+import { guestLook } from './hi/guestLook.ts';
 import { storeScreens } from './hi/storeScreens.ts';
 import { charging } from './hi/charging.ts';
 
@@ -80,6 +81,7 @@ export const hi: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...guestLook,
   ...feedLook,
   ...charging,
 };

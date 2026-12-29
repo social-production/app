@@ -85,6 +85,7 @@ import { oddities } from './ru/oddities.ts';
 import { steps } from './ru/steps.ts';
 import { store } from './ru/store.ts';
 import { feedLook } from './ru/feedLook.ts';
+import { guestLook } from './ru/guestLook.ts';
 import { storeScreens } from './ru/storeScreens.ts';
 import { charging } from './ru/charging.ts';
 
@@ -185,6 +186,7 @@ export const ru: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...guestLook,
   ...feedLook,
   ...charging,
 };

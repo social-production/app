@@ -6,6 +6,7 @@
   import GroupsIcon from '#lib/components/icons/GroupsIcon.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
 
+  import GuestLook from './GuestLook.svelte';
   import SvgGlyph from './SvgGlyph.svelte';
 
   /** Top bar ported from web/src/lib/app/shell/AppShell.svelte; styles live in shell.css. */
@@ -33,6 +34,8 @@
     toggleMap?: () => void;
     onSearch: (query: string) => void;
     onSignIn: () => void;
+    theme: 'system' | 'light' | 'dark';
+    onTheme: (theme: 'system' | 'light' | 'dark') => void;
     /** web's isAuthSurface (onboarding): only the brand shows. */
     auth?: boolean;
   }
@@ -190,6 +193,7 @@
           </div>
         {/if}
       {:else if !p.compact}
+        <GuestLook theme={p.theme} onTheme={p.onTheme} />
         <button class="utility-link" type="button" onclick={p.onSignIn}
           >{t('Sign in / Sign up')}</button
         >

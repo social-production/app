@@ -203,6 +203,8 @@
     onSearch={openSearch}
     onSignIn={() => goto(resolve('/onboarding'))}
     auth={authSurface}
+    theme={appearance.theme}
+    onTheme={(theme) => setAppearance({ theme })}
   />
 
   {#if compact && (leftOpen || rightOpen)}

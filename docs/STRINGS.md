@@ -622,7 +622,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Custom date range |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Custom range |  | ar bn es fr hi id pt ru zh | features/map/panelState.svelte.ts |
 | Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone. |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Dark |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
+| Dark |  | ar bn es fr hi id pt ru zh | components/shell/ThemeChoice.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
 | Date |  | ar bn es fr hi id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/help/CreateHelpRequest.svelte |
 | Date range |  | ar bn es fr hi id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
 | Dates |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
@@ -1197,8 +1197,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Let {name} merge? | `{name}` | ar bn es fr hi id pt ru zh | domain/softwareVotes.ts |
 | Licence |  | ar bn es fr hi id pt ru zh | components/plans/PlanDetails.svelte |
 | Licence or ticket |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
-| Light |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/network/HelpTab.svelte, features/settings/AppearanceSettings.svelte |
+| Light |  | ar bn es fr hi id pt ru zh | components/shell/ThemeChoice.svelte, features/network/HelpTab.svelte, features/settings/AppearanceSettings.svelte |
 | Light [storage] |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Light, dark and language |  | ar bn es fr hi id pt ru zh | components/shell/GuestLook.svelte |
 | Like |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackItemPage.svelte |
 | Link |  | ar bn es fr hi id pt ru zh | domain/linkHistory.ts |
 | Link a project |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
@@ -2501,7 +2502,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Support it, ask questions and help plan it. Free, and run by its members. |  | ar bn es fr hi id pt ru zh | features/projects/qrcard/cardsPrint.ts |
 | Supporters pay for the seed for now. Nothing here is for sale. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Surfaces |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte |
-| System |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| System |  | ar bn es fr hi id pt ru zh | components/shell/ThemeChoice.svelte, features/settings/AppearanceSettings.svelte |
 | System follows your device's light or dark setting. |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | TBD |  | ar bn es fr hi id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
 | Tag |  | ar bn es fr hi id pt ru zh | components/cards/tagLinks.ts |
@@ -2626,7 +2627,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Their dated posts, wherever they are |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
 | Their name, picture or bio, or something illegal |  | ar bn es fr hi id pt ru zh | features/people/ReportPersonSheet.svelte |
 | Their use, lending, moves and write-offs are decided by the network’s votes in the app. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
-| Theme |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| Theme |  | ar bn es fr hi id pt ru zh | components/shell/ThemeChoice.svelte, features/settings/AppearanceSettings.svelte |
 | There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | There are {n} in all. | `{n}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | There is no privacy switch called {}. |  | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
