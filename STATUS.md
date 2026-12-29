@@ -25,7 +25,8 @@ A director session plans and reviews; at most two agents work, each on a branch:
 
 - **Decided by the owner, 29 Dec:** "Only call directly" is OK as drawn, but its note says more calls will **fail**, not that they will be silent. Members' relays: **one vote** for both jobs (waking phones and passing calls on), so no reset.
 - **Test accounts on the live site are fine** (owner, 29 Dec): everything there goes before the launch.
-- **#615 approved** (all seven questions; the [brackets] are filled in before the launch). Its drawing had an old joined button; the built screen didn't. Brought up to today's main; `delete-account.mjs` passes (it had to wait for the seed's list of posts, made anew every 15 s); merges when GitHub's checks are green.
+- **#615 is live** (29 Dec, 5:02 pm Melbourne; same three DNA hashes). Checked signed out at 390 and 1280 px: feed, a project, the three new pages, Network, About, no page errors. `delete-account.mjs` passed twice on a local seed. Fill in the [brackets] before the launch (`docs/DEPLOYMENT.md`).
+- **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
 
 ## Update (29 Dec 2026, ~3:45 pm Melbourne, cloud session): the switch "Only call directly" is drawn, waiting for the owner's OK
 - **Drawing:** `docs/mockups/only-call-directly.png`. Nothing is built yet. The switch is the last row of Settings › Privacy, off at first, kept on the device. A silent call says under "No audio" that the switch is on.
@@ -33,7 +34,7 @@ A director session plans and reviews; at most two agents work, each on a branch:
 - **Members' own relays need no network reset, from reading the rules (not tried):** the vote can be the one for push relays (`PushRelay`, its author is the computer), and its address can go in a note like `announce_server`, which the integrity rules already accept. That makes it one vote for both jobs, waking phones and passing calls on. A separate vote for calls would need new rules, and so a reset. The owner decides.
 - **Fake data on live:** nearly all in (signed-out feed read today). Left: the last three parts of `scripts/demo-data.sh`, all borrowing (the ladder, compost and pumpkins for the working bee, the planting day's wheelbarrow and seedlings). They need the demo people's words, which are on the owner's PC; no PC was connected to this session.
 - **Checks on GitHub:** the nightly of 29 Dec is green (`ci`, `desktop`, `phones`, on 9dc92b6b). The red `desktop` and `platforms` runs on a83ee41e are only the Mac and iPhone jobs, which were cancelled; the other systems passed.
-- **Open PRs:** #615 (see above). #609 is merged as drafts, which closed #471. #603 and #578 clash with main: #603's fix of `scope_pictures` isn't on main yet, #578 (take out the nonce queue) belongs to the speed work.
+- **Open PRs:** #609 is merged as drafts, which closed #471. #603 and #578 clash with main: #603's fix of `scope_pictures` isn't on main yet, #578 (take out the nonce queue) belongs to the speed work.
 - **Next:** the list of ten above, then the switch, then members' relays.
 
 ## Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
