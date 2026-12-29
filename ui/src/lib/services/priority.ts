@@ -35,7 +35,6 @@ export function untilRead<R>(read: () => Promise<R>): Promise<R> {
       try {
         return await read();
       } catch (e) {
-        console.warn('AGAIN rror', String(e), (e as Error).stack);
         if (!pageStillOpening()) throw e;
         await new Promise((done) => setTimeout(done, AGAIN_MS));
       }

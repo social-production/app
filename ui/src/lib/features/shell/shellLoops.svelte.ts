@@ -64,7 +64,8 @@ export function startShellLoops(): void {
 
   const signedIn = (): boolean => connection.current.status === 'connected';
   $effect(() => {
-    if (signedIn()) return untrack(() => startBell(() => page.url.pathname.startsWith('/messages')));
+    if (signedIn())
+      return untrack(() => startBell(() => page.url.pathname.startsWith('/messages')));
   });
   // The left rail lists the channels and communities you joined (ADR 0068).
   $effect(() => {

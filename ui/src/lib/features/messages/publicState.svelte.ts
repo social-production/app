@@ -15,13 +15,16 @@ export class PublicState {
   chats = $state<PublicChat[]>(last ?? []);
   loaded = $state(!!last);
   error = $state('');
+  private shown = false;
   private stop: (() => void) | undefined;
 
-  start(): void {
+  /** `now`: the list, or a chat of it, is what the page shows. */
+  start(now: boolean): void {
+    this.shown ||= now;
+    if (now && !this.loaded) void this.refresh();
     if (this.stop) return;
     this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: REFRESH_MS });
-    if (this.loaded) pageGate.whenWhole(() => void this.refresh());
-    else void this.refresh();
+    if (this.loaded || !now) pageGate.whenWhole(() => void this.refresh());
   }
 
   dispose(): void {
@@ -31,7 +34,7 @@ export class PublicState {
 
   async refresh(): Promise<void> {
     try {
-      const rows = await myProjectChats(!this.loaded);
+      const rows = await myProjectChats(this.shown && !this.loaded);
       // web's byPinnedThenRecent.
       this.chats = rows.sort((a, b) => +b.pinned - +a.pinned || b.activeAt - a.activeAt);
       last = this.chats;

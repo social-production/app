@@ -71,11 +71,15 @@ export class InboxState {
     Object.assign(this, { read, all, names: { ...names }, me, loaded: true });
   }
 
-  start(): void {
+  /** `only`: the chat this page opens on. It shows without waiting for the others, which aren't
+   * on screen; they are read once it is whole. */
+  start(only: string | null = null): void {
     if (this.stop) return;
     this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: INBOX_REFRESH_MS });
     // The list as last read shows whole at once; the fresh one follows it (ADR 0205).
     if (this.loaded) pageGate.whenWhole(() => void this.refresh());
+    else if (only)
+      void this.refresh(only).then(() => pageGate.whenWhole(() => void this.refresh()));
     else void this.refresh();
   }
 
@@ -84,9 +88,11 @@ export class InboxState {
     this.stop = undefined;
   }
 
-  async refresh(): Promise<void> {
+  async refresh(only: string | null = null): Promise<void> {
     try {
-      const [me, invites, blocked] = await Promise.all([myAgent(), myChats(), blockedSince()]);
+      const [me, every, blocked] = await Promise.all([myAgent(), myChats(), blockedSince()]);
+      const one = only ? every.filter((i) => i.seed === only) : [];
+      const invites = one.length > 0 ? one : every;
       this.me = me;
       const settled = await Promise.allSettled(invites.map((i) => chatSummary(i.seed, i.at)));
       // A chat that didn't answer this time keeps its last row.
@@ -96,14 +102,16 @@ export class InboxState {
         return old ? [old] : [];
       });
       this.read = rows;
-      noteChats(
-        settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
-        invites.map((i) => i.seed),
-      );
+      if (invites === every)
+        noteChats(
+          settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+          invites.map((i) => i.seed),
+        );
       const all = this.listed(rows, blocked);
       await this.loadNames(all);
       this.all = all;
       this.loaded = true;
+      if (invites !== every) return;
       last = { read: this.read, all: this.all, names: this.names, me };
       this.error = '';
       void moveLateMessages(this.all, this.me, inTurn).catch(() => undefined);

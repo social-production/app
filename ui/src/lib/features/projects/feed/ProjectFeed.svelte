@@ -194,7 +194,7 @@
           <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} {blocked} />
         {/if}
       {/each}
-      {#if rows.length < allRows.length}<Loading />{/if}
+      {#if rows.length < allRows.length && !pageGate.closed}<Loading />{/if}
       <InfiniteSentinel
         disabled={!hydrated || !feed.hasMore || feed.loading || rows.length < allRows.length}
         onMore={() => void feed.more()}

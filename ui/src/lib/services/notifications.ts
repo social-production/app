@@ -84,8 +84,12 @@ export async function myNotifications(
   const reads = planLeads
     ? [...BELL_READS, ['governance', 'plan_lead_changes'] as const]
     : BELL_READS;
-  const projects = glanceEach(seeds, reads, gate, (seed) =>
-    fromProject(seed, me, name, { planLeads, prs }), page,
+  const projects = glanceEach(
+    seeds,
+    reads,
+    gate,
+    (seed) => fromProject(seed, me, name, { planLeads, prs }),
+    page,
   );
   const direct = Promise.allSettled(
     chats.map((c) => gate(() => behind(c.seed, () => fromChat(c.seed, c.at, me, name)))),

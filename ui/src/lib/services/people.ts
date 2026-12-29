@@ -54,7 +54,6 @@ async function readNamed(agent: string): Promise<Person> {
   if (nameless.has(agent)) return person;
   for (const wait of NAMELESS_WAITS_MS) {
     if (person.profile) return person;
-    console.warn('NAMELESS', agent, JSON.stringify(person).slice(0, 200));
     await new Promise((done) => setTimeout(done, wait));
     person = await readPerson(agent).catch(() => person);
   }

@@ -6,6 +6,8 @@
   import { myClosedCommunities } from '#lib/services/closedCommunities.ts';
   import { publicTags, syncListing } from '#lib/services/privateProposals.ts';
 
+  import { pageGate } from '#lib/stores/pageGate.svelte.ts';
+
   import '#lib/components/styles/ux/privatepost.css';
 
   /**
@@ -16,11 +18,13 @@
   let { project }: { project: Project } = $props();
 
   let privateSlugs = $state<Set<string> | null>(null);
-  $effect(() => {
+  const read = (): void =>
     void myClosedCommunities()
       .then((all) => (privateSlugs = new Set(all.map((c) => c.slug))))
       .catch(() => (privateSlugs = new Set()));
-  });
+  // The page only waits for them when this row may show (ADR 0205).
+  const mayShow = $derived(project.audience === 'private_community');
+  $effect(() => (mayShow ? void read() : pageGate.whenWhole(read)));
 
   $effect(() => {
     const charter = project.charter;

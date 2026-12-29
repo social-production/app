@@ -73,8 +73,8 @@
   // untrack: a refresh reads list state, which must not re-run (and so stop) this effect.
   $effect(() => {
     untrack(() => {
-      inbox.start();
-      publicChats.start();
+      inbox.start(openId);
+      publicChats.start(!!openProject);
     });
     return () => {
       inbox.dispose();
@@ -84,6 +84,7 @@
 
   $effect(() => {
     if (openProject) tab = 'public';
+    if (tab === 'public') untrack(() => publicChats.start(true));
   });
 
   // While the lists are here, the send icon counts what they show.

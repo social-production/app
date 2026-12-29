@@ -47,8 +47,12 @@ export async function myProjectChats(page = false): Promise<PublicChat[]> {
   const seeds = await myProjectSeeds();
   if (seeds.length === 0) return [];
   const me = await myAgent();
-  const settled = await glanceEach(seeds, CHAT_READS, inBackground, (seed) =>
-    projectChat(seed, me), page,
+  const settled = await glanceEach(
+    seeds,
+    CHAT_READS,
+    inBackground,
+    (seed) => projectChat(seed, me),
+    page,
   );
   return settled.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
 }
