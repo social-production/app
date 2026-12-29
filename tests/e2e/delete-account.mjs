@@ -94,8 +94,17 @@ log('it carried on and closed the account');
 
 await ben.goto(`${BASE}/profile/${key}`);
 await ben.getByText('Deleted account').first().waitFor({ timeout: 120_000 });
+// The seed makes its list of posts anew every 15 s; until then a profile can still show one.
+const until = Date.now() + 60_000;
+for (;;) {
+  await ben.locator('.profile-feed-slot').waitFor({ state: 'attached' });
+  await ben.waitForTimeout(2_000);
+  if ((await ben.getByText(title).count()) === 0) break;
+  assert.ok(Date.now() < until, 'the thread left the profile within a minute');
+  await ben.reload();
+  await ben.getByText('Deleted account').first().waitFor({ timeout: 60_000 });
+}
 await ben.screenshot({ path: `${out}/deleted-profile.png` });
-assert.equal(await ben.getByText(title).count(), 0, 'the thread left the profile');
 await ben.goto(thread);
 await ben.getByText(/was deleted|Deleted/).first().waitFor({ timeout: 60_000 });
 assert.equal(await ben.getByText('Words of mine').count(), 0, 'the comment is gone');
