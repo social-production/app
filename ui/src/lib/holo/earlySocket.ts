@@ -2,8 +2,8 @@
  * A signed-in browser's socket to its server takes three round trips to open, and the app can
  * only ask for one once its code is running and the server has answered a first call. So
  * `index.html` opens it before any of that (ui/early.mjs, ADR 0173), for a browser that was
- * signed in when it last closed, and the client takes it over here. It carries nothing until the
- * client identifies itself with the token it gets in the meantime, which `index.html` asks for too.
+ * signed in when it last closed. It also asks for the token to identify the socket with, does so,
+ * and asks for the account's cells (ADR 0205); the client goes on from there.
  */
 import { WsClient } from '@holochain/client';
 
@@ -75,14 +75,56 @@ export async function takeEarlyResume(): Promise<Response | undefined> {
   return answer?.ok ? answer : undefined;
 }
 
+interface EarlyPage {
+  spSocket?: WebSocket;
+  /** The token `index.html` identified the socket with, having asked for the account's cells as
+   * request 0; and every message since. */
+  spToken?: number[];
+  spMessages?: MessageEvent[];
+}
+
 function take(url: URL): WebSocket | undefined {
-  const page = window as { spSocket?: WebSocket };
+  const page = window as EarlyPage;
   const socket = page.spSocket;
   delete page.spSocket;
   if (!socket) return undefined;
   if (socket.url === url.href && socket.readyState <= WebSocket.OPEN) return socket;
   socket.close();
   return undefined;
+}
+
+/** What of the client this file goes on from: it counts its requests and keeps who waits. */
+interface Inner {
+  index: number;
+  authenticationToken: number[] | undefined;
+  pendingRequests: Record<number, { resolve: (v: unknown) => void; reject: (e: unknown) => void }>;
+}
+
+const same = (a: ArrayLike<number>, b: ArrayLike<number>): boolean =>
+  a.length === b.length && Array.from(a).every((n, i) => n === b[i]);
+
+/** The client on a socket that `index.html` already identified: neither that nor the first
+ * question is sent again. */
+function goOn(socket: WebSocket, url: URL, options: ClientOptions): WsClient {
+  const client = new WsClient(socket, url, options);
+  const { spToken: token, spMessages: messages = [] } = window as EarlyPage;
+  if (!token) return client;
+  delete (window as EarlyPage).spToken;
+  const inner = client as unknown as Inner;
+  inner.index = 1;
+  const cells = new Promise((resolve, reject) => (inner.pendingRequests[0] = { resolve, reject }));
+  cells.catch(() => undefined);
+  const { request } = client;
+  client.authenticate = async (as) => {
+    if (!same(as.token, token)) throw new Error('another session');
+    inner.authenticationToken = token;
+  };
+  client.request = (async (asked: { type?: string }) => {
+    client.request = request;
+    return asked.type === 'app_info' ? cells : request.call(client, asked);
+  }) as WsClient['request'];
+  for (const message of messages) socket.onmessage?.(message);
+  return client;
 }
 
 const opened = (socket: WebSocket): Promise<void> =>
@@ -93,6 +135,7 @@ const opened = (socket: WebSocket): Promise<void> =>
       socket.addEventListener(failed, () => reject(new Error(failed)), { once: true });
   });
 
+type ClientOptions = Parameters<typeof WsClient.connect>[1];
 const connect = WsClient.connect.bind(WsClient);
 WsClient.connect = async (url, options) => {
   const socket = take(url);
@@ -102,5 +145,5 @@ WsClient.connect = async (url, options) => {
   } catch {
     return connect(url, options);
   }
-  return new WsClient(socket, url, options);
+  return goOn(socket, url, options);
 };

@@ -8,6 +8,7 @@
 // Every page is served the same index.html, so a small script picks the files by address.
 import { readFileSync, writeFileSync } from 'node:fs';
 
+import { encode } from '@msgpack/msgpack';
 import { loadEnv } from 'vite';
 
 const HTML = 'build/index.html';
@@ -57,11 +58,22 @@ const gateway = loadEnv('production', '.', 'VITE_').VITE_SP_GATEWAYS?.split(',')
 const socket = gateway
   ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spSocket=new WebSocket('${new URL('/ws', gateway.replace(/^http/, 'ws')).href}')}catch(e){}`
   : '';
+// Once both are here: say who this is and ask for the account's cells, in the client's own words
+// (msgpack), so the first page's reads can go as soon as the app runs (ADR 0205).
+const word = (value) => [...encode(value)];
+const cells = word({ id: 0, type: 'request', data: encode({ type: 'app_info', data: null }) });
+const identify = `function(t){var n=t.length,b=${JSON.stringify(word('token'))}.concat(n<16?[144|n]:[220,n>>8,n&255]);
+b.unshift(129);t.forEach(function(x){x>127&&b.push(204);b.push(x)});var m=b.length;
+return new Uint8Array(${JSON.stringify([0x82, ...word('type'), ...word('authenticate'), ...word('data')])}.concat(m<256?[196,m]:[197,m>>8,m&255],b))}`;
 // The same call as `gatewayApi.resume`, with the public key `rememberResume` keeps; `takeEarlyResume`
 // picks up the answer. Whatever goes wrong here, the app asks for itself as before.
 const resume = gateway
-  ? `try{var k=JSON.parse(localStorage.getItem('sp.resume'));if(k&&k.gateway===${JSON.stringify(gateway)}&&!window.__TAURI_INTERNALS__)
-spResume=fetch('${new URL('/session/resume', gateway).href}',{method:'POST',body:JSON.stringify({signingKey:k.signingKey})}).catch(function(){})}catch(e){}`
+  ? `try{var k=JSON.parse(localStorage.getItem('sp.resume'));if(k&&window.spSocket&&k.gateway===${JSON.stringify(gateway)}&&!window.__TAURI_INTERNALS__){
+spResume=fetch('${new URL('/session/resume', gateway).href}',{method:'POST',body:JSON.stringify({signingKey:k.signingKey})}).catch(function(){});
+spMessages=[];spSocket.onmessage=function(e){spMessages.push(e)};var identify=${identify};
+spResume.then(function(r){return r&&r.ok&&r.clone().json()}).then(function(j){var s=window.spSocket;if(!j||!s||!Array.isArray(j.token))return;
+var go=function(){if(window.spSocket!==s||s.readyState!==1)return;s.send(identify(j.token));s.send(new Uint8Array(${JSON.stringify(cells)}));spToken=j.token};
+s.readyState?go():s.addEventListener('open',go)}).catch(function(){})}}catch(e){}`
   : '';
 const connect = gateway
   ? `<link rel="preconnect" href="${new URL(gateway).origin}" crossorigin />`

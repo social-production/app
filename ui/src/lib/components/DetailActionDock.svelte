@@ -58,17 +58,23 @@
     dock.before(marker);
     const shell = document.querySelector('.shell');
     if (active && shell instanceof HTMLElement) shell.appendChild(dock);
-    sync(dock);
+    // Called at once and before anything is painted; measuring sooner makes the browser lay the
+    // page out twice while it opens.
     const observer = new ResizeObserver(() => sync(dock));
     observer.observe(dock);
     // Actions come and go (joining, a vote opening): fit again when the capsule's content does.
-    const changes = new MutationObserver(() => fit(dock));
+    let frame = 0;
+    const changes = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => fit(dock));
+    });
     changes.observe(dock, { childList: true, subtree: true, characterData: true });
     const onResize = (): void => sync(dock);
     window.addEventListener('resize', onResize);
     return () => {
       observer.disconnect();
       changes.disconnect();
+      cancelAnimationFrame(frame);
       window.removeEventListener('resize', onResize);
       if (marker.isConnected) marker.replaceWith(dock);
       else dock.remove();

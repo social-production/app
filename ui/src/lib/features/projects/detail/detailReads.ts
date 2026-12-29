@@ -5,6 +5,8 @@ import type { Project } from '#lib/domain/projects.ts';
 import type { ProjectValue } from '#lib/domain/values.ts';
 import { projectFunds } from '#lib/services/assets.ts';
 import { listProposals } from '#lib/services/governance.ts';
+import { linkVotesWaiting } from '#lib/services/links.ts';
+import { askForPictures } from '#lib/services/pictures.ts';
 import { listPlans } from '#lib/services/plans.ts';
 import { getProject } from '#lib/services/projects.ts';
 import { listValues } from '#lib/services/values.ts';
@@ -37,6 +39,9 @@ export async function readDetail(id: string) {
   others.catch(() => undefined); // awaited below, unless the project turns out to be removed
   const fund = liveFund(id).catch(() => null);
   const read = await project;
+  if (read.charter) askForPictures(read.charter);
+  // The Links tab's number; the page itself asks for it once it is drawn.
+  if (read.amMember) void linkVotesWaiting(id).catch(() => undefined);
   const [proposals, plans, values] = read.removed ? NOTHING : await others;
   return { project: read, proposals, plans, values, fund: await fund };
 }

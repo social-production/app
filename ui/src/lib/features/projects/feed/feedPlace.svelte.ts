@@ -22,7 +22,10 @@ import {
   warmPostPhotos,
 } from '#lib/components/cards/postPhotoSource.ts';
 
+import { askForPictures } from '#lib/services/pictures.ts';
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
+
+import type { ProjectCard } from '#lib/domain/projects.ts';
 
 import { feedColumns } from './feedColumns.svelte.ts';
 
@@ -194,6 +197,11 @@ export function photoGate<T>(
     // A reload empties the list: its new first rows wait for each other again.
     if (asked.length === 0) whole = false;
     else if (!whole && rows.length > 0) whole = true;
+  });
+  $effect(() => {
+    if (!first) return;
+    const cards = asked.map((row) => (row as { card?: ProjectCard }).card ?? (row as ProjectCard));
+    askForPictures(...cards);
   });
   $effect(() => {
     const fresh = asked
