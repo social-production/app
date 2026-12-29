@@ -10,6 +10,7 @@
     setFollowApproval,
     setPrivacy,
   } from '#lib/services/follows.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { PRIVACY_SWITCHES, type PrivacySwitch } from '#lib/domain/privacy.ts';
 
   /** web's "Follow requests" and "Privacy" settings. The directory is public to its network,
@@ -51,6 +52,7 @@
 
   $effect(() => {
     void load();
+    return onPull(load);
   });
 </script>
 

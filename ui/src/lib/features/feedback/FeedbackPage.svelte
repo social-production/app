@@ -5,6 +5,7 @@
   import FeedbackComposeSheet from '#lib/components/feedback/FeedbackComposeSheet.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import { onPull } from '#lib/stores/returns.ts';
   import {
     emptyFeedbackCopy,
     shownFeedback,
@@ -38,6 +39,7 @@
 
   $effect(() => {
     void fb.load();
+    return onPull(() => fb.load());
   });
 </script>
 

@@ -9,7 +9,7 @@ import { decode } from '@msgpack/msgpack';
 
 import { callCell } from './connection.ts';
 import { commonsCell, projectCell } from './cells.ts';
-import { pageWaits } from './pageReads.ts';
+import { pageAsksTogether } from './pageReads.ts';
 import { readingBehind, wantNow } from './priority.ts';
 import { primer, stillKept } from './sharedReads.ts';
 import { spaceOf } from './spaces.ts';
@@ -58,7 +58,7 @@ export async function glanceEach<R>(
   if (page) {
     wantNow(seeds);
     const read = async (batch: string[]) => {
-      await pageWaits(glance(batch, reads)).catch(() => undefined);
+      await pageAsksTogether(() => glance(batch, reads)).catch(() => undefined);
       return Promise.allSettled(batch.map(task));
     };
     return (await Promise.all(batches.map(read))).flat();

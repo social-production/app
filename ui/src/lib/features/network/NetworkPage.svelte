@@ -9,6 +9,7 @@
   import { inNativeApp, networkSummary } from '#lib/services/network.ts';
   import { canHelpWhileCharging } from '#lib/services/charging.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import DeviceStorageCard from './DeviceStorageCard.svelte';
   import HelpTab from './HelpTab.svelte';
@@ -30,11 +31,14 @@
   let error = $state<string>();
   const hosted = $derived(!native && connection.current.status === 'connected');
 
-  $effect(() => {
+  const load = (): Promise<unknown> =>
     networkSummary().then(
       (s) => (summary = s),
       (e: unknown) => (error = explain(e)),
     );
+  $effect(() => {
+    void load();
+    return onPull(load);
   });
 
   const tabs: { value: Tab; label: string }[] = [

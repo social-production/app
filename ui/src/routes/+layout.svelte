@@ -12,6 +12,8 @@
   import HeldVoteHost from '#lib/features/shell/HeldVoteHost.svelte';
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
   import ShareHost from '#lib/features/shell/ShareHost.svelte';
+  import PullToReload from '#lib/features/shell/PullToReload.svelte';
+  import { reloadPage } from '#lib/features/shell/reloadPage.ts';
   import { refreshOnReturn } from '#lib/features/shell/refreshOnReturn.ts';
   import { settleOnce } from '#lib/features/shell/settleDevice.ts';
   import { followViewportTop } from '#lib/features/shell/viewportTop.ts';
@@ -35,6 +37,7 @@
   {#key round}{@render children()}{/key}
   {#snippet mapPanel(close: () => void)}<MapHost onClose={close} />{/snippet}
 </AppShell>
+<PullToReload reload={reloadPage} />
 <HeldVoteHost />
 <CallHost />
 <PhotoCropHost />

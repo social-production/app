@@ -34,7 +34,7 @@ export {
 } from './feed.ts';
 export { callCell, callZome, keptApart } from './calls.ts';
 export { dropWritten } from './keptAnswers.ts';
-export { pageStillOpening, pageWaits } from './pageReads.ts';
+export { askPageAgain, pageStillOpening, pageWaits } from './pageReads.ts';
 export {
   connect,
   isGuest,

@@ -72,7 +72,7 @@
   $effect(() => {
     void detail.open();
     if (landing.tab === 'links') readLinksAhead(id);
-    return onReturn(detail.check);
+    return onReturn(detail.check, detail.renew);
   });
 
   // A channel or community is a space too, but it has its own page (owner, 17 Dec: the

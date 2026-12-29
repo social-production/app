@@ -13,6 +13,7 @@
   import { relativeCompact } from '#lib/domain/time.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { resolve } from '$app/paths';
 
@@ -37,6 +38,7 @@
 
   $effect(() => {
     void fb.load();
+    return onPull(() => fb.load());
   });
 
   const name = (agent: string): string => nameIn(fb.names, agent);

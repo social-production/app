@@ -19,6 +19,7 @@
   } from '#lib/services/holding.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
@@ -67,6 +68,8 @@
       () => undefined,
     );
   });
+
+  $effect(() => onPull(() => load()));
 
   async function run(task: () => Promise<unknown>): Promise<void> {
     busy = true;

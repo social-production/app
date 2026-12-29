@@ -17,6 +17,7 @@
   } from '#lib/domain/assets.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
   import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { openBorrow } from '#lib/services/borrow.ts';
   import { nextFor } from '#lib/domain/handOver.ts';
@@ -67,13 +68,9 @@
   let asked = $state<AssetRequestItem | null>(null);
   let buyFor = $state(new Set<string>());
 
-  $effect(() => {
-    myPurchasing().then(
-      (s) => (buyFor = s),
-      () => undefined,
-    );
-  });
+  $effect(() => void myPurchasing().then((s) => (buyFor = s), console.warn));
   let reload = $state(0);
+  $effect(() => onPull(() => reload++));
   // A purchaser's desktop records the body's paid Stripe donations, once a visit (ADR 0140).
   let synced = '';
   $effect(() => {

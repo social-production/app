@@ -134,7 +134,7 @@
         void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
       else void s.open();
     });
-    return onReturn(s.check);
+    return onReturn(s.check, s.renew);
   });
 
   $effect(() => {

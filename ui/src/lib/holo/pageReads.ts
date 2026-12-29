@@ -13,6 +13,7 @@ import {
   same,
 } from './keptAnswers.ts';
 import { holdBack, wantNothing } from './priority.ts';
+import { forgetSharedReads } from './sharedReads.ts';
 
 /** Nothing asked for this long: the page has what it needs. Long enough for one answer to lead
  * to the next question. */
@@ -40,6 +41,12 @@ type Ask = () => Promise<unknown>;
 /** Kept answers this page was given. */
 const served = new Map<string, Ask>();
 const checked = new Map<string, number>();
+/** What the page on screen, with its tabs, asked for as it opened: pulling it down asks again
+ * (ADR 0206). First the questions that carry many answers at once (glance.ts). */
+const asked = new Map<string, Ask>();
+let together: Ask[] = [];
+/** Counts the pages, not their tabs. */
+let pages = 0;
 
 /** One opening of a page or a tab. Each of these does nothing once another has opened. */
 export interface Opening {
@@ -53,8 +60,14 @@ export interface Opening {
   check: () => Promise<boolean>;
 }
 
-/** A page opens: `whenQuiet` is called each time nothing more is being read. */
-export function startPage(whenQuiet: () => void): Opening {
+/** A page opens, or with `tab` one of its tabs: `whenQuiet` is called each time nothing more is
+ * being read. */
+export function startPage(whenQuiet: () => void, tab = false): Opening {
+  if (!tab) {
+    pages++;
+    asked.clear();
+    together = [];
+  }
   const mine = ++openings;
   opening = true;
   still = false;
@@ -103,6 +116,12 @@ export function pageWaits<T>(task: Promise<T>): Promise<T> {
   return Promise.race([task, late]);
 }
 
+/** As `pageWaits`, for one question with many answers in it, kept by `sharedReads.ts`. */
+export function pageAsksTogether(ask: Ask): Promise<unknown> {
+  if (opening) together.push(ask);
+  return pageWaits(ask());
+}
+
 export interface PageRead {
   /** Whose answer: the cell, with its space. A write there forgets what it answered. */
   cell: string;
@@ -127,17 +146,42 @@ export function pageRead<T>(
     return value;
   };
   if (behind) return read();
+  if (opening) asked.set(key, read);
   const loading = opening ? answersLoading() : undefined;
   if (loading)
     return pageWaits(loading.then(() => pageRead({ cell, fn, payload, open, behind }, ask)));
   const kept = opening || justChecked(key) ? keptAnswer(key) : undefined;
-  if (!kept) return pageWaits(read());
+  // A question without an answer (a listing that is gone) must not fail every pull.
+  if (!kept)
+    return pageWaits(read().catch((e: unknown) => (forgetAsked(key, read), Promise.reject(e))));
   if (opening && !justChecked(key)) served.set(key, read);
   return Promise.resolve(kept.value as T);
 }
 
+function forgetAsked(key: string, read: Ask): void {
+  if (asked.get(key) === read) asked.delete(key);
+}
+
 const justChecked = (key: string): boolean =>
   Date.now() - (checked.get(key) ?? 0) < JUST_CHECKED_MS;
+
+/**
+ * Everything the page on screen asked for, asked again: nothing kept is used. Then its next look
+ * finds every answer here, so it changes in one go. False when somebody has gone to another page;
+ * it fails when any answer doesn't come, and then the page keeps what it has.
+ */
+export async function askPageAgain(): Promise<boolean> {
+  const mine = pages;
+  checked.clear();
+  forgetSharedReads();
+  await Promise.all(together.map((ask) => ask()));
+  const asks = [...asked];
+  await Promise.all(asks.map(([, read]) => read()));
+  if (mine !== pages) return false;
+  const at = Date.now();
+  for (const [key] of asks) checked.set(key, at);
+  return true;
+}
 
 async function checkServed(): Promise<boolean> {
   const asks = [...served];

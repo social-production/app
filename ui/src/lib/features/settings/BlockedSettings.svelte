@@ -6,6 +6,7 @@
   import { myBlocks, unblockPerson } from '#lib/services/blocks.ts';
   import { explain } from '#lib/services/errors.ts';
   import { namesFor } from '#lib/services/names.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/ux/blocking.css';
 
@@ -27,7 +28,10 @@
     }
   }
 
-  $effect(() => void load());
+  $effect(() => {
+    void load();
+    return onPull(load);
+  });
 
   async function unblock(agent: string): Promise<void> {
     error = undefined;

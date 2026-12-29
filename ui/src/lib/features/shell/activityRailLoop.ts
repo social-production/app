@@ -30,6 +30,4 @@ export function startActivityRail(): () => void {
 }
 
 /** web's requestActivityRailRefresh: opening the rail reloads it. */
-export function refreshActivityRail(): void {
-  void refreshNow?.();
-}
+export const refreshActivityRail = async (): Promise<void> => refreshNow?.();

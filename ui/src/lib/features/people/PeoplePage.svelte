@@ -5,6 +5,7 @@
   import PersonChip from '#lib/components/PersonChip.svelte';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson, listPeople } from '#lib/services/people.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/profile.css';
 
@@ -35,6 +36,7 @@
 
   $effect(() => {
     void load();
+    return onPull(load);
   });
 </script>
 

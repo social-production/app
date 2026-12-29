@@ -37,6 +37,8 @@ export class HelpState {
     }
   }
 
+  renew = (): Promise<void> => this.fetch().catch(() => undefined);
+
   private async fetch(): Promise<void> {
     const [project, activity] = await pageFirst(this.id, () =>
       Promise.all([getProject(this.id), helpActivity(this.id)]),

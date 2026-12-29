@@ -13,6 +13,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { claimFullStanding, getPerson, vouchFor } from '#lib/services/people.ts';
   import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import ProfileBlockSheet from './ProfileBlockSheet.svelte';
   import { ProfileBlock } from './blockState.svelte.ts';
@@ -94,6 +95,7 @@
   $effect(() => {
     void editor.loadCover();
   });
+  $effect(() => onPull(() => Promise.all([load(), follows.load(), editor.loadCover()])));
 
   /** A chosen photo is placed in its frame first (Owner Notes Mockups §3). */
   async function placed(

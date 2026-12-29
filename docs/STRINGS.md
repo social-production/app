@@ -1225,6 +1225,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Loading its commons… |  | ar bn es fr hi id pt ru zh | components/assets/AssetPicker.svelte |
 | Loading older messages… |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Loading your plans… The first time can take a minute. |  | ar bn es fr hi id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
+| Loading… |  | ar bn es fr hi id pt ru zh | features/shell/PullToReload.svelte |
 | Location |  | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, domain/eventCreate.ts, features/legal/privacy.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
 | Location intent |  | ar bn es fr hi id pt ru zh | components/create/LocationIntent.svelte |
 | Location is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |

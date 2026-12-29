@@ -14,6 +14,7 @@
   } from '#lib/domain/search.ts';
   import { search } from '#lib/services/search.ts';
   import { openSearch } from '#lib/stores/searchOverlay.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -54,6 +55,9 @@
       );
     });
   });
+
+  // Pulled down: the same search again; the results on screen stay until the new ones are here.
+  $effect(() => onPull(async () => (results = await search(query, type))));
 
   function searchHref(q: string, t: SearchType): string {
     const parts = [

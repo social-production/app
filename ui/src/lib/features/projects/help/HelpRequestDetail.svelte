@@ -20,6 +20,7 @@
   import ProjectChat from '../detail/ProjectChat.svelte';
   import LinksTab from '../detail/LinksTab.svelte';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { resolve } from '$app/paths';
   import { calendarHref } from '#lib/domain/myCalendar.ts';
@@ -70,6 +71,7 @@
 
   $effect(() => {
     void help.open();
+    return onPull(help.renew);
   });
 
   $effect(() => {

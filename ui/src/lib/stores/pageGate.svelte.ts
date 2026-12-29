@@ -30,7 +30,7 @@ export class PageGate {
   /** Resolves when the pictures of the first screenful are drawn. */
   drawn: () => Promise<void> = () => Promise.resolve();
 
-  constructor() {
+  constructor(private readonly tab = false) {
     onIndexWait((waiting) => (this.#serverStarting = waiting));
   }
 
@@ -38,7 +38,7 @@ export class PageGate {
   open(waits = true): void {
     const at = ++this.#at;
     clearTimeout(this.#longest);
-    this.#opening = startPage(() => void this.#look(at));
+    this.#opening = startPage(() => void this.#look(at), this.tab);
     if (!waits) return this.#show(at);
     this.#longest = setTimeout(() => this.#late(at), LONGEST_MS);
   }
@@ -125,7 +125,7 @@ export class PageGate {
    * finger or while something is being written. */
   #renew(at: number, tries: number): void {
     if (at !== this.#at || this.closed || tries === 0) return;
-    if (busy()) return void setTimeout(() => this.#renew(at, tries - 1), 100);
+    if (inUse()) return void setTimeout(() => this.#renew(at, tries - 1), 100);
     checkPage();
   }
 }
@@ -141,7 +141,8 @@ if (typeof window !== 'undefined') {
     addEventListener(end, on(false), { passive: true, capture: true });
 }
 
-function busy(): boolean {
+/** Somebody has a finger on the page, or is writing: it must not change under them. */
+export function inUse(): boolean {
   const el = document.activeElement;
   const field = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
   return touching || (field && el.value.length > 0);

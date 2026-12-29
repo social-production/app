@@ -1,17 +1,36 @@
 /**
  * What the page on screen does when you come back to the app after a while (ADR 0176): it checks
  * for news itself and keeps showing what it had. `features/shell/refreshOnReturn.ts` calls these.
+ * Pulling the page down (ADR 0206) asks every part of the page to read again.
  */
-const checks = new Set<() => void>();
-
-/** Run `check` when the person comes back. Returns the cleanup, so an `$effect` can return it. */
-export function onReturn(check: () => void): () => void {
-  checks.add(check);
-  return () => checks.delete(check);
+interface Page {
+  check?: () => void;
+  renew: () => unknown;
 }
+const pages = new Set<Page>();
+
+function add(page: Page): () => void {
+  pages.add(page);
+  return () => pages.delete(page);
+}
+
+/** Run `check` when the person comes back, and `renew` (else `check`) when they pull the page down.
+ * Returns the cleanup, so an `$effect` can return it. */
+export const onReturn = (check: () => void, renew: () => unknown = check): (() => void) =>
+  add({ check, renew });
+
+/** Run `renew` only when they pull the page down: a part of a page, or one that comes back by
+ * being made anew. */
+export const onPull = (renew: () => unknown): (() => void) => add({ renew });
 
 /** Ask the page to check; false when nothing on it knows how. */
 export function checkPage(): boolean {
-  for (const check of checks) check();
-  return checks.size > 0;
+  const known = [...pages].filter((page) => page.check);
+  for (const page of known) page.check?.();
+  return known.length > 0;
+}
+
+/** Ask every part of the page to look again, and wait for it. */
+export async function renewPage(): Promise<void> {
+  await Promise.all([...pages].map((page) => page.renew()));
 }

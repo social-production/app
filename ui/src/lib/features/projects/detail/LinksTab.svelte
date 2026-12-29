@@ -10,6 +10,7 @@
   import type { LinksPage } from '#lib/domain/linkWeb.ts';
   import type { Project } from '#lib/domain/projects.ts';
   import { listMapLinks } from '#lib/services/mapLinks.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import QrCardSheet from '../qrcard/QrCardSheet.svelte';
   import { LinksState } from './linksState.svelte.ts';
   import LinksOnMap from './LinksOnMap.svelte';
@@ -38,6 +39,7 @@
 
   $effect(() => {
     void links.load();
+    return onPull(() => links.load());
   });
 
   const frame = $derived(links.frame);

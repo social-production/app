@@ -121,6 +121,11 @@ export class ScopeState {
     if (!this.scope.isPrivate) void this.news.check();
   };
 
+  /** Pulled down: everything again, with new posts at once. */
+  renew = async (): Promise<void> => {
+    await Promise.all([this.load(), this.scope?.isPrivate ? undefined : this.news.renew()]);
+  };
+
   /** After joining, removing someone or adding an organizer. */
   async reload(): Promise<void> {
     try {

@@ -17,6 +17,7 @@
   import { relativeCompact } from '#lib/domain/time.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import ChatMenus, { type MenuAt } from './ChatMenus.svelte';
   import ConversationView from './ConversationView.svelte';
@@ -71,6 +72,7 @@
     );
   });
 
+  $effect(() => onPull(() => Promise.all([inbox.refresh(), publicChats.refresh()])));
   // untrack: a refresh reads list state, which must not re-run (and so stop) this effect.
   $effect(() => {
     untrack(() => {

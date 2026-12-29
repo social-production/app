@@ -87,7 +87,12 @@
     () => lookAtHome(feed, (row) => keepRow(row, filter), me, warm),
     () => feed.loadedAt,
   );
-  $effect(() => onReturn(() => void news.check()));
+  $effect(() =>
+    onReturn(
+      () => void news.check(),
+      () => news.renew(),
+    ),
+  );
   // Joined a channel in Discover, opened from this empty feed: fill it.
   $effect(() => {
     const fill = () => void (allRows.length === 0 && feed.reload(signedIn));

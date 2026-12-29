@@ -16,6 +16,7 @@
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { page } from '$app/state';
 
   import { homeArea, type HomeArea } from './homeArea.ts';
@@ -57,7 +58,10 @@
     }
   }
 
+  let round = $state(0);
+  $effect(() => onPull(() => round++));
   $effect(() => {
+    void round;
     // One read of the holding bodies feeds both the list and the network's assets.
     // The bodies tab needs your own marks; the commons only needs who manages what, which the
     // seed's short cache answers at once (ADR 0157).

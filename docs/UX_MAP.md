@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-292 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+293 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -146,6 +146,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `shell.top-bar` | Top bar | `c/shell/Topbar.svelte` |  | shell |
 | `shell.bottom-bar` | Bottom bar | `c/shell/MobileBottomNav.svelte`, `f/shell/navTabs.ts` |  | shell |
+| `shell.pull-to-reload` | Pull down to reload | `f/shell/PullToReload.svelte`, `f/shell/pullGesture.ts`, `f/shell/reloadPage.ts` | `stores/returns.ts` | pull-to-reload |
 | `shell.activity-coming-up` | My activity: Coming up | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
 | `shell.activity-votes` | My activity: Votes | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
 | `shell.activity-requests` | My activity: Requests | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
@@ -1332,6 +1333,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; and "Sign in to take part" for a guest who tries something that needs an account,…
 - `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
+- `PullToReload.svelte`: Pull down at the top of a page to load it again (owner's drawing 7, 29 Dec 2026; ADR 0206):
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):

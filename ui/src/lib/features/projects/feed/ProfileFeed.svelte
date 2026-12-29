@@ -140,7 +140,12 @@
     () => lookAtCards(feed, me, warm),
     () => feed.loadedAt,
   );
-  $effect(() => onReturn(() => void news.check()));
+  $effect(() =>
+    onReturn(
+      () => void news.check(),
+      () => news.renew(),
+    ),
+  );
 </script>
 
 <header class="feed-header profile-feed-header">

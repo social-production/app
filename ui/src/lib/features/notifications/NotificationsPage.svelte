@@ -49,7 +49,7 @@
       return pageGate.whenWhole(() => void refresh());
     }),
   );
-  $effect(() => onReturn(() => void refresh()));
+  $effect(() => onReturn(refresh));
 
   async function refresh(): Promise<void> {
     try {

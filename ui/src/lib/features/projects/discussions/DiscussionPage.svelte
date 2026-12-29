@@ -49,7 +49,7 @@
   $effect(() => {
     void state.open();
   });
-  $effect(() => onReturn(state.check));
+  $effect(() => onReturn(state.check, state.renew));
 
   /** Delete your post or thread (ADR 0151), then go to your profile. */
   async function settleSpaceDelete(ok: boolean): Promise<void> {

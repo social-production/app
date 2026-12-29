@@ -186,6 +186,51 @@
    "picture": "pictures/shell.create-menu.webp"
   },
   {
+   "id": "shell.pull-to-reload",
+   "area": "Everywhere",
+   "name": "Pull down to reload",
+   "type": "part",
+   "kind": "screen",
+   "form": false,
+   "for": "A round arrow comes down with the page; it turns green when letting go reads the page again.",
+   "from": [
+    [
+     "home.feed",
+     "pull down at the very top"
+    ],
+    [
+     "notifications.page",
+     "pull down at the very top"
+    ],
+    [
+     "messages.list",
+     "pull down at the very top"
+    ],
+    [
+     "project.details",
+     "pull down at the very top"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Not on maps, forms, open chats and pages with a fixed text.",
+   "on": "phone",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "features/shell/PullToReload.svelte",
+   "also": [
+    "features/shell/pullGesture.ts",
+    "features/shell/reloadPage.ts"
+   ],
+   "data": "stores/returns.ts",
+   "tests": [
+    "pull-to-reload"
+   ],
+   "nopic": "shows only while a finger pulls"
+  },
+  {
    "id": "shell.sign-in-prompt",
    "area": "Everywhere",
    "name": "Sign in to take part",
@@ -1584,6 +1629,7 @@
     "shell.top-bar",
     "shell.bottom-bar",
     "shell.create-menu",
+    "shell.pull-to-reload",
     "shell.sign-in-to-create",
     "shell.signed-out-notice",
     "shell.new-version",
@@ -2631,6 +2677,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "shell.photo",
     "shell.options",
     "project.take-part",
@@ -7194,6 +7241,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "messages.public",
     "messages.chat",
     "messages.new",
@@ -7915,6 +7963,7 @@
     ]
    ],
    "leads": [
+    "shell.pull-to-reload",
     "moderators.urgent",
     "invites.page"
    ],

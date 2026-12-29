@@ -23,7 +23,7 @@
   const s = new UrgentState();
   $effect(() => {
     void s.load();
-    return onReturn(() => void s.load());
+    return onReturn(() => s.load());
   });
 </script>
 

@@ -111,7 +111,8 @@ export class DetailState {
   }
 
   /** Back in the app: read it again quietly; a failure leaves the page as it is. */
-  check = (): void => void this.fetch().catch(() => undefined);
+  check = (): void => void this.renew();
+  renew = (): Promise<void> => this.fetch().catch(() => undefined);
 
   /** The votes and plans are here too, not only the project itself. */
   readonly whole = $derived(!!this.plans);

@@ -11,6 +11,7 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { answerInvite, pendingInvites, type PendingInvite } from '#lib/services/events.ts';
   import { notifications } from '#lib/stores/notifications.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -24,11 +25,14 @@
   let error = $state('');
   let busyId = $state<string | null>(null);
 
-  $effect(() => {
+  const load = (): Promise<unknown> =>
     pendingInvites()
       .then((found) => (invites = found))
       .catch((e: unknown) => (error = explain(e)))
       .finally(() => (loading = false));
+  $effect(() => {
+    void load();
+    return onPull(load);
   });
 
   async function answer(invite: PendingInvite, accept: boolean): Promise<void> {

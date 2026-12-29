@@ -98,10 +98,8 @@ export class DiscussionState {
   }
 
   /** Back in the app, or a newer answer is here: a failure leaves the page as it is. */
-  check = (): void => {
-    void this.moderation.load();
-    void this.fetch().catch(() => undefined);
-  };
+  check = (): void => void this.renew().catch(() => undefined);
+  renew = (): Promise<unknown> => Promise.all([this.moderation.load(), this.fetch()]);
 
   /** Reads the page and shows it in one go, with everybody's name (ADR 0205). */
   async fetch(): Promise<void> {

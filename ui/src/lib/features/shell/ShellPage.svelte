@@ -13,7 +13,7 @@
   let { children }: { children: Snippet } = $props();
 
   let root = $state<HTMLElement>();
-  providePageAround({ closed: () => pageGate.closed, tab: () => new Gate() });
+  providePageAround({ closed: () => pageGate.closed, tab: () => new Gate(true) });
   pageGate.drawn = () => picturesDrawn(root);
 
   const at = $derived(pageAt(page.url));
