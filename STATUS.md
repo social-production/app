@@ -17,11 +17,11 @@ A director session plans and reviews; at most two agents work, each on a branch:
 | 3 | "someone" shows before the name | | | | no |
 | 4 | Android: directions do nothing | Holochain's Tauri plugin refuses every link that leaves the app, and nothing handed them to the system: all outside links were dead | `tauri-plugin-opener` and `lib/holo/outside.ts` | Virtual Android 14, with and without Maps: nothing opened before, Maps or Chrome after (run 52451021974) | no |
 | 5 | "Needs attention" opens Take part, not the common | `RequestRows.svelte` linked to `?open=vote` | its own sheet on the Commons tab, with No and Yes | by hand at 360, 390, 1920; `borrow.mjs` still to run | no |
-| 6 | Signed out: a vote fails, with no way to sign in | `heldVotes.hold` never asks for an account; other actions go to sign-up and forget the page | drawn, waits for the owner | | no |
-| 7 | Pull down to reload | missing | drawn, waits for the owner | | no |
+| 6 | Signed out: a vote fails, with no way to sign in | `heldVotes.hold` never asks for an account; other actions go to sign-up and forget the page | approved 29 Dec, to build | | no |
+| 7 | Pull down to reload | missing | approved 29 Dec, to build | | no |
 | 8 | About's toolbar doesn't hide on scrolling | `scrollChrome` listened to the window; on a computer the middle column scrolls | it follows whichever part scrolls | `about-bar.mjs`: 8 failures on main, none now | no |
-| 9 | Feed too narrow on desktop | one 720 px column | drawn: A one wider column, B two columns (recommended); waits for the owner | | no |
-| 10 | Signed out: no light/dark switch to be found | none on a computer; on a phone it is under the menu | drawn, waits for the owner | | no |
+| 9 | Feed too narrow on desktop | one 720 px column | the owner wants a choice on computers: number of columns, a width slider, cards or plain feed, one plain column much wider than today; buttons and text never stretch. Being drawn | | no |
+| 10 | Signed out: no light/dark switch to be found | none on a computer; on a phone it is under the menu | approved for computers, to build; the joined System/Light/Dark control stays as it is on phones, and is used on computers too | | no |
 
 - **Decided by the owner, 29 Dec:** "Only call directly" is OK as drawn, but its note says more calls will **fail**, not that they will be silent. Members' relays: **one vote** for both jobs (waking phones and passing calls on), so no reset.
 - **Test accounts on the live site are fine** (owner, 29 Dec): everything there goes before the launch.
