@@ -130,12 +130,12 @@ export default [
       'your words': { act: phrase },
       'check the words': { act: confirmWords },
       agreement: { act: async () => (await confirmWords(), await next()) },
-      working: { act: async () => (await confirmWords(), await next(), await click('.agree-box input'), await next()) },
+      working: { act: async () => (await confirmWords(), await next(), await click('.agree-box input', 0), await click('.agree-box input', 1), await next()) },
     },
   },
   {
     id: 'log-in', name: 'Logging in with your words', of: 'features/account/PhraseSignIn.svelte', load: () => import('#lib/features/account/PhraseSignIn.svelte'), ...onboarding,
-    states: { empty: {}, failed: { writes: 'fail', act: async () => (await type('textarea', words()), await click('.agree-box input'), await next()) } },
+    states: { empty: {}, failed: { writes: 'fail', act: async () => (await type('textarea', words()), await click('.agree-box input', 0), await click('.agree-box input', 1), await next()) } },
   },
   {
     id: 'log-in-wait', name: 'Waiting while logging in', of: 'features/account/ProgressSteps.svelte', load: () => import('#lib/features/account/ProgressSteps.svelte'), ...onboarding,

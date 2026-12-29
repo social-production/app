@@ -36,6 +36,7 @@ import { deleteChat } from './bn/deleteChat.ts';
 import { oddities } from './bn/oddities.ts';
 import { steps } from './bn/steps.ts';
 import { store } from './bn/store.ts';
+import { storeScreens } from './bn/storeScreens.ts';
 import { charging } from './bn/charging.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
@@ -77,5 +78,6 @@ export const bn: Record<string, Entry> = {
   ...agreed,
   ...deleteChat,
   ...store,
+  ...storeScreens,
   ...charging,
 };

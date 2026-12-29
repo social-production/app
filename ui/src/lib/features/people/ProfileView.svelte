@@ -198,11 +198,14 @@
             onMark={() => me && trust.toggleMark(me.agent)}
             blocked={block.blocked}
             onBlock={() => block.choose()}
+            onReport={() => (block.reporting = true)}
           />
         {/snippet}
       </ProfileHero>
       {#if own}<EditProfileSheet {editor} person={shown} />{/if}
-      {#if !own}<ProfileBlockSheet {block} name={shown.profile?.name || t('them')} />{/if}
+      {#if !own}
+        <ProfileBlockSheet {block} {trust} name={shown.profile?.name || t('them')} {me} />
+      {/if}
       {#if editor.error && !editor.open}
         <p class="warning-card" role="alert">{editor.error}</p>
       {/if}

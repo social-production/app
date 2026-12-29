@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-282 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+288 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -192,7 +192,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `account.sign-up` | Sign up: username | `f/account/SignupFlow.svelte`, `f/account/Welcome.svelte`, `f/account/OnboardingPage.svelte` |  | accounts |
 | `account.sign-up-words` | Sign up: your 24 words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
 | `account.sign-up-check` | Sign up: check the words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
-| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte` |  | accounts, sheets |
+| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte`, `c/account/JoinTicks.svelte` |  | accounts, sheets |
 | `account.sign-up-working` | Making the account | `f/account/SignupFlow.svelte` |  | accounts, sheets |
 | `account.log-in-wait` | Waiting while logging in | `f/account/ProgressSteps.svelte` |  | accounts, sheets |
 | `account.confirm-device` | Add this device? | `f/settings/link/LinkConfirm.svelte` |  | devices, sheets |
@@ -516,6 +516,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `profile.trust` | Trust | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
 | `profile.mark-bot` | Mark as a possible bot? | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
 | `profile.block` | Block someone | `f/people/BlockSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | sheets |
+| `profile.report` | Report someone | `f/people/ReportPersonSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | delete-account, sheets |
 | `profile.filters` | Filter a profile | `f/projects/feed/ProfileFeed.svelte` | `f/projects/feed/profileFeedState.svelte.ts` | follows, sheets |
 
 ### Network
@@ -553,6 +554,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
 | `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
 | `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |
+| `settings.rules` | Settings: Rules and privacy | `c/settings/RulesLinks.svelte`, `f/settings/SettingsPage.svelte` |  | delete-account |
 
 **Popups and forms**
 
@@ -571,6 +573,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.passkey` | Passkey | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.sign-out` | Sign out | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | sheets |
+| `settings.deleting` | Deleting the account | `c/account/DeletingScreen.svelte`, `f/account/DeletingHost.svelte` | `f/account/deleting.svelte.ts` | delete-account, sheets |
 
 ### About and feedback
 
@@ -580,6 +583,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `about.how` | About: How it works | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
 | `about.decisions` | About: Decisions | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
 | `about.network` | About: The network | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.privacy` | Privacy policy | `f/legal/PrivacyPage.svelte`, `f/legal/LegalPage.svelte` | `f/legal/privacy.ts` | delete-account |
+| `about.child-safety` | Child safety rules | `f/legal/ChildSafetyPage.svelte`, `f/legal/LegalPage.svelte` | `f/legal/childSafety.ts` | delete-account |
+| `about.agreement` | Community agreement | `f/legal/AgreementPage.svelte`, `c/account/CommunityAgreement.svelte` | `domain/agreement.ts` | delete-account |
 | `feedback.list` | Feedback | `f/feedback/FeedbackPage.svelte` | `f/feedback/feedbackState.svelte.ts` |  |
 | `feedback.item` | One piece of feedback | `f/feedback/FeedbackItemPage.svelte` | `f/feedback/feedbackItemState.svelte.ts` |  |
 
@@ -613,11 +619,13 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- |
 | `/` | `ui/src/routes/+page.svelte` | `account/LockScreenOffer`, `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
+| `/agreement` | `ui/src/routes/agreement/+page.svelte` | `legal/AgreementPage` |
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
 | `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage`, `projects/scopes/ScopeTagsStep` |
 | `/assets/guide` | `ui/src/routes/assets/guide/+page.svelte` | `account/AccountGate`, `assets/HoldingGuidePage` |
 | `/calendar` | `ui/src/routes/calendar/+page.svelte` | `account/AccountGate`, `calendar/CalendarPage` |
 | `/channels/[slug]` | `ui/src/routes/channels/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
+| `/child-safety` | `ui/src/routes/child-safety/+page.svelte` | `legal/ChildSafetyPage` |
 | `/communities/[slug]` | `ui/src/routes/communities/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/create/channel` | `ui/src/routes/create/channel/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
 | `/create/community` | `ui/src/routes/create/community/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
@@ -641,6 +649,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `/people` | `ui/src/routes/people/+page.svelte` | `account/AccountGate`, `people/PeoplePage` |
 | `/platform` | `ui/src/routes/platform/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/posts/[id]` | `ui/src/routes/posts/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
+| `/privacy` | `ui/src/routes/privacy/+page.svelte` | `legal/PrivacyPage` |
 | `/profile` | `ui/src/routes/profile/+page.svelte` | `account/AccountGate`, `people/OwnProfile`, `projects/feed/ProfileFeed` |
 | `/profile/[agent]` | `ui/src/routes/profile/[agent]/+page.svelte` | `account/AccountGate`, `people/ProfileView`, `projects/feed/ProfileFeed` |
 | `/projects/[id]` | `ui/src/routes/projects/[id]/+page.svelte` | `account/AccountGate`, `projects/detail/ProjectDetail` |
@@ -671,6 +680,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/account/`
 
 - `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+- `DeletingScreen.svelte`: Deleting an account, over the whole app: what is done, what is going on, and what couldn't be reached (docs/mockups/store-ready.html).
+- `JoinTicks.svelte`: The two ticks before joining, or before the first log-in on a device:
 - `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
 
@@ -978,6 +989,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
 - `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
+- `RulesLinks.svelte`: The three texts everyone can read, at the end of Settings and of About.
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -1009,6 +1021,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 - `AccountGate.svelte`: `guests`: signed-out people see the page too (web's public pages; reads go through the gateway, holo/guest.ts).
 - `DeleteAccountPage.svelte`: The public "how to delete your account" page both app stores ask for (ADR 0147).
+- `DeletingHost.svelte`: Shows an account being deleted over the app, and carries on with one that was interrupted.
 - `LockScreenOffer.svelte`: The Android app, once: Android doesn't let it ring over a locked screen yet (ADR 0181). The way there is deep in the phone's settings (owner, 29 Dec…
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
 - `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
@@ -1062,6 +1075,13 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/features/invites/`
 
 - `InvitesPage.svelte`: web's InvitesPage: invites to private events and communities; nobody joins until they accept (ADR 0061, 0068).
+
+#### `ui/src/lib/features/legal/`
+
+- `AgreementPage.svelte`: (no description)
+- `ChildSafetyPage.svelte`: (no description)
+- `LegalPage.svelte`: A public page of plain text (privacy policy, child safety rules, agreement).
+- `PrivacyPage.svelte`: (no description)
 
 #### `ui/src/lib/features/map/`
 
@@ -1121,9 +1141,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
-- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
+- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133), and its Report sheet.
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
 - `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
+- `ReportPersonSheet.svelte`: Reporting a person from their profile (docs/mockups/store-ready.html).
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
 
 #### `ui/src/lib/features/projects/assets/`
@@ -1396,6 +1417,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
 - `deleteaccount.css`: The public account-deletion page (ADR 0147).
+- `deleting.css`: (no description)
 - `desktop.css`: On a computer an action button is as wide as its words (approved drawings "The app on a big screen", 24 Dec 2026).
 - `desktopsheets.css`: Popups on a computer (approved drawing "Popups made for a mouse", 24 Dec 2026):
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
@@ -1483,6 +1505,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `requestroles.css`: A request's "Who do you need?" step (owner, 2026-12-15:
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
 - `safety.css`: Safety steps on an activity (approved drawing, 23 Dec 2026; ADR 0170).
+- `safetypages.css`: (no description)
 - `savecopy.css`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026).
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):

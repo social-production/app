@@ -1,0 +1,101 @@
+.deleting {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: auto;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 20px 32px;
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+
+.deleting-inner {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.deleting h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.deleting ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deleting li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--text-soft);
+}
+
+.deleting li.done,
+.deleting li.now {
+  color: var(--text-main);
+}
+
+.deleting li small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.deleting-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--panel-border);
+  border-radius: 50%;
+}
+
+.deleting li.done .deleting-mark {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.deleting li.now .deleting-mark {
+  border-color: var(--brand);
+  border-top-color: transparent;
+  animation: deleting-spin 0.8s linear infinite;
+}
+
+.deleting-mark svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deleting-hint,
+.deleting-note {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.deleting-note {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--warning, #c98a1a) 12%, var(--panel));
+  color: var(--text-main);
+}
+
+@keyframes deleting-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -36,6 +36,7 @@ import { deleteChat } from './es/deleteChat.ts';
 import { oddities } from './es/oddities.ts';
 import { steps } from './es/steps.ts';
 import { store } from './es/store.ts';
+import { storeScreens } from './es/storeScreens.ts';
 import { charging } from './es/charging.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
@@ -77,5 +78,6 @@ export const es: Record<string, Entry> = {
   ...agreed,
   ...deleteChat,
   ...store,
+  ...storeScreens,
   ...charging,
 };
