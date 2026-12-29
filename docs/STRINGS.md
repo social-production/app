@@ -386,6 +386,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Cancelled |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
 | Candidates |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
+| Cards |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Change |  | ar bn es fr hi id pt ru zh | features/assets/HoldingInsurance.svelte, features/network/HelpTab.svelte, features/projects/distribution/BatchSheet.svelte |
 | Change cover |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSheetArt.svelte |
 | Change cover photo |  | ar bn es fr hi id pt ru zh | components/people/ProfileHero.svelte |
@@ -489,6 +490,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Collaborative: all members vote on changes. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
 | Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members). | `{percent}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
 | Collect {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
+| Columns |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Coming up |  | ar bn es fr hi id pt ru zh | features/shell/RightRailPanel.svelte |
 | Comment |  | ar bn es fr hi id pt ru zh | features/shell/ShareHost.svelte |
 | Comment by {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/takedowns.ts |
@@ -802,7 +804,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Explain why the request flow should change right now. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Eye protection |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Failed |  | ar bn es fr hi id pt ru zh | components/governance/DecisionHistoryCard.svelte |
+| Feed |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Feed filters |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
+| Feed layout |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Feedback |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, features/feedback/FeedbackPage.svelte |
 | Feedback type |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
 | Fewer needed |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
@@ -1398,6 +1402,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | My project |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowWho.svelte |
 | My projects |  | ar bn es fr hi id pt ru zh | features/calendar/CalendarPage.svelte |
 | Name |  | ar bn es fr hi id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhenStep.svelte, features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Narrow |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Near |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedHeader.svelte |
 | Near me |  | ar bn es fr hi id pt ru zh | features/calendar/CalendarPage.svelte |
 | Near me settings |  | ar bn es fr hi id pt ru zh | components/calendar/NearToggle.svelte |
@@ -2470,6 +2475,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Stripe can't be reached: {e} | `{e}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | Stripe payment link |  | ar bn es fr hi id pt ru zh | components/assets/PayOptionsFields.svelte |
 | Stripe refused the key ({}). It needs read access to Checkout Sessions. |  | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
+| Style [look] |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Submit feedback |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
 | Submit for approval |  | ar bn es fr hi id pt ru zh | features/projects/software/softwareWizard.ts |
 | Submit merge details |  | ar bn es fr hi id pt ru zh | features/projects/software/softwareWizard.ts |
@@ -3041,6 +3047,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Why does the repository need replacing? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Why should they be linked? |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
 | Why value under capitalism is a social form expressed in exchange, not a natural property of useful things. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
+| Wide |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
+| Width |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedLook.svelte |
 | Will they come back? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowDates.svelte |
 | Will this service take requests? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | Windows |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |

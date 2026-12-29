@@ -36,6 +36,7 @@ import { deleteChat } from './zh/deleteChat.ts';
 import { oddities } from './zh/oddities.ts';
 import { steps } from './zh/steps.ts';
 import { store } from './zh/store.ts';
+import { feedLook } from './zh/feedLook.ts';
 import { storeScreens } from './zh/storeScreens.ts';
 import { charging } from './zh/charging.ts';
 
@@ -79,5 +80,6 @@ export const zh: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...feedLook,
   ...charging,
 };

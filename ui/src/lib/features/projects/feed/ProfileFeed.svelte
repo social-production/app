@@ -28,6 +28,7 @@
   import { onReturn } from '#lib/stores/returns.ts';
   import { CatchUp } from './catchUp.svelte.ts';
   import { FeedPlace, keptFeed, photoGate, photoWarmer } from './feedPlace.svelte.ts';
+  import FeedLook from './FeedLook.svelte';
   import { lookAtCards } from './lookAtCards.ts';
   import NewPosts from './NewPosts.svelte';
   import { ProfileFeedState } from './profileFeedState.svelte.ts';
@@ -154,6 +155,7 @@
         >
       {/each}
     </div>
+    <FeedLook />
     <button
       type="button"
       class="feed-tune"

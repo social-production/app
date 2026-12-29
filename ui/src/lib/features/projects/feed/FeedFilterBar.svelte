@@ -5,6 +5,7 @@
   import type { FeedWindow } from '#lib/domain/projects.ts';
 
   import type { FeedState } from './feedState.svelte.ts';
+  import FeedLook from './FeedLook.svelte';
   import FeedFilterSheet from './FeedFilterSheet.svelte';
 
   /**
@@ -29,6 +30,7 @@
 
 <div class="feed-filter-bar">
   <span>{feedSummary(feed.sort, feed.window, type)}</span>
+  <FeedLook />
   <button
     type="button"
     class="feed-tune"

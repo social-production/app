@@ -36,6 +36,7 @@ import { deleteChat } from './bn/deleteChat.ts';
 import { oddities } from './bn/oddities.ts';
 import { steps } from './bn/steps.ts';
 import { store } from './bn/store.ts';
+import { feedLook } from './bn/feedLook.ts';
 import { storeScreens } from './bn/storeScreens.ts';
 import { charging } from './bn/charging.ts';
 
@@ -79,5 +80,6 @@ export const bn: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...feedLook,
   ...charging,
 };

@@ -22,6 +22,8 @@ import {
   warmPostPhotos,
 } from '#lib/components/cards/postPhotoSource.ts';
 
+import { feedColumns } from './feedColumns.svelte.ts';
+
 /** How long a kept place and feed are worth coming back to. */
 const FRESH_MS = 5 * 60 * 1000;
 /** Tries (100 ms apart) to find the opened card while the feed fills in. */
@@ -65,6 +67,10 @@ export class FeedPlace {
     private readonly key: () => string,
     private readonly keys: () => string[],
   ) {
+    feedColumns(
+      () => this.stack,
+      () => this.keys().length,
+    );
     beforeNavigate(() => {
       const key = this.key();
       places.set(key, { y: scrollY, card: this.#opened, offset: this.#offset, at: Date.now() });

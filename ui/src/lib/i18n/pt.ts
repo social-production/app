@@ -36,6 +36,7 @@ import { deleteChat } from './pt/deleteChat.ts';
 import { oddities } from './pt/oddities.ts';
 import { steps } from './pt/steps.ts';
 import { store } from './pt/store.ts';
+import { feedLook } from './pt/feedLook.ts';
 import { storeScreens } from './pt/storeScreens.ts';
 import { charging } from './pt/charging.ts';
 
@@ -79,5 +80,6 @@ export const pt: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...feedLook,
   ...charging,
 };

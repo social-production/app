@@ -36,6 +36,7 @@ import { deleteChat } from './ar/deleteChat.ts';
 import { oddities } from './ar/oddities.ts';
 import { steps } from './ar/steps.ts';
 import { store } from './ar/store.ts';
+import { feedLook } from './ar/feedLook.ts';
 import { storeScreens } from './ar/storeScreens.ts';
 import { charging } from './ar/charging.ts';
 
@@ -79,5 +80,6 @@ export const ar: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...feedLook,
   ...charging,
 };

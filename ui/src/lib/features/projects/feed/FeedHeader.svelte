@@ -6,6 +6,7 @@
   import type { FeedScope, HomeAudience } from '#lib/domain/homeFeed.ts';
   import { radiusPresetOptions } from '#lib/domain/mapRadius.ts';
 
+  import FeedLook from './FeedLook.svelte';
   import FeedFilterSheet from './FeedFilterSheet.svelte';
   import type { HomeFeedState } from './homeFeedState.svelte.ts';
   import RegionControls from './RegionControls.svelte';
@@ -64,6 +65,7 @@
         >
       {/each}
     </div>
+    <FeedLook />
     <button
       type="button"
       class="feed-tune"

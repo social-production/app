@@ -26,7 +26,8 @@
   import { startShellLoops } from './shellLoops.svelte.ts';
   import { MapToggle } from './mapToggle.svelte.ts';
   import { createLinks, surfaceLinks } from './createLinks.ts';
-  import { frameWidth } from './frameWidth.ts';
+  import { feedLook, setFeedRoom } from '#lib/stores/feedLook.svelte.ts';
+  import { feedAttributes, frameWidth } from './frameWidth.ts';
   import { navTabs } from './navTabs.ts';
   import { railSwipe } from './railSwipe.ts';
   import { provideShellContexts } from './shellContexts.ts';
@@ -72,8 +73,15 @@
   const immersive = $derived(compact && chatChrome.immersive);
   // Sign-up has its own logo, so the top bar goes as it does for an open chat.
   const shellTopbarHeight = $derived(immersive || authSurface ? 0 : topbarHeight);
+  // On a computer a feed is as wide, and in as many columns, as this person chose (ADR 0203).
+  let mainWidth = $state(0);
+  $effect.pre(() => setFeedRoom(mainWidth, compact));
   const frameMaxWidth = $derived(
-    frameWidth(page.url.pathname, { compact, rails: leftOpen || rightOpen }),
+    frameWidth(page.url.pathname, {
+      compact,
+      rails: leftOpen || rightOpen,
+      feed: feedLook.width,
+    }),
   );
   const bottomNav = $derived(compact && !immersive ? 'var(--shell-bottom-nav-height)' : '0px');
   // Known to be signed out (not still connecting): no Notifications or Messages to offer.
@@ -223,7 +231,12 @@
       {/if}
     </aside>
 
-    <main class="main-content" class:main-content-compact={compact}>
+    <main
+      class="main-content"
+      class:main-content-compact={compact}
+      bind:clientWidth={mainWidth}
+      {...feedAttributes(page.url.pathname)}
+    >
       <div class="main-frame">
         {@render children()}
       </div>

@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-289 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+290 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -216,6 +216,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region, discover, oddities |
 | `home.filters` | Filter the feed | `f/projects/feed/FeedFilterSheet.svelte`, `f/projects/feed/FeedFilterBar.svelte` | `f/projects/feed/feedState.svelte.ts` | shell, sheets |
+| `home.look` | Feed layout | `f/projects/feed/FeedLook.svelte`, `f/projects/feed/feedColumns.svelte.ts` | `stores/feedLook.svelte.ts` | feed-look |
 | `home.region-filters` | Filter the feed, with place and distance | `f/projects/feed/RegionControls.svelte`, `f/projects/feed/FeedFilterSheet.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
 
 ### Starting something
@@ -1223,6 +1224,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `FeedFilterBar.svelte`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
 - `FeedFilterSheet.svelte`: The feed's filter sheet (Polish Pass §2, Scope Filters §1):
 - `FeedHeader.svelte`: The top of the public feed (ADR 0102): Home, Global and Region as word tabs, and one button opening a sheet with web's other four menus (audience, fi…
+- `FeedLook.svelte`: On a computer, beside a feed's filter button:
 - `HomeFeedEmpty.svelte`: What Home, Global and Region say when they have nothing to show (Scope Filters mockups §2), most specific first:
 - `NewPosts.svelte`: Over a feed while newer posts wait: they come in when you ask, never while you read.
 - `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
@@ -1442,6 +1444,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `feed.css`: Feed rows (ADR 0097): overrides of the ported cards.css, never edits to it. Twitter's phone rows: no type stripe, larger type, a spread row of bare i…
 - `feedback.css`: Feedback (Plan, Phase and Feedback Screens, 7):
 - `feedhead.css`: The top of the feed (ADR 0102): word tabs for the scope, one button for the other menus, and the filter sheet's segmented choices.
+- `feedlook.css`: A computer's choice of how feeds look (ADR 0203):
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):

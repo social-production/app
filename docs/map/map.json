@@ -1509,6 +1509,7 @@
     "home.region",
     "home.empty",
     "home.filters",
+    "home.look",
     "home.card"
    ],
    "who": "anyone",
@@ -1541,7 +1542,8 @@
     ]
    ],
    "leads": [
-    "home.filters"
+    "home.filters",
+    "home.look"
    ],
    "who": "member",
    "on": "both",
@@ -1657,6 +1659,49 @@
    ],
    "picture": "pictures/home.filters.webp",
    "sheet": "feed-filter/open"
+  },
+  {
+   "id": "home.look",
+   "area": "Home",
+   "name": "Feed layout",
+   "type": "popup",
+   "kind": "popup",
+   "form": false,
+   "for": "On a computer: one, two or three columns, how wide, and plain rows or cards. The feed changes behind it, and this device remembers.",
+   "from": [
+    [
+     "home.feed",
+     "the button beside the filter button"
+    ],
+    [
+     "home.mine",
+     "the button beside the filter button"
+    ],
+    [
+     "channel.page",
+     "the button beside the filter button"
+    ],
+    [
+     "profile.page",
+     "the button beside the filter button"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "on": "computer",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
+   "file": "features/projects/feed/FeedLook.svelte",
+   "also": [
+    "features/projects/feed/feedColumns.svelte.ts"
+   ],
+   "data": "stores/feedLook.svelte.ts",
+   "tests": [
+    "feed-look"
+   ],
+   "nopic": "shows only on a computer, and these pictures are a phone's"
   },
   {
    "id": "home.region-filters",
@@ -6153,6 +6198,7 @@
    "leads": [
     "shell.are-you-sure",
     "home.filters",
+    "home.look",
     "home.card",
     "create.thread",
     "channel.members",
@@ -7864,6 +7910,7 @@
    ],
    "leads": [
     "shell.photo",
+    "home.look",
     "home.card",
     "project.details",
     "post.page",
