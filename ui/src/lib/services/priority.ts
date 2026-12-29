@@ -1,6 +1,6 @@
 /** The page you opened goes before background refreshes (holo/priority.ts, ADR 0161). */
 import { pageStillOpening, pageWaits } from '#lib/holo/index.ts';
-import { inForeground } from '#lib/holo/priority.ts';
+import { inForeground, wantNow } from '#lib/holo/priority.ts';
 
 import { cellOf } from './projects.ts';
 
@@ -10,6 +10,12 @@ export function pageFirst<R>(id: string, task: () => Promise<R>): Promise<R> {
     task,
     cellOf(id).then((c) => c.seed),
   );
+}
+
+/** The page being opened lists these spaces: its reads of them don't wait behind a background
+ * task that is on one of them. */
+export function pageLists(seeds: string[]): void {
+  if (pageStillOpening()) wantNow(seeds);
 }
 
 /** `list` for a chat you just opened: its first read goes ahead, its later refreshes don't. */

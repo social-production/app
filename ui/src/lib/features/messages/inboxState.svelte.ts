@@ -24,6 +24,7 @@ import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { namesFor } from '#lib/services/names.ts';
 import { myAgent } from '#lib/services/people.ts';
+import { pageLists } from '#lib/services/priority.ts';
 
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 
@@ -94,6 +95,7 @@ export class InboxState {
       const one = only ? every.filter((i) => i.seed === only) : [];
       const invites = one.length > 0 ? one : every;
       this.me = me;
+      pageLists(invites.map((i) => i.seed));
       const settled = await Promise.allSettled(invites.map((i) => chatSummary(i.seed, i.at)));
       // A chat that didn't answer this time keeps its last row.
       const rows = settled.flatMap((r, i) => {

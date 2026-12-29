@@ -23,7 +23,7 @@ fake('#lib/holo/index.ts', `export const rememberedAccount = () => 'me'; export 
 fake('#lib/services/account.ts', `export const rememberedAccount = () => 'me';`);
 fake('#lib/stores/pageGate.svelte.ts', 'export const pageGate = { closed: false, whenWhole: (task) => (task(), () => {}) };');
 fake('#lib/services/errors.ts', 'export const explain = (e) => String(e);');
-fake('#lib/services/priority.ts', 'export const pageFirst = (id, task) => task(), untilRead = (task) => task();');
+fake('#lib/services/priority.ts', 'export const pageFirst = (id, task) => task(), untilRead = (task) => task(), pageLists = () => {};');
 fake('#lib/services/moderation.ts', `${N} export const getModeration = async () => net.moderation; export const getMessageModeration = async () => ({});`);
 fake('#lib/services/people.ts', `export const myAgent = async () => 'me'; export const namesOf = async (all) => Object.fromEntries(all.map((a) => [a, a.toUpperCase()]));`);
 fake('#lib/services/names.ts', `${N} export const namesFor = async (all, show) => { await net.nameWait; all.forEach((a) => show(a, net.names[a] ?? a.toUpperCase())); };`);

@@ -10,7 +10,7 @@ import { decode } from '@msgpack/msgpack';
 import { callCell } from './connection.ts';
 import { commonsCell, projectCell } from './cells.ts';
 import { pageWaits } from './pageReads.ts';
-import { readingBehind } from './priority.ts';
+import { readingBehind, wantNow } from './priority.ts';
 import { primer, stillKept } from './sharedReads.ts';
 import { spaceOf } from './spaces.ts';
 import type { ActionHash, CellId } from './index.ts';
@@ -56,6 +56,7 @@ export async function glanceEach<R>(
   const batches: string[][] = [];
   for (let i = 0; i < seeds.length; i += PER_CALL) batches.push(seeds.slice(i, i + PER_CALL));
   if (page) {
+    wantNow(seeds);
     const read = async (batch: string[]) => {
       await pageWaits(glance(batch, reads)).catch(() => undefined);
       return Promise.allSettled(batch.map(task));

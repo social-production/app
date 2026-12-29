@@ -12,7 +12,7 @@ import {
   keptAnswer,
   same,
 } from './keptAnswers.ts';
-import { holdBack } from './priority.ts';
+import { holdBack, wantNothing } from './priority.ts';
 
 /** Nothing asked for this long: the page has what it needs. Long enough for one answer to lead
  * to the next question. */
@@ -45,6 +45,7 @@ export function startPage(whenQuiet: () => void): void {
   still = false;
   release();
   release = holdBack();
+  wantNothing();
   quiet = whenQuiet;
   waiting.clear();
   served.clear();

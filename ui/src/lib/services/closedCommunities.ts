@@ -17,6 +17,7 @@ import {
 
 import { communityEvents, sendEventInvite } from './events.ts';
 import { myAgent, namesOf } from './people.ts';
+import { pageLists } from './priority.ts';
 import { getProject } from './projects.ts';
 
 /**
@@ -97,6 +98,7 @@ export async function myClosedCommunities(): Promise<Scope[]> {
   const seeds = (await clonedSeeds('project')).filter(
     (s) => isPrivateSeed(s) && !notCommunities.has(s),
   );
+  pageLists(seeds);
   const found = await Promise.allSettled(
     seeds.map(async (seed) => {
       const found = await read(seed);
