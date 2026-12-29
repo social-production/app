@@ -104,7 +104,8 @@ export async function signUp(page, name) {
     if (n) await page.getByLabel(`Word #${n}`, { exact: true }).fill(words[n - 1]);
   }
   await page.getByRole('button', { name: 'Next' }).click();
-  // The community agreement (ADR 0133).
+  // 18 or older, and the community agreement (ADR 0133).
+  await page.getByLabel('I am 18 or older').check();
   await page.getByLabel('I agree to the community agreement').check();
   await page.getByRole('button', { name: 'Create account' }).click();
   await signedIn(page);
@@ -116,7 +117,9 @@ export async function signUp(page, name) {
 /** A device that hasn't accepted the community agreement asks on the log-in form (ADR 0133). */
 export async function agreeIfAsked(page) {
   const box = page.getByLabel('I agree to the community agreement');
-  if (await box.count()) await box.check();
+  if (!(await box.count())) return;
+  await page.getByLabel('I am 18 or older').check();
+  await box.check();
 }
 
 export async function phraseSignIn(page, words) {

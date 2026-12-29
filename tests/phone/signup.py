@@ -17,7 +17,9 @@ import time
 from screen import NAME, NotReached, Phone
 
 CREATE = "Create account"
+ADULT = "I am 18 or older"
 AGREE = "I agree to the community agreement"
+LINKS = ("Privacy policy", "Child safety rules")  # between the ticks and the button
 PAGE = 240  # the slowest virtual phone (ARM, translated) needs minutes to show the first page
 FINISH = 240
 TRIES = 2  # a person who reads "Try again" does: the app then finishes the same account
@@ -80,6 +82,7 @@ def fill_in(phone, name):
     for i, number in enumerate(asked):
         phone.write(i, words[number])
     phone.go_on("Next", to="Before you join")
+    phone.tap(phone.find(ADULT))
     phone.tap(phone.find(AGREE))
     phone.picture("3-agree")
     return list(words.values())
@@ -91,7 +94,7 @@ def complaint(phone):
         texts = [n.said for n in phone.look() if n.said]
         if AGREE in texts:
             after = texts[texts.index(AGREE) + 1 :]
-            known = (AGREE, CREATE, "Back", NAME, "Just looking?", "English")
+            known = (AGREE, *LINKS, CREATE, "Back", NAME, "Just looking?", "English")
             told = [t for t in after if t not in known and "without an account" not in t]
             if told:
                 return " / ".join(told)

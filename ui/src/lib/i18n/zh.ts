@@ -36,6 +36,7 @@ import { deleteChat } from './zh/deleteChat.ts';
 import { oddities } from './zh/oddities.ts';
 import { steps } from './zh/steps.ts';
 import { store } from './zh/store.ts';
+import { storeScreens } from './zh/storeScreens.ts';
 import { charging } from './zh/charging.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
@@ -77,5 +78,6 @@ export const zh: Record<string, Entry> = {
   ...agreed,
   ...deleteChat,
   ...store,
+  ...storeScreens,
   ...charging,
 };

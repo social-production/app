@@ -57,3 +57,23 @@ can refuse a sign-in: a person's key works on any node, and the seed node will g
   cutover). Batch it with other directory changes.
 - Works with no seed node: any node that holds the directory enforces and displays it.
 - Irreversible, as on web: a person who wants back in makes a new account.
+
+## Addition (owner, 24 Dec 2026): what the person wrote goes first
+Google Play doesn't count closing an account as deleting it. So **Delete account** now does three
+things in order, because a closed chain can't write any more, deletes included:
+
+1. **Empties the profile.** The network's rules want a name, so it becomes "Deleted account".
+2. **Takes down the person's own posts, threads and comments**, from whichever of their devices they
+   came (`identity/my_posts`, `comments_of`). It looks again until nothing new turns up.
+   Projects, events and requests stay, because others take part in them.
+3. **Closes the account**, as above.
+
+- The device remembers that it is deleting, so an interrupted deletion carries on when the app is
+  opened again. If that device is lost, the person starts it again on another one: every step looks up
+  what is left.
+- What can't be reached is counted and said. The account stays open until the person tries again or
+  chooses to close it anyway.
+- The person's other devices look every five minutes, and on coming back to the app, whether the
+  account was closed, and then sign out.
+- Copies on other people's devices can't be called back, and the screens say so.
+- No integrity change. Drawings: `docs/mockups/store-ready.html`.

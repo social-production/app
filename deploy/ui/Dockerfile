@@ -7,7 +7,17 @@ COPY ui/package.json ui/
 RUN npm ci
 COPY ui ui
 ARG VITE_SP_GATEWAYS
-RUN VITE_SP_GATEWAYS="$VITE_SP_GATEWAYS" npm run build -w ui
+# Who runs the network, for the privacy and child safety pages: service variables, never in the repo.
+ARG VITE_SP_OPERATOR
+ARG VITE_SP_CONTACT
+ARG VITE_SP_POLICY_DATE
+ARG VITE_SP_SERVER_COUNTRY
+RUN VITE_SP_GATEWAYS="$VITE_SP_GATEWAYS" \
+    VITE_SP_OPERATOR="$VITE_SP_OPERATOR" \
+    VITE_SP_CONTACT="$VITE_SP_CONTACT" \
+    VITE_SP_POLICY_DATE="$VITE_SP_POLICY_DATE" \
+    VITE_SP_SERVER_COUNTRY="$VITE_SP_SERVER_COUNTRY" \
+    npm run build -w ui
 
 FROM caddy:2-alpine
 COPY deploy/ui/Caddyfile /etc/caddy/Caddyfile
