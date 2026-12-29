@@ -6,6 +6,7 @@ import { saveChats } from '#lib/holo/index.ts';
 import { t } from '#lib/i18n/index.ts';
 
 import { blockedNow, blockedSince } from './blocks.ts';
+import { knownName } from './nameBook.ts';
 import { myAgent, namesOf } from './people.ts';
 
 /**
@@ -74,7 +75,7 @@ async function follow(read: ChatSummary[], all: string[]): Promise<void> {
   const names: Record<string, string> = {};
   for (const p of people) {
     if (found[p]) fresh.add(p);
-    names[p] = found[p] ?? before.names[p] ?? t('Someone');
+    names[p] = found[p] ?? before.names[p] ?? knownName(p) ?? t('Someone');
   }
   kept = { me, chats, names };
   await write();

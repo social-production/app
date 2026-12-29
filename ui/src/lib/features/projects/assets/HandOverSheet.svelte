@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { untrack } from 'svelte';
   import HandOverTimeline from '#lib/components/assets/HandOverTimeline.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { toCover } from '#lib/components/people/avatar.ts';
@@ -10,7 +11,7 @@
   import { signHandOver, writeOffLoan } from '#lib/services/assetWrites.ts';
   import { signReceivedForMe } from '#lib/services/borrow.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesOf } from '#lib/services/people.ts';
+  import { namesAsTheyCome } from '#lib/services/names.ts';
   import { putScopeImage, scopeImageUrl } from '#lib/services/scopeImages.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
@@ -45,10 +46,8 @@
 
   $effect(() => {
     const steps = request?.steps ?? [];
-    namesOf([...new Set(steps.map((s) => s.signer))]).then(
-      (n) => (names = n),
-      () => undefined,
-    );
+    const signers = steps.map((s) => s.signer);
+    untrack(() => void namesAsTheyCome(signers, (agent, name) => (names[agent] = name)));
     for (const p of steps.flatMap((s) => s.photos))
       scopeImageUrl(p).then((url) => url && (photos = { ...photos, [p]: url }));
   });

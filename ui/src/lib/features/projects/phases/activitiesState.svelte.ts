@@ -27,7 +27,7 @@ import {
 } from '#lib/services/activities.ts';
 import { explain } from '#lib/services/errors.ts';
 import { mentionPool } from '#lib/services/messages.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 
 /** A linked plan stage: web's `production:<stage>` id, its label and its plan's group. */
 export interface StageOption {
@@ -89,9 +89,8 @@ export class ActivitiesState {
         ...a.ratings.map((r) => r.author),
         ...(a.booking ? [a.booking.requester] : []),
       ]);
-      const unique = people.filter((a, i) => people.indexOf(a) === i);
-      this.names = { ...this.names, ...(await namesOf(unique)) };
       this.activities = all;
+      void namesAsTheyCome(people, (agent, name) => (this.names[agent] = name));
       this.error = '';
     } catch (e) {
       this.error = explain(e);

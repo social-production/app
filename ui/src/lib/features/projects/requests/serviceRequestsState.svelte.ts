@@ -8,7 +8,7 @@ import {
   type ServiceRequest,
 } from '#lib/domain/serviceRequests.ts';
 import { explain } from '#lib/services/errors.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 import {
   decideServiceRequest,
   myServiceRequests,
@@ -79,10 +79,11 @@ export class ServiceRequestsState {
     }
     try {
       this.requests = await myServiceRequests(this.project);
-      const agents = this.requests
-        .map((r) => r.requester)
-        .filter((a, i, all) => all.indexOf(a) === i);
-      this.names = { ...this.names, ...(await namesOf(agents)) };
+      // The list doesn't wait for its names.
+      void namesAsTheyCome(
+        this.requests.map((r) => r.requester),
+        (agent, name) => (this.names[agent] = name),
+      );
     } catch (e) {
       this.error = explain(e);
     } finally {

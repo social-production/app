@@ -120,6 +120,8 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
     }),
   );
   await beforeShow?.();
+  // As a browser does: what this device kept can then show before the connection next time.
+  rememberAccount(agent);
   await accountShown().catch((e: unknown) => console.warn('account not noted as shown:', e));
   emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));

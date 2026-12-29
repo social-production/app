@@ -8,7 +8,7 @@ import {
   likeFeedbackComment,
   voteFeedback,
 } from '#lib/services/feedback.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { connection } from '#lib/stores/connection.svelte.ts';
 
@@ -98,10 +98,6 @@ export class FeedbackItemState {
     const agents = [this.item?.author, ...this.comments.map((c) => c.author)].filter(
       (a): a is string => !!a && !(a in this.names),
     );
-    if (agents.length > 0)
-      this.names = {
-        ...this.names,
-        ...(await namesOf(agents.filter((a, i) => agents.indexOf(a) === i))),
-      };
+    await namesAsTheyCome(agents, (agent, name) => (this.names[agent] = name));
   }
 }

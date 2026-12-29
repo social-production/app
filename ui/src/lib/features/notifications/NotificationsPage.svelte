@@ -15,10 +15,12 @@
     myNotifications,
     projectPageOf,
   } from '#lib/services/notifications.ts';
-  import { namesOf } from '#lib/services/people.ts';
+  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { namesAsTheyCome } from '#lib/services/names.ts';
   import {
     notifications,
     notificationsOff,
+    showKeptNotifications,
     showNotifications,
   } from '#lib/stores/notifications.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
@@ -41,8 +43,11 @@
   $effect(() => onReturn(() => void refresh()));
 
   async function refresh(): Promise<void> {
+    showKeptNotifications();
+    // Nothing to show yet: the cards that have come stand in until all are read.
+    const early = notifications.items.length ? undefined : showNotifications;
     try {
-      showNotifications((await myNotifications(notificationsOff.categories)).items);
+      showNotifications((await myNotifications(notificationsOff.categories, early)).items);
       error = '';
     } catch (e) {
       error = explain(e);
@@ -64,12 +69,12 @@
     showNotifications(notifications.items.map((n) => ({ ...n, isUnread: false })));
   }
 
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
+  const asked = new Set<string>();
   $effect(() => {
-    const missing = [...new Set(notifications.items.map((n) => n.actor))].filter(
-      (a) => a && !(a in names),
-    );
-    if (missing.length === 0) return;
-    void namesOf(missing).then((found) => (names = { ...names, ...found }));
+    const missing = notifications.items.map((n) => n.actor).filter((a) => a && !asked.has(a));
+    for (const agent of missing) asked.add(agent);
+    untrack(() => void namesAsTheyCome(missing, (agent, name) => (names[agent] = name)));
   });
 
   /** web's follow-request card actions: decide, then read the card and show it as answered. */
@@ -172,7 +177,7 @@
     {#each notifications.items as item (item.id)}
       <NotificationCard
         {item}
-        actorName={names[item.actor] ?? t('Someone')}
+        actorName={names[item.actor] ?? NAME_COMING}
         onRead={() => read(item)}
         onActivate={() => activate(item)}
         deciding={deciding === item.id}

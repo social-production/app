@@ -2,6 +2,7 @@
   import { locale, msg, plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { bodyParts, formatByteSize } from '#lib/components/chat/chatFormat.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { standingLabel } from '#lib/components/people/standing.ts';
@@ -144,7 +145,7 @@
           /></span
         >
       {/if}
-      <h2>{p.title}</h2>
+      <h2><PersonName name={p.title} /></h2>
       <p class="about-sub">
         {#if p.space}{t(
             p.space.subtype === 'meetup' ? KIND_LABELS.meetup : spaceKind(p.space.mode),
@@ -209,7 +210,7 @@
         <a class="about-row" href={resolve('/profile/[agent]', { agent })}>
           <AvatarBadge size="md" name={p.names[agent] ?? '…'} {agent} />
           <span class="about-row-copy"
-            ><b>{agent === p.me ? t('You') : (p.names[agent] ?? '…')}</b></span
+            ><b><PersonName name={agent === p.me ? t('You') : p.names[agent]} /></b></span
           >
           {#if agent === p.chat.manager}<span class="about-chip">{t('Manager')}</span>{/if}
         </a>

@@ -149,6 +149,7 @@
         {:else}
           <DiscussionPanel
             comments={state.comments}
+            loading={!state.commentsRead}
             space={id}
             names={state.names}
             sortMode={state.sortMode}

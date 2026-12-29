@@ -4,6 +4,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ServiceRequestCard from '#lib/components/requests/ServiceRequestCard.svelte';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { isPending, notMet, type ServiceRequest } from '#lib/domain/serviceRequests.ts';
 
   import { resolve } from '$app/paths';
@@ -83,7 +84,7 @@
         >
           <ServiceRequestCard
             {request}
-            requester={sheet.names[request.requester] ?? t('Someone')}
+            requester={sheet.names[request.requester] ?? NAME_COMING}
             highlighted={highlighted === request.id}
             planned={plannedOf(request)}
           >

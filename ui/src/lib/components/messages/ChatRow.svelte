@@ -1,5 +1,6 @@
 <script lang="ts">
   import { withoutRawPaths } from '#lib/components/chat/chatFormat.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
   import { kindColor, kindOf } from '#lib/domain/kindGlyphs.ts';
@@ -108,7 +109,7 @@
   {/if}
   <div class="conversation-copy">
     <div class="conversation-topline">
-      <strong>{title}</strong>
+      <strong><PersonName name={title} /></strong>
       <ChatMarks {muted} />
       {#if kind && !mode}<span class="chat-kind">{kind}</span>{/if}
     </div>

@@ -18,7 +18,8 @@
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
-  import { namesOf, viewer } from '#lib/services/people.ts';
+  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { viewer } from '#lib/services/people.ts';
   import { chatFirst } from '#lib/services/priority.ts';
   import { replyNotice } from '#lib/services/pushAsks.ts';
   import { markProjectChatRead, projectChatMembers } from '#lib/services/publicChats.ts';
@@ -66,7 +67,7 @@
       file: (attachment) => projectAttachmentBlob(project, attachment),
       remove: (messageId) => inTurn(() => deleteMessage(project, messageId)),
       viewer,
-      names: namesOf,
+      names: namesAsTheyCome,
       explain,
     },
     {},

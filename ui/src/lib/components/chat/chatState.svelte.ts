@@ -1,5 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
+import { NAME_COMING } from '#lib/domain/people.ts';
 import type {
   ChatAttachment,
   ChatLine,
@@ -28,8 +29,8 @@ export interface ChatSource {
   pin?: (id: string, pinned: boolean) => Promise<void>;
   /** The viewer: their key, name, and whether their account is paused. */
   viewer: () => Promise<{ agent: string; name: string; paused: boolean }>;
-  /** Display names for these agents. */
-  names: (agents: string[]) => Promise<Record<string, string>>;
+  /** Display names for these agents, each given to `show` as it comes. */
+  names: (agents: string[], show: (agent: string, name: string) => void) => Promise<void>;
   explain: (e: unknown) => string;
   /** Called after each load that brought something. `theirs`: some of it is from someone else
    * (a direct or group chat then marks itself read; your own message leaves nothing to mark). */
@@ -82,7 +83,7 @@ export class ChatState {
   ]);
 
   private nameOf(agent: string | null): string {
-    return agent ? (this.names[agent] ?? '…') : t('Message');
+    return agent ? (this.names[agent] ?? NAME_COMING) : t('Message');
   }
 
   private line(m: ChatMessage): ChatLine {
@@ -206,7 +207,7 @@ export class ChatState {
       (a, i): a is string => !!a && agents.indexOf(a) === i && !(a in this.names),
     );
     if (missing.length === 0) return;
-    this.names = { ...this.names, ...(await this.source.names(missing)) };
+    await this.source.names(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** Show a copy at once, write it, then reload; a failure removes the copy and keeps the draft. */

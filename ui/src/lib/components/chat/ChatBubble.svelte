@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import { resolve } from '$app/paths';
   import type { ChatAttachment, ChatLine } from '#lib/domain/chat.ts';
   import CoveredNote from '#lib/components/moderation/CoveredNote.svelte';
@@ -126,7 +127,7 @@
   >
     {#if showAuthor}
       <a class="author-link" href={resolve('/profile/[agent]', { agent: message.author })}
-        >{message.authorName}</a
+        ><PersonName name={message.authorName} /></a
       >
     {/if}
     {#if message.replyAuthor || message.replyPreview}
@@ -140,7 +141,11 @@
           onJump(message.replyToId);
         }}
       >
-        <strong>{message.replyAuthor || t('Message')}</strong>
+        <strong
+          >{#if message.replyAuthor}<PersonName name={message.replyAuthor} />{:else}{t(
+              'Message',
+            )}{/if}</strong
+        >
         <span>{message.replyPreview || ''}</span>
       </button>
     {/if}

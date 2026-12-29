@@ -68,6 +68,7 @@ interface GlanceWire {
  */
 export async function myNotifications(
   off: NotificationCategory[] = [],
+  show?: (soFar: NotificationItem[]) => void,
 ): Promise<{ items: NotificationItem[] }> {
   const planLeads = !off.includes('plan_leading');
   const prs = !off.includes('votes_needed');
@@ -81,8 +82,9 @@ export async function myNotifications(
   const reads = planLeads
     ? [...BELL_READS, ['governance', 'plan_lead_changes'] as const]
     : BELL_READS;
+  const early = soFar(me, show);
   const projects = glanceEach(seeds, reads, gate, (seed) =>
-    fromProject(seed, me, name, { planLeads, prs }),
+    fromProject(seed, me, name, { planLeads, prs }).then(early.add),
   );
   const direct = Promise.allSettled(
     chats.map((c) => gate(() => readingBehind(c.seed, () => fromChat(c.seed, c.at, me, name)))),
@@ -98,12 +100,36 @@ export async function myNotifications(
     myServiceRequests().then((r) => requestNotifications(r, me)),
     urgentReports().then(urgentNotifications),
   ]);
+  early.stop();
   // Nothing from people you blocked (ADR 0133).
   const blocked = await blockedSet();
   const all = settled
     .flatMap((r) => (r.status === 'fulfilled' ? r.value : []))
     .filter((n) => !blocked.has(n.actor));
   return { items: withReadMarks(all, marksOf(me)) };
+}
+
+/** While dozens of spaces are read, `show` gets the cards that have come, about once a second. */
+function soFar(me: string, show?: (soFar: NotificationItem[]) => void) {
+  const come: Unread[] = [];
+  let told = 0;
+  const tell = async (): Promise<void> => {
+    if (come.length === told) return;
+    told = come.length;
+    const blocked = await blockedSet();
+    if (timer)
+      show?.(
+        withReadMarks(
+          come.filter((n) => !blocked.has(n.actor)),
+          marksOf(me),
+        ),
+      );
+  };
+  let timer = show ? setInterval(() => void tell().catch(() => undefined), 1_000) : undefined;
+  return {
+    add: (space: Space): Space => (come.push(...space.items), space),
+    stop: (): void => (clearInterval(timer), (timer = undefined)),
+  };
 }
 
 /** A project's or chat's cards, and its members (for `bot-review-vote`). */

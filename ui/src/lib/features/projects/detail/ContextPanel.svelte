@@ -2,6 +2,7 @@
   import type { FundItem } from '#lib/domain/assets.ts';
   import { isNetworkSoftware } from '#lib/domain/software.ts';
   import { locale, msg, plural, t } from '#lib/i18n/index.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import DetailFacts from '#lib/components/detail/DetailFacts.svelte';
   import FactRow from '#lib/components/detail/FactRow.svelte';
@@ -223,7 +224,9 @@
           <AvatarBadge size="sm" name={author} agent={project.creator} />
           <span>
             {event ? t('Organized by') : t('Started by')}
-            <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
+            <a href={resolve('/profile/[agent]', { agent: project.creator })}
+              ><PersonName name={author} /></a
+            >
             · {started}
           </span>
         </p>
