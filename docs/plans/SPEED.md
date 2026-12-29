@@ -73,7 +73,7 @@ other moments, so don't compare them with this one. The last commit came after t
 **Misses 2 s:** every first opening from closed, and notifications the first time. Next, after the merge: less code at the
 start (about 1 s passes before the first question), one question per page, a notifications summary kept on the server.
 **Review:** the four faults sent back are fixed and read right. Open: `my_blocks` is written to the device unencrypted
-until sign-out (asked the owner). `changed_votes` (2 of 3 tests) and `vote_speed` not run: run them before the merge.
+until sign-out (the owner agreed, 30 Dec). `changed_votes` (2 of 3 tests) and `vote_speed` not run: run them before the merge.
 
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
