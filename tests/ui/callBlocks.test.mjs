@@ -16,6 +16,7 @@ globalThis.localStorage = {
 fake(
   '#lib/holo/index.ts',
   `const node = globalThis.node;
+   export const keptApart = (what, one, ask) => ask();
    export const hashToString = (x) => x;
    export const stringToHash = (x) => x;
    export async function callZome(role, zome, fn, payload) {

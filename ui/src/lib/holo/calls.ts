@@ -65,6 +65,13 @@ async function write<T>(cell: string, fn: string, call: () => Promise<T>): Promi
   }
 }
 
+/** One of several questions `ask` sends together, about what the directory tells anyone: kept by
+ * itself, so the device never holds whom it was asked with. */
+export function keptApart<T>(what: string, one: string, ask: () => Promise<T>): Promise<T> {
+  const cell = isGuest() ? 'guest-directory' : 'directory';
+  return pageRead({ cell, fn: what, payload: one, open: true }, ask);
+}
+
 /** A call on one of the person's own three apps. */
 export function callZome<T>(role: Role, zome: string, fn: string, payload?: unknown): Promise<T> {
   const call = () => onRole<T>(role, zome, fn, payload);

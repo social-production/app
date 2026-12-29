@@ -5,6 +5,7 @@ import {
   callZome,
   GatewayError,
   hashToString,
+  keptApart,
   notReached,
   stringToHash,
   type ActionHash,
@@ -74,10 +75,12 @@ let oneByOne = false;
 
 function readPerson(agent: string): Promise<Person> {
   if (oneByOne) return readOne(agent);
-  return new Promise((give) => {
-    asked.push({ agent, give });
-    if (asked.length === 1) queueMicrotask(readAsked);
-  });
+  const ask = (): Promise<Person> =>
+    new Promise((give) => {
+      asked.push({ agent, give });
+      if (asked.length === 1) queueMicrotask(readAsked);
+    });
+  return keptApart('person', agent, ask);
 }
 
 function readAsked(): void {

@@ -17,6 +17,7 @@ globalThis.localStorage = {
 fake(
   '#lib/holo/index.ts',
   `const seed = globalThis.seed;
+   export const keptApart = (what, one, ask) => ask();
    export class GatewayError extends Error {}
    export const notReached = () => true;
    export const stringToHash = (key) => key;

@@ -33,7 +33,7 @@ fake('#lib/holo/connection.ts', `
   export const callZome = async (role, zome, fn) => (net.asked.push(fn), { said: role + ' ' + fn });
   export const callCell = async (cell, zome, fn) => (net.asked.push(fn), await net.before, { said: fn });`);
 
-const { callCell, callZome } = await import('#lib/holo/calls.ts');
+const { callCell, callZome, keptApart } = await import('#lib/holo/calls.ts');
 const { tagSeed } = await import('#lib/holo/spaces.ts');
 const { forgetEveryAnswer, loadAnswers } = await import('#lib/holo/keptAnswers.ts');
 const { startPage } = await import('#lib/holo/pageReads.ts');
@@ -81,6 +81,12 @@ test('a public space is kept on the device; private ones, chats and your own lis
   await callCell(open, 'governance', 'list_links', [{ seed: `${me}.private.xyz` }]);
   await wait();
   assert.equal(written().length, kept, written().join('\n'));
+  // Who somebody is stays, each by themselves: not whom they were asked for with.
+  await Promise.all(['ann', 'ben'].map((one) => keptApart('person', one, async () => ({ one }))));
+  await wait();
+  const people = written().filter((row) => /ann|ben/.test(row));
+  assert.equal(people.length, 2);
+  assert.ok(!people.some((row) => /ann.*ben|ben.*ann/.test(row)));
 });
 
 test('the next start opens on what was kept; signing out leaves nothing', async () => {
