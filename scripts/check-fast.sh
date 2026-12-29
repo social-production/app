@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 bash scripts/check-boundaries.sh
 bash scripts/check-sizes.sh
 python3 scripts/ux-map.py --check
+python3 tests/phone/test_screen.py
 node scripts/map.mjs --check
 node scripts/strings.mjs --check
 

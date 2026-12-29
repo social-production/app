@@ -156,6 +156,19 @@ class Phone:
             time.sleep(1)
         raise NotReached(f"never saw “{label}” in {seconds} s")
 
+    def find_clear(self, label, tries=6):
+        """`find`, with what it found scrolled out from under the step's bottom bar: Android reports
+        what is behind the bar too, and a tap there lands on the bar's round "Back"."""
+        for _ in range(tries):
+            self.find(label)
+            nodes = self.look()  # one look for both, so neither has moved since
+            node = next((n for n in nodes if n.said == label and n.package == APP), None)
+            bar = max((n.top for n in nodes if n.said == "Back" and "Button" in n.kind), default=None)
+            if node and (bar is None or node.bottom <= bar):
+                return node
+            self.swipe(300)
+        raise NotReached(f"“{label}” stayed behind the bottom bar")
+
     def fields(self):
         return [n for n in self.look() if n.kind.endswith("EditText")]
 
