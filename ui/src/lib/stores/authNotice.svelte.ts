@@ -1,15 +1,13 @@
 import { inNativeApp, rememberedAccount } from '#lib/holo/index.ts';
 
 import { connection } from './connection.svelte.ts';
-import { forgetPress } from './signInPlace.ts';
+import { forgetPlace, keepPlace } from './signInPlace.ts';
 
 /** `message`: why an account was signed out, over the page. `asking`: someone signed out pressed
- * something that needs an account, so "Sign in to take part" is open; `to` is the page they were
- * on their way to, if it was one. */
-export const authNotice = $state<{ message: string | null; asking: boolean; to: string | null }>({
+ * something that needs an account, so "Sign in to take part" is open. */
+export const authNotice = $state<{ message: string | null; asking: boolean }>({
   message: null,
   asking: false,
-  to: null,
 });
 
 /** Nobody is signed in here: known to be, or not connected in a browser with no account (the app
@@ -27,10 +25,16 @@ export function requireViewer(message?: string): boolean {
   return false;
 }
 
-export function askToSignIn(to: string | null = null): void {
-  forgetPress();
-  authNotice.to = to;
+/** Where they are is kept now, before the page closes anything. `to`: the page they were on
+ * their way to, if it was one. */
+export function askToSignIn(to?: string): void {
+  keepPlace(to);
   authNotice.asking = true;
+}
+
+export function stopAsking(): void {
+  if (authNotice.asking) forgetPlace();
+  authNotice.asking = false;
 }
 
 export function dismissAuthNotice(): void {

@@ -169,6 +169,7 @@
             aria-expanded={boardOpen}
             aria-label={t('Moderators')}
             class="scope-pill board-pill"
+            data-opens="moderators"
             type="button"
             onclick={() => (boardOpen = !boardOpen)}
           >
@@ -214,6 +215,7 @@
       <!-- Sits just left of the + button while a decision is waiting for this viewer. -->
       <button
         class="vote-fab"
+        data-opens="scope-votes"
         type="button"
         aria-label={t('Vote: {n} waiting for your vote', { n: waiting })}
         onclick={onVotes}

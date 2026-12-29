@@ -9,7 +9,9 @@ import { MEMBER_PAGES } from '../src/lib/features/shell/memberPages.ts';
 test('every page for members is in the list, and no other', () => {
   const root = new URL('../src/routes', import.meta.url).pathname.replaceAll('%20', ' ');
   const gated = globSync('**/+page.svelte', { cwd: root })
-    .filter((file) => /<AccountGate(?![^>]*\bguests\b)/.test(readFileSync(`${root}/${file}`, 'utf8')))
+    .filter((file) =>
+      /<AccountGate(?![^>]*\bguests\b)/.test(readFileSync(`${root}/${file}`, 'utf8')),
+    )
     .map((file) => `/${file.replace(/\/?\+page\.svelte$/, '')}`);
   assert.deepEqual(gated.sort(), [...MEMBER_PAGES].sort());
 });

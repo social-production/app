@@ -123,6 +123,7 @@
     id={`activity-${a.id}`}
     class="agenda-row"
     type="button"
+    data-opens={p.onSelect ? undefined : `activity-${a.id}`}
     title={a.title}
     onclick={() => (p.onSelect ? p.onSelect() : (open = true))}
   >

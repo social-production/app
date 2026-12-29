@@ -135,7 +135,12 @@
   </details>
 
   <div class="action-stack">
-    <button class="rail-action discover-button" type="button" onclick={() => onDiscover?.('')}>
+    <button
+      class="rail-action discover-button"
+      type="button"
+      data-opens="discover"
+      onclick={() => onDiscover?.('')}
+    >
       <ToolbarIcon name="plus" />
       <span>{t('Discover')}</span>
     </button>

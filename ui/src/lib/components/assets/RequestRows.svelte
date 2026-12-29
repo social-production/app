@@ -63,8 +63,11 @@
       />
       <span class="thing-copy">
         {#if r.status === 'open'}
-          <button class="thing-whole" type="button" onclick={() => onAsked(r)}
-            >{@render what(r)}</button
+          <button
+            class="thing-whole"
+            type="button"
+            data-opens={`asked-${r.id}`}
+            onclick={() => onAsked(r)}>{@render what(r)}</button
           >
         {:else if onLoan}
           <button class="thing-whole" type="button" onclick={() => onLoan(r)}

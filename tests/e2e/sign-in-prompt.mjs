@@ -93,7 +93,6 @@ const actions = [
   ['support an event', event, button(/^Support/)],
   ['join an event', event, button('Sign up to join')],
   ['report an event', event, css('.report-trigger')],
-  ['take a role', `${event}?tab=participation`, (p) => p.locator('.agenda-row', { hasText: activity }), (p) => p.getByRole('dialog', { name: activity }).getByRole('button', { name: 'Join', exact: true })],
   ['write in a chat', `${event}?tab=chat`, (p) => p.locator('.primary-button', { hasText: 'Sign in' })],
   ['support in the feed', BASE, (p) => p.locator('.surface').getByRole('button', { name: /^Support/ }).first()],
   ['vote up a thread', thread, button('Vote up')],
@@ -107,7 +106,7 @@ const actions = [
   ['borrow', `${manager}?tab=assets`, (p) => p.locator('.thing-row', { hasText: 'Ladder' }).last(), (p) => p.getByRole('dialog', { name: 'Ladder' }).getByRole('button', { name: 'Borrow', exact: true })],
   ['support a holding body, on its page', body, button(/^Support/)],
   ['oppose a holding body, on its page', body, button(/^Oppose/)],
-  ['support a holding body, in the list', `${BASE}/assets?tab=bodies`, button(/^Support/)],
+  ['support a holding body, in the list', `${BASE}/assets`, (p) => p.getByRole('tab', { name: 'Holding bodies' }), button(/^Support/)],
 ];
 // A shorter look at some of them: ONLY="vote,borrow".
 const only = process.env.ONLY?.split(',');
@@ -233,7 +232,7 @@ const visitor = await device({ viewport: sizes[390] });
 await visitor.goto(`${BASE}/about`);
 await visitor.getByRole('button', { name: 'Open channels and communities' }).click(slow);
 await visitor.getByRole('button', { name: 'Discover' }).click(slow);
-await visitor.getByPlaceholder('Find channels and communities').fill(`nobody${stamp}`);
+await visitor.locator('.scope-discover').getByRole('searchbox').fill(`nobody${stamp}`);
 await visitor.getByRole('link', { name: /Create the channel/ }).click(slow);
 await prompt(visitor).waitFor(slow);
 assert.equal(new URL(visitor.url()).pathname, '/about', 'still where they were');

@@ -22,8 +22,10 @@ the sign-up page and forgot where the person was.
 - **Back to the same place** after Log in and after Sign up: the page, its open tab, how far down
   they were, and the sheets that were open (`stores/signInPlace.ts`, kept in the tab for an hour).
   Signing in makes the page anew, so each tab and sheet is opened again by pressing the button
-  that opened it. A button is found by its words and those of its row; when that is not clear
-  nothing is pressed. As soon as the person touches the page, it stops.
+  that opened it. Only tabs, the map's button and buttons marked `data-opens="<what>"` are ever
+  pressed, and only the very same one; a marked button may only open something, and
+  `tests/signInPlace.test.mjs` lists them all. If it is gone, nothing is pressed. As soon as the
+  person touches the page, it stops.
 - **Nothing is done for them.** The press that asked to sign in is never repeated: they vote,
   join or borrow themselves.
 

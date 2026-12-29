@@ -4,12 +4,14 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
+  import { watchSheets } from '#lib/components/overlay/sheetWatch.ts';
   import SignInPrompt from '#lib/components/account/SignInPrompt.svelte';
   import {
     askToSignIn,
     authNotice,
     dismissAuthNotice,
     isGuest,
+    stopAsking,
   } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import {
@@ -17,6 +19,7 @@
     keepPlace,
     keptUrl,
     notePress,
+    noteSheet,
     returnToPlace,
   } from '#lib/stores/signInPlace.ts';
 
@@ -27,10 +30,11 @@
   /** web's AuthActionNotice, now only for why an account was signed out; and "Sign in to take
    * part" for a guest who tries something that needs an account, with the way back (ADR 0204). */
   let lastPath = '';
+  watchSheets(noteSheet);
 
   function signIn(mode: 'login' | 'signup'): void {
-    const next = keepPlace(authNotice.to ?? undefined);
-    authNotice.asking = false;
+    const next = keptUrl() ?? page.url.pathname + page.url.search;
+    authNotice.asking = false; // the place stays kept
     void goto(`${resolve('/onboarding')}?mode=${mode}&next=${encodeURIComponent(next)}`);
   }
 
@@ -60,7 +64,7 @@
     const path = page.url.pathname;
     if (lastPath && path !== lastPath) {
       dismissAuthNotice();
-      authNotice.asking = false;
+      stopAsking();
     }
     lastPath = path;
   });
@@ -78,8 +82,4 @@
   </div>
 {/if}
 
-<SignInPrompt
-  open={authNotice.asking}
-  onChoose={signIn}
-  onClose={() => (authNotice.asking = false)}
-/>
+<SignInPrompt open={authNotice.asking} onChoose={signIn} onClose={stopAsking} />

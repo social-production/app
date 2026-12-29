@@ -9,9 +9,8 @@
   import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
   import { portal } from '#lib/components/actions/portal.ts';
 
-  import { noteSheet } from '#lib/stores/signInPlace.ts';
-
   import LeaveDialog from './LeaveDialog.svelte';
+  import { sheetOpened } from './sheetWatch.ts';
 
   import '#lib/components/styles/sheets.css';
 
@@ -97,7 +96,7 @@
     rootEl;
 
   // What opened it, to open it again after signing in (ADR 0204).
-  $effect(() => (open ? noteSheet() : undefined));
+  $effect(() => (open ? sheetOpened() : undefined));
 
   // Lock page scroll while open, keeping the scrollbar's width so nothing shifts.
   $effect(() => {

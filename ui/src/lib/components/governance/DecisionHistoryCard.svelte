@@ -67,6 +67,7 @@
     <button
       class="history-toggle"
       type="button"
+      data-opens={`decision-${entry.id}`}
       aria-label={`${entry.kindLabel}, ${statusLabel(entry.status)}`}
       onclick={open}
     >
