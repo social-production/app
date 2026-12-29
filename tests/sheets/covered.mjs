@@ -24,6 +24,8 @@ export const ELSEWHERE = {
   'components/chat/ChatPanel.svelte': 'its question is "Are you sure?", delete a message',
   'features/projects/discussions/DiscussionPage.svelte': 'its questions are "Are you sure?", delete',
   'features/projects/detail/ProjectDetail.svelte': 'its question is "Are you sure?", leave a project',
+  'components/shell/GuestLook.svelte': 'a small panel on computers, not a sheet; tests/e2e/guest-look.mjs opens it',
+  'features/projects/feed/FeedLook.svelte': 'a small panel on computers, not a sheet; tests/e2e/feed-look.mjs opens it',
   'features/calls/CallHost.svelte': 'the call screen stays as it is (owner)',
 };
 
