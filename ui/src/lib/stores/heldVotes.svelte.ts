@@ -2,6 +2,7 @@ import { rememberedAccount } from '#lib/holo/index.ts';
 import { t } from '#lib/i18n/index.ts';
 import { UNDO_MS, VoteHold, type HeldVote, type HoldView } from '#lib/domain/voteHold.ts';
 
+import { requireViewer } from './authNotice.svelte.ts';
 import { connection } from './connection.svelte.ts';
 
 /** A vote that never got an answer is a vote that failed. */
@@ -63,7 +64,10 @@ class HeldVotes {
     this.#way = way;
   }
 
-  hold = (vote: HeldVote): void => this.#hold.hold(vote);
+  /** Someone signed out is asked to sign in, and nothing says they voted (ADR 0204). */
+  hold = (vote: HeldVote): void => {
+    if (requireViewer()) this.#hold.hold(vote);
+  };
   undo = (): void => this.#hold.undo();
   flush = (): Promise<boolean> => this.#hold.flush();
   retry = (proposal: string): void => this.#hold.retry(proposal);

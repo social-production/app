@@ -1,31 +1,72 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { goto } from '$app/navigation';
+  import { beforeNavigate, goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
-  import { authNotice, dismissAuthNotice } from '#lib/stores/authNotice.svelte.ts';
+  import SignInPrompt from '#lib/components/account/SignInPrompt.svelte';
+  import {
+    askToSignIn,
+    authNotice,
+    dismissAuthNotice,
+    isGuest,
+  } from '#lib/stores/authNotice.svelte.ts';
+  import { connection } from '#lib/stores/connection.svelte.ts';
+  import {
+    forgetPlace,
+    keepPlace,
+    keptUrl,
+    notePress,
+    returnToPlace,
+  } from '#lib/stores/signInPlace.ts';
+
+  import { MEMBER_PAGES } from './memberPages.ts';
 
   import '#lib/components/styles/notice.css';
 
-  /** web's AuthActionNotice, now only for why an account was signed out; a guest who tries
-   * something that needs an account goes straight to the sign-up page. */
+  /** web's AuthActionNotice, now only for why an account was signed out; and "Sign in to take
+   * part" for a guest who tries something that needs an account, with the way back (ADR 0204). */
   let lastPath = '';
 
-  // A guest who tries something that needs an account goes to the sign-up page.
-  let asked = 0;
+  function signIn(mode: 'login' | 'signup'): void {
+    const next = keepPlace(authNotice.to ?? undefined);
+    authNotice.asking = false;
+    void goto(`${resolve('/onboarding')}?mode=${mode}&next=${encodeURIComponent(next)}`);
+  }
+
+  // A link to a page for members asks here; typing its address still goes to the sign-up page.
+  // The Sign in buttons go straight there, and come back here too.
+  beforeNavigate(({ to, from, type, cancel }) => {
+    if (!to || !from || (type !== 'link' && type !== 'goto') || !isGuest()) return;
+    if (to.url.pathname === '/onboarding' && !to.url.search) keepPlace();
+    if (from.url.pathname === '/onboarding' || !MEMBER_PAGES.includes(to.url.pathname)) return;
+    cancel();
+    askToSignIn(to.url.pathname + to.url.search);
+  });
+
+  const SIGNING_IN = ['/onboarding', '/link-device'];
   $effect(() => {
-    if (authNotice.signIn === asked) return;
-    asked = authNotice.signIn;
-    void goto(resolve('/onboarding'));
+    if (connection.current.status !== 'connected') return;
+    authNotice.asking = false;
+    const kept = keptUrl();
+    const { pathname, search, hash } = page.url;
+    if (!kept || pathname === '/onboarding') return; // it goes back by itself
+    if (kept === pathname + search + hash) void returnToPlace();
+    else if (SIGNING_IN.includes(pathname)) void goto(kept, { replace: true });
+    else forgetPlace();
   });
 
   $effect(() => {
     const path = page.url.pathname;
-    if (lastPath && path !== lastPath) dismissAuthNotice();
+    if (lastPath && path !== lastPath) {
+      dismissAuthNotice();
+      authNotice.asking = false;
+    }
     lastPath = path;
   });
 </script>
+
+<svelte:window onclickcapture={notePress} />
 
 {#if authNotice.message}
   <div class="auth-action-notice" role="status">
@@ -36,3 +77,9 @@
     >
   </div>
 {/if}
+
+<SignInPrompt
+  open={authNotice.asking}
+  onChoose={signIn}
+  onClose={() => (authNotice.asking = false)}
+/>

@@ -17,6 +17,7 @@
     markHoldingBody,
     openHoldingProject,
   } from '#lib/services/holding.ts';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
@@ -80,8 +81,8 @@
     }
   }
 
-  const mark = (m: 'support' | 'oppose') =>
-    run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
+  const mark = async (m: 'support' | 'oppose') =>
+    requireViewer() && run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
 
   async function openProject(b: HoldingBody, place: Place, tags: string[]): Promise<void> {
     await run(async () => {

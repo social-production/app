@@ -1,6 +1,6 @@
 // Guests open project pages signed out, as on web (STATUS Next 3, ADR 0052). Ann starts a
 // project and writes in its chat; a signed-out phone opens the page from the feed, reads
-// Details, Take part and Chat, and gets web's sign-in notice from Join and from the composer.
+// Details, Take part and Chat, and is asked to sign in from Join and from the composer.
 //   node tests/e2e/guests.mjs http://localhost:4174 [screens dir]
 // It signs up one test account, so it may run against the live test network too.
 import assert from 'node:assert/strict';
@@ -63,12 +63,14 @@ await guest.getByText('Swap seeds every spring.').first().waitFor();
 await guest.screenshot({ path: `${out}/phone390-guest-details.png` });
 log('the guest opened the project page signed out');
 
-// "Sign up to join" takes a guest straight to the sign-up page (owner, 2026-11-17: no pop-up).
+// "Sign up to join" asks them to sign in, over the page (ADR 0204; sign-in-prompt.mjs goes on).
+const prompt = guest.getByRole('dialog', { name: 'Sign in to take part' });
 await guest.getByRole('link', { name: 'Sign up to join' }).or(guest.getByRole('button', { name: 'Sign up to join' })).first().click();
-await guest.waitForURL('**/onboarding');
+await prompt.waitFor();
 await guest.screenshot({ path: `${out}/phone390-guest-signup.png` });
-await guest.goBack();
-await guest.waitForURL(projectUrl.split('?')[0] + '**');
+await guest.keyboard.press('Escape');
+await prompt.waitFor({ state: 'detached' });
+assert.equal(new URL(guest.url()).pathname, new URL(projectUrl).pathname);
 
 await guest.getByRole('tab', { name: /Take part|Participation/ }).click();
 await guest.locator('.participation-tab').getByText(/Proposal/).first().waitFor();
@@ -77,8 +79,8 @@ await guest.getByRole('tab', { name: 'Chat' }).click();
 await guest.locator('.chat-log').getByText(hello).waitFor({ timeout: 60_000 });
 await guest.screenshot({ path: `${out}/phone390-guest-chat.png` });
 await guest.getByRole('button', { name: 'Sign in', exact: true }).click();
-await guest.waitForURL('**/onboarding');
-log('the guest read the chat; Sign in opens the sign-up page');
+await prompt.waitFor();
+log('the guest read the chat; Sign in asks them to log in or sign up');
 
 assert.deepEqual(errors, [], 'no page errors');
 log('all guest checks passed');

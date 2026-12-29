@@ -9,6 +9,8 @@
   import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
   import { portal } from '#lib/components/actions/portal.ts';
 
+  import { noteSheet } from '#lib/stores/signInPlace.ts';
+
   import LeaveDialog from './LeaveDialog.svelte';
 
   import '#lib/components/styles/sheets.css';
@@ -93,6 +95,9 @@
   const onTop = (): boolean =>
     [...document.querySelectorAll('.overlay-root, .wizard-backdrop, .confirm-root')].at(-1) ===
     rootEl;
+
+  // What opened it, to open it again after signing in (ADR 0204).
+  $effect(() => (open ? noteSheet() : undefined));
 
   // Lock page scroll while open, keeping the scrollbar's width so nothing shifts.
   $effect(() => {

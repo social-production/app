@@ -5,6 +5,7 @@
   import { explain } from '#lib/services/errors.ts';
 
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import brandIcon from '#lib/assets/brand/app-icon-no-background-full-white.png';
 
   import BackButton from '#lib/components/BackButton.svelte';
@@ -16,7 +17,9 @@
   import '#lib/components/styles/onboarding.css';
 
   /** web's onboarding page: Sign up / Log in chips over one panel. */
-  let mode = $state<'signup' | 'login'>('signup');
+  let mode = $state<'signup' | 'login'>(
+    page.url.searchParams.get('mode') === 'login' ? 'login' : 'signup',
+  );
   let busy = $state(false);
   let error = $state<string>();
   let passkeys = $state(false);

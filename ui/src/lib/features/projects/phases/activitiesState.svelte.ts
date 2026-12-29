@@ -28,6 +28,7 @@ import {
 import { explain } from '#lib/services/errors.ts';
 import { mentionPool } from '#lib/services/messages.ts';
 import { namesOf } from '#lib/services/people.ts';
+import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 /** A linked plan stage: web's `production:<stage>` id, its label and its plan's group. */
 export interface StageOption {
@@ -101,6 +102,7 @@ export class ActivitiesState {
   }
 
   private write(task: () => Promise<unknown>): Promise<void> {
+    if (!requireViewer()) return Promise.resolve();
     const run = this.queue.then(task).then(
       () => this.load(),
       (e: unknown) => {

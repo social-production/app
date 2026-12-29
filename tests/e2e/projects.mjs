@@ -85,8 +85,7 @@ const guestCard = guest.locator('.project-card', { hasText: title });
 // Feed rows name no author (ADR 0097): the type label leads the row instead.
 await guestCard.locator('.feed-lead-meta .surface-type-label').waitFor();
 await guestCard.getByRole('button', { name: /^Support/ }).click();
-// Support takes a guest straight to the sign-up page (owner, 2026-11-17: no pop-up).
-await guest.waitForURL('**/onboarding');
+await guest.getByRole('dialog', { name: 'Sign in to take part' }).waitFor();
 log('a guest sees the feed with names, and Support asks them to sign in');
 
 await ann.reload();

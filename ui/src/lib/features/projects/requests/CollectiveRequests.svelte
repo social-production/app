@@ -12,8 +12,7 @@
     syncPlannersChat,
   } from '#lib/services/requestChats.ts';
 
-  import { goto } from '$app/navigation';
-  import { resolve } from '$app/paths';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { page } from '$app/state';
 
   import type { ActivitiesState } from '../phases/activitiesState.svelte.ts';
@@ -171,10 +170,7 @@
   }
 
   function openRequest(): void {
-    if (!me) {
-      void goto(resolve('/onboarding'));
-      return;
-    }
+    if (!me && !requireViewer()) return;
     requests.openComposer(settings.mode);
   }
 

@@ -142,6 +142,10 @@ export default [
     states: { 'can be cancelled': { props: { current: 'connecting', onCancel: nothing } } },
   },
   {
+    id: 'sign-in-prompt', name: 'Sign in to take part', of: 'components/account/SignInPrompt.svelte', load: () => import('#lib/components/account/SignInPrompt.svelte'),
+    states: { open: { props: { open: true, onChoose: nothing, onClose: nothing } } },
+  },
+  {
     id: 'sign-in-to-create', name: 'Sign in to create', of: 'components/shell/SignInToCreate.svelte', load: () => import('#lib/components/shell/SignInToCreate.svelte'),
     states: { open: { props: { open: true, signInHref: '/onboarding', onClose: nothing } } },
   },

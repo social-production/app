@@ -1,19 +1,36 @@
-import { connection } from './connection.svelte.ts';
+import { inNativeApp, rememberedAccount } from '#lib/holo/index.ts';
 
-/** web's authActionNotice: a note with a link to sign in (now only why an account was
- * signed out); `signIn` asks the shell to open the sign-up page. */
-export const authNotice = $state<{ message: string | null; signIn: number }>({
+import { connection } from './connection.svelte.ts';
+import { forgetPress } from './signInPlace.ts';
+
+/** `message`: why an account was signed out, over the page. `asking`: someone signed out pressed
+ * something that needs an account, so "Sign in to take part" is open; `to` is the page they were
+ * on their way to, if it was one. */
+export const authNotice = $state<{ message: string | null; asking: boolean; to: string | null }>({
   message: null,
-  signIn: 0,
+  asking: false,
+  to: null,
 });
 
-/** web's requireViewer: true when signed in. A guest goes straight to the sign-up page
- * (owner, 2026-11-17: no small "Sign in to …" pop-ups); `message` is kept for callers. */
+/** Nobody is signed in here: known to be, or not connected in a browser with no account (the app
+ * knows whether it has one before it connects). */
+export const isGuest = (): boolean =>
+  connection.current.status === 'signed-out' ||
+  (connection.current.status !== 'connected' && !inNativeApp() && !rememberedAccount());
+
+/** True when signed in, also while still connecting (what they did then waits). Someone signed out is asked to log in or sign up (ADR 0204), and comes
+ * back to the same place. Every action that needs an account goes through here. */
 export function requireViewer(message?: string): boolean {
   void message;
-  if (connection.current.status === 'connected') return true;
-  if (connection.current.status === 'signed-out') authNotice.signIn++;
+  if (!isGuest()) return true;
+  askToSignIn();
   return false;
+}
+
+export function askToSignIn(to: string | null = null): void {
+  forgetPress();
+  authNotice.to = to;
+  authNotice.asking = true;
 }
 
 export function dismissAuthNotice(): void {

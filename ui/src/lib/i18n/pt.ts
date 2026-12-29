@@ -38,6 +38,7 @@ import { steps } from './pt/steps.ts';
 import { store } from './pt/store.ts';
 import { feedLook } from './pt/feedLook.ts';
 import { guestLook } from './pt/guestLook.ts';
+import { signInPrompt } from './pt/signInPrompt.ts';
 import { storeScreens } from './pt/storeScreens.ts';
 import { charging } from './pt/charging.ts';
 
@@ -81,6 +82,7 @@ export const pt: Record<string, Entry> = {
   ...deleteChat,
   ...store,
   ...storeScreens,
+  ...signInPrompt,
   ...guestLook,
   ...feedLook,
   ...charging,

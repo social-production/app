@@ -2,9 +2,8 @@
   import { t } from '#lib/i18n/index.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { isEvent } from '#lib/domain/projects.ts';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
-
-  import { resolve } from '$app/paths';
 
   import DetailShare from './DetailShare.svelte';
   import type { DetailState } from './detailState.svelte.ts';
@@ -12,7 +11,7 @@
 
   /**
    * The dock before you join (Detail Pages Cleanup §4): signed out, "Sign up to join" (it
-   * opens sign-up) and Share; signed in, Join and Share. The member count lives in Details.
+   * asks to sign in) and Share; signed in, Join and Share. The member count lives in Details.
    */
   let { detail, share = true }: { detail: DetailState; share?: boolean } = $props();
 
@@ -23,12 +22,13 @@
 </script>
 
 {#if guest}
-  <a
+  <button
+    type="button"
     class="dock-labelled primary dock-signup"
-    href={resolve('/onboarding')}
+    onclick={() => requireViewer()}
     aria-label={t('Sign up to join')}
     title={t('Sign up to join')}
-    ><ToolbarIcon name="person-plus" /><span class="dock-word">{t('Join')}</span></a
+    ><ToolbarIcon name="person-plus" /><span class="dock-word">{t('Join')}</span></button
   >
   {#if share}<GuestShare {title} />{/if}
 {:else}

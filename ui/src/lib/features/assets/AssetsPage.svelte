@@ -13,8 +13,8 @@
   } from '#lib/services/holding.ts';
   import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
+  import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
-  import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
   import { homeArea, type HomeArea } from './homeArea.ts';
@@ -95,7 +95,7 @@
   });
 
   async function mark(body: HoldingBody, m: 'support' | 'oppose' | 'neutral'): Promise<void> {
-    if (guest) return void goto(`${resolve('/onboarding')}?next=${encodeURIComponent('/assets')}`);
+    if (!requireViewer()) return;
     busy = body.id;
     try {
       await markHoldingBody(body.id, m);
