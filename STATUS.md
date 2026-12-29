@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-28; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-29; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -7,7 +7,16 @@ Everything below is on GitHub, except the words of the demo people: they are kep
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
+## START HERE. Update (29 Dec 2026, ~4 pm Melbourne, cloud session): the switch "Only call directly" is drawn, waiting for the owner's OK
+- **Drawing:** `docs/mockups/only-call-directly.png`. Nothing is built yet. The switch is the last row of Settings › Privacy, off at first, kept on the device. A silent call says under "No audio" that the switch is on.
+- **How to build it:** a store like `backButtons.svelte.ts`; `CallPath.askRelay` stays out of it when the switch is on. **The other phone must be told too** (`direct: true` in `accept` and in `offer`): a browser with a relay names the other side's addresses to it, so a switch on one phone alone would still give that address away. Apps from before this can't be told.
+- **Members' own relays need no network reset, from reading the rules (not tried):** the vote can be the one for push relays (`PushRelay`, its author is the computer), and its address can go in a note like `announce_server`, which the integrity rules already accept. That makes it one vote for both jobs, waking phones and passing calls on. A separate vote for calls would need new rules, and so a reset. The owner decides.
+- **Fake data on live:** nearly all in (signed-out feed read today). Left: the last three parts of `scripts/demo-data.sh`, all borrowing (the ladder, compost and pumpkins for the working bee, the planting day's wheelbarrow and seedlings). They need the demo people's words, which are on the owner's PC; no PC was connected to this session.
+- **Checks on GitHub:** the nightly of 29 Dec is green (`ci`, `desktop`, `phones`, on 9dc92b6b). The red `desktop` and `platforms` runs on a83ee41e are only the Mac and iPhone jobs, which were cancelled; the other systems passed.
+- **Open PRs:** #615 (18+, account deletion, privacy pages) and #609 (store texts) wait for the owner. #471 is replaced by #609. #603 and #578 clash with main and are from before the reset: look at whether anything in them is still wanted.
+- **Next:** the owner's OK, then the switch; then members' relays.
+
+## Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
 - **Real phones, Android app 0.1.175 to a phone on the website:** sound after 7 s with both on mobile data, 3 s over the hotspot. 0.1.172 was still silent both ways.
 - **What it took:** #647 (likely ports, retries, the hotspot door), #650 (Android 17's `ACCESS_LOCAL_NETWORK`, a line of codes under "No audio"), #651 (the seed's relay, ADR 0201). Which of #650 and #651 fixed the hotspot isn't known.
 - **Railway, `seed-node`:** a TCP proxy to port 3478, and `PORT=8080` set by hand. Without the second, Railway gave both the same port and the site was down for 19 minutes on 28 Dec. #652 keeps the relay from doing that again.
@@ -61,7 +70,7 @@ One branch, `claude/call-speaker-and-logo`, so there is one app to test and one 
   - Undoing a vote and changing one work. Starting a phase vote showed "Working…" for about 40 seconds (looked into in PR #646).
   - **Call sound is still unproven between two separate connections:** in the only test the PC was behind the phone's own hotspot. The "No audio" message does show.
 - **Still to test on a real phone:** call sound between two separate networks, the text field staying above the buttons while the keyboard is open, and the list in the PR #646 section above.
-- **The fake data is only partly in: 3 people.** It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
+- **The fake data was only partly in then: 3 people** (nearly all of it is in now, see the top). It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
 - **Next:** the phone tests above, the rest of the fake data, and the owner's choice of a relay.
 
 ## Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (PR #642, live; network reset)
