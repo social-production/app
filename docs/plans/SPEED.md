@@ -43,6 +43,16 @@ Two runs each on a busy machine, so rough. The small account, the 200 ms run and
 Main cause: the bell, unread counts, activity rail and loans start with the page. A project's text is there at about
 2.4 s, its names and faces at 6 to 7 s. The first call leaves at 1.4 to 1.7 s: that part is the app starting.
 
+## `claude/whole-pages`, 30 Dec, 2 am Melbourne: early figures, one run each
+First opening, main then new: project 7.0 / 2.6 s, thread 6.9 / 2.3, profile 6.4 / 2.3, feed 3.7 / 2.8, links 3.4 / 2.7,
+post 2.5 / 2.1, chat 2.8 / 3.0, messages 6.3 (18.1 once) / 4.6, notifications not measured / 4.2.
+Tapped inside the app: project 5.5 / 1.2, thread 5.2 / 0.7. DNA hashes are the same as main (agent 1).
+
+**Lead's review.** The Holochain change (`source_chain_records` reads only the kinds asked for) gives the same records as
+upstream's filter; a test over both is asked for. Sent back: going back before the next page has shown leaves half a page
+and stops the background work (confirmed with a test); a left tab's 20 s timer; answers arriving after sign-out; what
+counts as public. Then: final table, older browser tests, Android and desktop.
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.
