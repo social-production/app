@@ -46,6 +46,7 @@
   -webkit-backdrop-filter: var(--float-blur);
   backdrop-filter: var(--float-blur);
   box-shadow: var(--float-shadow);
+  transition: transform 0.22s ease;
 }
 
 .shell .about-page .tab.tab {

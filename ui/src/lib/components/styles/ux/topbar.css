@@ -174,7 +174,7 @@
 }
 
 /* The About page's sticky tabs slide away with the bars too, and come back with them (owner,
-   2026-12-03). */
-.shell.shell-chrome-slid .about-page .tab-row {
+   2026-12-03); on a computer they do so alone. */
+.shell.shell-page-bar-slid .about-page .tab-row {
   transform: translate3d(0, calc(-100% - var(--topbar-height, 56px) - 24px), 0);
 }

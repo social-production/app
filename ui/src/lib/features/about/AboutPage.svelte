@@ -16,6 +16,8 @@
     type Block,
   } from './aboutContent.ts';
 
+  import { scrollPageToTop } from '#lib/stores/pageScroll.ts';
+
   import GetTheApp from './GetTheApp.svelte';
 
   import '#lib/components/styles/about.css';
@@ -56,8 +58,8 @@
     if (id === 'why') next.searchParams.delete('section');
     else next.searchParams.set('section', id);
     // A new tab starts at its top (owner, 2026-12-03).
-    void goto(`${next.pathname}${next.search}`, { replace: true, reset: false }).then(() =>
-      window.scrollTo({ top: 0 }),
+    void goto(`${next.pathname}${next.search}`, { replace: true, reset: false }).then(
+      scrollPageToTop,
     );
   }
 </script>

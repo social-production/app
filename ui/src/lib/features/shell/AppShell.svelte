@@ -115,12 +115,13 @@
   const docksCreate = $derived(compact && signedIn && !immersive && !authSurface);
   let createOpen = $state(false);
   const toggleCreate = (): void => void ((moreOpen = false), (createOpen = !createOpen));
-  // Phone feeds slide the bars away while you scroll down (scrollChrome.svelte.ts).
+  // Scrolling down slides the bars away on phones, and a page's own floating bar everywhere
+  // (scrollChrome.svelte.ts).
   const scroll = new ScrollChrome(() => ({
-    on: compact && !authSurface && !map.open && slidesBars(page.url.pathname) && !immersive,
+    on: !authSurface && !map.open && slidesBars(page.url.pathname) && !immersive,
     path: page.url.pathname,
   }));
-  const slid = $derived(scroll.hidden && !leftOpen && !rightOpen && !moreOpen);
+  const slid = $derived(compact && scroll.hidden && !leftOpen && !rightOpen && !moreOpen);
 
   function isActive(href: string): boolean {
     const path = page.url.pathname;
@@ -172,6 +173,7 @@
   class:shell-map-page={mapPage}
   class:feed-chrome-collapsed={immersive}
   class:shell-chrome-slid={slid}
+  class:shell-page-bar-slid={slid || (!compact && scroll.hidden)}
   style={`--left-width: ${leftOpen && !compact && !authSurface ? '262px' : '0px'}; --right-width: ${rightOpen && !compact && !authSurface ? '292px' : '0px'}; --topbar-height: ${shellTopbarHeight}px; --topbar-natural-height: ${topbarHeight}px; --compact-content-offset: 0px; --shell-bottom-nav-offset: ${bottomNav}; --install-banner-offset: 0px; --shell-scroll-pad: ${bottomNav}; --shell-dock-safe-bottom: ${bottomNav === '0px' ? 'var(--shell-safe-bottom)' : '0px'}; --main-frame-max-width: ${frameMaxWidth};`}
 >
   <Topbar
