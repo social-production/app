@@ -3,7 +3,6 @@
   import CommentPills from '#lib/components/cards/CommentPills.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import PausedBadge from '#lib/components/people/PausedBadge.svelte';
   import { bodyParts } from '#lib/components/chat/chatFormat.ts';
   import CoveredNote from '#lib/components/moderation/CoveredNote.svelte';
@@ -17,7 +16,7 @@
     isCovered,
     type Moderation,
   } from '#lib/domain/moderation.ts';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
 
   import { resolve } from '$app/paths';
@@ -101,7 +100,7 @@
   const canReveal = $derived(foldsBody(moderation));
   let self = $state<HTMLElement>();
   const isHighlighted = $derived(highlighted === comment.id);
-  const name = $derived(comment.deleted ? t('Deleted') : (names[comment.author] ?? NAME_COMING));
+  const name = $derived(comment.deleted ? t('Deleted') : nameIn(names, comment.author));
   // The feed rows' action row: replies, votes, share (owner, 2026-11-24).
   const replyCount = $derived(countReplies(comment));
   const sharePath = $derived(`${location.pathname}?comment=${encodeURIComponent(comment.id)}`);
@@ -140,7 +139,7 @@
         <span class="author-link deleted-author">{name}</span>
       {:else}
         <a class="author-link" href={resolve('/profile/[agent]', { agent: comment.author })}>
-          <PersonName {name} />
+          {name}
         </a>
         <PausedBadge agent={comment.author} />
         <span class="comment-time"

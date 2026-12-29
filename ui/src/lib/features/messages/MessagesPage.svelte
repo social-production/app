@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { untrack, type Snippet } from 'svelte';
@@ -6,12 +7,11 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CountBadge from '#lib/components/icons/CountBadge.svelte';
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
   import PublicChatList from './PublicChatList.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { chatWith } from '#lib/domain/oneChat.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
@@ -60,7 +60,7 @@
     const existing = inbox.directWith(agent);
     if (existing) return open(existing.id, 'conversation', true);
     if (draft?.agent === agent) return;
-    draft = { agent, name: inbox.names[agent] ?? NAME_COMING };
+    draft = { agent, name: nameIn(inbox.names, agent) };
     void inbox.everyone().then(
       (all) => {
         const found = all.find((c) => c.agent === agent);
@@ -205,7 +205,7 @@
               onMenu={(id, x, y) => openMenu('public', id, x, y)}
             />
           {:else if (openId || toAgent) && !inbox.loaded}
-            <SkeletonRows kind="row" count={5} />
+            <Loading />
           {:else if inbox.error && inbox.chats.length === 0}
             <EmptyState icon="info" title={t("Your chats didn't load")} text={inbox.error} />
           {:else if inbox.chats.length === 0}
@@ -220,7 +220,7 @@
                 >
               </EmptyState>
             {:else}
-              <SkeletonRows kind="row" count={5} />
+              <Loading />
             {/if}
           {:else}
             {#each inbox.chats as chat (chat.id)}

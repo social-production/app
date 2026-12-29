@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { cropPhoto } from '#lib/stores/photoCrop.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
@@ -108,7 +108,7 @@
 
 <section class="settings-section" id="settings-profile">
   {#if !loaded}
-    <SkeletonRows count={3} kind="row" />
+    <Loading />
   {:else}
     <!-- As drawn: who you are on top, then one row per field; a row opens a small sheet. -->
     <div class="profile-head">

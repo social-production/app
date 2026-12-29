@@ -2,7 +2,6 @@
   import type { FundItem } from '#lib/domain/assets.ts';
   import { isNetworkSoftware } from '#lib/domain/software.ts';
   import { locale, msg, plural, t } from '#lib/i18n/index.ts';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import DetailFacts from '#lib/components/detail/DetailFacts.svelte';
   import FactRow from '#lib/components/detail/FactRow.svelte';
@@ -16,7 +15,7 @@
   import { scheduleBounds, scheduleLine } from '#lib/domain/eventSchedule.ts';
   import { calendarHref } from '#lib/domain/myCalendar.ts';
   import type { PlanBoard } from '#lib/domain/plans.ts';
-  import { NAME_COMING, namesLine } from '#lib/domain/people.ts';
+  import { nameIn, namesLine } from '#lib/domain/people.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
   import { relativeTime } from '#lib/domain/time.ts';
 
@@ -107,7 +106,7 @@
   const update = $derived(project.updates[0] ?? null);
   /** web strips a leading "Update:" so the line doesn't say it twice. */
   const latest = $derived(update?.body.replace(/^\s*update:\s*/i, '') ?? null);
-  const author = $derived(names[project.creator] ?? NAME_COMING);
+  const author = $derived(nameIn(names, project.creator));
   const started = $derived(
     new Date(project.createdAt / 1000).toLocaleDateString(locale(), {
       day: 'numeric',
@@ -121,7 +120,7 @@
   );
   const peopleLine = $derived(
     namesLine(
-      project.members.slice(0, 2).map((a) => names[a] ?? NAME_COMING),
+      project.members.slice(0, 2).map((a) => nameIn(names, a)),
       count,
     ),
   );
@@ -224,9 +223,7 @@
           <AvatarBadge size="sm" name={author} agent={project.creator} />
           <span>
             {event ? t('Organized by') : t('Started by')}
-            <a href={resolve('/profile/[agent]', { agent: project.creator })}
-              ><PersonName name={author} /></a
-            >
+            <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
             · {started}
           </span>
         </p>

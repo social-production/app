@@ -15,6 +15,9 @@ const KEY = 'sp.account';
  * second to open and then answers only after the app's code has run. */
 const RESUME = 'sp.resume';
 
+/** This account's cell in the commons, by which a page names its spaces. */
+const COMMONS = 'sp.commons';
+
 export function rememberResume(gateway: string, signingKey: Uint8Array): void {
   try {
     localStorage.setItem(RESUME, JSON.stringify({ gateway, signingKey: Array.from(signingKey) }));
@@ -29,9 +32,28 @@ export function rememberAccount(agent: string | null): void {
     else {
       localStorage.removeItem(KEY);
       localStorage.removeItem(RESUME);
+      localStorage.removeItem(COMMONS);
     }
   } catch {
     // Private mode: the next start opens its socket a little later.
+  }
+}
+
+/** The commons cell this account had here last, so a kept page can show before the connection. */
+export function rememberedCommons(): [Uint8Array, Uint8Array] | null {
+  try {
+    const kept = JSON.parse(localStorage.getItem(COMMONS) ?? 'null') as number[][] | null;
+    return kept?.[0] && kept[1] ? [new Uint8Array(kept[0]), new Uint8Array(kept[1])] : null;
+  } catch {
+    return null;
+  }
+}
+
+export function rememberCommons(cell: [Uint8Array, Uint8Array]): void {
+  try {
+    localStorage.setItem(COMMONS, JSON.stringify(cell.map((part) => Array.from(part))));
+  } catch {
+    // Private mode: a kept page waits for the connection.
   }
 }
 

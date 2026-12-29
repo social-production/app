@@ -1,8 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
-  import StartingNote from '#lib/components/loading/StartingNote.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import MapDiscoveryCard from '#lib/components/map/MapDiscoveryCard.svelte';
@@ -58,7 +57,7 @@
 
 <section class="list-panel" aria-label={t('Map results list')}>
   {#if s.loading && s.listItems.length === 0}
-    <StartingNote on={indexWait.on} /><SkeletonRows count={3} kind="row" />
+    <Loading note={indexWait.on} />
   {:else if s.errorMessage}
     <EmptyState icon="map-pin" title={t("The map couldn't load")} text={s.errorMessage} />
   {:else if !s.hasCenter}

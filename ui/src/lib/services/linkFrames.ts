@@ -7,7 +7,6 @@ import type {
   ProjectLink,
   SideStatus,
 } from '#lib/domain/links.ts';
-import { NAME_COMING } from '#lib/domain/people.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { hashToString, type ActionHash, type AgentPubKey } from '#lib/holo/index.ts';
 
@@ -85,11 +84,7 @@ function card(p: PairWire, here: Project, others: Map<string, Other>): LinkReque
   const otherId = hashToString(p.mine.request.other.listing);
   const other = others.get(otherId) ?? { project: null, amMember: false };
   const o = other.project;
-  // Not read yet: the name this device knows it by, or a grey bar until it comes.
-  const coming = !others.has(otherId);
-  const title =
-    o?.charter?.title ??
-    (coming ? (listedAt(otherId)?.title ?? NAME_COMING) : t('Another project'));
+  const title = o?.charter?.title ?? listedAt(otherId)?.title ?? t('Another project');
   const [mine, theirs] = [half(p.mine), p.theirs ? half(p.theirs) : null];
   const proposedHere = p.mine.request.source === null;
   return {
@@ -121,22 +116,7 @@ function card(p: PairWire, here: Project, others: Map<string, Other>): LinkReque
       projectTitle: title,
       half: theirs,
       canVote: votable(theirs, other.amMember),
-      ...(coming ? { coming } : {}),
     },
-  };
-}
-
-/** This project's own open votes, before any other project has answered. */
-export function ownVotes(here: Project, mine: SidesWire, others: Map<string, Other>): LinksFrame {
-  const open = mine.halves.filter((h) => h.status === 'Open' && h.request.sever === null);
-  const pairs = open.map((h): PairWire => ({ mine: h, theirs: null, status: h.status }));
-  return {
-    active: [],
-    historical: [],
-    pending: pairs.map((p) => card(p, here, others)).reverse(),
-    past: [],
-    canPropose: here.amMember,
-    waiting: linkedTo(mine),
   };
 }
 
@@ -145,29 +125,17 @@ export const linkedTo = (mine: SidesWire): string[] => [
   ...new Set(mine.halves.map((h) => hashToString(h.request.other.listing))),
 ];
 
-export function frameOf(
-  view: ViewWire,
-  here: Project,
-  others: Map<string, Other>,
-  waiting: string[],
-): LinksFrame {
+export function frameOf(view: ViewWire, here: Project, others: Map<string, Other>): LinksFrame {
   const link = (l: ViewWire['active'][number]): ProjectLink => ({
     id: hashToString(l.create.mine.id),
     create: card(l.create, here, others),
     sever: l.sever ? card(l.sever, here, others) : null,
   });
-  // This side said yes and the other hasn't answered: it may well be a standing link.
-  const unsure = (p: PairWire): boolean =>
-    p.mine.status === 'Approved' && waiting.includes(hashToString(p.mine.request.other.listing));
   return {
     active: view.active.map(link),
     historical: view.historical.map(link),
-    pending: view.pending
-      .filter((p) => !unsure(p))
-      .map((p) => card(p, here, others))
-      .reverse(),
+    pending: view.pending.map((p) => card(p, here, others)).reverse(),
     past: view.past.map((p) => card(p, here, others)),
     canPropose: here.amMember,
-    ...(waiting.length ? { waiting } : {}),
   };
 }

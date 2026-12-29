@@ -1,11 +1,11 @@
 import { t } from '#lib/i18n/index.ts';
 import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
 import { proposalsAnswered } from '#lib/domain/heldAnswers.ts';
-import { NAME_COMING } from '#lib/domain/people.ts';
+import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { addCommunityOrganizer } from '#lib/services/closedCommunities.ts';
 import { closeProposal, listProposals, propose } from '#lib/services/governance.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** A scope decision with its proposer's name (web's ScopeProposal). */
@@ -19,7 +19,7 @@ export class ScopeGovernance {
   /** Proposers' names as they come: the decisions don't wait for them. */
   private names = $state<Record<string, string>>({});
   readonly #named = $derived(
-    this.#read.map((p) => ({ ...p, proposer: this.names[p.author] ?? NAME_COMING })),
+    this.#read.map((p) => ({ ...p, proposer: nameIn(this.names, p.author) })),
   );
   readonly #open = $derived(this.#named.filter((p) => p.status === 'Open'));
   /** With your own votes, also those still waiting for Undo (ADR 0190). */
@@ -49,7 +49,7 @@ export class ScopeGovernance {
         proposals = await listProposals(this.id);
       }
       this.#read = proposals;
-      void namesAsTheyCome(
+      void namesFor(
         proposals.map((p) => p.author),
         (agent, name) => (this.names[agent] = name),
       );

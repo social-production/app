@@ -11,7 +11,7 @@
   import { signHandOver, writeOffLoan } from '#lib/services/assetWrites.ts';
   import { signReceivedForMe } from '#lib/services/borrow.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import { putScopeImage, scopeImageUrl } from '#lib/services/scopeImages.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
@@ -47,7 +47,7 @@
   $effect(() => {
     const steps = request?.steps ?? [];
     const signers = steps.map((s) => s.signer);
-    untrack(() => void namesAsTheyCome(signers, (agent, name) => (names[agent] = name)));
+    untrack(() => void namesFor(signers, (agent, name) => (names[agent] = name)));
     for (const p of steps.flatMap((s) => s.photos))
       scopeImageUrl(p).then((url) => url && (photos = { ...photos, [p]: url }));
   });

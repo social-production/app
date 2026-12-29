@@ -34,7 +34,7 @@ export function setLanguage(next: Language): void {
   if (next === language || !known(next)) return;
   try {
     localStorage.setItem(KEY, next);
-    // Pages and the activity rail kept on this device (pageCopies.ts, activityRail.svelte.ts)
+    // Pages and the activity rail kept on this device (activityRail.svelte.ts)
     // hold words in the old language.
     for (const key of Object.keys(localStorage))
       if (/^(project-page:|rail-cache-)/.test(key)) localStorage.removeItem(key);

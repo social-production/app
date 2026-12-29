@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import GroupsIcon from '#lib/components/icons/GroupsIcon.svelte';
   import StepButtons from '#lib/components/overlay/StepButtons.svelte';
@@ -134,7 +134,7 @@
           <button type="button" onclick={load}>{t('Try again')}</button>
         </p>
       {:else if everyone === null}
-        <SkeletonRows count={4} kind="row" />
+        <Loading />
       {:else if shown.length === 0}
         <p class="new-message-note">
           {query.trim() ? t('No matches.') : t('Nobody else is here yet.')}

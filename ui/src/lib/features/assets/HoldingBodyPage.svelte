@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
@@ -6,7 +7,6 @@
   import BackButton from '#lib/components/BackButton.svelte';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import StandingDot from '#lib/components/assets/StandingDot.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { purchasesBy } from '#lib/domain/assets.ts';
   import { markSide, supportShare, type HoldingBody } from '#lib/domain/holding.ts';
   import type { Place } from '#lib/domain/places.ts';
@@ -98,7 +98,7 @@
 <section class="assets-page hb-page">
   <BackButton />
   {#if body === undefined}
-    {#if !error}<SkeletonRows count={4} />{/if}
+    {#if !error}<Loading />{/if}
   {:else if body === null}
     <p class="assets-empty">{t('This holding body isn’t listed (yet).')}</p>
   {:else}

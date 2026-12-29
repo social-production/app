@@ -46,7 +46,7 @@ export function getPerson(agent: string): Promise<Person> {
 
 /** Everyone has a name, so an answer without one is most likely from somebody who hasn't got it
  * yet. Ask again before believing it, once per person: a few accounts really have none. */
-const NAMELESS_WAITS_MS = [1_000, 3_000];
+const NAMELESS_WAITS_MS = [1_000];
 const nameless = new Set<string>();
 
 async function readNamed(agent: string): Promise<Person> {
@@ -54,6 +54,7 @@ async function readNamed(agent: string): Promise<Person> {
   if (nameless.has(agent)) return person;
   for (const wait of NAMELESS_WAITS_MS) {
     if (person.profile) return person;
+    console.warn('NAMELESS', agent, JSON.stringify(person).slice(0, 200));
     await new Promise((done) => setTimeout(done, wait));
     person = await readPerson(agent).catch(() => person);
   }

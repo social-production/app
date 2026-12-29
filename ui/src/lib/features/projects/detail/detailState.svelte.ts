@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 import { t } from '#lib/i18n/index.ts';
 import type { FundItem } from '#lib/domain/assets.ts';
 import {
@@ -15,19 +17,18 @@ import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
 import { challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
-import { namesAsTheyCome, soFar, whoTheyAre } from '#lib/services/names.ts';
+import { namesFor, whoTheyAre } from '#lib/services/names.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
 import { joinProject, setSignal } from '#lib/services/projects.ts';
 import { addValue, rateValue } from '#lib/services/values.ts';
-import { pageFirst } from '#lib/services/priority.ts';
+import { pageFirst, untilRead } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 import { readDetail, whoIsOn } from './detailReads.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
-import { keepPageCopy, showPageCopy } from './pageCopy.ts';
 import { tellMembers } from './phaseNotice.ts';
 import { SoftwareState } from '../software/softwareState.svelte.ts';
 
@@ -91,20 +92,12 @@ export class DetailState {
   }
 
   phaseLabel = (id: string): string => t(stageName(this.project, id));
-  /** First load (a new project may take seconds to arrive); a page seen before shows at once. */
+  /** First load: a new project may take seconds to arrive. */
   async open(): Promise<void> {
-    await showPageCopy(this);
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await this.fetch();
-        return;
-      } catch (e) {
-        if (attempt >= 15) {
-          this.error = explain(e);
-          return;
-        }
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-      }
+    try {
+      await untilRead(() => this.fetch());
+    } catch (e) {
+      this.error = explain(e);
     }
   }
 
@@ -120,60 +113,50 @@ export class DetailState {
   /** Back in the app: read it again quietly; a failure leaves the page as it is. */
   check = (): void => void this.fetch().catch(() => undefined);
 
-  private read = () => readDetail(this.id, this.showFirst, (fund) => (this.fund = fund));
-
-  /** A page this device never read before: its project shows while the rest is on its way. */
-  private showFirst = (project: Project): void => {
-    if (this.project) return;
-    this.project = project;
-    void this.loadNames([project.creator, ...project.members]);
-  };
-
   /** The votes and plans are here too, not only the project itself. */
   readonly whole = $derived(!!this.plans);
 
+  /** Reads the page and shows it in one go, with everybody's name (ADR 0205). */
   private async fetch(): Promise<void> {
-    let [project, proposals, plans, values] = await pageFirst(this.id, () => this.read());
+    let read = await pageFirst(this.id, () => readDetail(this.id));
     // A vote that decided a proposal may have been cast before the voter saw every other vote;
     // whoever loads the page next writes the Outcome (ADR 0033).
-    const settled = project.amMember
+    const settled = read.project.amMember
       ? [
-          ...proposals.filter((p) => p.settled).map((p) => p.id),
-          ...plans.plans.filter((p) => p.tally.settled).map((p) => p.id),
+          ...read.proposals.filter((p) => p.settled).map((p) => p.id),
+          ...read.plans.plans.filter((p) => p.tally.settled).map((p) => p.id),
         ]
       : [];
     if (settled.length > 0) {
       await Promise.all(settled.map((id) => closeProposal(this.id, id)));
-      [project, proposals, plans, values] = await this.read();
+      read = await readDetail(this.id);
     }
-    [project, this.#held] = overHeld(project, this.#held);
-    if (this.viewerVotes === null && project.amMember) void this.loadViewer();
-    // The page shows as soon as the project is read; members' names fill in after.
-    this.project = project;
-    this.proposals = proposals;
-    this.plans = plans;
-    this.values = values;
+    const { proposals, plans, values, fund } = read;
+    const [project, held] = overHeld(read.project, this.#held);
+    const names: Record<string, string> = { ...untrack(() => this.names) };
+    const [members] = await Promise.all([
+      whoTheyAre(
+        project.members,
+        untrack(() => this.members),
+      ),
+      namesFor(whoIsOn(project, proposals, plans, values), (a, name) => (names[a] = name)),
+      isSoftwareProject(project.charter) ? this.software.load() : null,
+      project.amMember ? this.loadViewer() : null,
+    ]);
+    this.#held = held;
+    Object.assign(this, { project, proposals, plans, values, fund, names, members });
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
-    if (isSoftwareProject(project.charter)) void this.software.load();
-    const named = this.loadNames(whoIsOn(project, proposals, plans, values));
-    // Everyone is listed and the page is kept at once; one name can take a few seconds.
-    this.members = soFar(project.members, this.members);
-    keepPageCopy(this);
-    this.members = await whoTheyAre(project.members, this.members);
-    await named;
-    keepPageCopy(this);
   }
 
   private async loadViewer(): Promise<void> {
+    if (untrack(() => this.viewerVotes) !== null) return;
     // Unknown standing shows no note.
     const me = await myAgent()
       .then(getPerson)
       .catch(() => null);
     if (me) this.viewerVotes = me.standing.level !== 'Paused';
   }
-
-  private loadNames = (who: string[]) => namesAsTheyCome(who, (a, name) => (this.names[a] = name));
 
   async toggleJoin(): Promise<void> {
     if (!this.project || !requireViewer('Sign in to join this project.')) return;

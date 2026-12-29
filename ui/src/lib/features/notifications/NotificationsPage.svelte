@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { untrack } from 'svelte';
 
@@ -15,14 +16,15 @@
     myNotifications,
     projectPageOf,
   } from '#lib/services/notifications.ts';
-  import { NAME_COMING } from '#lib/domain/people.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { nameIn } from '#lib/domain/people.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import {
     notifications,
     notificationsOff,
     showKeptNotifications,
     showNotifications,
   } from '#lib/stores/notifications.svelte.ts';
+  import { pageGate } from '#lib/stores/pageGate.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/messages.css';
@@ -37,23 +39,40 @@
   let error = $state('');
   let loaded = $state(false);
 
-  $effect(() => {
-    untrack(() => void refresh());
-  });
+  // The last list this device had shows whole at once; the fresh one replaces it in one go.
+  // With none, the page waits for it (ADR 0205).
+  $effect(() =>
+    untrack(() => {
+      showKeptNotifications();
+      if (notifications.items.length === 0) return void refresh();
+      void nameAll(notifications.items);
+      return pageGate.whenWhole(() => void refresh());
+    }),
+  );
   $effect(() => onReturn(() => void refresh()));
 
   async function refresh(): Promise<void> {
-    showKeptNotifications();
-    // Nothing to show yet: the cards that have come stand in until all are read.
-    const early = notifications.items.length ? undefined : showNotifications;
     try {
-      showNotifications((await myNotifications(notificationsOff.categories, early)).items);
+      const { items } = await myNotifications(notificationsOff.categories, true);
+      await nameAll(items);
+      showNotifications(items);
       error = '';
     } catch (e) {
       error = explain(e);
     }
     loaded = true;
   }
+
+  const nameAll = (items: NotificationItem[]): Promise<void> =>
+    namesFor(
+      items.map((n) => n.actor).filter((a) => a && !names[a]),
+      (agent, name) => (names[agent] = name),
+    );
+  // The bell's own rounds show here too, with new people in them.
+  $effect(() => {
+    const items = notifications.items;
+    untrack(() => void nameAll(items));
+  });
 
   /** web's "Mark read" (also when a card is opened). */
   async function read(item: NotificationItem): Promise<void> {
@@ -68,14 +87,6 @@
     await markAllNotificationsRead(notifications.items);
     showNotifications(notifications.items.map((n) => ({ ...n, isUnread: false })));
   }
-
-  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
-  const asked = new Set<string>();
-  $effect(() => {
-    const missing = notifications.items.map((n) => n.actor).filter((a) => a && !asked.has(a));
-    for (const agent of missing) asked.add(agent);
-    untrack(() => void namesAsTheyCome(missing, (agent, name) => (names[agent] = name)));
-  });
 
   /** web's follow-request card actions: decide, then read the card and show it as answered. */
   async function decide(item: NotificationItem, accept: boolean): Promise<void> {
@@ -165,7 +176,9 @@
     <p class="error-note">{error}</p>
   {/if}
 
-  {#if loaded && !error && notifications.items.length === 0}
+  {#if !loaded && notifications.items.length === 0}
+    <Loading />
+  {:else if !error && notifications.items.length === 0}
     <EmptyState
       icon="bell"
       title={t('No notifications yet')}
@@ -177,7 +190,7 @@
     {#each notifications.items as item (item.id)}
       <NotificationCard
         {item}
-        actorName={names[item.actor] ?? NAME_COMING}
+        actorName={nameIn(names, item.actor)}
         onRead={() => read(item)}
         onActivate={() => activate(item)}
         deciding={deciding === item.id}

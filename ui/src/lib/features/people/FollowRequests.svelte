@@ -1,6 +1,5 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import type { FollowRow } from '#lib/domain/follows.ts';
   import type { Person } from '#lib/domain/people.ts';
@@ -30,7 +29,7 @@
         {@const person = people[request.agent]}
         <div class="person-row">
           <a class="person-link" href={resolve('/profile/[agent]', { agent: request.agent })}>
-            <strong><PersonName name={person && displayName(person)} /></strong>
+            <strong>{person && displayName(person)}</strong>
             {#if person?.profile?.bio}<span>{person.profile.bio}</span>{/if}
           </a>
           <AnswerPair

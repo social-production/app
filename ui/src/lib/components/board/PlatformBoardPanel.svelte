@@ -1,13 +1,13 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import VoteKicker from '#lib/components/governance/VoteKicker.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { boardOrder, type Board, type BoardMember } from '#lib/domain/board.ts';
   import type { BoardAct, Takedown } from '#lib/domain/takedowns.ts';
-  import { displayName, NAME_COMING, type Person } from '#lib/domain/people.ts';
+  import { displayName, type Person } from '#lib/domain/people.ts';
 
   import BoardActivity from './BoardActivity.svelte';
   import BoardConfirmSheet, { type BoardAsk } from './BoardConfirmSheet.svelte';
@@ -95,7 +95,7 @@
 
   const nameOf = (agent: string) => {
     const p = people[agent];
-    return p ? displayName(p) : NAME_COMING;
+    return p ? displayName(p) : t('Someone');
   };
   const name = (m: BoardMember) => nameOf(m.agent);
   const quorum = $derived(board?.quorum ?? 0);
@@ -243,7 +243,7 @@
           >{/if}
       </div>
     {:else}
-      <SkeletonRows count={3} kind="row" />
+      <Loading />
     {/if}
     {#if board && !empty && !canVolunteer && !viewerState}
       <p class="board-empty">{t('Anyone can volunteer.')}</p>

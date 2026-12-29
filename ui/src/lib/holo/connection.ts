@@ -12,13 +12,19 @@ import { keepAwake } from './awake.ts';
 import { forgetThisBrowser, useCells, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
 import { relaySignals } from './incoming.ts';
+import { forgetEveryAnswer, loadAnswers } from './keptAnswers.ts';
 import { inTurn } from './priority.ts';
 import { changesNothing, forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
 import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
-import { rememberAccount, rememberResume, takeEarlyResume } from './earlySocket.ts';
+import {
+  rememberAccount,
+  rememberedAccount,
+  rememberResume,
+  takeEarlyResume,
+} from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { leavePhonePush } from './phonePush.ts';
@@ -40,6 +46,9 @@ let deviceSession: DeviceSession | undefined;
 let pending: Promise<AppWebsocket | undefined> | undefined;
 let state: ConnectionState = { status: 'connecting' };
 const listeners = new Set<(state: ConnectionState) => void>();
+// What this device kept for whoever was signed in here last: a page can show it at once.
+const last = rememberedAccount();
+if (last) void loadAnswers(last);
 
 export function onConnectionChange(listener: (state: ConnectionState) => void): () => void {
   listeners.add(listener);
@@ -123,6 +132,7 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
   await beforeShow?.();
   // As a browser does: what this device kept can then show before the connection next time.
   rememberAccount(agent);
+  void loadAnswers(agent);
   await accountShown().catch((e: unknown) => console.warn('account not noted as shown:', e));
   emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
@@ -148,6 +158,7 @@ export async function attach(
   keepAwake(session.gateway, session.signingKey);
   await beforeShow?.();
   rememberAccount(session.agent);
+  void loadAnswers(session.agent);
   rememberResume(session.gateway, session.signingKey);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
   return client;
@@ -168,6 +179,7 @@ export async function signOut(anyway = false): Promise<boolean> {
     if (deviceSession) await forgetThisBrowser(deviceSession).catch(() => undefined);
     await forgetSession(gateway);
     rememberAccount(null);
+    await forgetEveryAnswer();
   }
   client = undefined;
   deviceSession = undefined;
@@ -190,17 +202,20 @@ export const sessionHere = (): DeviceSession | undefined => deviceSession;
 /** The signed-in person's key, if any. */
 export const personHere = (): string => (state.status === 'connected' ? state.agent : '');
 
+export const isConnecting = (): boolean => state.status === 'connecting';
+
 /** Signed out: reads go to the gateway as a guest (guest.ts). */
 export const isGuest = (): boolean => state.status === 'signed-out';
 
 function signedOut(): undefined {
   forgetSharedReads();
+  void forgetEveryAnswer();
   rememberAccount(null);
   emit({ status: 'signed-out' });
   return undefined;
 }
 
-/** The single entry point for zome calls. Services wrap this; nothing else calls it. */
+/** A zome call on one of the person's own apps. Services call it through calls.ts. */
 export async function callZome<T>(
   role: Role,
   zome: string,

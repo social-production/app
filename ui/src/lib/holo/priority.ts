@@ -56,9 +56,13 @@ export async function readingBehind<R>(seed: string, task: () => Promise<R>): Pr
   }
 }
 
+/** Whether only a background task is reading `seed`. */
+export const isBehind = (seed: string | undefined): boolean =>
+  !!seed && seed !== openSeed && background.has(seed);
+
 /** Send a read about `seed`: at once, unless only a background task is reading that space. */
 export async function inTurn<R>(seed: string | undefined, read: () => Promise<R>): Promise<R> {
-  const behind = (): boolean => !!seed && seed !== openSeed && background.has(seed);
+  const behind = (): boolean => isBehind(seed);
   while (behind() && (holding > 0 || reads >= READ_LIMIT)) await nextChange();
   if (!behind()) return read();
   reads++;
@@ -70,20 +74,25 @@ export async function inTurn<R>(seed: string | undefined, read: () => Promise<R>
   }
 }
 
+/** No background read starts until the returned function runs (once a page is whole). */
+export function holdBack(): () => void {
+  holding++;
+  let held = true;
+  return () => {
+    if (!held) return;
+    held = false;
+    holding--;
+    wake();
+  };
+}
+
 /**
  * Load a page: background work waits until it's read (or 15 s have passed). `seed` names the
  * space on it. Until the next page says otherwise its reads never wait. Only the page's own
  * space belongs in `task`: a read of another one the bell is on would wait for the hold to end.
  */
 export async function inForeground<R>(task: () => Promise<R>, seed?: Promise<string>): Promise<R> {
-  holding++;
-  let held = true;
-  const release = (): void => {
-    if (!held) return;
-    held = false;
-    holding--;
-    wake();
-  };
+  const release = holdBack();
   const timer = setTimeout(release, HOLD_MAX_MS);
   seed?.then(
     (found) => {

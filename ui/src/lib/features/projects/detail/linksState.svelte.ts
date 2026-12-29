@@ -1,5 +1,3 @@
-import { untrack } from 'svelte';
-
 import { t } from '#lib/i18n/index.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
 import {
@@ -12,7 +10,7 @@ import { linksAnswered } from '#lib/domain/heldAnswers.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { listLinks, proposeLink, proposeSever, searchProjects } from '#lib/services/links.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** The Links tab of one project (ADR 0042): read when the tab first opens, as on web. */
@@ -36,24 +34,23 @@ export class LinksState {
     const here = this.project();
     if (!here) return;
     try {
-      this.show(await listLinks(here, this.show));
+      const frame = await listLinks(here, (after) => void this.show(after));
+      await this.show(frame);
+      this.error = undefined;
     } catch (e) {
       this.error = explain(e);
     }
   }
 
-  /** What is known so far; a list already whole waits for the next whole one. */
-  private show = (frame: LinksFrame): void => {
-    const before = untrack(() => this.#read);
-    if (before && !before.waiting && frame.waiting) return;
-    this.#read = frame;
-    this.error = undefined;
+  /** The list with everybody's name in it, in one go. */
+  private async show(frame: LinksFrame): Promise<void> {
     const missing = allRequests(frame)
       .map((r) => r.proposedBy)
       .filter((a) => !this.asked.has(a));
     for (const agent of missing) this.asked.add(agent);
-    void namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
-  };
+    await namesFor(missing, (agent, name) => (this.names[agent] = name));
+    this.#read = frame;
+  }
 
   search = (q: string) => searchProjects(q, this.project()?.id ?? '');
 

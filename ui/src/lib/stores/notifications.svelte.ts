@@ -46,12 +46,6 @@ export const notificationsOff = $state<{ categories: NotificationCategory[] }>({
 
 let latest: NotificationItem[] = [];
 
-/** Whether this device kept a list for whoever was signed in here last. */
-export function hasKeptNotifications(): boolean {
-  const viewer = rememberedAccount();
-  return !!viewer && readNotificationCopy(viewer).length > 0;
-}
-
 /** The list this device showed last, until the first one of this start is read. */
 export function showKeptNotifications(): void {
   const viewer = rememberedAccount();

@@ -1,10 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
   import { tick, untrack } from 'svelte';
-
-  import StartingNote from '#lib/components/loading/StartingNote.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
   import PersonalSpaceCard from '#lib/components/cards/PersonalSpaceCard.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
@@ -123,7 +121,10 @@
     forAudience(profileRows(cards, profile.comments, tab, feed.sort), own ? audience : 'all'),
   );
   // Rows show once everything is read and their photos are in.
-  const gate: { readonly rows: typeof rows } = photoGate(() => (profile.settled ? rows : []));
+  const gate: { readonly rows: typeof rows } = photoGate(
+    () => (profile.settled ? rows : []),
+    () => kept.kept,
+  );
   const shown = $derived(gate.rows);
 
   $effect(() => {
@@ -175,7 +176,7 @@
   {#if feed.error}
     <EmptyState icon="info" title={t("This profile didn't load")} text={feed.error} />
   {:else if !profile.settled || (feed.loading && rows.length === 0) || (rows.length > 0 && shown.length === 0)}
-    <StartingNote on={indexWait.on} /><SkeletonRows count={2} />
+    <Loading note={indexWait.on} />
   {:else if rows.length === 0 && feed.window !== 'all'}
     <EmptyState icon="filter" title={t('Nothing in this time')} text={t('Try a longer time.')}>
       <button

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { untrack, type Snippet } from 'svelte';
+  import type { Snippet } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
@@ -29,10 +29,12 @@
   import { feedLook, setFeedRoom } from '#lib/stores/feedLook.svelte.ts';
   import { feedAttributes, frameWidth } from './frameWidth.ts';
   import { navTabs } from './navTabs.ts';
+  import { RailChoice } from './railChoice.svelte.ts';
   import { railSwipe } from './railSwipe.ts';
   import { provideShellContexts } from './shellContexts.ts';
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
+  import ShellPage from './ShellPage.svelte';
   import { isFeedSurface, ScrollChrome, slidesBars } from './scrollChrome.svelte.ts';
   import '#lib/components/shell/shell.css';
   import '#lib/components/styles/additions.css';
@@ -102,19 +104,15 @@
 
   startShellLoops();
 
-  // The activity rail's badge counts cards you haven't opened or cleared, and the first
-  // desktop load opens it when there is something to do (until you toggle it yourself).
+  // The activity rail's badge counts cards you haven't opened or cleared.
   const railCount = $derived(
     countActionable(activityRail.items, activityRail.dismissed, activityRail.seen),
   );
-  let railPreferenceApplied = false;
-  $effect(() => {
-    if (railPreferenceApplied || compact || !activityRail.loaded) return;
-    railPreferenceApplied = true;
-    if (railCount > 0 && !authSurface && !guest && !page.url.pathname.startsWith('/messages')) {
-      untrack(() => (rightOpen = true));
-    }
-  });
+  const railChoice = new RailChoice(
+    () => railCount > 0 && !authSurface && !guest && !page.url.pathname.startsWith('/messages'),
+    () => compact,
+    () => (rightOpen = true),
+  );
 
   // web's isFeedDiscoveryPath: the "+" sits on feeds, never on onboarding or over the map.
   const feed = $derived(!authSurface && !map.open && isFeedSurface(page.url.pathname));
@@ -153,7 +151,7 @@
 
   function toggleRight(): void {
     rightOpen = guest ? false : !rightOpen;
-    railPreferenceApplied = true;
+    railChoice.made = true;
     if (compact && rightOpen) leftOpen = false;
     if (rightOpen) refreshActivityRail();
   }
@@ -240,7 +238,7 @@
       {...feedAttributes(page.url.pathname)}
     >
       <div class="main-frame">
-        {@render children()}
+        <ShellPage>{@render children()}</ShellPage>
       </div>
       {#if showCreateFab || docksCreate}
         <CreateFab

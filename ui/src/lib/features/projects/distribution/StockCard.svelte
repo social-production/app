@@ -11,7 +11,7 @@
     pickups,
     type Pickup,
   } from '#lib/domain/stock.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import type { Here } from '#lib/services/stock.ts';
 
   import BatchInfoSheet from './BatchInfoSheet.svelte';
@@ -65,7 +65,7 @@
   });
   $effect(() => {
     const authors = stock.items.map((s) => s.author);
-    untrack(() => void namesAsTheyCome(authors, (agent, name) => (names[agent] = name)));
+    untrack(() => void namesFor(authors, (agent, name) => (names[agent] = name)));
   });
 
   const shown = $derived(

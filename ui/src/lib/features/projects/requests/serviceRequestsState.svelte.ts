@@ -8,7 +8,7 @@ import {
   type ServiceRequest,
 } from '#lib/domain/serviceRequests.ts';
 import { explain } from '#lib/services/errors.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import {
   decideServiceRequest,
   myServiceRequests,
@@ -80,7 +80,7 @@ export class ServiceRequestsState {
     try {
       this.requests = await myServiceRequests(this.project);
       // The list doesn't wait for its names.
-      void namesAsTheyCome(
+      void namesFor(
         this.requests.map((r) => r.requester),
         (agent, name) => (this.names[agent] = name),
       );

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { locale, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import StepButtons from '#lib/components/overlay/StepButtons.svelte';
@@ -244,7 +245,7 @@
       </span>
     </div>
 
-    {#if body === undefined}<p class="as-sheet-small">{t('Loading…')}</p>{/if}
+    {#if body === undefined}<Loading />{/if}
     <p class="donate-hint">{hint}</p>
   {/if}
   {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}

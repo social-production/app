@@ -1,9 +1,9 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import NetworkOverview from '#lib/components/network/NetworkOverview.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import type { NetworkSummary } from '#lib/domain/network.ts';
   import { explain } from '#lib/services/errors.ts';
   import { inNativeApp, networkSummary } from '#lib/services/network.ts';
@@ -77,7 +77,7 @@
         {error}
       </p>
     {:else}
-      <SkeletonRows count={3} />
+      <Loading />
     {/if}
   {:else if tab === 'device'}
     {#if canHelpWhileCharging()}

@@ -27,7 +27,7 @@ import {
 } from '#lib/services/activities.ts';
 import { explain } from '#lib/services/errors.ts';
 import { mentionPool } from '#lib/services/messages.ts';
-import { namesAsTheyCome } from '#lib/services/names.ts';
+import { namesFor } from '#lib/services/names.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 /** A linked plan stage: web's `production:<stage>` id, its label and its plan's group. */
@@ -91,7 +91,7 @@ export class ActivitiesState {
         ...(a.booking ? [a.booking.requester] : []),
       ]);
       this.activities = all;
-      void namesAsTheyCome(people, (agent, name) => (this.names[agent] = name));
+      void namesFor(people, (agent, name) => (this.names[agent] = name));
       this.error = '';
     } catch (e) {
       this.error = explain(e);

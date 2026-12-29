@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { LIVE_STAGES } from '#lib/domain/assets.ts';
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
   import { guideFor } from '#lib/domain/holdingGuides.ts';
@@ -187,12 +187,10 @@
     <p class="assets-error" role="alert">{error}</p>
   {/if}
   {#if shownTab === 'mine'}
-    {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<SkeletonRows
-        count={3}
-      />{/if}
+    {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<Loading />{/if}
   {:else if shownTab === 'bodies'}
     {#if bodies === null}
-      {#if !error}<SkeletonRows count={3} />{/if}
+      {#if !error}<Loading />{/if}
     {:else}
       <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
       {#if !uncovered}
@@ -200,7 +198,7 @@
       {/if}
     {/if}
   {:else if net === null}
-    <SkeletonRows count={4} />
+    <Loading />
   {:else if shownTab === 'assets'}
     <NetworkAssetsTab assets={net.assets} managers={net.managers} />
   {:else if shownTab === 'managers'}

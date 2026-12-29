@@ -1,6 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
-import { NAME_COMING } from '#lib/domain/people.ts';
+import { nameIn } from '#lib/domain/people.ts';
 import type {
   ChatAttachment,
   ChatLine,
@@ -83,7 +83,7 @@ export class ChatState {
   ]);
 
   private nameOf(agent: string | null): string {
-    return agent ? (this.names[agent] ?? NAME_COMING) : t('Message');
+    return agent ? nameIn(this.names, agent) : t('Message');
   }
 
   private line(m: ChatMessage): ChatLine {

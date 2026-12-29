@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import VoteChoiceBar from '#lib/components/governance/VoteChoiceBar.svelte';
   import { APPROVAL_PERCENT, type VoteChoice } from '#lib/domain/governance.ts';
   import { resultNote, type LinkHalf, type LinkRequest, type LinkSide } from '#lib/domain/links.ts';
@@ -59,12 +58,10 @@
           <b>{t('This project')}</b>
         {:else}
           <a class="link-vote-other" href={resolve('/projects/[id]', { id: side.projectId })}
-            ><PersonName name={side.projectTitle} /></a
+            >{side.projectTitle}</a
           >
         {/if}
-        {#if side.coming}
-          <span class="sk sk-name" role="img" aria-label={t('Loading')}></span>
-        {:else}<span>{tally(half)}</span>{/if}
+        <span>{tally(half)}</span>
       </div>
       <div class="link-vote-bar" class:done={half?.status === 'Approved'}>
         <i style={`width: ${Math.max(percent(half), 3)}%`}></i>

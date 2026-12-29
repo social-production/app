@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import {
@@ -26,7 +26,7 @@
     type HandOutRef,
   } from '#lib/services/distribution.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
 
   import ShareQueue from './ShareQueue.svelte';
   import ShareYou from './ShareYou.svelte';
@@ -65,7 +65,7 @@
   $effect(() => {
     const order = view?.order ?? [];
     now = Date.now();
-    untrack(() => void namesAsTheyCome(order.slice(0, 60), (agent, name) => (names[agent] = name)));
+    untrack(() => void namesFor(order.slice(0, 60), (agent, name) => (names[agent] = name)));
   });
 
   async function run(write: (at: HandOutRef) => Promise<void>): Promise<void> {
@@ -85,7 +85,7 @@
 
   const phase = $derived(view ? handOutState(view, now) : 'none');
   const when = $derived(view?.handOut ? shareWhen(view.handOut.startsAt) : '');
-  const nameOf = (agent: string) => (agent === me ? t('You') : (names[agent] ?? NAME_COMING));
+  const nameOf = (agent: string) => (agent === me ? t('You') : nameIn(names, agent));
 
   /** Tick `agent` off: straight away, or asking how much when that matters. */
   function receive(agent: string): void {

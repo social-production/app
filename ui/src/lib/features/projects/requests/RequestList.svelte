@@ -1,10 +1,10 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ServiceRequestCard from '#lib/components/requests/ServiceRequestCard.svelte';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { isPending, notMet, type ServiceRequest } from '#lib/domain/serviceRequests.ts';
 
   import { resolve } from '$app/paths';
@@ -51,7 +51,7 @@
 <section class="service-ui card-rail-section">
   {#if sheet.error}<p class="validation-copy" role="alert">{sheet.error}</p>{/if}
   {#if !sheet.loaded}
-    <SkeletonRows count={3} kind="row" />
+    <Loading />
   {:else if requests.length === 0}
     {#if requestsOff}
       <EmptyState
@@ -84,7 +84,7 @@
         >
           <ServiceRequestCard
             {request}
-            requester={sheet.names[request.requester] ?? NAME_COMING}
+            requester={nameIn(sheet.names, request.requester)}
             highlighted={highlighted === request.id}
             planned={plannedOf(request)}
           >

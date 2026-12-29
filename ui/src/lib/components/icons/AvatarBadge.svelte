@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { NAME_COMING, type Avatar } from '#lib/domain/people.ts';
+  import type { Avatar } from '#lib/domain/people.ts';
   import { avatarSource } from '#lib/components/people/avatarSource.ts';
 
   /** Ported from web's AvatarBadge: the picture, or initials when there is none. */
@@ -18,8 +18,6 @@
   const source = avatarSource();
   const photo = $derived(avatar ?? (agent && source ? (source.of(agent) ?? null) : null));
 
-  // A name on its way has no letter or colour yet: a plain grey circle, not a wrong letter.
-  const coming = $derived(name === NAME_COMING);
   // One letter on a solid colour picked from the name (feed cards A, ADR 0125).
   const initials = $derived(
     name
@@ -29,9 +27,7 @@
   );
   const SHADES = ['#5b5f97', '#2f7a4b', '#9a5a2e', '#3b6ea5', '#8e4b7d', '#4d7c6f', '#a0453b'];
   const shade = $derived(
-    coming
-      ? 'color-mix(in srgb, var(--text-main) 9%, transparent)'
-      : SHADES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 7],
+    SHADES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 7],
   );
   const url = $derived(
     photo ? URL.createObjectURL(new Blob([photo.bytes.slice()], { type: photo.mime })) : null,
@@ -50,7 +46,7 @@
 >
   {#if src || url}
     <img alt="" class="avatar-image" src={src ?? url} />
-  {:else if !coming}
+  {:else}
     {initials}
   {/if}
 </span>

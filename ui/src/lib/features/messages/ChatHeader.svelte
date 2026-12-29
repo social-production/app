@@ -4,7 +4,6 @@
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
   import PinBar from '#lib/components/messages/PinBar.svelte';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import type { ChatPin, ChatSummary } from '#lib/domain/messages.ts';
   import type { Avatar } from '#lib/domain/people.ts';
   import { getPerson } from '#lib/services/people.ts';
@@ -69,7 +68,7 @@
     >
       <div>
         <h2>
-          <span class="identity-title"><PersonName name={p.title} /></span>
+          <span class="identity-title">{p.title}</span>
           <ChatMarks muted={p.chat.muted} header />
         </h2>
         {#if p.chat.kind === 'group'}<p class="identity-note">

@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { VoteChoice } from '#lib/domain/governance.ts';
@@ -69,7 +69,7 @@
         onVote={(choice) => current && cast(current, choice)}
       />
     {:else if !gov.loaded}
-      <SkeletonRows count={2} kind="row" />
+      <Loading />
     {:else}
       <EmptyState
         icon="check"

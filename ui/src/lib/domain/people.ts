@@ -37,8 +37,10 @@ export const unread = (agent: string): Person => ({
   standing: { level: 'New', founder: false, vouchers: [], deactivated: false },
 });
 
-/** What stands for a name that is on its way: "Unnamed" is only for people without one. */
-export const NAME_COMING = '…';
+/** Someone's name among those a page has read. A page shows once they are here (ADR 0205), so
+ * "Someone" is only for a person who couldn't be read. */
+export const nameIn = (names: Record<string, string | undefined>, agent: string): string =>
+  names[agent] ?? t('Someone');
 
 // Limits mirror sp_core::limits (validation enforces them; the UI just helps).
 export const BIO_MAX = 1000;
@@ -67,8 +69,6 @@ export function taggedName(person: Pick<Person, 'agent' | 'profile'>): string {
 /** "Marisol, Priya and 2 more": the first two first names of `names`, then how many more
  * there are out of `total` (a detail page's people row). */
 export function namesLine(names: string[], total = names.length): string {
-  // One placeholder for both, not "…, … and 3 more".
-  if (names.slice(0, 2).includes(NAME_COMING)) return NAME_COMING;
   const first = names.slice(0, 2).map((n) => n.trim().split(/\s+/)[0] || t('Unnamed'));
   const more = total - first.length;
   if (more <= 0)

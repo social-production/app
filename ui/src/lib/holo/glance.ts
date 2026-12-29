@@ -9,6 +9,7 @@ import { decode } from '@msgpack/msgpack';
 
 import { callCell } from './connection.ts';
 import { commonsCell, projectCell } from './cells.ts';
+import { pageWaits } from './pageReads.ts';
 import { readingBehind } from './priority.ts';
 import { primer, stillKept } from './sharedReads.ts';
 import { spaceOf } from './spaces.ts';
@@ -27,12 +28,14 @@ interface Glanced {
 
 /** Spaces per call: each runs all its reads in turn, and a call must end within a minute. */
 const PER_CALL = 3;
+/** A server without `glance` turns it off until reload. */
+let unsupported = false;
 /**
- * Switched off (2026-12-22): on live the bell filled 1 to 12 s sooner without it in each of
- * three paired runs, though it makes far fewer calls (ADR 0163, "Measured on live"). Set to
- * `false` to try it again; a server without `glance` also turns it off until reload.
+ * Off for background tasks (2026-12-22): on live the bell filled 1 to 12 s sooner without it in
+ * each of three paired runs, though it makes far fewer calls (ADR 0163, "Measured on live"). A
+ * page being opened uses it: over a hundred reads side by side wait for each other instead.
  */
-let unsupported = true;
+const FOR_BACKGROUND = false;
 
 const keyOf = (cell: CellId) => `${cell[0].join('.')}/${cell[1].join('.')}`;
 
@@ -47,13 +50,22 @@ export async function glanceEach<R>(
   reads: readonly GlanceRead[],
   gate: <T>(task: () => Promise<T>) => Promise<T>,
   task: (seed: string) => Promise<R>,
+  /** For the page being opened: at once, and it waits for all of it. */
+  page = false,
 ): Promise<PromiseSettledResult<R>[]> {
   const batches: string[][] = [];
   for (let i = 0; i < seeds.length; i += PER_CALL) batches.push(seeds.slice(i, i + PER_CALL));
+  if (page) {
+    const read = async (batch: string[]) => {
+      await pageWaits(glance(batch, reads)).catch(() => undefined);
+      return Promise.allSettled(batch.map(task));
+    };
+    return (await Promise.all(batches.map(read))).flat();
+  }
   const settled = await Promise.all(
     batches.map((batch) =>
       gate(async () => {
-        await glance(batch, reads).catch(() => undefined);
+        if (FOR_BACKGROUND) await glance(batch, reads).catch(() => undefined);
         return Promise.allSettled(batch.map((seed) => readingBehind(seed, () => task(seed))));
       }),
     ),

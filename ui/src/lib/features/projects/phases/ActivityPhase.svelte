@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ActivityAgenda from '#lib/components/activities/ActivityAgenda.svelte';
   import ActivityCalendar from '#lib/components/activities/ActivityCalendar.svelte';
   import ActivityWizard from '#lib/components/activities/ActivityWizard.svelte';
@@ -213,7 +213,7 @@
           <p class="validation-copy" role="alert">{state.error}</p>
         {/if}
         {#if !state.loaded}
-          <SkeletonRows count={2} />
+          <Loading />
         {:else if state.live.length === 0}
           <div class="empty-card">
             {!canCreate

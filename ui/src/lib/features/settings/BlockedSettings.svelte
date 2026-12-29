@@ -1,12 +1,11 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import { resolve } from '$app/paths';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { BlockRow } from '#lib/domain/blocks.ts';
   import { myBlocks, unblockPerson } from '#lib/services/blocks.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
 
   import '#lib/components/styles/ux/blocking.css';
 
@@ -18,7 +17,7 @@
   async function load(): Promise<void> {
     try {
       rows = await myBlocks();
-      void namesAsTheyCome(
+      void namesFor(
         rows.map((r) => r.agent),
         (agent, name) => (names[agent] = name),
       );
@@ -51,9 +50,7 @@
         {#each rows as row (row.agent)}
           <li>
             <div>
-              <a href={resolve('/profile/[agent]', { agent: row.agent })}
-                ><PersonName name={names[row.agent]} /></a
-              >
+              <a href={resolve('/profile/[agent]', { agent: row.agent })}>{names[row.agent]}</a>
               <small>{t('Blocked {date}', { date: shortDate(row.at) })}</small>
             </div>
             <button class="set-pill" type="button" onclick={() => void unblock(row.agent)}

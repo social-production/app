@@ -1,13 +1,11 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { tick, untrack } from 'svelte';
 
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import type { ResolvedPathname } from '$app/types';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import StartingNote from '#lib/components/loading/StartingNote.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
   import PersonalSpaceCard from '#lib/components/cards/PersonalSpaceCard.svelte';
   import ProjectActivityCard from '#lib/components/cards/ProjectActivityCard.svelte';
@@ -18,6 +16,7 @@
   import { rememberedAccount } from '#lib/services/account.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { readFeedCopy, saveFeedCopy } from '#lib/stores/feedCopies.ts';
+  import { pageGate } from '#lib/stores/pageGate.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
 
   import EmptyFeedEnd from '#lib/components/empty/FeedEnd.svelte';
@@ -55,11 +54,12 @@
   let sheetOpen = $state(false);
   const allRows = $derived(feed.rows.filter((row) => keepRow(row, filter)));
   // Cards show once the whole feed and their photos are in (feedPlace.svelte.ts).
-  // One opened from this device's copy doesn't wait: its photos come once it is connected.
   let fromCopy = $state(false);
+  // Coming back to it: all its cards are there for your place among them.
+  let returning = $state(false);
   const gate = photoGate(
     () => (feed.settled ? allRows : []),
-    () => fromCopy,
+    () => returning,
   );
   const rows = $derived(gate.rows);
   const narrowed = $derived(filter.length > 0 || feed.window !== 'all');
@@ -124,6 +124,7 @@
     if (!hydrated || status === 'connecting' || (status === 'offline' && fromCopy)) return;
     untrack(() => {
       const back = first ? place.take() : null;
+      returning = back !== null;
       const kept = first && feed.settled && feed.signedIn === viewer && feed.shownFor === feedKey();
       first = false;
       feed.shownFor = feedKey();
@@ -131,8 +132,7 @@
         // After SvelteKit puts back the old scroll position, which would undo this.
         if (back) void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
         // Reloading the page asks for the newest posts; opening the app doesn't.
-        if (fromCopy && reloaded) void news.renew();
-        else void news.check(fromCopy);
+        pageGate.whenWhole(() => void (fromCopy && reloaded ? news.renew() : news.check(fromCopy)));
         return;
       }
       fromCopy = false;
@@ -167,7 +167,7 @@
   <NewPosts {news} />
   <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
     {#if (!feed.settled || feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
-      <LoadingLine /><StartingNote on={indexWait.on} /><SkeletonRows count={4} />
+      <Loading note={indexWait.on} />
     {:else if feed.error || allRows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}
       <HomeFeedEmpty
         error={feed.error}
@@ -189,13 +189,12 @@
             card={row.card}
             onSignal={(next) => feed.signal(row.card, next)}
             {blocked}
-            atOnce={fromCopy}
           />
         {:else}
           <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} {blocked} />
         {/if}
       {/each}
-      {#if rows.length < allRows.length}<SkeletonRows count={1} />{/if}
+      {#if rows.length < allRows.length}<Loading />{/if}
       <InfiniteSentinel
         disabled={!hydrated || !feed.hasMore || feed.loading || rows.length < allRows.length}
         onMore={() => void feed.more()}

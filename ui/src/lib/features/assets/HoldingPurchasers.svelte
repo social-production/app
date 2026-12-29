@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import { resolve } from '$app/paths';
   import PeoplePicker from '#lib/components/create/PeoplePicker.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
@@ -10,7 +10,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { changePurchasers } from '#lib/services/holding.ts';
   import { contacts } from '#lib/services/messages.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
 
   /**
    * A holding body's purchasers (approved mockup): they spend from its bank account. Any
@@ -33,12 +33,12 @@
 
   $effect(() => {
     const { purchasers } = body;
-    untrack(() => void namesAsTheyCome(purchasers, (agent, name) => (names[agent] = name)));
+    untrack(() => void namesFor(purchasers, (agent, name) => (names[agent] = name)));
   });
 
   const founder = $derived(body.founder === me);
   const purchaser = $derived(body.purchasers.includes(me));
-  const nameOf = (a: string) => names[a] ?? NAME_COMING;
+  const nameOf = (a: string) => nameIn(names, a);
 
   async function search(query: string): Promise<Contact[]> {
     const needle = query.trim().toLowerCase();

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
@@ -76,7 +77,7 @@
 
 {#snippet actions()}
   {#if holder === undefined && !error}
-    <p class="as-sheet-small" role="status">{t('Loading…')}</p>
+    <Loading />
   {/if}
   <div class="sheet-actions">
     <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}

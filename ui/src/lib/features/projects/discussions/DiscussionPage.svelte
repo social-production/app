@@ -1,8 +1,7 @@
 <script lang="ts">
   import { msg, t } from '#lib/i18n/index.ts';
   import { isCovered } from '#lib/domain/moderation.ts';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import FeedSurface from '#lib/components/cards/FeedSurface.svelte';
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import DiscussionPanel from '#lib/components/discussion/DiscussionPanel.svelte';
@@ -50,7 +49,7 @@
   $effect(() => {
     void state.open();
   });
-  $effect(() => onReturn(() => void state.fetch().catch(() => undefined)));
+  $effect(() => onReturn(state.check));
 
   /** Delete your post or thread (ADR 0151), then go to your profile. */
   async function settleSpaceDelete(ok: boolean): Promise<void> {
@@ -122,7 +121,7 @@
         {kind === 'post' ? t('This post was deleted.') : t('This thread was deleted.')}
       </p>
     {:else if !state.project?.charter}
-      <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
+      <Loading />
     {:else}
       <FeedSurface
         tone={kind === 'post' ? 'personal' : 'public'}
@@ -149,7 +148,6 @@
         {:else}
           <DiscussionPanel
             comments={state.comments}
-            loading={!state.commentsRead}
             space={id}
             names={state.names}
             sortMode={state.sortMode}

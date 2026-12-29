@@ -1,13 +1,11 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { copyLink } from '#lib/components/copyLink.ts';
   import BackButton from '#lib/components/BackButton.svelte';
   import CommentComposer from '#lib/components/discussion/CommentComposer.svelte';
   import FeedbackVoteStrip from '#lib/components/feedback/FeedbackVoteStrip.svelte';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { approvalPercent } from '#lib/domain/feedback.ts';
@@ -76,9 +74,7 @@
           <b>{item.kind === 'bug' ? t('Bug') : t('Suggestion')}</b>
           <small>
             {t('by')}
-            <a href={resolve('/profile/[agent]', { agent: item.author })}
-              ><PersonName name={name(item.author)} /></a
-            >
+            <a href={resolve('/profile/[agent]', { agent: item.author })}>{name(item.author)}</a>
             · {relativeCompact(item.createdAt)}
           </small>
         </span>
@@ -136,7 +132,7 @@
           <div class="feedback-comment-copy">
             <p class="feedback-comment-head">
               <a href={resolve('/profile/[agent]', { agent: comment.author })}
-                ><PersonName name={name(comment.author)} /></a
+                >{name(comment.author)}</a
               >
               · {relativeCompact(comment.createdAt)}
             </p>
@@ -183,7 +179,7 @@
     {#if fb.loaded}
       <p class="feedback-note">{fb.error}</p>
     {:else}
-      <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
+      <Loading />
     {/if}
   {/if}
   {#if fb.item && fb.error}<p class="feedback-note warning" role="alert">{fb.error}</p>{/if}

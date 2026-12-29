@@ -27,7 +27,7 @@
     postChatMessage,
   } from '#lib/services/messages.ts';
   import { chatInView, tellChat } from '#lib/services/chatNotices.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import { viewer } from '#lib/services/people.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
 
@@ -91,7 +91,7 @@
       edit: (id, body) => inTurn(() => editChatMessage(seed, id, body)),
       pin: (id, pinned) => inTurn(() => pinChatMessage(seed, id, pinned)),
       viewer,
-      names: namesAsTheyCome,
+      names: namesFor,
       explain,
       // Marking read waits its turn with your messages, so the next one would wait for it.
       seen: (theirs) =>

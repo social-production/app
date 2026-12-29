@@ -14,7 +14,7 @@
   import { moderated } from '#lib/domain/moderation.ts';
   import { getMessageModeration, reportMessage, voteOnReport } from '#lib/services/moderation.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
-  import { namesAsTheyCome } from '#lib/services/names.ts';
+  import { namesFor } from '#lib/services/names.ts';
   import { viewer } from '#lib/services/people.ts';
   import { replyNotice } from '#lib/services/pushAsks.ts';
   import { noteComment, unnoteComment } from '#lib/services/profileNotes.ts';
@@ -78,7 +78,7 @@
         await unnoteComment(id);
       },
       viewer,
-      names: namesAsTheyCome,
+      names: namesFor,
       explain,
     },
     names,

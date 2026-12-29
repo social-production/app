@@ -4,14 +4,7 @@ import type { Project, ProjectCard } from '#lib/domain/projects.ts';
 import { callCell, hashToString, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { closeProposal } from './governance.ts';
-import {
-  frameOf,
-  linkedTo,
-  ownVotes,
-  type Other,
-  type SidesWire,
-  type ViewWire,
-} from './linkFrames.ts';
+import { frameOf, linkedTo, type Other, type SidesWire, type ViewWire } from './linkFrames.ts';
 import { cellOf, feed, getProject } from './projects.ts';
 
 const governance = async <T>(projectId: string, fn: string, payload?: unknown): Promise<T> => {
@@ -61,51 +54,33 @@ function takeAhead(id: string): Promise<SidesWire> {
   return mine?.catch(() => sidesOf(id)) ?? sidesOf(id);
 }
 
-/** How long the whole list waits for a linked place that is slow to answer. */
-const SLOW_MS = 1_500;
-
 /**
  * web's links frame: this project's halves paired with each linked project's. Each linked
- * project is its own network, and the first look at one can take many seconds, so `show` gets
- * what is known meanwhile: this side's open votes at once, then the places that have answered.
+ * project is its own network, so they are asked together. A vote found decided is closed after
+ * the list is given; `renew` gets the list as it is then.
  */
 export async function listLinks(
   here: Project,
-  show: (frame: LinksFrame) => void = () => undefined,
-  closing = true,
+  renew: (frame: LinksFrame) => void = () => undefined,
 ): Promise<LinksFrame> {
   const mine = await takeAhead(here.id);
   const others = new Map<string, Other>();
   const sides = new Map<string, SidesWire | null>();
-  const ids = linkedTo(mine);
-  const reading = Promise.all(
-    ids.map(async (id) => {
+  await Promise.all(
+    linkedTo(mine).map(async (id) => {
       const read = await readOther(id);
       others.set(id, read.other);
       sides.set(id, read.sides);
     }),
   );
-  const paired = async (): Promise<LinksFrame> => {
-    const waiting = ids.filter((id) => !sides.has(id));
-    const known = new Map(others);
-    const back = [...sides.values()].filter((s) => s !== null);
-    const view = await governance<ViewWire>(here.id, 'list_links', back);
-    return frameOf(view, here, known, waiting);
-  };
-  if (ids.length > 0) show(ownVotes(here, mine, others));
-  const slow = new Promise<'slow'>((resolve) => setTimeout(() => resolve('slow'), SLOW_MS));
-  if ((await Promise.race([reading, slow])) === 'slow' && sides.size > 0)
-    void paired().then(
-      (frame) => sides.size < ids.length && show(frame),
-      () => undefined,
-    );
-  await reading;
-  const frame = await paired();
-  if (!closing) return frame;
-  show(frame);
+  const back = [...sides.values()].filter((s) => s !== null);
+  const frame = frameOf(await governance<ViewWire>(here.id, 'list_links', back), here, others);
   const read = [[here.id, mine] as const, ...sides];
-  const closed = await Promise.all(read.map(([id, s]) => closeSettled(id, s)));
-  return closed.some(Boolean) ? listLinks(here, undefined, false) : frame;
+  void Promise.all(read.map(([id, s]) => closeSettled(id, s))).then(
+    async (closed) => closed.some(Boolean) && renew(await listLinks(here)),
+    () => undefined, // whoever opens it next tries again
+  );
+  return frame;
 }
 
 /** File this project's half, then mirror it into the other project (ADR 0042). */

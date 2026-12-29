@@ -1,6 +1,5 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import PersonName from '#lib/components/people/PersonName.svelte';
   import {
     amountsMatter,
     tickFor,
@@ -48,7 +47,7 @@
     <li class:me={agent === me} class:got class:disputed={tick?.disputed}>
       <i aria-hidden="true">{i + 1}</i>
       <span
-        >{#if agent === me}{t('You')}{:else}<PersonName name={names[agent]} />{/if}</span
+        >{#if agent === me}{t('You')}{:else}{names[agent]}{/if}</span
       >
       <em>{status(agent, i)}</em>
       {#if ticking && view.durable && got && !tick?.returned}

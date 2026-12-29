@@ -1,8 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
   import { endedAgo } from '#lib/domain/activityHistory.ts';
   import { zoneOf } from '#lib/domain/activityTime.ts';
@@ -60,7 +59,7 @@
   </header>
   {#if error}<p class="muted" role="alert">{error}</p>{/if}
   {#if loading}
-    <LoadingLine /><SkeletonRows kind="row" count={3} />
+    <Loading />
   {:else if invites.length === 0}
     <EmptyState
       icon="people"

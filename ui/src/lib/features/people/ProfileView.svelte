@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { cropPhoto, type CropShape } from '#lib/stores/photoCrop.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import type { Snippet } from 'svelte';
 
   import PeopleSheet from '#lib/components/overlay/PeopleSheet.svelte';
@@ -256,7 +256,7 @@
         </section>
       {/if}
     {:else if !error}
-      <SkeletonRows count={2} />
+      <Loading />
     {/if}
     {#if error}<p class="warning-card">{error}</p>{/if}
     {#if hidden}

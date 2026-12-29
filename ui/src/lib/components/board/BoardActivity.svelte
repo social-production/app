@@ -1,8 +1,8 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { actedAt, putBackLine, removedLine, type BoardAct } from '#lib/domain/takedowns.ts';
 
   import { resolve } from '$app/paths';
@@ -37,7 +37,7 @@
       >{/if}
   </div>
 {:else if acts === null}
-  <SkeletonRows count={3} kind="row" />
+  <Loading />
 {:else if acts.length === 0}
   <div class="board-card">
     <EmptyState

@@ -32,9 +32,10 @@ export {
   projectFeed,
   scopeIndex,
 } from './feed.ts';
+export { callCell, callZome } from './calls.ts';
+export { dropWritten } from './keptAnswers.ts';
+export { pageStillOpening, pageWaits } from './pageReads.ts';
 export {
-  callCell,
-  callZome,
   connect,
   isGuest,
   onConnectionChange,

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import Loading from '#lib/components/loading/Loading.svelte';
   import LinkComposer from '#lib/components/links/LinkComposer.svelte';
   import LinkRequestsSection from '#lib/components/links/LinkRequestsSection.svelte';
   import LinksSection from '#lib/components/links/LinksSection.svelte';
@@ -52,9 +52,7 @@
       () => (page = null),
     );
   });
-  const rows = $derived(
-    linkRows(detail.project?.id ?? '', page, frame?.active ?? null, frame?.waiting),
-  );
+  const rows = $derived(linkRows(detail.project?.id ?? '', page, frame?.active ?? null));
 
   async function submit(targetId: string, summary: string): Promise<void> {
     if (await links.propose(targetId, summary)) composing = false;
@@ -79,8 +77,8 @@
   {#if detail.project && rows.length > 0}<LinksOnMap project={detail.project} />{/if}
   {#if links.error}<p class="tab-loading" role="alert">{links.error}</p>{/if}
 
-  {#if (!frame || frame.waiting) && rows.length === 0}
-    <SkeletonRows count={2} kind="row" />
+  {#if !frame && !links.error}
+    <Loading />
   {:else}
     <LinksSection
       space={detail.project?.id ?? ''}
@@ -103,8 +101,6 @@
       onVote={(side, choice) => links.vote(side, choice)}
     />
     <LinksPast links={frame.historical} votes={frame.past} names={links.names} />
-  {:else if rows.length > 0}
-    <p class="links-quick-note">{t('Loading open votes…')}</p>
   {/if}
   {#if detail.project?.charter}
     <button class="qr-card-row" type="button" onclick={() => (qrOpen = true)}>

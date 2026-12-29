@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { untrack } from 'svelte';
 
   import { t } from '#lib/i18n/index.ts';
-  import { NAME_COMING } from '#lib/domain/people.ts';
+  import { nameIn } from '#lib/domain/people.ts';
   import {
     COMMENT_PHOTOS_MAX,
     sortComments,
@@ -23,7 +24,6 @@
   } from '#lib/components/photos/photoPicks.ts';
 
   import type { CommentMentions } from './commentMentions.ts';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentComposer from './CommentComposer.svelte';
   import DiscussionComment from './DiscussionComment.svelte';
   import FoldedLine from '#lib/components/chat/FoldedLine.svelte';
@@ -99,7 +99,7 @@
   let replying = $state<{ id: string; author: string } | null>(null);
   // Names may arrive after Reply is pressed.
   const answering = $derived(replying ?? parent);
-  const replyName = $derived(answering ? (names[answering.author] ?? NAME_COMING) : '');
+  const replyName = $derived(answering ? nameIn(names, answering.author) : '');
   let focus = $state(0);
   let picks = $state<PhotoPick[]>([]);
   let problem = $state('');
@@ -240,7 +240,7 @@
   </div>
 
   <div class="stack">
-    {#if loading && comments.length === 0}<SkeletonRows kind="row" count={2} />{/if}
+    {#if loading && comments.length === 0}<Loading />{/if}
     {#each sorted as comment (comment.id)}
       <FoldedLine
         folded={!!blocked?.has(comment.author)}

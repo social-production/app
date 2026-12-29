@@ -1,9 +1,7 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { locale, msg, t } from '#lib/i18n/index.ts';
-  import PersonName from '#lib/components/people/PersonName.svelte';
-  import { NAME_COMING } from '#lib/domain/people.ts';
-  import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
-  import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
+  import { nameIn } from '#lib/domain/people.ts';
   import FoldedText from '#lib/components/cards/FoldedText.svelte';
   import DetailFacts from '#lib/components/detail/DetailFacts.svelte';
   import FactRow from '#lib/components/detail/FactRow.svelte';
@@ -59,7 +57,7 @@
         })
       : '',
   );
-  const author = $derived(help.names[help.project?.creator ?? ''] ?? NAME_COMING);
+  const author = $derived(nameIn(help.names, help.project?.creator ?? ''));
   const started = $derived(
     help.project
       ? new Date(help.project.createdAt / 1000).toLocaleDateString(locale(), {
@@ -104,7 +102,7 @@
     {:else if help.error && !help.project}
       <section class="hero-card"><p class="tab-loading">{help.error}</p></section>
     {:else if !help.project?.charter}
-      <LoadingLine /><SkeletonDetail />
+      <Loading />
     {:else}
       {@const project = help.project}
       {@const charter = help.project.charter}
@@ -141,9 +139,7 @@
                   <AvatarBadge size="sm" name={author} agent={help.project?.creator} />
                   <span>
                     {t('Asked by')}
-                    <a href={resolve('/profile/[agent]', { agent: project.creator })}
-                      ><PersonName name={author} /></a
-                    >
+                    <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
                     · {started}
                   </span>
                 </p>

@@ -1,4 +1,5 @@
 /** The page you opened goes before background refreshes (holo/priority.ts, ADR 0161). */
+import { pageStillOpening, pageWaits } from '#lib/holo/index.ts';
 import { inForeground } from '#lib/holo/priority.ts';
 
 import { cellOf } from './projects.ts';
@@ -19,4 +20,26 @@ export function chatFirst<R>(seed: string, list: () => Promise<R>): () => Promis
     opened = true;
     return inForeground(list, Promise.resolve(seed));
   };
+}
+
+/** How often a page asks again for something not found yet. */
+const AGAIN_MS = 1_000;
+
+/**
+ * `read`, tried again while the page is still opening: something just made can take a few
+ * seconds to arrive. Once the page has shown (20 s at most, ADR 0205) the last failure stands.
+ */
+export function untilRead<R>(read: () => Promise<R>): Promise<R> {
+  const tries = async (): Promise<R> => {
+    for (;;) {
+      try {
+        return await read();
+      } catch (e) {
+        console.warn('AGAIN rror', String(e), (e as Error).stack);
+        if (!pageStillOpening()) throw e;
+        await new Promise((done) => setTimeout(done, AGAIN_MS));
+      }
+    }
+  };
+  return pageWaits(tries());
 }

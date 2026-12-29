@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
   import { page } from '$app/state';
@@ -6,7 +7,6 @@
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
   import ThingFilters from '#lib/components/assets/ThingFilters.svelte';
   import ThingRows from '#lib/components/assets/ThingRows.svelte';
-  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { EMPTY_FILTER, matches, type AssetFilter } from '#lib/domain/assetTable.ts';
   import {
     byNeed,
@@ -172,7 +172,7 @@
 
 <section class="assets-tab">
   {#if !loaded}
-    <SkeletonRows count={3} />
+    <Loading />
   {:else if error}
     <p class="assets-error" role="alert">
       {error}
