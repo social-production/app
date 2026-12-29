@@ -148,6 +148,8 @@ export class DiscussionState {
     this.project = copy.project;
     this.comments = copy.comments;
     this.names = copy.names;
+    // The copy may have been kept before every name had come.
+    void this.loadNames([copy.project.creator, ...authors(copy.comments)]);
   }
 
   private keepCopy(): void {

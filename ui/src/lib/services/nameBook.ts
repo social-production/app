@@ -66,6 +66,12 @@ function write(): void {
   }
 }
 
+// Left within that half second (another page, the app closed): written on the way out.
+globalThis.addEventListener?.('pagehide', () => {
+  clearTimeout(writing);
+  if (writing) write();
+});
+
 /** Signed out: nothing says whom this account met. A visitor's own book stays. */
 export function forgetNames(): void {
   const whose = reader();

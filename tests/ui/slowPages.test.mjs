@@ -93,13 +93,17 @@ test('a post seen before shows at once, a covered one never does', async () => {
 });
 
 test('a chat that takes its time does not hide the others', async () => {
-  net.chats = { a: Promise.resolve(chat('a', 'ann')), b: never };
+  let answer;
+  net.chats = { a: Promise.resolve(chat('a', 'ann')), b: new Promise((done) => (answer = done)) };
   const inbox = new InboxState();
   void inbox.refresh();
   await wait(600);
   assert.deepEqual(inbox.chats.map((c) => c.id), ['a']);
   assert.equal(inbox.title(inbox.chats[0]), 'ANN');
   assert.equal(inbox.loaded, false);
+  answer(chat('b', 'bob'));
+  await wait(0);
+  assert.equal(inbox.chats.length, 2);
 });
 
 test('the chat list opens on what was last read', async () => {
