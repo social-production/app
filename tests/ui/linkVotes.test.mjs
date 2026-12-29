@@ -1,6 +1,6 @@
-// The Links tab's open votes while a linked place is slow (owner, 29 Dec 2026: "ages to load").
-// Each linked project is its own network; one that takes its time must not hide the votes this
-// project already knows. The networks' answers are stood in for.
+// The Links tab (owner, 29 Dec 2026: "ages to load", then "the whole page should load before
+// anything displays"): every linked place is asked at once and the list comes whole. The networks'
+// answers are stood in for.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -56,40 +56,25 @@ const side = (id, halves) => ({ network_seed: `${id}-seed`, am_member: true, hal
 const here = { id: 'here', amMember: true, charter: { title: 'Here' } };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-test('open votes show while the other project is still being reached', async () => {
-  net.sides = { here: side('here', [half('vote', 'far', 'Open')]), far: side('far', [half('v2', 'here', 'Open')]) };
-  let arrive;
-  net.held = { far: new Promise((done) => (arrive = done)) };
-  const seen = [];
-  const whole = listLinks(here, (frame) => seen.push(frame));
-  await wait(20);
-  assert.deepEqual(seen.map((f) => f.pending.map((r) => r.id)), [['vote']]);
-  assert.equal(seen[0].pending[0].thisSide.canVote, true);
-  assert.equal(seen[0].pending[0].otherSide.coming, true, 'its votes are on their way, not missing');
-  arrive();
-  const frame = await whole;
-  assert.equal(frame.waiting, undefined);
-  assert.equal(frame.pending[0].otherSide.half.id, 'v2');
-  assert.equal(frame.pending[0].target.title, 'Project far');
-});
-
-test('one slow place holds the others up a moment only, and is not called unlinked', async () => {
+test('the list comes in one go, with what every linked place says', async () => {
   net.sides = {
-    here: side('here', [half('a', 'near', 'Approved'), half('b', 'far', 'Approved')]),
+    here: side('here', [half('a', 'near', 'Approved'), half('vote', 'far', 'Open')]),
     near: side('near', [half('a2', 'here', 'Approved')]),
-    far: side('far', [half('b2', 'here', 'Approved')]),
+    far: side('far', [half('v2', 'here', 'Open')]),
   };
   let arrive;
   net.held = { far: new Promise((done) => (arrive = done)) };
-  const seen = [];
-  const whole = listLinks(here, (frame) => seen.push(frame));
+  const later = [];
+  let frame;
+  void listLinks(here, (next) => later.push(next)).then((all) => (frame = all));
   await wait(1700);
-  const last = seen.at(-1);
-  assert.deepEqual(last.active.map((l) => l.create.target.title), ['Project near']);
-  assert.deepEqual(last.pending, [], 'a link we agreed to is not shown as an open vote');
-  assert.deepEqual(last.waiting, ['far']);
+  assert.equal(frame, undefined, 'nothing is given before the slow place has answered');
   arrive();
-  assert.equal((await whole).active.length, 2);
+  await wait(20);
+  assert.deepEqual(frame.active.map((l) => l.create.target.title), ['Project near']);
+  assert.equal(frame.pending[0].otherSide.half.id, 'v2');
+  assert.equal(frame.pending[0].target.title, 'Project far');
+  assert.deepEqual(later, [], 'and it is not given a second time');
 });
 
 test('opened on its Links tab, the votes are asked for before the project is in, and only once', async () => {

@@ -27,6 +27,8 @@ const PUBLIC = new Set([
   'list_feedback_comments',
   'comments_of',
 ]);
+/** In a public space, but only for the few it is shown to: never on the device. */
+const FOR_A_FEW = new Set(['service_requests', 'requests', 'urgent_reports', 'event_invites']);
 /** Written in the background, about nothing a page shows. */
 const HOUSEKEEPING = new Set(['record_active', 'enable_notices', 'send_notice']);
 /** Answered on the way into a chat, and never the same twice. */
@@ -65,6 +67,6 @@ export function callCell<T>(
   const seed = seedOf(cellId);
   const cell = seed ?? cellId.map((part) => part.join('.')).join('/');
   if (!changesNothing(fn)) return write(cell, fn, call);
-  const open = !!seed && !!spaceInSeed(seed);
+  const open = !!seed && !!spaceInSeed(seed) && !FOR_A_FEW.has(fn);
   return pageRead({ cell, fn: `${zome}.${fn}`, payload, open, behind: isBehind(seed) }, call);
 }

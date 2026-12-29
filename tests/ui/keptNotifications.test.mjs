@@ -36,11 +36,10 @@ test('the last list is kept, without private ones, and goes on sign-out', async 
 
   // The app starts again: nothing in memory.
   const again = await import('#lib/stores/notifications.svelte.ts?again');
-  assert.equal(again.hasKeptNotifications(), true);
   again.showKeptNotifications();
   assert.deepEqual(again.notifications.items.map((n) => n.id), ['vote']);
   assert.equal(again.notifications.unread, 1);
 
   forgetNotificationCopies();
-  assert.equal(again.hasKeptNotifications(), false);
+  assert.deepEqual(readNotificationCopy('me'), []);
 });

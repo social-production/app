@@ -84,6 +84,8 @@ export function forgetEveryAnswer(): Promise<void> {
 /** What this device kept for `person`; anybody else's goes. */
 export function loadAnswers(person: string): Promise<void> {
   if (owner !== person) [loading, loaded] = [undefined, false];
+  // Somebody else was here since this start: theirs goes from memory too.
+  if (owner && owner !== person) [bytes] = [0, answers.clear()];
   owner = person;
   loading ??= load(person)
     .catch(() => undefined)

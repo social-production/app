@@ -1,12 +1,12 @@
-// Pages that show what has come instead of waiting for the slowest read (owner, 29 Dec 2026: "the
-// app is very slow overall"): a post before its comments, chats before a sleeping one, and
-// both again from what this device last read. The services are stood in for.
+// Pages that show in one go (owner, 29 Dec 2026: "the whole page should load before anything
+// displays"): a post with its comments and everybody's name, the chats with theirs. The services
+// are stood in for.
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
 import { fake } from './load.mjs';
 
-const net = (globalThis.net = { comments: null, project: null, chats: {}, moderation: null, names: {} });
+const net = (globalThis.net = { nameWait: null, comments: null, project: null, chats: {}, moderation: null, names: {} });
 const kept = new Map();
 globalThis.localStorage = {
   get length() { return kept.size; },
@@ -21,11 +21,12 @@ const none = 'async () => undefined';
 
 fake('#lib/holo/index.ts', `export const rememberedAccount = () => 'me'; export class GatewayError extends Error {}`);
 fake('#lib/services/account.ts', `export const rememberedAccount = () => 'me';`);
+fake('#lib/stores/pageGate.svelte.ts', 'export const pageGate = { closed: false, whenWhole: (task) => (task(), () => {}) };');
 fake('#lib/services/errors.ts', 'export const explain = (e) => String(e);');
-fake('#lib/services/priority.ts', 'export const pageFirst = (id, task) => task();');
+fake('#lib/services/priority.ts', 'export const pageFirst = (id, task) => task(), untilRead = (task) => task();');
 fake('#lib/services/moderation.ts', `${N} export const getModeration = async () => net.moderation; export const getMessageModeration = async () => ({});`);
 fake('#lib/services/people.ts', `export const myAgent = async () => 'me'; export const namesOf = async (all) => Object.fromEntries(all.map((a) => [a, a.toUpperCase()]));`);
-fake('#lib/services/names.ts', `${N} export const namesAsTheyCome = async (all, show) => all.forEach((a) => show(a, net.names[a] ?? a.toUpperCase()));`);
+fake('#lib/services/names.ts', `${N} export const namesFor = async (all, show) => { await net.nameWait; all.forEach((a) => show(a, net.names[a] ?? a.toUpperCase())); };`);
 fake('#lib/services/blocks.ts', 'export const blockedSet = async () => new Set(); export const blockedSince = async () => new Map();');
 fake('#lib/services/chat.ts', `export const deleteMessage = ${none}, queued = (f) => f();`);
 fake('#lib/services/discussions.ts', `${N} export const addComment = ${none}, voteComment = ${none}, listComments = () => net.comments;`);
@@ -63,80 +64,42 @@ beforeEach(() => {
   kept.clear();
   net.moderation = VISIBLE;
   net.names = {};
+  net.nameWait = null;
 });
 
-test('a post shows while its comments are still being read', async () => {
+test('a post shows with its comments and their names, not before', async () => {
+  let comments, names;
   net.project = Promise.resolve(post);
-  net.comments = never;
+  net.comments = new Promise((done) => (comments = done));
+  net.nameWait = new Promise((done) => (names = done));
   const page = new DiscussionState('post');
   void page.open();
   await wait(20);
+  assert.equal(page.project, undefined);
+  comments([comment]);
+  await wait(20);
+  assert.equal(page.project, undefined, 'nothing while a name is missing');
+  names();
+  await wait(20);
   assert.equal(page.project?.charter.title, 'Bread');
-  assert.equal(page.names.ann, 'ANN');
-  assert.equal(page.commentsRead, false, 'the page must not say there are no comments yet');
+  assert.deepEqual([page.names.ann, page.names.bob, page.commentsRead], ['ANN', 'BOB', true]);
+  assert.equal(kept.size, 0, 'this page writes nothing in the browser by itself');
 });
 
-test('a post seen before shows at once, a covered one never does', async () => {
-  net.project = Promise.resolve(post);
-  net.comments = Promise.resolve([comment, { ...comment, id: 'c2', body: 'Rude', moderation: { state: 'removed', report: null } }]);
-  await new DiscussionState('post').open();
-  net.project = never;
-  const again = new DiscussionState('post');
-  void again.open();
-  assert.equal(again.project?.charter.title, 'Bread');
-  assert.deepEqual(again.comments.map((c) => c.body), ['Yum', '']);
-
-  kept.clear();
-  net.project = Promise.resolve(post);
-  net.moderation = { state: 'removed', report: null };
-  await new DiscussionState('post').open();
-  assert.equal(kept.size, 0);
-});
-
-test('a name kept with a post is still asked for again', async () => {
-  net.project = Promise.resolve(post);
-  net.comments = Promise.resolve([comment]);
-  await new DiscussionState('post').open();
-
-  net.names = { ann: 'Anneke', bob: 'Deleted account' };
-  const again = new DiscussionState('post');
-  await again.open();
-  assert.deepEqual({ ...again.names }, { ann: 'Anneke', bob: 'Deleted account' });
-  const kept3 = new DiscussionState('post');
-  net.project = never;
-  net.names = {};
-  void kept3.open();
-  assert.match([...kept.values()].join(), /Anneke.*Deleted account/, 'and the new one is kept');
-});
-
-test('a private space leaves nothing in the browser', async () => {
-  const id = 'abc.private.xyz';
-  net.project = Promise.resolve({ ...post, id });
-  net.comments = Promise.resolve([comment]);
-  await new DiscussionState(id).open();
-  assert.equal(kept.size, 0);
-
-  // What an earlier version of the app kept goes when the page is next opened.
-  kept.set(`project-page:me:${id}`, JSON.stringify({ at: Date.now(), page: { project: post, comments: [comment], names: {} } }));
-  net.project = never;
-  const again = new DiscussionState(id);
-  void again.open();
-  assert.equal(again.project, undefined);
-  assert.equal(kept.size, 0);
-});
-
-test('a chat that takes its time does not hide the others', async () => {
-  let answer;
+test('the chats show together, with their names', async () => {
+  let answer, names;
   net.chats = { a: Promise.resolve(chat('a', 'ann')), b: new Promise((done) => (answer = done)) };
+  net.nameWait = new Promise((done) => (names = done));
   const inbox = new InboxState();
   void inbox.refresh();
   await wait(600);
-  assert.deepEqual(inbox.chats.map((c) => c.id), ['a']);
-  assert.equal(inbox.title(inbox.chats[0]), 'ANN');
-  assert.equal(inbox.loaded, false);
+  assert.deepEqual([inbox.chats.length, inbox.loaded], [0, false]);
   answer(chat('b', 'bob'));
-  await wait(0);
-  assert.equal(inbox.chats.length, 2);
+  await wait(20);
+  assert.equal(inbox.chats.length, 0, 'nothing while a name is missing');
+  names();
+  await wait(20);
+  assert.deepEqual([inbox.chats.length, inbox.loaded, inbox.title(inbox.chats[0])], [2, true, 'ANN']);
 });
 
 test('the chat list opens on what was last read', async () => {
