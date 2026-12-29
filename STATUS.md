@@ -20,7 +20,7 @@ A director session plans and reviews; at most two agents work, each on a branch:
 | 6 | Signed out: a vote fails, with no way to sign in | `heldVotes.hold` never asks for an account; other actions go to sign-up and forget the page | approved 29 Dec, to build | | no |
 | 7 | Pull down to reload | missing | approved 29 Dec, to build | | no |
 | 8 | About's toolbar doesn't hide on scrolling | `scrollChrome` listened to the window; on a computer the middle column scrolls | it follows whichever part scrolls | `about-bar.mjs`: 8 failures on main, none now | no |
-| 9 | Feed too narrow on desktop | one 720 px column | the owner wants a choice on computers: number of columns, a width slider, cards or plain feed, one plain column much wider than today; buttons and text never stretch. Being drawn | | no |
+| 9 | Feed too narrow on desktop | one 720 px column | the owner wants a choice on computers: number of columns, a width slider, cards or plain feed, one plain column much wider than today; buttons and text never stretch. Drawing approved 29 Dec (`docs/mockups/feed-choice.png`, `feed-choice-laptop.png`): starts at 1 column, plain, 960 px; to build | | no |
 | 10 | Signed out: no light/dark switch to be found | none on a computer; on a phone it is under the menu | approved for computers, to build; the joined System/Light/Dark control stays as it is on phones, and is used on computers too | | no |
 
 - **Decided by the owner, 29 Dec:** "Only call directly" is OK as drawn, but its note says more calls will **fail**, not that they will be silent. Members' relays: **one vote** for both jobs (waking phones and passing calls on), so no reset.
