@@ -53,6 +53,28 @@ upstream's filter; a test over both is asked for. Sent back: going back before t
 and stops the background work (confirmed with a test); a left tab's 20 s timer; answers arriving after sign-out; what
 counts as public. Then: final table, older browser tests, Android and desktop.
 
+## Final figures, `claude/whole-pages` 7a6b99d4, 30 Dec (agent 1; ADR 0205 has how)
+Account in 42 spaces, 390 px, CPU 4x slower, 50 ms line, five runs each in turn, median (worst), until nothing changes:
+
+| Page | First opening, main | New | Tapped 9 s after start, main | New |
+|---|---|---|---|---|
+| Feed | 8.9 (19.7) | 2.5 (2.7) | | |
+| Project | 3.0 (4.3) | 2.3 (2.5) | 1.1 | 1.3 |
+| Links | 4.3 (4.4) | 2.5 (2.7) | 1.7 | 1.5 |
+| Post | 2.6 (3.3) | 2.2 (2.3) | 1.1 | 1.0 |
+| Thread | 2.7 (2.8) | 2.2 (2.5) | 0.9 | 0.9 |
+| Messages | 3.8 (5.2) | 2.3 (2.6) | 1.0 | 0.3 |
+| Chat | 4.1 (4.5) | 2.8 (3.2) | 1.4 | 0.9 |
+| Notifications | 17.1 (20.3) | 6.1 (6.5) | 32.9 | 5.2 |
+| Profile | 2.7 (3.1) | 2.5 (2.6) | 1.2 | 1.0 |
+
+Seen before, after a restart (one run): 0.7 to 1.3 s; a chat 1.3 to 1.8 s. The earlier tables counted single runs and
+other moments, so don't compare them with this one. The last commit came after these runs.
+**Misses 2 s:** every first opening from closed, and notifications the first time. Next, after the merge: less code at the
+start (about 1 s passes before the first question), one question per page, a notifications summary kept on the server.
+**Review:** the four faults sent back are fixed and read right. Open: `my_blocks` is written to the device unencrypted
+until sign-out (asked the owner). `changed_votes` (2 of 3 tests) and `vote_speed` not run: run them before the merge.
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.
