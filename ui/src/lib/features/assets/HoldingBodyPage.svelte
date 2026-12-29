@@ -18,7 +18,7 @@
     openHoldingProject,
   } from '#lib/services/holding.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
@@ -46,7 +46,7 @@
   let busy = $state(false);
   let purchases = $state<Record<string, number>>({});
 
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
 
   /** The seed's quick copy first, then your own cell's: only that knows your vote and what you
    * just changed (the buttons never lit up, 19–23 Dec). */

@@ -20,7 +20,7 @@
   } from '#lib/domain/profileFeed.ts';
   import type { FeedSort } from '#lib/domain/projects.ts';
 
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { onReturn } from '#lib/stores/returns.ts';
@@ -39,7 +39,7 @@
   let { agent }: { agent?: string } = $props();
 
   // Your own profile (/profile) passes no key: it is the signed-in person's.
-  const me = connection.current.status === 'connected' ? connection.current.agent : '';
+  const me = personHere();
   // The page is re-created per person ({#key}), so reading `agent` once is intended.
   // svelte-ignore state_referenced_locally
   const who = agent ?? me;

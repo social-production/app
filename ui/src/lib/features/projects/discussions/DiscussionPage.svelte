@@ -16,7 +16,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { deleteSpace } from '#lib/services/spaceEdits.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
@@ -86,7 +86,7 @@
 
   // web's comment @mentions: people in this discussion come first (as in project chats).
   let me = ''; // read when a search runs, so it needn't be reactive
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const mentions = new MentionSource(
     () => mentionPool(),
     () => ({ me, agents: Object.keys(state.names), names: state.names }),

@@ -5,7 +5,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { searchShareContacts } from '#lib/services/shareContacts.ts';
   import { shareTo } from '#lib/services/shares.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -17,7 +17,7 @@
    * it to people as a message, members or not (owner, 2026-11-24); signed out, the link only.
    */
   const subject = $derived(shareHost.subject);
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const url = $derived(subject ? new URL(subject.path, location.origin).href : '');
   const KIND_LABELS = {
     project: t('Project'),

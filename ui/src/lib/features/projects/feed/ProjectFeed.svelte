@@ -14,7 +14,7 @@
   import { regionLink, type RegionActivity } from '#lib/domain/regionFeed.ts';
 
   import { rememberedAccount } from '#lib/services/account.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { connection, personHere } from '#lib/stores/connection.svelte.ts';
   import { readFeedCopy, saveFeedCopy } from '#lib/stores/feedCopies.ts';
   import { pageGate } from '#lib/stores/pageGate.svelte.ts';
   import { onReturn } from '#lib/stores/returns.ts';
@@ -44,7 +44,7 @@
   $effect.pre(() => {
     box.search = search;
   });
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   // The filters last across reloads, on this device.
   const saved = readFeedFilters('home', { type: [], sort: 'trending', window: 'all' });
   feed.public.sort = saved.sort;
@@ -81,7 +81,7 @@
   const feedKey = (): string => `home|${search}|${page.url.search}`;
   let first = true;
   const place = new FeedPlace(feedKey, () => rows.map((row) => row.key));
-  const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
+  const me = $derived(personHere());
   const warm = photoWarmer();
   const news = new CatchUp(
     () => lookAtHome(feed, (row) => keepRow(row, filter), me, warm),

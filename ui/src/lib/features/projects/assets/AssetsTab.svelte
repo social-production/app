@@ -16,7 +16,7 @@
     type FundItem,
   } from '#lib/domain/assets.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { openBorrow } from '#lib/services/borrow.ts';
   import { nextFor } from '#lib/domain/handOver.ts';
@@ -89,7 +89,7 @@
   $effect(() => {
     const id = project.id;
     const round = reload;
-    const signedIn = connection.current.status === 'connected';
+    const signedIn = !!personHere();
     loadAssets(
       id,
       { manager, first: round === 0, signedIn },

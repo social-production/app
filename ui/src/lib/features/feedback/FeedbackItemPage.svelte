@@ -12,7 +12,7 @@
   import { approvalPercent } from '#lib/domain/feedback.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import { resolve } from '$app/paths';
 
@@ -30,7 +30,7 @@
 
   // svelte-ignore state_referenced_locally
   const fb = new FeedbackItemState(id);
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   let draft = $state('');
   let replyTo = $state<string | null>(null);
   let shared = $state('');

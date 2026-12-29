@@ -12,7 +12,7 @@
   import { VOUCHES_FOR_FULL, type Person } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
   import { claimFullStanding, getPerson, vouchFor } from '#lib/services/people.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import ProfileBlockSheet from './ProfileBlockSheet.svelte';
   import { ProfileBlock } from './blockState.svelte.ts';
@@ -37,9 +37,7 @@
   let busy = $state(false);
   let error = $state<string>();
 
-  const myAgent = $derived(
-    connection.current.status === 'connected' ? connection.current.agent : '',
-  );
+  const myAgent = $derived(personHere());
   const own = $derived(agent === myAgent);
   const canClaim = $derived(
     own && person?.standing.level === 'New' && person.standing.vouchers.length >= VOUCHES_FOR_FULL,

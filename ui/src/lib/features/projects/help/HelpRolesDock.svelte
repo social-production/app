@@ -12,7 +12,7 @@
   import { searchShareContacts } from '#lib/services/shareContacts.ts';
   import { explain } from '#lib/services/errors.ts';
   import { shareHelpRequest } from '#lib/services/helpRequests.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   import type { HelpState } from './helpState.svelte.ts';
   import GuestShare from '../detail/GuestShare.svelte';
@@ -25,7 +25,7 @@
    */
   let { help }: { help: HelpState } = $props();
 
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const url = $derived(`${location.origin}${location.pathname}`);
 
   const search = (query: string): Promise<Contact[]> => searchShareContacts(query);

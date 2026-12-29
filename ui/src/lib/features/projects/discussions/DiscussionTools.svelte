@@ -8,7 +8,7 @@
   import { shareDiscussion } from '#lib/services/discussions.ts';
   import { searchShareContacts } from '#lib/services/shareContacts.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { personHere } from '#lib/stores/connection.svelte.ts';
 
   /**
    * The tools of web's thread and post pages: Share (signed in) and Sort. ADR 0100 shows them
@@ -28,7 +28,7 @@
     { value: 'newest', label: t('Newest first') },
     { value: 'top', label: t('Top voted') },
   ];
-  const signedIn = $derived(connection.current.status === 'connected');
+  const signedIn = $derived(!!personHere());
   const url = $derived(`${location.origin}${location.pathname}`);
 
   const search = (query: string): Promise<Contact[]> => searchShareContacts(query);
