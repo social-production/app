@@ -18,7 +18,7 @@ import { traced } from './trace.ts';
 import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
-import { rememberAccount, takeEarlyResume } from './earlySocket.ts';
+import { rememberAccount, rememberResume, takeEarlyResume } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { leavePhonePush } from './phonePush.ts';
@@ -148,6 +148,7 @@ export async function attach(
   keepAwake(session.gateway, session.signingKey);
   await beforeShow?.();
   rememberAccount(session.agent);
+  rememberResume(session.gateway, session.signingKey);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
   return client;
 }

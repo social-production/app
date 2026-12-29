@@ -10,10 +10,26 @@ import { WsClient } from '@holochain/client';
 /** Whose account this browser had open, by agent key. Also read by `ui/early.mjs`. */
 const KEY = 'sp.account';
 
+/** What `/session/resume` asks for: also read by `ui/early.mjs`. Only the public half of this
+ * browser's key; the session itself stays in IndexedDB (keys.ts), which a phone needs about half a
+ * second to open and then answers only after the app's code has run. */
+const RESUME = 'sp.resume';
+
+export function rememberResume(gateway: string, signingKey: Uint8Array): void {
+  try {
+    localStorage.setItem(RESUME, JSON.stringify({ gateway, signingKey: Array.from(signingKey) }));
+  } catch {
+    // Private mode: the app asks for itself.
+  }
+}
+
 export function rememberAccount(agent: string | null): void {
   try {
     if (agent) localStorage.setItem(KEY, agent);
-    else localStorage.removeItem(KEY);
+    else {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(RESUME);
+    }
   } catch {
     // Private mode: the next start opens its socket a little later.
   }

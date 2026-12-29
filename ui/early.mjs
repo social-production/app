@@ -57,13 +57,11 @@ const gateway = loadEnv('production', '.', 'VITE_').VITE_SP_GATEWAYS?.split(',')
 const socket = gateway
   ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spSocket=new WebSocket('${new URL('/ws', gateway.replace(/^http/, 'ws')).href}')}catch(e){}`
   : '';
-// The same call as `gatewayApi.resume`, with the session `holo/keys.ts` keeps; `takeEarlyResume` picks
-// up the answer. Whatever goes wrong here, the app asks for itself as before. It never makes the store.
+// The same call as `gatewayApi.resume`, with the public key `rememberResume` keeps; `takeEarlyResume`
+// picks up the answer. Whatever goes wrong here, the app asks for itself as before.
 const resume = gateway
-  ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spResume=new Promise(function(y){
-var r=indexedDB.open('social-production',1);r.onerror=function(){y()};r.onupgradeneeded=function(){r.transaction.abort()};
-r.onsuccess=function(){try{var q=r.result.transaction('device-sessions').objectStore('device-sessions').get(${JSON.stringify(gateway)});
-q.onerror=function(){y()};q.onsuccess=function(){var s=q.result;r.result.close();s?fetch('${new URL('/session/resume', gateway).href}',{method:'POST',body:JSON.stringify({signingKey:Array.from(s.signingKey)})}).then(y,function(){y()}):y()}}catch(e){y()}}})}catch(e){}`
+  ? `try{var k=JSON.parse(localStorage.getItem('sp.resume'));if(k&&k.gateway===${JSON.stringify(gateway)}&&!window.__TAURI_INTERNALS__)
+spResume=fetch('${new URL('/session/resume', gateway).href}',{method:'POST',body:JSON.stringify({signingKey:k.signingKey})}).catch(function(){})}catch(e){}`
   : '';
 const connect = gateway
   ? `<link rel="preconnect" href="${new URL(gateway).origin}" crossorigin />`

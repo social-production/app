@@ -28,7 +28,7 @@ log(`asked to be let in after ${asked.join(' and ')} ms; the code came after ${H
 assert.equal(asked.length, 1, 'asked once');
 assert.ok(asked[0] < HOLD_MS, 'asked before the app itself was there');
 
-// The browser's own keys are gone (site data cleared): the early question isn't asked, nothing breaks.
+// The browser's own keys are gone: the early answer is no use, and it ends up signed out as before.
 await ann.evaluate(
   () => new Promise((done) => {
     const open = indexedDB.open('social-production');
