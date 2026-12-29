@@ -51,7 +51,8 @@ opening. Signing out, or deleting the account, forgets the names, the notificati
 ## Measured
 A local seed node (debug build, its data from `demo-data.sh`), Chromium at 390 × 844 with the CPU four times slower, 150 ms
 there and back and 10/3 Mbit/s to both the site and the seed, somebody signed in who comes back; main and this
-in turn, medians of five. Seconds until what you came for shows, and zome calls by then.
+in turn, medians of five. The app's code was in the browser's cache; the project, thread and link votes hadn't been
+opened on this device before (their kept copy shows them sooner). Seconds until what you came for shows, and zome calls by then.
 
 | | before | after |
 |---|---|---|
@@ -64,6 +65,9 @@ in turn, medians of five. Seconds until what you came for shows, and zome calls 
 | Its comments | 4.2 s | 3.6 s |
 | A project | 5.1 s | 4.6 s |
 | The app, on the feed | 2.6 s | 2.7 s |
+
+"Send for votes" on an idle seed (three runs each, no network delay): recording a gift 1.6 s before and 0.2 s after,
+starting a fund 2.0 s and 0.5 s.
 
 What is left of a project's time is mostly the server's answer to `get_project`. A first-ever visit to a project
 downloads 0.9 MB instead of 1.2 MB.

@@ -67,6 +67,7 @@ export class DiscussionState {
   /** The comments are here, even if there are none. */
   commentsRead = $state(false);
   names = $state<Record<string, string>>({});
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
   readonly #asked = new Set<string>();
   sortMode = $state<CommentSort>('oldest');
   error = $state<string>();
