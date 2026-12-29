@@ -3,7 +3,7 @@ import type { Project, Stance } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { commitToRole, helpActivity } from '#lib/services/helpRequests.ts';
 import { namesFor } from '#lib/services/names.ts';
-import { pageFirst } from '#lib/services/priority.ts';
+import { pageFirst, untilRead } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { overHeld, withSignal, type HeldSignal } from '../detail/heldSignal.ts';
@@ -30,17 +30,10 @@ export class HelpState {
   /** First load: a request just created may take a few seconds to reach this node. */
   async open(): Promise<void> {
     void this.moderation.load();
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await this.fetch();
-        if (this.activity || attempt >= 15) return;
-      } catch (e) {
-        if (attempt >= 15) {
-          this.error = explain(e);
-          return;
-        }
-      }
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      await untilRead(() => this.fetch());
+    } catch (e) {
+      this.error = explain(e);
     }
   }
 
@@ -48,12 +41,12 @@ export class HelpState {
     const [project, activity] = await pageFirst(this.id, () =>
       Promise.all([getProject(this.id), helpActivity(this.id)]),
     );
-    [this.project, this.#held] = overHeld(project, this.#held);
-    this.activity = activity;
-    this.error = undefined;
     const agents = [project.creator, ...(activity?.roles.flatMap((r) => r.people) ?? [])];
     const missing = agents.filter((a) => !(a in this.names));
     await namesFor(missing, (agent, name) => (this.names[agent] = name));
+    [this.project, this.#held] = overHeld(project, this.#held);
+    this.activity = activity;
+    this.error = undefined;
   }
 
   /** web's roleHasOpenCapacity. */

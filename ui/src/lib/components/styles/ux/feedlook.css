@@ -107,12 +107,6 @@ html[dir='rtl'] .shell .feed-look-width input[type='range'] {
   align-content: start;
 }
 
-.shell [data-feed-columns] .skeleton-list {
-  display: grid;
-  grid-template-columns: repeat(var(--feed-columns), minmax(0, 1fr));
-  column-gap: 16px;
-}
-
 /* Plain columns have a hairline between them. */
 .shell
   [data-feed-look='feed']:is([data-feed-columns='2'], [data-feed-columns='3'])
@@ -139,7 +133,6 @@ html[dir='rtl'] .shell .feed-look-width input[type='range'] {
     .empty-block,
     .loading-line,
     .starting-note,
-    .skeleton-list,
     .scope-pin-notice
   ) {
   border: 1px solid var(--panel-border);

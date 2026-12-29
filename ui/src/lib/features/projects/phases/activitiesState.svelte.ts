@@ -90,8 +90,8 @@ export class ActivitiesState {
         ...a.ratings.map((r) => r.author),
         ...(a.booking ? [a.booking.requester] : []),
       ]);
+      await namesFor(people, (agent, name) => (this.names[agent] = name));
       this.activities = all;
-      void namesFor(people, (agent, name) => (this.names[agent] = name));
       this.error = '';
     } catch (e) {
       this.error = explain(e);

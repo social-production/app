@@ -35,6 +35,7 @@ export const fakes = {
   'services/account.ts:signInWithPhrase': write(),
   'services/activities.ts:lastSessionEnd': say(null),
   'services/assetRequests.ts:assetManagers': async () => sample.managers,
+  'services/assetRequests.ts:holdingBodyOf': async () => sample.body,
   'services/assetRequests.ts:myFlags': say([]),
   'services/assetRequests.ts:requestAsset': write(),
   'services/assets.ts:assetRequests': say([]),

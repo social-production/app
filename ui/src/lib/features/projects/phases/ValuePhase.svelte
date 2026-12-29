@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import PhaseWorkToolbar from '#lib/components/governance/PhaseWorkToolbar.svelte';
   import RoundPlusButton from '#lib/components/RoundPlusButton.svelte';
@@ -47,7 +48,7 @@
       {#each rankedValues as value (value.id)}
         <ValueCard
           {value}
-          authorName={detail.names[value.author] ?? '…'}
+          authorName={nameIn(detail.names, value.author)}
           canVote={canVoteValues}
           onVote={(importance) => void detail.rateValue(value.id, importance)}
         />

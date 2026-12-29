@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
   import { nameIn } from '#lib/domain/people.ts';
@@ -65,27 +66,27 @@
     'They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others.',
   )}
 </p>
-<ul class="hb-people">
-  {#each body.purchasers as agent (agent)}
-    <li>
-      <a href={resolve('/profile/[agent]', { agent })}>{nameOf(agent)}</a>
-      {#if agent === body.founder}<span class="assets-soft">{t('founder')}</span>{/if}
-      <span class="assets-soft hb-buys">{t('{n} purchases', { n: purchases[agent] ?? 0 })}</span>
-      {#if founder && agent !== me}
-        <span class="hb-people-actions">
-          <button type="button" onclick={() => (pending = { change: 'hand_over', agent })}
-            >{t('Make founder')}</button
-          >
-          <button
-            type="button"
-            class="danger"
-            onclick={() => (pending = { change: 'remove', agent })}>{t('Remove')}</button
-          >
-        </span>
-      {/if}
-    </li>
-  {/each}
-</ul>
+{#if !body.purchasers.every((a) => a in names)}<Loading />{:else}<ul class="hb-people">
+    {#each body.purchasers as agent (agent)}
+      <li>
+        <a href={resolve('/profile/[agent]', { agent })}>{nameOf(agent)}</a>
+        {#if agent === body.founder}<span class="assets-soft">{t('founder')}</span>{/if}
+        <span class="assets-soft hb-buys">{t('{n} purchases', { n: purchases[agent] ?? 0 })}</span>
+        {#if founder && agent !== me}
+          <span class="hb-people-actions">
+            <button type="button" onclick={() => (pending = { change: 'hand_over', agent })}
+              >{t('Make founder')}</button
+            >
+            <button
+              type="button"
+              class="danger"
+              onclick={() => (pending = { change: 'remove', agent })}>{t('Remove')}</button
+            >
+          </span>
+        {/if}
+      </li>
+    {/each}
+  </ul>{/if}
 {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
 {#if purchaser}
   {#if adding}

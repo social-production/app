@@ -16,11 +16,12 @@
 
   async function load(): Promise<void> {
     try {
-      rows = await myBlocks();
-      void namesFor(
-        rows.map((r) => r.agent),
+      const read = await myBlocks();
+      await namesFor(
+        read.map((r) => r.agent),
         (agent, name) => (names[agent] = name),
       );
+      rows = read;
     } catch (e) {
       error = explain(e);
     }

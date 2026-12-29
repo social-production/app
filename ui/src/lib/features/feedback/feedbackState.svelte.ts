@@ -20,9 +20,10 @@ export class FeedbackState {
 
   async load(): Promise<void> {
     try {
-      this.items = await listFeedback();
+      const items = await listFeedback();
+      await this.learnNames(items);
+      this.items = items;
       this.error = '';
-      void this.learnNames();
     } catch {
       this.error = t('Could not load feedback right now.');
     } finally {
@@ -41,9 +42,9 @@ export class FeedbackState {
     this.composeMessage = '';
     try {
       const item = await createFeedback(input);
+      await this.learnNames([item]);
       this.items = [item, ...this.items.filter((i) => i.id !== item.id)];
       this.composeOpen = false;
-      void this.learnNames();
     } catch (e) {
       this.composeMessage = explain(e) || t('Could not submit feedback.');
     } finally {
@@ -71,8 +72,8 @@ export class FeedbackState {
     this.items = this.items.map((i) => (i.id === item.id ? item : i));
   }
 
-  private async learnNames(): Promise<void> {
-    const unknown = this.items.map((i) => i.author).filter((a) => !(a in this.names));
+  private async learnNames(items: FeedbackItem[]): Promise<void> {
+    const unknown = items.map((i) => i.author).filter((a) => !(a in this.names));
     await namesFor(unknown, (agent, name) => (this.names[agent] = name));
   }
 }

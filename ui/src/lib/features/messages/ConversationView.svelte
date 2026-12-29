@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { blockedSet } from '#lib/services/blocks.ts';
   import { t } from '#lib/i18n/index.ts';
   import { moderated } from '#lib/domain/moderation.ts';
@@ -128,7 +129,7 @@
   let pins = $state<ChatPin[]>([]);
   let focus = $state<{ id: string; n: number } | null>(null);
   const members = $derived(
-    chat.members.map((agent) => ({ agent, name: inbox.names[agent] ?? '…' })),
+    chat.members.map((agent) => ({ agent, name: nameIn(inbox.names, agent) })),
   );
 
   // untrack: starting reads chat state, which must not re-run (and so stop) this effect.

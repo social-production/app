@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
   import { nameIn } from '#lib/domain/people.ts';
@@ -62,10 +63,11 @@
   let disputing = $state<string | null>(null);
   let now = $state(Date.now());
 
+  const queued = $derived((view?.order ?? []).slice(0, 60));
   $effect(() => {
-    const order = view?.order ?? [];
+    const people = queued;
     now = Date.now();
-    untrack(() => void namesFor(order.slice(0, 60), (agent, name) => (names[agent] = name)));
+    untrack(() => void namesFor(people, (agent, name) => (names[agent] = name)));
   });
 
   async function run(write: (at: HandOutRef) => Promise<void>): Promise<void> {
@@ -176,7 +178,9 @@
           </p>
         {/if}
         {#if phase !== 'none' && (view.decided || view.rule === 'first_come')}
-          <ShareQueue {view} {names} {me} live={phase === 'under-way'} {busy} onAction={act} />
+          {#if queued.every((agent) => agent in names)}
+            <ShareQueue {view} {names} {me} live={phase === 'under-way'} {busy} onAction={act} />
+          {:else}<Loading />{/if}
         {/if}
         {#if view.onList}
           <button class="ghost" disabled={busy} type="button" onclick={() => (leaving = true)}>

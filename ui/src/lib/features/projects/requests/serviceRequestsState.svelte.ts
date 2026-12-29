@@ -78,12 +78,12 @@ export class ServiceRequestsState {
       return;
     }
     try {
-      this.requests = await myServiceRequests(this.project);
-      // The list doesn't wait for its names.
-      void namesFor(
-        this.requests.map((r) => r.requester),
+      const requests = await myServiceRequests(this.project);
+      await namesFor(
+        requests.map((r) => r.requester),
         (agent, name) => (this.names[agent] = name),
       );
+      this.requests = requests;
     } catch (e) {
       this.error = explain(e);
     } finally {

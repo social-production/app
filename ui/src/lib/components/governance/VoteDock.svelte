@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
@@ -147,7 +148,7 @@
     {#if current}
       <VoteKicker
         label={voteKindLabel(current.kind)}
-        meta={`${names[current.author] ?? '…'} · ${relativeTime(current.createdAt)}`}
+        meta={`${nameIn(names, current.author)} · ${relativeTime(current.createdAt)}`}
       />
     {/if}
   {/snippet}

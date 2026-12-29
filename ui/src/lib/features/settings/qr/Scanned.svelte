@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import type { FollowStatus } from '#lib/domain/follows.ts';
   import type { Person } from '#lib/domain/people.ts';
@@ -57,12 +58,14 @@
   <span class="qr-found-kicker">{t('Scanned')}</span>
   {#if missing}
     <p class="qr-found-note">{t('This profile could not be found.')}</p>
+  {:else if !person}
+    <Loading />
   {:else}
     <div class="qr-found-who">
-      <AvatarBadge size="md" {name} avatar={person?.profile?.avatar ?? null} />
+      <AvatarBadge size="md" {name} avatar={person.profile?.avatar ?? null} />
       <span>
-        <strong>{person ? name : t('Loading…')}</strong>
-        {#if person?.profile?.home_area}<small>{person.profile.home_area}</small>{/if}
+        <strong>{name}</strong>
+        {#if person.profile?.home_area}<small>{person.profile.home_area}</small>{/if}
       </span>
     </div>
     {#if counts}

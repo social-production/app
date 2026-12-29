@@ -62,21 +62,14 @@
   $effect(() => {
     if (!open || asked) return;
     asked = true;
-    assetManagers((soFar) => take(soFar, false)).then(
-      (all) => take(all, true),
-      (e: unknown) => {
-        // What the quick copy listed is enough to go on with.
-        if (!managers) error = explain(e);
-      },
-    );
+    assetManagers().then(take, (e: unknown) => (error = explain(e)));
   });
 
-  /** `all`: nothing more is coming, so none means none, and the only one is picked for you. */
-  function take(found: Manager[], all: boolean): void {
+  /** The only one is picked for you. */
+  function take(found: Manager[]): void {
     const mine = isManager ? found.filter((x) => x.id === space) : found;
-    if (!mine.length && !all) return;
     managers = mine;
-    if ((all || isManager) && mine.length === 1 && mine[0]) manager = mine[0].id;
+    if (mine.length === 1 && mine[0]) manager = mine[0].id;
   }
 
   $effect(() => {

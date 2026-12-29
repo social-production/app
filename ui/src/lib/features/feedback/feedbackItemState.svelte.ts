@@ -34,9 +34,9 @@ export class FeedbackItemState {
         guest ? [] : feedbackComments(this.id),
       ]);
       this.commentsLocked = guest;
+      await this.learnNames([item?.author, ...comments.map((c) => c.author)]);
       this.item = item;
       this.comments = comments;
-      await this.learnNames();
       this.error = item ? '' : t('This feedback was not found.');
     } catch (e) {
       this.error = explain(e) || t('Could not load this feedback.');
@@ -61,9 +61,9 @@ export class FeedbackItemState {
     this.busy = true;
     try {
       const added = await addFeedbackComment(this.id, body.trim(), replyTo);
+      await this.learnNames([added.author]);
       this.comments = [...this.comments.filter((c) => c.id !== added.id), added];
       if (this.item) this.item = { ...this.item, comments: this.item.comments + 1 };
-      await this.learnNames();
       return true;
     } catch (e) {
       this.error = explain(e) || t('Could not post the comment.');
@@ -94,10 +94,8 @@ export class FeedbackItemState {
     this.comments = this.comments.map((c) => (c.id === next.id ? next : c));
   }
 
-  private async learnNames(): Promise<void> {
-    const agents = [this.item?.author, ...this.comments.map((c) => c.author)].filter(
-      (a): a is string => !!a && !(a in this.names),
-    );
+  private async learnNames(authors: (string | undefined)[]): Promise<void> {
+    const agents = authors.filter((a): a is string => !!a && !(a in this.names));
     await namesFor(agents, (agent, name) => (this.names[agent] = name));
   }
 }

@@ -9,9 +9,9 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { acceptedCount, shownRows } from '#lib/domain/follows.ts';
   import { profileHidden } from '#lib/domain/privacy.ts';
-  import { VOUCHES_FOR_FULL, type Person, type Standing } from '#lib/domain/people.ts';
+  import { VOUCHES_FOR_FULL, type Person } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { claimFullStanding, getPerson, getProfileOnly, vouchFor } from '#lib/services/people.ts';
+  import { claimFullStanding, getPerson, vouchFor } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import ProfileBlockSheet from './ProfileBlockSheet.svelte';
@@ -33,7 +33,6 @@
   let { agent, children }: { agent: string; children?: Snippet | undefined } = $props();
 
   let person = $state<Person>();
-  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [], deactivated: false };
   let me = $state<Person>();
   let busy = $state(false);
   let error = $state<string>();
@@ -61,12 +60,6 @@
   });
 
   async function load(): Promise<void> {
-    // Name and picture first: standing reads can take a minute on a slow network (2026-12-10).
-    void getProfileOnly(agent)
-      .then((profile) => {
-        if (!person && profile) person = { agent, profile, standing: PENDING };
-      })
-      .catch(() => undefined);
     try {
       const [p, mine] = await Promise.all([
         getPerson(agent),

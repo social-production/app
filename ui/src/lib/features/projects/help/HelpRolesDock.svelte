@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { locale, t } from '#lib/i18n/index.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
   import StanceChip from '#lib/components/StanceChip.svelte';
@@ -90,7 +91,7 @@
               {slotsOf(role.maximum) > 0
                 ? `${t('{n} needed', { n: slotsOf(role.maximum) })} · `
                 : ''}{role.people.length
-                ? role.people.map((a) => help.names[a] ?? '…').join(', ')
+                ? role.people.map((a) => nameIn(help.names, a)).join(', ')
                 : t('nobody yet')}
             </span>
           </div>

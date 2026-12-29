@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Loading from '#lib/components/loading/Loading.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
   import HandOverTimeline from '#lib/components/assets/HandOverTimeline.svelte';
@@ -127,7 +128,8 @@
         ? ` · ${t('{n} days late', { n: request.daysOverdue })}`
         : ''}
     </p>
-    <HandOverTimeline {rows} {names} {photos} />
+    {#if request.steps.every((s) => s.signer in names)}<HandOverTimeline {rows} {names} {photos} />
+    {:else}<Loading />{/if}
     {#if next}
       <div class="ho-sign">
         <b

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { shareLink } from '#lib/components/overlay/shareLink.ts';
   import { locale, t } from '#lib/i18n/index.ts';
   import { inZone } from '#lib/domain/zone.ts';
@@ -146,7 +147,7 @@
       {#if !p.history && people.length > 0}
         <span class="agenda-people" aria-hidden="true">
           {#each people.slice(0, 3) as person (person)}
-            <AvatarBadge size="sm" name={p.names[person] ?? '…'} agent={person} />
+            <AvatarBadge size="sm" name={nameIn(p.names, person)} agent={person} />
           {/each}
         </span>
       {/if}

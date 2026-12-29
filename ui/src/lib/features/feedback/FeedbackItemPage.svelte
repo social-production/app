@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import Loading from '#lib/components/loading/Loading.svelte';
   import { plural, t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
@@ -38,7 +39,7 @@
     void fb.load();
   });
 
-  const name = (agent: string): string => fb.names[agent] ?? '…';
+  const name = (agent: string): string => nameIn(fb.names, agent);
   const replyName = $derived(
     replyTo ? name(fb.comments.find((c) => c.id === replyTo)?.author ?? '') : '',
   );

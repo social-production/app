@@ -1,7 +1,7 @@
 <script lang="ts">
   import Loading from '#lib/components/loading/Loading.svelte';
 
-  /** A chat with no messages: its empty line, or skeleton rows while it loads (no copy yet). */
+  /** A chat with no messages: its empty line, or the loading mark (no copy yet). */
   let { copy }: { copy: string } = $props();
 </script>
 

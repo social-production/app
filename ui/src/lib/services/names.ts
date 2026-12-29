@@ -6,13 +6,14 @@ import { pageStillOpening, pageWaits } from '#lib/holo/index.ts';
 import { knownName } from './nameBook.ts';
 import { getPerson } from './people.ts';
 
-/** When to ask again for a name that couldn't be read. */
+/** When to ask again for a name that couldn't be read, and on a page that is open already. */
 const WAITS_MS = [1_000, 2_000, 4_000, 8_000];
+const OPEN_WAITS_MS = [1_000];
 
 /**
- * Names for `agents`, given to `show`. A page being opened waits for them (ADR 0205), so all it
- * shows has its name; "Someone" is only for a person who can't be read by then, and stays. On a
- * page that is open already, a name that comes late still replaces it.
+ * Names for `agents`, given to `show`. Whoever shows them waits for this first (ADR 0205), so
+ * nothing is on screen before its name; "Someone" is only for a person who can't be read by
+ * then, and stays until the next look.
  */
 export async function namesFor(
   agents: string[],
@@ -34,7 +35,7 @@ export async function namesFor(
     show(agent, known ?? displayName(person));
   };
   const again = async (agent: string): Promise<void> => {
-    for (const wait of WAITS_MS) {
+    for (const wait of opening ? WAITS_MS : OPEN_WAITS_MS) {
       await new Promise((done) => setTimeout(done, wait));
       if (given || (await read(agent).then(isTrue, () => false))) return;
     }
@@ -43,13 +44,9 @@ export async function namesFor(
     for (const agent of everyone)
       if (!named.has(agent) && !knownName(agent)) show(agent, t('Someone'));
   };
-  if (opening) {
-    const all = everyone.map((a) => read(a).catch(() => again(a)));
-    await pageWaits(Promise.all(all)).catch(() => undefined);
-    given = true;
-    return nobody();
-  }
-  await Promise.all(everyone.map((a) => read(a).catch(() => void again(a))));
+  const all = everyone.map((a) => read(a).catch(() => again(a)));
+  await pageWaits(Promise.all(all)).catch(() => undefined);
+  given = true;
   nobody();
 }
 

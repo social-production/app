@@ -191,18 +191,20 @@ export class ChatState {
     try {
       const newest = this.messages.at(-1)?.id;
       const known = lookup(this.messages.map((m) => m.id));
-      this.messages = this.history.with(await this.source.list());
+      const messages = this.history.with(await this.source.list());
+      // Who wrote what is known before it shows (ADR 0205).
+      await Promise.all([this.loadNames(messages), this.ready]);
+      this.messages = messages;
       this.loaded = true;
       const theirs = this.messages.some((m) => m.author !== this.me && !known.has(m.id));
       if (theirs || this.messages.at(-1)?.id !== newest) this.source.seen?.(theirs);
-      await this.loadNames();
     } catch {
       // Keep what is shown until the next successful refresh.
     }
   }
 
-  async loadNames(): Promise<void> {
-    const agents = this.messages.flatMap((m) => [m.author, m.replyTo?.author ?? null]);
+  async loadNames(messages: ChatMessage[]): Promise<void> {
+    const agents = messages.flatMap((m) => [m.author, m.replyTo?.author ?? null]);
     const missing = agents.filter(
       (a, i): a is string => !!a && agents.indexOf(a) === i && !(a in this.names),
     );

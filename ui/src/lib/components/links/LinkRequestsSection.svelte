@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import type { VoteChoice } from '#lib/domain/governance.ts';
   import type { LinkRequest, LinkSide } from '#lib/domain/links.ts';
@@ -39,7 +40,7 @@
       {#each requests as request (request.id)}
         <LinkVoteCard
           {request}
-          proposer={names[request.proposedBy] ?? '…'}
+          proposer={nameIn(names, request.proposedBy)}
           cardClass="link-card expanded"
           domId={`link-request-${request.id}`}
           pending={pendingId === request.id}

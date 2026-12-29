@@ -16,7 +16,7 @@ export interface ScopeDecision extends Proposal {
 /** web's ScopeSettings for one channel or community: its open and past decisions (ADR 0068). */
 export class ScopeGovernance {
   #read = $state.raw<Proposal[]>([]);
-  /** Proposers' names as they come: the decisions don't wait for them. */
+  /** Proposers' names, here before their decisions show. */
   private names = $state<Record<string, string>>({});
   readonly #named = $derived(
     this.#read.map((p) => ({ ...p, proposer: nameIn(this.names, p.author) })),
@@ -48,11 +48,11 @@ export class ScopeGovernance {
         await Promise.all(settled.map((p) => closeProposal(this.id, p.id)));
         proposals = await listProposals(this.id);
       }
-      this.#read = proposals;
-      void namesFor(
+      await namesFor(
         proposals.map((p) => p.author),
         (agent, name) => (this.names[agent] = name),
       );
+      this.#read = proposals;
     } catch (e) {
       this.message = explain(e);
     } finally {

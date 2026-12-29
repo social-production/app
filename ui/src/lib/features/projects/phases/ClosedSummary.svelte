@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nameIn } from '#lib/domain/people.ts';
   import { locale, plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
 
@@ -62,7 +63,7 @@
         <p>
           “{reason}”
           <span class="closed-vote"
-            >{detail.names[closing.author] ?? '…'} · {t('passed {yes} to {no}', {
+            >{nameIn(detail.names, closing.author)} · {t('passed {yes} to {no}', {
               yes: closing.yes,
               no: closing.no,
             })}</span
