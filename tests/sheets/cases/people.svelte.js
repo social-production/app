@@ -145,6 +145,20 @@ export default [
     },
   },
   {
+    id: 'lock-screen-offer', name: 'Offer: calls on the lock screen', of: 'features/account/LockScreenOffer.svelte', load: () => import('#lib/features/account/LockScreenOffer.svelte'),
+    states: {
+      offer: {
+        // Only the Android app shows it, while Android won't let calls cover the lock screen.
+        before: () => {
+          signedIn();
+          Object.defineProperty(navigator, 'webdriver', { value: false, configurable: true });
+          const state = { mode: 'fcm', allowed: true, fullScreen: false };
+          Object.defineProperty(window, 'SpPush', { value: { state: () => JSON.stringify(state) }, configurable: true });
+        },
+      },
+    },
+  },
+  {
     id: 'microphone', name: 'Allow the microphone', of: 'features/calls/MicPrimer.svelte', load: () => import('#lib/features/calls/MicPrimer.svelte'),
     states: {
       asks: { before: () => Object.assign(micAsk, { open: true, blocked: false }) },

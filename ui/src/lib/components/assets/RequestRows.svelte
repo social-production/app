@@ -6,6 +6,7 @@
     type AssetItem,
     type AssetRequestItem,
   } from '#lib/domain/assets.ts';
+  import type { Proposal } from '#lib/domain/governance.ts';
   import { LOAN_STATES } from '#lib/domain/loans.ts';
 
   import ThingPic from './ThingPic.svelte';
@@ -19,6 +20,8 @@
     things: Map<string, AssetItem>;
     /** Finds a photo's address (`scopeImageUrl`). */
     photoUrl?: (hash: string) => Promise<string | null>;
+    /** The page's open votes: a request you voted on says what you said instead of Vote. */
+    votes: Proposal[];
     /** Opens what is asked for, to read about it and vote. */
     onAsked: (r: AssetRequestItem) => void;
     /** Opens a passed request's hand-over: sent and back for the manager, received for the
@@ -28,7 +31,7 @@
     canLoan?: (r: AssetRequestItem) => boolean;
   }
 
-  let { requests, things, photoUrl, onAsked, onLoan, canLoan }: Props = $props();
+  let { requests, things, photoUrl, votes, onAsked, onLoan, canLoan }: Props = $props();
 
   const TONE: Record<string, string> = {
     booked: 'use',
@@ -38,6 +41,7 @@
   };
 
   const when = (r: AssetRequestItem) => dateSpan(r.from, r.until);
+  const mine = (r: AssetRequestItem) => votes.find((p) => p.id === r.id)?.myVote;
   const late = (r: AssetRequestItem) => r.status === 'passed' && r.state === 'overdue';
 </script>
 
@@ -84,7 +88,11 @@
         {/if}
       </span>
       <span class="thing-end">
-        {#if r.status === 'open'}
+        {#if r.status === 'open' && mine(r)}
+          <span class="thing-tag"
+            >✓ {mine(r) === 'Yes' ? t('You voted Yes') : t('You voted No')}</span
+          >
+        {:else if r.status === 'open'}
           <button class="thing-act primary" type="button" onclick={() => onAsked(r)}
             >{t('Vote')}</button
           >

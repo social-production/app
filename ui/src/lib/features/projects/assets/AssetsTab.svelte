@@ -45,7 +45,6 @@
    * or what any other project has borrowed, and the funds.
    */
   interface Props {
-    /** The page's votes: what was asked for is voted on here too. */
     detail: DetailState;
     project: Project;
     charter: Charter;
@@ -164,6 +163,7 @@
     requests={list}
     {things}
     photoUrl={scopeImageUrl}
+    votes={detail.openProposals}
     onAsked={(r) => (asked = r)}
     onLoan={(r) => (loan = r)}
     canLoan={signs}
