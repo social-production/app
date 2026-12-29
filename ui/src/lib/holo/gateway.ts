@@ -191,8 +191,9 @@ export const gatewayApi = {
   forgetBrowser: (g: string, body: Device & { browser: string; seed?: number[] }) =>
     done(g, '/account/browsers/forget', body),
   letterbox: (g: string, body: Device & { seed: number[] }) => done(g, '/account/letterbox', body),
-  resume: async (g: string, signingKey: number[]) =>
-    answerOf<Resumed>(await postPlain(g, '/session/resume', { signingKey })),
+  /** `early`: the answer to the same question, when index.html has asked it already. */
+  resume: async (g: string, signingKey: number[], early?: Response) =>
+    answerOf<Resumed>(early ?? (await postPlain(g, '/session/resume', { signingKey }))),
   alive: (g: string, signingKey: number[]) =>
     post<{ woke: boolean }>(g, '/session/alive', { signingKey }),
   cells: (g: string, body: CellsBody) => post<{ granted: number }>(g, '/session/cells', body),

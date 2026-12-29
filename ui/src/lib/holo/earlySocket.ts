@@ -3,7 +3,7 @@
  * only ask for one once its code is running and the server has answered a first call. So
  * `index.html` opens it before any of that (ui/early.mjs, ADR 0173), for a browser that was
  * signed in when it last closed, and the client takes it over here. It carries nothing until the
- * client identifies itself with the token it gets in the meantime.
+ * client identifies itself with the token it gets in the meantime, which `index.html` asks for too.
  */
 import { WsClient } from '@holochain/client';
 
@@ -26,6 +26,15 @@ export function rememberedAccount(): string | null {
   } catch {
     return null;
   }
+}
+
+/** The answer to letting this browser back in, if `index.html` asked for it already; once only. */
+export async function takeEarlyResume(): Promise<Response | undefined> {
+  const page = window as { spResume?: Promise<Response | undefined> };
+  const asked = page.spResume;
+  delete page.spResume;
+  const answer = await asked;
+  return answer?.ok ? answer : undefined;
 }
 
 function take(url: URL): WebSocket | undefined {

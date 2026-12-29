@@ -1,7 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- a Node build helper, not app code
 // @ts-nocheck: a Node build helper; the UI's tsconfig has no Node types.
-// After the build: let index.html start two things before the app's code runs (ADR 0173).
+// After the build: let index.html start these things before the app's code runs (ADR 0173).
 // - Connect to the seed node, which takes a few round trips, while the code downloads.
+// - Ask it to let a signed-in browser back in: its first call, which every other one waits for.
 // - Fetch the opened page's own files. Without this the browser learns of them only once the app
 //   has started and matched the address, a second trip after the first.
 // Every page is served the same index.html, so a small script picks the files by address.
@@ -56,9 +57,20 @@ const gateway = loadEnv('production', '.', 'VITE_').VITE_SP_GATEWAYS?.split(',')
 const socket = gateway
   ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spSocket=new WebSocket('${new URL('/ws', gateway.replace(/^http/, 'ws')).href}')}catch(e){}`
   : '';
+// The same call as `gatewayApi.resume`, with the session `holo/keys.ts` keeps; `takeEarlyResume` picks
+// up the answer. Whatever goes wrong here, the app asks for itself as before. It never makes the store.
+const resume = gateway
+  ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spResume=new Promise(function(y){
+var r=indexedDB.open('social-production',1);r.onerror=function(){y()};r.onupgradeneeded=function(){r.transaction.abort()};
+r.onsuccess=function(){try{var q=r.result.transaction('device-sessions').objectStore('device-sessions').get(${JSON.stringify(gateway)});
+q.onerror=function(){y()};q.onsuccess=function(){var s=q.result;r.result.close();s?fetch('${new URL('/session/resume', gateway).href}',{method:'POST',body:JSON.stringify({signingKey:Array.from(s.signingKey)})}).then(y,function(){y()}):y()}}catch(e){y()}}})}catch(e){}`
+  : '';
 const connect = gateway
   ? `<link rel="preconnect" href="${new URL(gateway).origin}" crossorigin />`
   : '';
-html = html.replace('</title>', () => `</title>${connect}<script>${socket}${script}</script>`);
+html = html.replace(
+  '</title>',
+  () => `</title>${connect}<script>${socket}${resume}${script}</script>`,
+);
 if (!html.includes('modulepreload')) throw new Error('early.mjs: index.html has no title.');
 writeFileSync(HTML, html);
