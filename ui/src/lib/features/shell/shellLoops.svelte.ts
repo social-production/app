@@ -13,6 +13,7 @@ import { forgetCallers } from '#lib/services/callers.ts';
 import { forgetNames } from '#lib/services/nameBook.ts';
 import { openLinksOutside } from '#lib/services/outside.ts';
 import { getPerson } from '#lib/services/people.ts';
+import { forgetReadAhead } from '#lib/services/readAhead.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
 import { forgetRailCopies, useRailViewer } from '#lib/stores/activityRail.svelte.ts';
@@ -29,12 +30,15 @@ import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
 import { showDeactivatedReason, watchDeactivated } from './deactivated.ts';
 import { startMyScopes } from './myScopesLoop.ts';
+import { warmRoutes } from './warmRoutes.ts';
+import { startReadAhead } from './readAheadLoop.ts';
 import { startPhonePush } from './phonePushLoop.ts';
 
 /** Background loops start one by one after the first page is whole, so that neither it nor a tap
  * right after it waits for them (ADR 0205). What makes calls and messages reach this device (the
  * bell's notices, phone push) starts at once. */
 const SCOPES_AFTER_MS = 500;
+const AHEAD_AFTER_MS = 1_000;
 const RAIL_AFTER_MS = 5_000;
 const DEVICES_AFTER_MS = 10_000;
 const whole = (after: number, loop: () => () => void): (() => void) =>
@@ -74,6 +78,13 @@ export function startShellLoops(): void {
     if (window.matchMedia('(min-width: 1081px)').matches) return untrack(() => startMyScopes());
     return whole(SCOPES_AFTER_MS, startMyScopes);
   });
+  // The common pages' code loads while idle, so a tap waits only for data.
+  $effect(() => whole(0, warmRoutes));
+  // Each page opened: the ones its cards lead to.
+  $effect(() => {
+    void page.url.pathname;
+    if (signedIn()) return whole(AHEAD_AFTER_MS, startReadAhead);
+  });
   // This device's push token reaches the person's relays (ADR 0150), and who may call it stays
   // on the device (ADR 0181).
   $effect(() => {
@@ -85,6 +96,7 @@ export function startShellLoops(): void {
       forgetRailCopies();
       forgetFeedCopies();
       forgetNames();
+      forgetReadAhead();
       forgetNotificationCopies();
       void forgetCallers().catch(() => undefined);
       void forgetChats().catch(() => undefined);

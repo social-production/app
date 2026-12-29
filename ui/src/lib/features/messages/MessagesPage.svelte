@@ -87,6 +87,10 @@
     if (tab === 'public') untrack(() => publicChats.start(true));
   });
 
+  const publicUnread = $derived(
+    publicChats.loaded ? publicChats.unreadTotal : messageBadge.projects,
+  );
+
   // While the lists are here, the send icon counts what they show.
   $effect(() => {
     if (inbox.loaded && publicChats.loaded)
@@ -192,7 +196,7 @@
         <div class="surface-tabs" role="tablist" aria-label={t('Messages tabs')}>
           <div class="surface-tab-list">
             {@render tabButton('personal', t('Personal'), inbox.unreadTotal)}
-            {@render tabButton('public', t('Public'), publicChats.unreadTotal)}
+            {@render tabButton('public', t('Public'), publicUnread)}
           </div>
         </div>
 

@@ -20,9 +20,9 @@ const ROUTES: RouteId[] = [
   '/map',
 ];
 
-/** Not sooner: the first screen's own data is still being read and drawn, and this competes. */
-const PAGES_AFTER_MS = 4_000;
-const MAP_AFTER_MS = 12_000;
+/** From when the first page is whole (ADR 0205). */
+const PAGES_AFTER_MS = 300;
+const MAP_AFTER_MS = 8_000;
 
 export function warmRoutes(): () => void {
   const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 1500));

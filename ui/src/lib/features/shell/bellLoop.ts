@@ -23,7 +23,7 @@ const SWEEP_AFTER_MS = 8_000;
  */
 export function startBell(onMessages: () => boolean): () => void {
   const count = async (): Promise<void> => {
-    if (!onMessages()) messageBadge.unread = await unreadMessageCount();
+    if (!onMessages()) Object.assign(messageBadge, await unreadMessageCount());
   };
   const refresh = async (): Promise<void> => {
     const [items, unread] = await Promise.allSettled([
@@ -32,7 +32,7 @@ export function startBell(onMessages: () => boolean): () => void {
     ]);
     // A failed round keeps the old count; the next round tries again.
     if (items.status === 'fulfilled') bell.showNotifications(items.value.items);
-    if (unread.status === 'fulfilled' && unread.value !== null) messageBadge.unread = unread.value;
+    if (unread.status === 'fulfilled' && unread.value) Object.assign(messageBadge, unread.value);
   };
   // Chats deleted on another device go from this one too (ADR 0197).
   const sweep = () => void sweepDeletedChats().catch((e) => console.warn('deleted chats:', e));
@@ -81,6 +81,6 @@ export function startBell(onMessages: () => boolean): () => void {
     rounds();
     sweeps();
     bell.showNotifications([]);
-    messageBadge.unread = 0;
+    Object.assign(messageBadge, { unread: 0, projects: 0 });
   };
 }
