@@ -129,7 +129,7 @@ function card(p: PairWire, here: Project, others: Map<string, Other>): LinkReque
 /** This project's own open votes, before any other project has answered. */
 export function ownVotes(here: Project, mine: SidesWire, others: Map<string, Other>): LinksFrame {
   const open = mine.halves.filter((h) => h.status === 'Open' && h.request.sever === null);
-  const pairs = open.map((h): PairWire => ({ mine: h, theirs: null, status: 'Open' }));
+  const pairs = open.map((h): PairWire => ({ mine: h, theirs: null, status: h.status }));
   return {
     active: [],
     historical: [],

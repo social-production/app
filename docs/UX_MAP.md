@@ -939,6 +939,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/people/`
 
 - `PausedBadge.svelte`: web's PausedBadge: a small "Paused" tag after a name that a bot review found to be a bot.
+- `PersonName.svelte`: A name, or a quiet grey bar in its place while it is being read (never "someone", which is only for a person who can't be found).
 - `PlaceStanding.svelte`: A picker row's second line: where they live and their standing (Detail Pages Cleanup §5). `load` reads the person (services' `cachedPerson`).
 - `ProfileHero.svelte`: The header of web's ProfilePage (classes styled by styles/profile.css).
 
