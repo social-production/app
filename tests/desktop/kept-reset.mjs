@@ -34,6 +34,10 @@ async function before() {
     .map((l) => Number(l.innerText.match(/Word #(\\d+)/)?.[1])).filter(Boolean)`);
   for (const n of asked) await fill(`Word #${n}`, words[n - 1]);
   await click('Next');
+  await until('the agreement', `return document.body.innerText.includes('I agree to the community agreement') || null`);
+  // The version from before a reset may be older than this tick (27 Dec 2026).
+  if (await js(`return document.body.innerText.includes('I am 18 or older')`))
+    await click('I am 18 or older', 'label');
   await click('I agree to the community agreement', 'label');
   await click('Create account');
   await page.signedIn('true');

@@ -24,7 +24,7 @@ import { startActivityRail } from './activityRailLoop.ts';
 import { startAndroidBack } from './androidBack.ts';
 import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
-import { refuseIfDeactivated, showDeactivatedReason } from './deactivated.ts';
+import { showDeactivatedReason, watchDeactivated } from './deactivated.ts';
 import { startMyScopes } from './myScopesLoop.ts';
 import { startPhonePush } from './phonePushLoop.ts';
 
@@ -88,6 +88,6 @@ export function startShellLoops(): void {
       .then(({ profile: me }) =>
         Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
       );
-    void refuseIfDeactivated(current.agent);
+    return untrack(() => watchDeactivated(current.agent));
   });
 }

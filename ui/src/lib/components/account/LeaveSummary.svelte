@@ -10,8 +10,9 @@
   let { hosted = false, graceDays = 30 }: { hosted?: boolean; graceDays?: number } = $props();
 
   const gone = $derived([
-    t('Your account is closed for good: nobody, you included, can sign in or post as you again.'),
-    t('Your name shows as “deactivated” and you leave every space and chat.'),
+    t('Your name, pictures, bio and area.'),
+    t('Your public posts, threads and comments, from every page of the app.'),
+    t('Your account, for good: nobody, you included, can sign in or post as you again.'),
     t('This device removes its copy of your account and your private chats.'),
     hosted
       ? t(
@@ -25,8 +26,9 @@
   ]);
   const stays = [
     t(
-      'Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.',
+      'Projects, events and requests you started, and your votes, under the name “Deleted account”. Other people take part in them.',
     ),
+    t('Copies on other people’s devices. Nobody can call those back.'),
     t('Messages you sent stay with the people you sent them to.'),
     t(
       'Old keys that can’t do anything any more: in the app until you uninstall it, and on the seed if you used the website.',

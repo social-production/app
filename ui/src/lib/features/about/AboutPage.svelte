@@ -16,6 +16,7 @@
     type Block,
   } from './aboutContent.ts';
 
+  import RulesLinks from '#lib/components/settings/RulesLinks.svelte';
   import { scrollPageToTop } from '#lib/stores/pageScroll.ts';
 
   import GetTheApp from './GetTheApp.svelte';
@@ -128,6 +129,7 @@
         {/if}
 
         <GetTheApp />
+        <RulesLinks />
 
         <a class="discover" href={resolve('/')}>{t('Get involved!')}</a>
       </article>

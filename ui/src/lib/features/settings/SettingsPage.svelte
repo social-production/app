@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import RulesLinks from '#lib/components/settings/RulesLinks.svelte';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import AccountSettings from './AccountSettings.svelte';
@@ -36,6 +37,7 @@
       <a class="nav-item" href="#settings-privacy">{t('Privacy')}</a>
       <a class="nav-item" href="#settings-blocked">{t('Blocked people')}</a>
       <a class="nav-item" href="#settings-account">{t('Account')}</a>
+      <a class="nav-item" href="#settings-rules">{t('Rules and privacy')}</a>
     </nav>
 
     <section class="settings-page">
@@ -54,6 +56,10 @@
         <BlockedSettings />
         <AccountSettings {me} />
       {/if}
+      <section class="settings-section" id="settings-rules">
+        <h2>{t('Rules and privacy')}</h2>
+        <RulesLinks />
+      </section>
     </section>
   </section>
 </div>

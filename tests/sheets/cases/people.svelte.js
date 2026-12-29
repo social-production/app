@@ -33,6 +33,8 @@ const signedIn = () => {
 };
 const pick = async () => (await click('.person-row', 0), await click('.person-row', 1));
 const leaving = (step, more) => ({ leaving: { step, unsaved: { account: 1, private: 0 }, closing: false, warn: nothing, stay: nothing, leaveUnsaved: async () => {}, ...more } });
+const report = (more) => ({ open: true, name: 'tom', blocked: false, noMark: '', onPosts: nothing, onBlock: nothing, onMark: nothing, onClose: nothing, ...more });
+const deleting = (step, more) => ({ step, done: 12, total: 31, error: '', onAgain: nothing, onCloseAnyway: nothing, ...more });
 const copy = { title: 'Save a copy of this chat', read: async () => s.copyReady, make: () => new Promise(nothing), keep: async () => 'chats.html', explain: (e) => e.message, onClose: nothing };
 
 export default [
@@ -47,6 +49,13 @@ export default [
     states: {
       asks: { props: { open: true, name: 'tom', busy: false, onBlock: nothing, onClose: nothing }, ends: true },
       busy: { props: { open: true, name: 'tom', busy: true, onBlock: nothing, onClose: nothing }, ends: true },
+    },
+  },
+  {
+    id: 'report-person', name: 'Report someone', of: 'features/people/ReportPersonSheet.svelte', load: () => import('#lib/features/people/ReportPersonSheet.svelte'),
+    states: {
+      choose: { props: report(), ends: true },
+      'blocked, can’t mark': { props: report({ blocked: true, noMark: 'Opens once two full members vouch for you.' }), ends: true },
     },
   },
   {
@@ -119,6 +128,14 @@ export default [
       saving: { props: leaving('saving') },
       'account could be lost': { props: leaving('warning'), ends: true },
       'chats could be lost': { props: leaving('warning', { unsaved: { account: 0, private: 2 } }), ends: true },
+    },
+  },
+  {
+    id: 'deleting', name: 'Deleting the account', of: 'components/account/DeletingScreen.svelte', load: () => import('#lib/components/account/DeletingScreen.svelte'), root: '.deleting', popup: false,
+    states: {
+      posts: { props: deleting('posts'), ends: true },
+      'some left': { props: deleting('left', { done: 29 }), ends: true },
+      failed: { props: deleting('closing', { done: 31, error: 'The network didn’t answer.' }), ends: true },
     },
   },
   {
