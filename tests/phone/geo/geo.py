@@ -33,11 +33,13 @@ def tabs():
 for maps in ('with', 'without'):
     print(sh('pm', *(['enable'] if maps == 'with' else ['disable-user', '--user', '0']), MAPS))
     print(maps, 'handlers of geo:', sh('cmd', 'package', 'query-activities', '--brief', '-a', 'android.intent.action.VIEW', '-d', 'geo:0,0'))
-    for name in LINKS:
-        sh('am', 'force-stop', MAPS); sh('am', 'force-stop', 'com.android.chrome')
+    for name in ('intent', 'geo'):
+        sh('am', 'force-stop', MAPS); sh('input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
         go(name)
         adb('exec-out', 'true'); open(f'{OUT}/{maps}-{name}-0.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
-        before = tabs(); sh('input', 'tap', '540', '1200'); time.sleep(10)
+        before = tabs()
+        if 'Remote' in str(before): go(name); before = tabs()
+        sh('input', 'tap', '540', '1200'); time.sleep(10)
         open(f'{OUT}/{maps}-{name}-1.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
         front = [l.strip() for l in sh('dumpsys', 'activity', 'activities').splitlines() if 'topResumedActivity' in l][:1]
         print('RESULT', maps, 'maps |', name, '| before', before, '| after', tabs(), '| front', front, flush=True)
