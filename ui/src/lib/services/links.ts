@@ -39,6 +39,28 @@ async function closeSettled(projectId: string, sides: SidesWire | null): Promise
   return settled.length > 0;
 }
 
+const sidesOf = (id: string): Promise<SidesWire> => governance<SidesWire>(id, 'link_sides');
+
+/** Reads already on their way, each used once: a link to the Links tab starts them with the page. */
+const ahead = new Map<string, Promise<SidesWire>>();
+
+/** The page was opened on its Links tab: ask for its votes while the project itself is read. */
+export function readLinksAhead(id: string): void {
+  const mine = sidesOf(id);
+  ahead.set(id, mine);
+  // Each linked place is its own network, asleep until its first question.
+  mine.then(
+    (sides) => linkedTo(sides).forEach((other) => void cellOf(other).catch(() => undefined)),
+    () => ahead.delete(id),
+  );
+}
+
+function takeAhead(id: string): Promise<SidesWire> {
+  const mine = ahead.get(id);
+  ahead.delete(id);
+  return mine?.catch(() => sidesOf(id)) ?? sidesOf(id);
+}
+
 /** How long the whole list waits for a linked place that is slow to answer. */
 const SLOW_MS = 1_500;
 
@@ -52,7 +74,7 @@ export async function listLinks(
   show: (frame: LinksFrame) => void = () => undefined,
   closing = true,
 ): Promise<LinksFrame> {
-  const mine = await governance<SidesWire>(here.id, 'link_sides');
+  const mine = await takeAhead(here.id);
   const others = new Map<string, Other>();
   const sides = new Map<string, SidesWire | null>();
   const ids = linkedTo(mine);

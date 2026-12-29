@@ -42,7 +42,7 @@ fake(
    };`,
 );
 
-const { listLinks } = await import('#lib/services/links.ts');
+const { listLinks, readLinksAhead } = await import('#lib/services/links.ts');
 
 const half = (id, other, status) => ({
   id,
@@ -90,4 +90,18 @@ test('one slow place holds the others up a moment only, and is not called unlink
   assert.deepEqual(last.waiting, ['far']);
   arrive();
   assert.equal((await whole).active.length, 2);
+});
+
+test('opened on its Links tab, the votes are asked for before the project is in, and only once', async () => {
+  net.sides = { here: side('here', [half('vote', 'far', 'Open')]), far: side('far', [half('v2', 'here', 'Open')]) };
+  net.held = {};
+  net.asked = [];
+  const own = () => net.asked.filter((call) => call === 'here.link_sides').length;
+  readLinksAhead('here');
+  await wait(5);
+  assert.equal(own(), 1);
+  assert.equal((await listLinks(here)).pending.length, 1);
+  assert.equal(own(), 1, 'the read on its way is used');
+  await listLinks(here);
+  assert.equal(own(), 2, 'the next look asks again');
 });
