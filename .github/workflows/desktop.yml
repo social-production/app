@@ -12,7 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: main, run: 52459382761 }
           - { label: branch, run: 52617456393 }
     steps:
       - uses: actions/checkout@v7
@@ -25,4 +24,25 @@ jobs:
           sudo apt-get install -y webkitgtk-webdriver || sudo apt-get install -y webkit2gtk-driver
           cargo install tauri-driver --locked
       - run: |
-          xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/page-times.mjs "$APP" ${{ matrix.label }}; s=$?; kill $driver; exit $s'
+          sudo apt-get install -y gdb sqlite3; sudo sysctl kernel.yama.ptrace_scope=0
+          export XDG_DATA_HOME=$PWD/data; mkdir -p data; ls -la data
+          D=data/org.socialproduction.app
+          run() { xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" "$@"; s=$?; kill $driver; exit $s' -- "$@"; }
+          SIGNUP=1 run 0
+          du -a $D | sort -n | tail -25
+          tar czf data.tgz data
+          run 3
+          echo "=== the log"; cat $D/logs/*.log | grep -v failed_to_send_publish | cut -c1-260 | tail -150
+          echo "=== stacks"
+          run 1 & w=$!
+          sleep 3
+          for i in 1 2 3 4 5; do
+            p=$(pgrep -f "$APP" | while read q; do [ "$(readlink /proc/$q/exe | xargs basename)" = social-production ] && echo $q; done | head -1)
+            echo "##### $i $(date +%T) pid $p cpu $(cut -d' ' -f14,15 /proc/$p/stat) io $(grep read_bytes /proc/$p/io)"
+            [ -n "$p" ] && timeout 60 gdb -p $p -batch -ex "thread apply all bt 30" 2>/dev/null | grep -E "^#|^Thread" | sed -E 's/0x[0-9a-f]+ in //' | cut -c1-170 > stack$i.txt
+            sleep 2
+          done
+          wait $w
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "start-${{ matrix.label }}", path: "*.t*" }
