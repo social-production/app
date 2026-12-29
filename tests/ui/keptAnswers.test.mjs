@@ -31,12 +31,12 @@ const net = (globalThis.net = { asked: [] });
 fake('#lib/holo/connection.ts', `
   export const isGuest = () => false;
   export const callZome = async (role, zome, fn) => (net.asked.push(fn), { said: role + ' ' + fn });
-  export const callCell = async (cell, zome, fn) => (net.asked.push(fn), { said: fn });`);
+  export const callCell = async (cell, zome, fn) => (net.asked.push(fn), await net.before, { said: fn });`);
 
 const { callCell, callZome } = await import('#lib/holo/calls.ts');
 const { tagSeed } = await import('#lib/holo/spaces.ts');
 const { forgetEveryAnswer, loadAnswers } = await import('#lib/holo/keptAnswers.ts');
-const { pageShown, startPage } = await import('#lib/holo/pageReads.ts');
+const { startPage } = await import('#lib/holo/pageReads.ts');
 
 const me = 'uhCAkXVCFAdRONU6cw4kXkMRjj3qbHSl5M9vHFWqL-4GPMsPFdJ5I';
 const space = 'uhCkkVi52wLiUn-rI7DeDs0YYrYqseFdancNUHn0Ojwfe9kTM9nX9';
@@ -58,7 +58,7 @@ beforeEach(async () => {
 
 test('a public space is kept on the device; private ones, chats and your own lists are not', async () => {
   await callCell(open, 'project', 'get_project', null);
-  await callZome('directory', 'identity', 'get_people', ['a']);
+  await callZome('directory', 'identity', 'get_profile', 'a');
   const kept = written().length;
   assert.equal(kept, 2);
   const secret = [
@@ -69,7 +69,16 @@ test('a public space is kept on the device; private ones, chats and your own lis
     for (const fn of ['get_project', 'list_messages', 'summary', 'list_comments', 'list_activities'])
       await callCell(one, 'any', fn, null);
   for (const fn of ['inbox', 'my_spaces', 'my_blocks', 'my_loans']) await callZome('directory', 'identity', fn, null);
-  for (const fn of ['service_requests', 'urgent_reports']) await callCell(open, 'any', fn, null);
+  for (const fn of [
+    ...['service_requests', 'urgent_reports', 'event_invites', 'requests', 'my_loans', 'space_loans', 'loan_flags'],
+    ...['fund_payments', 'distribution', 'read_at', 'my_membership', 'my_signals', 'get_something_new'],
+  ])
+    await callCell(open, 'any', fn, null);
+  // A question can say what is private too: who is in a chat, or a private space's address.
+  await callZome('directory', 'identity', 'get_people', ['a', 'b']);
+  await callZome('directory', 'identity', 'find_listing', `${me}.private.xyz`);
+  await callZome('directory', 'identity', 'get_listing', `${me}.organized.xyz`);
+  await callCell(open, 'governance', 'list_links', [{ seed: `${me}.private.xyz` }]);
   await wait();
   assert.equal(written().length, kept, written().join('\n'));
 });
@@ -82,10 +91,10 @@ test('the next start opens on what was kept; signing out leaves nothing', async 
   const [key] = [...disk.keys()].filter((k) => k !== 'owner');
   assert.deepEqual(again.keptAnswer(key).value, { said: 'get_project' });
   net.asked = [];
-  startPage(() => {});
+  const page = startPage(() => {});
   assert.deepEqual(await callCell(open, 'project', 'get_project', null), { said: 'get_project' });
   assert.deepEqual(net.asked, [], 'given at once');
-  pageShown();
+  page.shown();
   await forgetEveryAnswer();
   await wait();
   assert.equal(disk.size, 0);
@@ -111,5 +120,38 @@ test('a write forgets what its space answered', async () => {
   await callCell(open, 'project', 'get_project', null);
   await callCell(open, 'project', 'set_signal', null);
   await wait();
+  assert.deepEqual(written(), []);
+});
+
+test('an answer that comes after signing out, or after another account signed in, is refused', async () => {
+  for (const next of [() => forgetEveryAnswer(), () => loadAnswers('somebody else')]) {
+    await forgetEveryAnswer();
+    await loadAnswers('me');
+    let come;
+    net.before = new Promise((done) => (come = done));
+    const asked = callCell(open, 'project', 'get_project', null);
+    await next();
+    net.before = undefined;
+    come();
+    await asked;
+    await wait();
+    assert.deepEqual(written(), []);
+    net.asked = [];
+    startPage(() => {});
+    await callCell(open, 'project', 'get_project', null);
+    assert.deepEqual(net.asked, ['get_project'], 'nor in memory');
+  }
+});
+
+test('what is being read from the device while somebody signs out does not come back', async () => {
+  await callCell(open, 'project', 'get_project', null);
+  await wait();
+  const again = await import('#lib/holo/keptAnswers.ts?signing-out');
+  const loading = again.loadAnswers('me');
+  const [key] = [...disk.keys()].filter((k) => k !== 'owner');
+  await again.forgetEveryAnswer();
+  await loading;
+  await wait();
+  assert.equal(again.keptAnswer(key), undefined);
   assert.deepEqual(written(), []);
 });

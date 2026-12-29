@@ -13,7 +13,7 @@ fake('#lib/holo/keptAnswers.ts', `
     keepAnswer = () => {}, keptAnswer = () => undefined, same = Object.is;`);
 
 const { PageGate } = await import('#lib/stores/pageGate.svelte.ts');
-const { pageRead, pageWaits, TooLate } = await import('#lib/holo/pageReads.ts');
+const { pageRead, pageStillOpening, pageWaits, TooLate } = await import('#lib/holo/pageReads.ts');
 const { inBackground } = await import('#lib/holo/priority.ts');
 
 const read = (fn, answer) => pageRead({ cell: 'c', fn, payload: null, open: false }, () => answer);
@@ -124,6 +124,56 @@ test('it starts within 20 s for somebody who never lets a page finish, and once 
   gate.open('');
   await settle();
   assert.equal(loop, 1);
+});
+
+test('back before the next page has shown: the page waits for its parts again, and the background goes on', async () => {
+  const gate = new PageGate();
+  gate.open('/a');
+  await pass(100);
+  assert.equal(gate.closed, false);
+  gate.open('/b');
+  read('b', never).catch(() => {});
+  let reads = 0;
+  void inBackground(async () => reads++);
+  await pass(1_000);
+  gate.open('/a');
+  assert.equal(gate.closed, true, 'its parts are made anew');
+  let answer;
+  void read('a', new Promise((done) => (answer = done)));
+  await pass(1_000);
+  assert.deepEqual([gate.closed, pageStillOpening(), reads], [true, true, 0]);
+  answer('x');
+  await pass(100);
+  assert.deepEqual([gate.closed, pageStillOpening(), reads], [false, false, 1]);
+});
+
+test('a tab left while it was loading has no say over the page opened after it', async () => {
+  const [page, tab] = [new PageGate(), new PageGate()];
+  tab.open('links');
+  read('links', never).catch(() => {});
+  await pass(10_000);
+  page.open('/b'); // the tab is not told
+  let got = 'still waiting';
+  read('b', never).catch(() => (got = 'given up'));
+  await pass(11_000);
+  assert.deepEqual([page.closed, got], [true, 'still waiting']);
+  await pass(9_100);
+  assert.deepEqual([page.closed, got], [false, 'given up']);
+});
+
+test('a tab left while it was loading lets the background go on, and what it asked for still comes', async () => {
+  const tab = new PageGate();
+  tab.open('links');
+  let answer;
+  const links = read('links', new Promise((done) => (answer = done)));
+  let reads = 0;
+  void inBackground(async () => reads++);
+  await pass(1_000);
+  tab.leave();
+  await settle();
+  assert.deepEqual([tab.closed, pageStillOpening(), reads], [false, false, 1]);
+  answer('x');
+  assert.equal(await links, 'x');
 });
 
 test('a loop called off before its turn never starts', async () => {

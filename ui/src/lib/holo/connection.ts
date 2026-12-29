@@ -179,8 +179,8 @@ export async function signOut(anyway = false): Promise<boolean> {
     if (deviceSession) await forgetThisBrowser(deviceSession).catch(() => undefined);
     await forgetSession(gateway);
     rememberAccount(null);
-    await forgetEveryAnswer();
   }
+  await forgetEveryAnswer();
   client = undefined;
   deviceSession = undefined;
   window.location.reload();

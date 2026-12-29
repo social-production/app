@@ -5,7 +5,7 @@
  * after 20 s it shows without what is still missing.
  */
 import { onIndexWait } from '#lib/holo/feed.ts';
-import { checkServed, pageShown, pageStill, startPage } from '#lib/holo/pageReads.ts';
+import { startPage, type Opening } from '#lib/holo/pageReads.ts';
 
 import { checkPage } from './returns.ts';
 
@@ -14,10 +14,12 @@ export const LONGEST_MS = 20_000;
 const TRIES = 40;
 
 export class PageGate {
-  /** Which opening is on screen, as the page's address. */
-  #shown = $state('');
-  #at = $state('');
+  /** Openings are counted, not compared by address: back to the page on screen before the next one
+   * has shown is an opening too, of a page whose parts are made anew. */
+  #shown = $state(0);
+  #at = $state(0);
   readonly closed = $derived(this.#shown !== this.#at);
+  #opening: Opening | undefined;
   /** Parts that say they are loading (`Loading.svelte`). */
   // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
   #holds = new Set<object>();
@@ -32,13 +34,21 @@ export class PageGate {
     onIndexWait((waiting) => (this.#serverStarting = waiting));
   }
 
-  /** The page at `at` opens. */
-  open(at: string): void {
-    this.#at = at;
+  /** A page opens. `waits` is false for one that shows as it is. */
+  open(waits = true): void {
+    const at = ++this.#at;
     clearTimeout(this.#longest);
-    if (!at) return this.#show(at);
+    this.#opening = startPage(() => void this.#look(at));
+    if (!waits) return this.#show(at);
     this.#longest = setTimeout(() => this.#late(at), LONGEST_MS);
-    startPage(() => void this.#look(at));
+  }
+
+  /** What was opening is gone, or out of sight again. */
+  leave(): void {
+    if (!this.closed) return;
+    clearTimeout(this.#longest);
+    this.#shown = this.#at;
+    this.#opening?.left();
   }
 
   /** A part of the page is loading until the returned function runs. */
@@ -84,36 +94,36 @@ export class PageGate {
     };
   };
 
-  async #look(at: string): Promise<void> {
+  async #look(at: number): Promise<void> {
     const waits = (): boolean =>
-      at !== this.#at || !this.closed || this.#holds.size > 0 || !pageStill();
+      at !== this.#at || !this.closed || this.#holds.size > 0 || !this.#opening?.still();
     if (waits()) return;
     await this.drawn();
     if (!waits()) this.#show(at);
   }
 
-  #late(at: string): void {
+  #late(at: number): void {
     if (at !== this.#at || !this.closed) return;
     // A server that has just started says so and takes minutes; the page keeps waiting.
     if (this.#serverStarting) this.#longest = setTimeout(() => this.#late(at), 1_000);
     else this.#show(at);
   }
 
-  #show(at: string): void {
+  #show(at: number): void {
     clearTimeout(this.#longest);
     this.#shown = at;
-    pageShown();
+    this.#opening?.shown();
     const after = this.#after;
     this.#after = [];
     for (const task of after) task();
-    void checkServed().then((changed) => {
+    void this.#opening?.check().then((changed) => {
       if (changed) this.#renew(at, TRIES);
     });
   }
 
   /** The page looks again, all its answers being here: it changes in one go, but not under a
    * finger or while something is being written. */
-  #renew(at: string, tries: number): void {
+  #renew(at: number, tries: number): void {
     if (at !== this.#at || this.closed || tries === 0) return;
     if (busy()) return void setTimeout(() => this.#renew(at, tries - 1), 100);
     checkPage();

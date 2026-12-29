@@ -1,6 +1,6 @@
 # 0202. Show what is known: names, open votes, chats and notifications don't wait for the slowest answer
 
-Status: accepted (2026-12-29). No DNA hash change, no reset. Continues [0160](./0160-project-page-copies.md),
+Status: accepted (2026-12-29); what shows bit by bit is replaced by [0205](./0205-pages-open-whole.md). No DNA hash change, no reset. Continues [0160](./0160-project-page-copies.md),
 [0173](./0173-fewer-round-trips.md) and [0176](./0176-no-reload-on-return.md).
 
 ## Problem

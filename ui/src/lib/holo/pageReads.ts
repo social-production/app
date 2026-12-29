@@ -24,6 +24,8 @@ const JUST_CHECKED_MS = 5_000;
 export class TooLate extends Error {}
 
 let opening = false;
+/** Counts the openings: one that was left behind has no say over the page that opened after it. */
+let openings = 0;
 /** Nothing has been read for a moment. */
 let still = false;
 const waiting = new Set<object>();
@@ -39,8 +41,21 @@ type Ask = () => Promise<unknown>;
 const served = new Map<string, Ask>();
 const checked = new Map<string, number>();
 
+/** One opening of a page or a tab. Each of these does nothing once another has opened. */
+export interface Opening {
+  /** Whether it has all it asked for. */
+  still: () => boolean;
+  /** It shows. What is still being read (after the longest wait) no longer comes. */
+  shown: () => void;
+  /** Left before it showed. What it asked for may still come, for its next opening. */
+  left: () => void;
+  /** Ask again for every kept answer it was given; true when one of them has changed. */
+  check: () => Promise<boolean>;
+}
+
 /** A page opens: `whenQuiet` is called each time nothing more is being read. */
-export function startPage(whenQuiet: () => void): void {
+export function startPage(whenQuiet: () => void): Opening {
+  const mine = ++openings;
   opening = true;
   still = false;
   release();
@@ -52,21 +67,24 @@ export function startPage(whenQuiet: () => void): void {
   late = new Promise((_, reject) => (giveUp = reject));
   late.catch(() => undefined);
   settle();
+  const current = (): boolean => mine === openings;
+  return {
+    still: () => current() && still,
+    shown: () => void (current() && end(true)),
+    left: () => void (current() && end(false)),
+    check: async () => current() && checkServed(),
+  };
 }
 
-/** The page shows. What is still being read (after the longest wait) no longer comes. */
-export function pageShown(): void {
+function end(without: boolean): void {
   opening = false;
   release();
   clearTimeout(timer);
-  if (waiting.size > 0) giveUp(new TooLate('too-late'));
+  if (without && waiting.size > 0) giveUp(new TooLate('too-late'));
   waiting.clear();
 }
 
 export const pageStillOpening = (): boolean => opening;
-
-/** Whether the page being opened has all it asked for. */
-export const pageStill = (): boolean => still;
 
 function settle(): void {
   clearTimeout(timer);
@@ -121,8 +139,7 @@ export function pageRead<T>(
 const justChecked = (key: string): boolean =>
   Date.now() - (checked.get(key) ?? 0) < JUST_CHECKED_MS;
 
-/** Ask again for every kept answer the page was given; true when one of them has changed. */
-export async function checkServed(): Promise<boolean> {
+async function checkServed(): Promise<boolean> {
   const asks = [...served];
   served.clear();
   checked.clear();

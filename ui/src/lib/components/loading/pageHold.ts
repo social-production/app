@@ -9,7 +9,8 @@ export interface TabGate {
   readonly closed: boolean;
   hold: Hold;
   drawn: () => Promise<void>;
-  open: (at: string) => void;
+  open: () => void;
+  leave: () => void;
 }
 
 /** The page around a component: whether it is out of sight still, and a gate for a tab of it. */

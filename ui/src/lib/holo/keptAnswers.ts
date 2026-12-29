@@ -23,6 +23,9 @@ const answers = new Map<string, Answer>();
 const changes = new Map<string, number>();
 let bytes = 0;
 let owner: string | null = null;
+/** Counts whose turn it is on this device: an answer asked for before a sign-out or another
+ * account's sign-in is refused after it. */
+let turns = 0;
 let loading: Promise<void> | undefined;
 let loaded = false;
 
@@ -30,7 +33,7 @@ let loaded = false;
 export const answerKey = (cell: string, fn: string, payload: unknown): string =>
   `${cell} ${fn} ${JSON.stringify(payload ?? null, bytesAsText)}`;
 
-export const changesOf = (cell: string): number => changes.get(cell) ?? 0;
+export const changesOf = (cell: string): string => `${turns}.${changes.get(cell) ?? 0}`;
 
 export function keptAnswer(key: string): Answer | undefined {
   const kept = answers.get(key);
@@ -49,7 +52,7 @@ export function keepAnswer(key: string, value: unknown, written: boolean): void 
     if (bytes <= MOST_BYTES || oldest === key) break;
     drop(oldest);
   }
-  if (written) void write(key, { value, at: Date.now() });
+  if (written && owner) void write(key, { value, at: Date.now() });
 }
 
 function drop(key: string): void {
@@ -59,7 +62,7 @@ function drop(key: string): void {
 
 /** Something was written in this cell: what it answered may no longer be so. */
 export function forgetAnswers(cell: string): void {
-  changes.set(cell, changesOf(cell) + 1);
+  changes.set(cell, (changes.get(cell) ?? 0) + 1);
   const gone = [...answers.keys()].filter((key) => key.startsWith(`${cell} `));
   gone.forEach(drop);
   if (gone.length > 0) void change((store) => gone.forEach((key) => store.delete(key)));
@@ -74,6 +77,7 @@ export function dropWritten(cell: string): void {
 
 /** Signed out: nothing stays, here or on the device. */
 export function forgetEveryAnswer(): Promise<void> {
+  turns++;
   answers.clear();
   bytes = 0;
   owner = null;
@@ -85,11 +89,12 @@ export function forgetEveryAnswer(): Promise<void> {
 export function loadAnswers(person: string): Promise<void> {
   if (owner !== person) [loading, loaded] = [undefined, false];
   // Somebody else was here since this start: theirs goes from memory too.
-  if (owner && owner !== person) [bytes] = [0, answers.clear()];
+  if (owner && owner !== person) [turns, bytes] = [turns + 1, 0, answers.clear()];
   owner = person;
+  const turn = turns;
   loading ??= load(person)
     .catch(() => undefined)
-    .finally(() => (loaded = true));
+    .finally(() => void (turn === turns && (loaded = true)));
   return loading;
 }
 
@@ -97,9 +102,11 @@ export function loadAnswers(person: string): Promise<void> {
 export const answersLoading = (): Promise<void> | undefined => (loaded ? undefined : loading);
 
 async function load(person: string): Promise<void> {
+  const turn = turns;
   const db = await open();
   const read = db.transaction(STORE).objectStore(STORE);
   const [keys, values] = await Promise.all([asked(read.getAllKeys()), asked(read.getAll())]);
+  if (turn !== turns) return;
   const of = keys.indexOf('owner');
   if (values[of] !== person) {
     await change((store) => (store.clear(), store.put(person, 'owner')));

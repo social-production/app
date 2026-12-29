@@ -12,13 +12,18 @@ import { isBehind } from './priority.ts';
 import { changesNothing } from './sharedReads.ts';
 import { seedOf, spaceInSeed } from './spaces.ts';
 
-/** What the directory tells anyone: it may stay on the device. */
+/**
+ * What may stay on the device: only these, so a new question doesn't until somebody says so here.
+ * What a private community, a direct or a group chat holds is in a network of its own, never in the
+ * directory or the commons, so the first test is where the answer comes from (`callCell`).
+ *
+ * The directory's: who somebody is and what is listed, which it tells anyone. Not `get_people`: the
+ * people of a private chat are asked for together, so its question says who is in there.
+ */
 const PUBLIC = new Set([
-  'get_people',
   'get_profile',
   'get_standing',
   'get_listing',
-  'find_listing',
   'scope_image',
   'get_cover',
   'get_board',
@@ -27,12 +32,26 @@ const PUBLIC = new Set([
   'list_feedback_comments',
   'comments_of',
 ]);
-/** In a public space, but only for the few it is shown to: never on the device. */
-const FOR_A_FEW = new Set(['service_requests', 'requests', 'urgent_reports', 'event_invites']);
+/** A commons space's, which its page shows to anyone, signed out too. Not here: requests and who won
+ * them, urgent reports, invites, loans, payments, who gets what of a batch, and what is only yours
+ * (`read_at`, `my_…`). */
+const PUBLIC_IN_COMMONS = new Set([
+  ...['get_project', 'base_charter', 'space_facts', 'signal_counts', 'link_lineage'],
+  ...['applied', 'list_values', 'list_proposals', 'list_plans', 'plan_lead_changes', 'software'],
+  ...['link_sides', 'list_links', 'asset_decisions', 'batch_decisions'],
+  ...['list_activities', 'funds', 'inventory'],
+  ...['list_messages', 'older_messages', 'message_votes', 'post_media', 'message_photos'],
+  ...['post_version', 'moderation', 'message_moderation', 'get_chunk'],
+]);
+/** A question that names a private space, or a chat. */
+const PRIVATE_SEED = /\.(private|organized)\.|\b(direct|group)\./;
 /** Written in the background, about nothing a page shows. */
 const HOUSEKEEPING = new Set(['record_active', 'enable_notices', 'send_notice']);
 /** Answered on the way into a chat, and never the same twice. */
 const NOT_KEPT = new Set(['my_agent', 'joining', 'deleted_chats']);
+
+const saysNothingPrivate = (payload: unknown): boolean =>
+  !PRIVATE_SEED.test(JSON.stringify(payload ?? null));
 
 async function write<T>(cell: string, fn: string, call: () => Promise<T>): Promise<T> {
   if (HOUSEKEEPING.has(fn)) return call();
@@ -52,7 +71,7 @@ export function callZome<T>(role: Role, zome: string, fn: string, payload?: unkn
   if (NOT_KEPT.has(fn)) return call();
   const cell = isGuest() ? `guest-${role}` : role;
   if (!changesNothing(fn)) return write(cell, fn, call);
-  const open = role === 'directory' && PUBLIC.has(fn);
+  const open = role === 'directory' && PUBLIC.has(fn) && saysNothingPrivate(payload);
   return pageRead({ cell, fn: `${zome}.${fn}`, payload, open }, call);
 }
 
@@ -67,6 +86,7 @@ export function callCell<T>(
   const seed = seedOf(cellId);
   const cell = seed ?? cellId.map((part) => part.join('.')).join('/');
   if (!changesNothing(fn)) return write(cell, fn, call);
-  const open = !!seed && !!spaceInSeed(seed) && !FOR_A_FEW.has(fn);
+  const open =
+    !!seed && !!spaceInSeed(seed) && PUBLIC_IN_COMMONS.has(fn) && saysNothingPrivate(payload);
   return pageRead({ cell, fn: `${zome}.${fn}`, payload, open, behind: isBehind(seed) }, call);
 }

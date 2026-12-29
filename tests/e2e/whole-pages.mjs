@@ -184,6 +184,39 @@ for (const width of widths) {
     }
   }
 }
+
+/** Back before the tapped page has shown, and once more on the same card: no half page on the way, and
+ * the page behind it and the tapped one are whole at the end (ADR 0205). */
+const [slow, wanted] = PAGES.project;
+for (const steps of only && !only.includes('back') ? [] : [['tap', 'back'], ['tap', 'back', 'tap']]) {
+  const what = `390 px, messages, ${steps.join(', ')}`;
+  await ann.setViewportSize({ width: 390, height: 800 });
+  await ann.evaluate(() => sessionStorage.setItem('forget', '1'));
+  await ann.goto(`${BASE}/messages`);
+  await ann.waitForFunction(() => window.seen.states.length > 0, null, { timeout: 60_000 });
+  await ann.waitForTimeout(3_000);
+  await ann.evaluate(() => Object.assign(window.seen, { states: [], old: window.now }));
+  for (const step of steps) {
+    if (step === 'back') await ann.evaluate(() => history.back());
+    else
+      await ann.evaluate((href) => {
+        const link = Object.assign(document.createElement('a'), { href });
+        document.querySelector('.shell main').append(link);
+        link.click();
+        link.remove();
+      }, slow);
+    await ann.waitForTimeout(150);
+  }
+  await ann.waitForTimeout(WATCH_MS);
+  const { states } = await ann.evaluate(() => window.seen);
+  // Out of sight in between is fine; half of either page isn't.
+  const half = states.filter(({ what }) => what && !(what.includes(`bob${stamp}`) && what.includes(`Hello ${stamp}`)) && !what.includes(wanted));
+  if (half.length > 0) problems.push(`${what}: half a page:\n${half[0].what.slice(0, 300)}`);
+  const last = await ann.evaluate(() => window.now);
+  if (!last.includes(steps.at(-1) === 'back' ? `Hello ${stamp}` : wanted)) problems.push(`${what}: ended on:\n${last.slice(0, 300)}`);
+  const shown = new Set(states.map(({ what }) => what).filter(Boolean));
+  if (shown.size > 2) problems.push(`${what}: ${shown.size} different sights of two pages`);
+}
 for (const [what, at, calls] of table) log(`${what}: whole after ${at} ms, ${calls} questions`);
 assert.deepEqual(problems, [], `\n${problems.join('\n')}`);
 assert.deepEqual(errors, []);

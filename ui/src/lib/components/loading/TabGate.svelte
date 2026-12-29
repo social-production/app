@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { untrack, type Snippet } from 'svelte';
+  import { onDestroy, untrack, type Snippet } from 'svelte';
 
   import PageGate from './PageGate.svelte';
   import { pageAround, pageHold, picturesDrawn } from './pageHold.ts';
@@ -20,16 +20,23 @@
   let alone = $state(false);
   // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
   const seen = new Set<string>();
+  let last = '';
   $effect.pre(() => {
     const tab = at;
+    // The page opens anew: what is on screen of it comes with it.
+    const withIt = !gate || !!page?.closed();
     untrack(() => {
-      const first = !seen.has(tab);
+      // Left before it was whole: its next opening waits for it again.
+      if (gate?.closed) seen.delete(last);
+      gate?.leave();
+      if (withIt) seen.clear();
+      last = tab;
+      alone = !withIt && !seen.has(tab);
       seen.add(tab);
-      if (!first || !gate || page?.closed()) return;
-      alone = true;
-      gate.open(tab);
+      if (alone) gate?.open();
     });
   });
+  onDestroy(() => gate?.leave());
   const hold = () => (alone && gate ? gate.hold() : withPage());
 </script>
 

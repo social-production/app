@@ -20,7 +20,7 @@
   // Before the page's own parts start reading, so that all they ask for is counted.
   $effect.pre(() => {
     const opened = at;
-    untrack(() => pageGate.open(opened));
+    untrack(() => pageGate.open(!!opened));
   });
 </script>
 
