@@ -1,5 +1,7 @@
 <script lang="ts">
   import { locale, msg, t } from '#lib/i18n/index.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import FeedCardTop from '#lib/components/cards/FeedCardTop.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
@@ -24,7 +26,7 @@
 
   const project = $derived(state.project);
   const charter = $derived(state.project?.charter);
-  const name = $derived(project ? (state.names[project.creator] ?? '…') : '…');
+  const name = $derived(project ? (state.names[project.creator] ?? NAME_COMING) : NAME_COMING);
   const started = $derived(
     project
       ? new Date(project.createdAt / 1000).toLocaleDateString(locale(), {
@@ -61,7 +63,8 @@
         <AvatarBadge size="sm" {name} agent={project.creator} />
         <span>
           {t('Created by')}
-          <a href={resolve('/profile/[agent]', { agent: project.creator })}>{name}</a>
+          <a href={resolve('/profile/[agent]', { agent: project.creator })}><PersonName {name} /></a
+          >
           <PausedBadge agent={project.creator} />
           · {started}{#if state.version?.editedAt}<span class="space-edited"
               >{` · ${t('Edited')}`}</span

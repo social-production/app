@@ -11,6 +11,7 @@
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
   import PublicChatList from './PublicChatList.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { chatWith } from '#lib/domain/oneChat.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
@@ -59,7 +60,7 @@
     const existing = inbox.directWith(agent);
     if (existing) return open(existing.id, 'conversation', true);
     if (draft?.agent === agent) return;
-    draft = { agent, name: inbox.names[agent] ?? '…' };
+    draft = { agent, name: inbox.names[agent] ?? NAME_COMING };
     void inbox.everyone().then(
       (all) => {
         const found = all.find((c) => c.agent === agent);

@@ -11,6 +11,8 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
+import { knownName, noteName } from './nameBook.ts';
+
 const identity = <T>(fn: string, payload?: unknown) =>
   callZome<T>('directory', 'identity', fn, payload);
 
@@ -34,7 +36,10 @@ export function getPerson(agent: string): Promise<Person> {
   const kept = people.get(agent);
   if (kept && Date.now() - kept.at < 10_000) return kept.read;
   const read = readNamed(agent);
-  read.catch(() => people.delete(agent));
+  read.then(
+    (p) => noteName(agent, p.profile?.name),
+    () => people.delete(agent),
+  );
   people.set(agent, { at: Date.now(), read });
   return read;
 }
@@ -125,10 +130,20 @@ export async function viewer(): Promise<{ agent: string; name: string; paused: b
   };
 }
 
-/** Display names by agent key. */
+/** Display names by agent key. A name this device knows doesn't wait: it is read again behind it,
+ * for next time. Someone who can't be read is left out, and holds nobody else's name up. */
 export async function namesOf(agents: string[]): Promise<Record<string, string>> {
-  const people = await Promise.all(agents.map(getPerson));
-  return Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? t('Unnamed')]));
+  const named = await Promise.all(
+    [...new Set(agents)].map(async (agent): Promise<[string, string][]> => {
+      const reading = getPerson(agent).then(
+        (p): [string, string][] => [[agent, p.profile?.name ?? knownName(agent) ?? t('Unnamed')]],
+        () => [],
+      );
+      const known = knownName(agent);
+      return known ? [[agent, known]] : reading;
+    }),
+  );
+  return Object.fromEntries(named.flat());
 }
 
 export async function listPeople(): Promise<string[]> {
@@ -143,7 +158,12 @@ export interface ProfileInput {
 }
 
 export async function saveProfile(input: ProfileInput): Promise<void> {
-  await identity<ActionHash>('set_profile', { ...input, name: cleanUsername(input.name) });
+  const name = cleanUsername(input.name);
+  await identity<ActionHash>('set_profile', { ...input, name });
+  void myAgent().then(
+    (me) => noteName(me, name),
+    () => undefined,
+  );
   people.clear();
 }
 

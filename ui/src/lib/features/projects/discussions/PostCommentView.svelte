@@ -46,7 +46,7 @@
 </script>
 
 {#if !opened}
-  <p class="tab-loading">{state.comments.length ? t('This comment is gone.') : t('Loading…')}</p>
+  <p class="tab-loading">{state.commentsRead ? t('This comment is gone.') : t('Loading…')}</p>
 {:else}
   <div class="post-comment-chain">
     {#each above as comment (comment.id)}

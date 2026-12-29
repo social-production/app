@@ -23,6 +23,7 @@
   } from '#lib/components/photos/photoPicks.ts';
 
   import type { CommentMentions } from './commentMentions.ts';
+  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentComposer from './CommentComposer.svelte';
   import DiscussionComment from './DiscussionComment.svelte';
   import FoldedLine from '#lib/components/chat/FoldedLine.svelte';
@@ -38,6 +39,8 @@
    */
   interface Props {
     comments: Comment[];
+    /** The comments are still being read. */
+    loading?: boolean;
     /** The thread's or post's listing id. */
     space: string;
     names: Record<string, string>;
@@ -71,6 +74,7 @@
 
   let {
     comments,
+    loading = false,
     space,
     names,
     sortMode,
@@ -236,6 +240,7 @@
   </div>
 
   <div class="stack">
+    {#if loading && comments.length === 0}<SkeletonRows kind="row" count={2} />{/if}
     {#each sorted as comment (comment.id)}
       <FoldedLine
         folded={!!blocked?.has(comment.author)}

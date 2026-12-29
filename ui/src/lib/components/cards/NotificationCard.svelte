@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import type { NotificationItem } from '#lib/domain/notifications.ts';
   import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
   import { kindColor, kindOf, type Kind } from '#lib/domain/kindGlyphs.ts';
@@ -17,6 +18,7 @@
    * the dot marks it read, tapping the row opens it. */
   interface Props {
     item: NotificationItem;
+    /** `NAME_COMING` while it is read. */
     actorName: string;
     onRead: () => void;
     onActivate: () => void;
@@ -98,7 +100,8 @@
   <div class="note-copy">
     <p class="title-text">
       {#if item.lead}{t(item.lead)}{:else if social}<a
-          href={resolve('/profile/[agent]', { agent: item.actor })}>{actorName}</a
+          href={resolve('/profile/[agent]', { agent: item.actor })}
+          ><PersonName name={actorName} /></a
         >
         {item.body}{:else}{item.title}{/if}
     </p>
@@ -107,7 +110,9 @@
     {:else if !item.lead && !social && item.body}
       <p class="body">{item.body}</p>
     {/if}
-    {#if !social && item.actor}<p class="note-by">{t(subject)} · {actorName}</p>{/if}
+    {#if !social && item.actor}<p class="note-by">
+        {t(subject)} · <PersonName name={actorName} />
+      </p>{/if}
     {#if item.kind === 'follow-request' && onDecide}
       <div class="note-actions">
         <AnswerPair

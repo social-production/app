@@ -28,6 +28,8 @@ export interface LinkSide {
   half: LinkHalf | null;
   /** The viewer is a member of this project and hasn't voted on this open half. */
   canVote: boolean;
+  /** This side's votes are still being read (not: it has none). */
+  coming?: boolean;
 }
 
 /** web's DetailLinkTargetDetail: the other project as its card shows it. */
@@ -71,6 +73,8 @@ export interface LinksFrame {
   pending: LinkRequest[];
   past: LinkRequest[];
   canPropose: boolean;
+  /** Linked places whose side is still being read: links with them aren't settled here yet. */
+  waiting?: string[];
 }
 
 export const LINKS_INTRO = t(

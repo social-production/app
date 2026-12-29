@@ -3,7 +3,7 @@ import type { FeedbackInput, FeedbackItem, FeedbackVote } from '#lib/domain/feed
 import { withVote } from '#lib/domain/feedback.ts';
 import { explain } from '#lib/services/errors.ts';
 import { createFeedback, listFeedback, voteFeedback } from '#lib/services/feedback.ts';
-import { namesOf } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 /** web's FeedbackPage state: the list, the compose sheet, and votes shown at once
@@ -72,8 +72,7 @@ export class FeedbackState {
   }
 
   private async learnNames(): Promise<void> {
-    const missing = this.items.map((i) => i.author).filter((a, n, all) => all.indexOf(a) === n);
-    const unknown = missing.filter((a) => !(a in this.names));
-    if (unknown.length > 0) this.names = { ...this.names, ...(await namesOf(unknown)) };
+    const unknown = this.items.map((i) => i.author).filter((a) => !(a in this.names));
+    await namesAsTheyCome(unknown, (agent, name) => (this.names[agent] = name));
   }
 }

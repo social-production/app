@@ -1,5 +1,7 @@
 <script lang="ts">
   import { locale, msg, t } from '#lib/i18n/index.ts';
+  import PersonName from '#lib/components/people/PersonName.svelte';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import FoldedText from '#lib/components/cards/FoldedText.svelte';
@@ -57,7 +59,7 @@
         })
       : '',
   );
-  const author = $derived(help.names[help.project?.creator ?? ''] ?? '…');
+  const author = $derived(help.names[help.project?.creator ?? ''] ?? NAME_COMING);
   const started = $derived(
     help.project
       ? new Date(help.project.createdAt / 1000).toLocaleDateString(locale(), {
@@ -139,7 +141,9 @@
                   <AvatarBadge size="sm" name={author} agent={help.project?.creator} />
                   <span>
                     {t('Asked by')}
-                    <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
+                    <a href={resolve('/profile/[agent]', { agent: project.creator })}
+                      ><PersonName name={author} /></a
+                    >
                     · {started}
                   </span>
                 </p>

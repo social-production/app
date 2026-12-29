@@ -33,6 +33,7 @@ export function startBell(onMessages: () => boolean): () => void {
   const sweep = () => void sweepDeletedChats().catch((e) => console.warn('deleted chats:', e));
   sweep();
   const sweeping = setInterval(sweep, 5 * 60_000);
+  bell.showKeptNotifications();
   void refresh();
   const stop = startVisibilityPoll(refresh, { activeMs: 60_000 });
   // Other people's apps may now tell this one about new cards (ADR 0108); one arriving

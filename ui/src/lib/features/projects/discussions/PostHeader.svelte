@@ -4,7 +4,9 @@
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import { isHidden } from '#lib/domain/moderation.ts';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { postedAt } from '#lib/domain/time.ts';
   import { msg, t } from '#lib/i18n/index.ts';
 
@@ -24,7 +26,7 @@
 
   const project = $derived(state.project);
   const charter = $derived(state.project?.charter);
-  const name = $derived(project ? (state.names[project.creator] ?? '…') : '…');
+  const name = $derived(project ? (state.names[project.creator] ?? NAME_COMING) : NAME_COMING);
 </script>
 
 {#if project && charter}
@@ -35,7 +37,7 @@
         <a
           class="name header-name"
           href={resolve('/profile/[agent]', { agent: project.creator })}
-          title={name}>{name}</a
+          title={name}><PersonName {name} /></a
         >
         <span class="item-when"
           >{postedAt(project.createdAt)}{#if state.version?.editedAt}<span class="space-edited"

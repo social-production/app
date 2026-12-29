@@ -10,12 +10,14 @@ import { page } from '$app/state';
 import { connect, finishSignUp } from '#lib/services/account.ts';
 import { forgetChats } from '#lib/services/chatList.ts';
 import { forgetCallers } from '#lib/services/callers.ts';
+import { forgetNames } from '#lib/services/nameBook.ts';
 import { openLinksOutside } from '#lib/services/outside.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
 import { forgetRailCopies } from '#lib/stores/activityRail.svelte.ts';
 import { forgetFeedCopies } from '#lib/stores/feedCopies.ts';
+import { forgetNotificationCopies } from '#lib/stores/notificationCopies.ts';
 import { forgetPageCopies } from '#lib/stores/pageCopies.ts';
 import { connection } from '#lib/stores/connection.svelte.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
@@ -69,6 +71,8 @@ export function startShellLoops(): void {
       forgetRailCopies();
       forgetPageCopies();
       forgetFeedCopies();
+      forgetNames();
+      forgetNotificationCopies();
       void forgetCallers().catch(() => undefined);
       void forgetChats().catch(() => undefined);
     }

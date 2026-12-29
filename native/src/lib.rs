@@ -164,7 +164,11 @@ fn plugins(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
         .plugin(logging())
         .plugin(tauri_plugin_notification::init())
         // The page asks for each link itself (lib/holo/outside.ts), also for `geo:` ones.
-        .plugin(tauri_plugin_opener::Builder::new().open_js_links_on_click(false).build())
+        .plugin(
+            tauri_plugin_opener::Builder::new()
+                .open_js_links_on_click(false)
+                .build(),
+        )
 }
 
 fn open_window(handle: AppHandle) {

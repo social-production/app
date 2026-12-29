@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 import { t } from '#lib/i18n/index.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
 import {
@@ -25,22 +27,33 @@ export class LinksState {
   saving = $state(false);
   composerMessage = $state<string>();
 
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
+  private readonly asked = new Set<string>();
+
   constructor(private readonly project: () => Project | undefined) {}
 
   async load(): Promise<void> {
     const here = this.project();
     if (!here) return;
     try {
-      const frame = await listLinks(here);
-      const people = allRequests(frame).map((r) => r.proposedBy);
-      const missing = people.filter((a) => !(a in this.names));
-      void namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
-      this.#read = frame;
-      this.error = undefined;
+      this.show(await listLinks(here, this.show));
     } catch (e) {
       this.error = explain(e);
     }
   }
+
+  /** What is known so far; a list already whole waits for the next whole one. */
+  private show = (frame: LinksFrame): void => {
+    const before = untrack(() => this.#read);
+    if (before && !before.waiting && frame.waiting) return;
+    this.#read = frame;
+    this.error = undefined;
+    const missing = allRequests(frame)
+      .map((r) => r.proposedBy)
+      .filter((a) => !this.asked.has(a));
+    for (const agent of missing) this.asked.add(agent);
+    void namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
+  };
 
   search = (q: string) => searchProjects(q, this.project()?.id ?? '');
 

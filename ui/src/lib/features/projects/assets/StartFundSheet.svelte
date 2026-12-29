@@ -40,6 +40,7 @@
   }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
+  let asked = false;
   let manager = $state<string | null>(null);
   let title = $state('');
   let link = $state('');
@@ -58,15 +59,24 @@
   });
 
   $effect(() => {
-    if (!open || managers) return;
-    assetManagers().then(
-      (m) => {
-        managers = isManager ? m.filter((x) => x.id === space) : m;
-        if (managers.length === 1 && managers[0]) manager = managers[0].id;
+    if (!open || asked) return;
+    asked = true;
+    assetManagers((soFar) => take(soFar, false)).then(
+      (all) => take(all, true),
+      (e: unknown) => {
+        // What the quick copy listed is enough to go on with.
+        if (!managers) error = explain(e);
       },
-      (e: unknown) => (error = explain(e)),
     );
   });
+
+  /** `all`: nothing more is coming, so none means none, and the only one is picked for you. */
+  function take(found: Manager[], all: boolean): void {
+    const mine = isManager ? found.filter((x) => x.id === space) : found;
+    if (!mine.length && !all) return;
+    managers = mine;
+    if ((all || isManager) && mine.length === 1 && mine[0]) manager = mine[0].id;
+  }
 
   $effect(() => {
     const keeper = prefill.keeper;
@@ -108,6 +118,9 @@
 </script>
 
 {#snippet actions()}
+  {#if !managers && !error}
+    <p class="as-sheet-small" role="status">{t('Loading…')}</p>
+  {/if}
   <div class="sheet-actions">
     <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}
       >{t('Send for votes')}</button

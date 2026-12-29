@@ -42,7 +42,7 @@
       (n) => (everything = n.assets),
       () => (everything = []),
     );
-    assetManagers().then((m) => {
+    assetManagers((soFar) => (managers = soFar)).then((m) => {
       managers = m;
       if (!m.length) onNone();
       if (m.length === 1 && m[0]) manager ??= m[0].id;

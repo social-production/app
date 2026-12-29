@@ -7,6 +7,7 @@
   import BackButton from '#lib/components/BackButton.svelte';
   import CommentComposer from '#lib/components/discussion/CommentComposer.svelte';
   import FeedbackVoteStrip from '#lib/components/feedback/FeedbackVoteStrip.svelte';
+  import PersonName from '#lib/components/people/PersonName.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { approvalPercent } from '#lib/domain/feedback.ts';
@@ -75,7 +76,9 @@
           <b>{item.kind === 'bug' ? t('Bug') : t('Suggestion')}</b>
           <small>
             {t('by')}
-            <a href={resolve('/profile/[agent]', { agent: item.author })}>{name(item.author)}</a>
+            <a href={resolve('/profile/[agent]', { agent: item.author })}
+              ><PersonName name={name(item.author)} /></a
+            >
             · {relativeCompact(item.createdAt)}
           </small>
         </span>
@@ -133,7 +136,7 @@
           <div class="feedback-comment-copy">
             <p class="feedback-comment-head">
               <a href={resolve('/profile/[agent]', { agent: comment.author })}
-                >{name(comment.author)}</a
+                ><PersonName name={name(comment.author)} /></a
               >
               · {relativeCompact(comment.createdAt)}
             </p>

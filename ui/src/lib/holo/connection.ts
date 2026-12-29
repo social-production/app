@@ -18,7 +18,7 @@ import { traced } from './trace.ts';
 import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
-import { rememberAccount } from './earlySocket.ts';
+import { rememberAccount, rememberResume, takeEarlyResume } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { leavePhonePush } from './phonePush.ts';
@@ -88,7 +88,8 @@ async function openOnce(): Promise<AppWebsocket | undefined> {
   if (!gateway) throw new Error('No node configured (VITE_SP_GATEWAYS).');
   const stored = await loadSession(gateway);
   if (!stored) return signedOut();
-  const resumed = await gatewayApi.resume(gateway, Array.from(stored.signingKey));
+  const early = await takeEarlyResume();
+  const resumed = await gatewayApi.resume(gateway, Array.from(stored.signingKey), early);
   return await attach(stored, resumed.appWsUrl, resumed.token);
 }
 
@@ -120,6 +121,8 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
     }),
   );
   await beforeShow?.();
+  // As a browser does: what this device kept can then show before the connection next time.
+  rememberAccount(agent);
   await accountShown().catch((e: unknown) => console.warn('account not noted as shown:', e));
   emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
@@ -145,6 +148,7 @@ export async function attach(
   keepAwake(session.gateway, session.signingKey);
   await beforeShow?.();
   rememberAccount(session.agent);
+  rememberResume(session.gateway, session.signingKey);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
   return client;
 }

@@ -3,17 +3,33 @@
  * only ask for one once its code is running and the server has answered a first call. So
  * `index.html` opens it before any of that (ui/early.mjs, ADR 0173), for a browser that was
  * signed in when it last closed, and the client takes it over here. It carries nothing until the
- * client identifies itself with the token it gets in the meantime.
+ * client identifies itself with the token it gets in the meantime, which `index.html` asks for too.
  */
 import { WsClient } from '@holochain/client';
 
 /** Whose account this browser had open, by agent key. Also read by `ui/early.mjs`. */
 const KEY = 'sp.account';
 
+/** What `/session/resume` asks for: also read by `ui/early.mjs`. Only the public half of this
+ * browser's key; the session itself stays in IndexedDB (keys.ts), which a phone needs about half a
+ * second to open and then answers only after the app's code has run. */
+const RESUME = 'sp.resume';
+
+export function rememberResume(gateway: string, signingKey: Uint8Array): void {
+  try {
+    localStorage.setItem(RESUME, JSON.stringify({ gateway, signingKey: Array.from(signingKey) }));
+  } catch {
+    // Private mode: the app asks for itself.
+  }
+}
+
 export function rememberAccount(agent: string | null): void {
   try {
     if (agent) localStorage.setItem(KEY, agent);
-    else localStorage.removeItem(KEY);
+    else {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(RESUME);
+    }
   } catch {
     // Private mode: the next start opens its socket a little later.
   }
@@ -26,6 +42,15 @@ export function rememberedAccount(): string | null {
   } catch {
     return null;
   }
+}
+
+/** The answer to letting this browser back in, if `index.html` asked for it already; once only. */
+export async function takeEarlyResume(): Promise<Response | undefined> {
+  const page = window as { spResume?: Promise<Response | undefined> };
+  const asked = page.spResume;
+  delete page.spResume;
+  const answer = await asked;
+  return answer?.ok ? answer : undefined;
 }
 
 function take(url: URL): WebSocket | undefined {
