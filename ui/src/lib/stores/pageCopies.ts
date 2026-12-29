@@ -1,8 +1,11 @@
+import { isPrivateSeed } from '#lib/domain/projects.ts';
+
 /**
  * The last copy of each project page this device read, per person: opening a project reads
  * its whole governance on the seed (several seconds), so a page you've seen before shows its
  * last copy at once and the fresh read replaces it quietly (owner, 22 Dec: "14 seconds is
- * way too long"). Up to 30 pages, a week at most; gone on sign-out.
+ * way too long"). Up to 30 pages, a week at most; gone on sign-out. Never a private space's: what is
+ * said there isn't written down in the browser, so its page waits for the read.
  */
 const PREFIX = 'project-page:';
 const MAX_PAGES = 30;
@@ -12,6 +15,8 @@ const keyOf = (viewer: string, id: string): string => `${PREFIX}${viewer}:${id}`
 
 export function readPageCopy<T>(viewer: string, id: string): T | null {
   try {
+    // One kept before private spaces were left out.
+    if (isPrivateSeed(id)) localStorage.removeItem(keyOf(viewer, id));
     const raw = JSON.parse(localStorage.getItem(keyOf(viewer, id)) ?? 'null') as {
       at: number;
       page: T;
@@ -23,6 +28,7 @@ export function readPageCopy<T>(viewer: string, id: string): T | null {
 }
 
 export function savePageCopy(viewer: string, id: string, page: unknown): void {
+  if (isPrivateSeed(id)) return;
   try {
     localStorage.setItem(keyOf(viewer, id), JSON.stringify({ at: Date.now(), page }));
     trim();

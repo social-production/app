@@ -40,6 +40,30 @@ something wrong, until its last and slowest answer was in.
 - **The map's code** loads when the pin sheet or the map opens, and 12 s after the start while the browser is idle.
   `tests/ui/mapCode.test.mjs` keeps it out of every page's own code.
 
-Signing out forgets the names, the notifications and the page copies.
+- **Holding bodies** for a gift or a fund come from the seed's quick copy (ADR 0157); the person's own cell
+  answers for what they opened a moment ago. "Loading…" stands above a button that still waits for them.
+
+What is said in a private space (a private community, invite only) is never written down in the browser:
+no page copy, for posts and projects alike, and no notification. A kept name is shown and still asked for again once per
+opening. Signing out, or deleting the account, forgets the names, the notifications, the page copies and `sp.resume`
+(`tests/e2e/left-behind.mjs`).
 
 ## Measured
+A local seed node (debug build, its data from `demo-data.sh`), Chromium at 390 × 844 with the CPU four times slower, 150 ms
+there and back and 10/3 Mbit/s to both the site and the seed, somebody signed in who comes back; main and this
+in turn, medians of five. Seconds until what you came for shows, and zome calls by then.
+
+| | before | after |
+|---|---|---|
+| Link votes | 11.2 s, 110 calls | 6.6 s, 31 calls |
+| Notifications, seen before | 8.6 s, 103 calls | 2.1 s, none |
+| Notifications, first time | 9.4 s, 105 calls | 9.1 s, 104 calls (three runs) |
+| Messages | 6.0 s, 52 calls | 4.1 s, 28 calls |
+| Messages, opened again | 1.4 s | 0.1 s |
+| A post or thread | 4.4 s | 3.5 s |
+| Its comments | 4.2 s | 3.6 s |
+| A project | 5.1 s | 4.6 s |
+| The app, on the feed | 2.6 s | 2.7 s |
+
+What is left of a project's time is mostly the server's answer to `get_project`. A first-ever visit to a project
+downloads 0.9 MB instead of 1.2 MB.

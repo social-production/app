@@ -1,16 +1,18 @@
 import type { NotificationItem } from '#lib/domain/notifications.ts';
+import { isPrivateSeed } from '#lib/domain/projects.ts';
 
 /**
  * The notifications this device showed last, per person: reading them again takes a look at every
  * space you're in, so the page opens on these and the fresh ones replace them (as the feed does,
- * ADR 0176). A week at most; gone on sign-out. What came from a private chat isn't written down.
+ * ADR 0176). A week at most; gone on sign-out. What came from a private chat or a
+ * private space isn't written down.
  */
 const PREFIX = 'notification-copy:';
 const MOST = 60;
 const MAX_AGE_MS = 7 * 24 * 3_600_000;
 
-const fromChat = (n: NotificationItem): boolean =>
-  !!n.target && ('conversation' in n.target || 'space' in n.target);
+const isPrivate = (n: NotificationItem): boolean =>
+  isPrivateSeed(n.seed) || (!!n.target && ('conversation' in n.target || 'space' in n.target));
 
 export function readNotificationCopy(viewer: string): NotificationItem[] {
   try {
@@ -25,7 +27,7 @@ export function readNotificationCopy(viewer: string): NotificationItem[] {
 }
 
 export function saveNotificationCopy(viewer: string, items: NotificationItem[]): void {
-  const kept = items.filter((n) => !fromChat(n)).slice(0, MOST);
+  const kept = items.filter((n) => !isPrivate(n)).slice(0, MOST);
   try {
     localStorage.setItem(PREFIX + viewer, JSON.stringify({ at: Date.now(), items: kept }));
   } catch {

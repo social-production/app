@@ -3,7 +3,7 @@ import type { HoldingBody } from '#lib/domain/holding.ts';
 import type { LoanItem } from '#lib/domain/loans.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
-import { listHoldingBodies } from './holding.ts';
+import { listHoldingBodies, listHoldingBodiesFast } from './holding.ts';
 import { isPrivateSeed } from '#lib/domain/projects.ts';
 import { loanFlags, loanKey, PRIVATE_EVENT } from './loans.ts';
 import { myAgent } from './people.ts';
@@ -51,16 +51,49 @@ export function managerTitle(body: HoldingBody & { project: string }): Promise<s
   );
 }
 
-/** The asset management projects of approved holding bodies (each body opens one). */
-export async function assetManagers(): Promise<Manager[]> {
-  const found = await Promise.all(
-    managingBodies(await listHoldingBodies()).map(async (body) => ({
-      id: body.project,
-      title: await managerTitle(body),
-      body,
-    })),
+/**
+ * The asset management projects of approved holding bodies (each body opens one). `show` gets those the
+ * seed's quick copy knows, as their titles come (ADR 0202): your own cell can take minutes to list them on a
+ * busy node. The answer itself is your cell's, which also knows what you changed a moment ago.
+ */
+export async function assetManagers(show?: (soFar: Manager[]) => void): Promise<Manager[]> {
+  let done = false;
+  if (show) {
+    void listHoldingBodiesFast().then(
+      (bodies) => withTitles(bodies, (found) => done || show(found)),
+      () => undefined,
+    );
+  }
+  try {
+    return await withTitles(await listHoldingBodies());
+  } finally {
+    done = true;
+  }
+}
+
+async function withTitles(
+  bodies: HoldingBody[],
+  each?: (found: Manager[]) => void,
+): Promise<Manager[]> {
+  const found: Manager[] = [];
+  const sorted = () => [...found].sort((a, b) => a.title.localeCompare(b.title));
+  await Promise.all(
+    managingBodies(bodies).map(async (body) => {
+      found.push({ id: body.project, title: await managerTitle(body), body });
+      each?.(sorted());
+    }),
   );
-  return found.sort((a, b) => a.title.localeCompare(b.title));
+  return sorted();
+}
+
+/** The body that opened this asset management project, or null: from the seed's quick copy, else (it was
+ * opened a moment ago) from your own cell. */
+export async function holdingBodyOf(project: string): Promise<HoldingBody | null> {
+  const here = (all: HoldingBody[]) => managingBodies(all).find((b) => b.project === project);
+  const own = listHoldingBodies().then(here);
+  own.catch(() => undefined); // only matters when the quick copy doesn't know it
+  const quick = await listHoldingBodiesFast().then(here, () => undefined);
+  return quick ?? (await own) ?? null;
 }
 
 const micros = (ms: number) => ms * 1000;

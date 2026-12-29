@@ -67,6 +67,7 @@ export class DiscussionState {
   /** The comments are here, even if there are none. */
   commentsRead = $state(false);
   names = $state<Record<string, string>>({});
+  readonly #asked = new Set<string>();
   sortMode = $state<CommentSort>('oldest');
   error = $state<string>();
   message = $state('');
@@ -136,7 +137,9 @@ export class DiscussionState {
   }
 
   private async loadNames(agents: string[]): Promise<void> {
-    const missing = agents.filter((a, i) => !(a in this.names) && agents.indexOf(a) === i);
+    // Once per opening, also for names that came with the copy: people rename or leave.
+    const missing = agents.filter((a, i) => !this.#asked.has(a) && agents.indexOf(a) === i);
+    for (const agent of missing) this.#asked.add(agent);
     await namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
   }
 

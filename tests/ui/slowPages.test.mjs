@@ -6,7 +6,7 @@ import { beforeEach, test } from 'node:test';
 
 import { fake } from './load.mjs';
 
-const net = (globalThis.net = { comments: null, project: null, chats: {}, moderation: null });
+const net = (globalThis.net = { comments: null, project: null, chats: {}, moderation: null, names: {} });
 const kept = new Map();
 globalThis.localStorage = {
   get length() { return kept.size; },
@@ -25,7 +25,7 @@ fake('#lib/services/errors.ts', 'export const explain = (e) => String(e);');
 fake('#lib/services/priority.ts', 'export const pageFirst = (id, task) => task();');
 fake('#lib/services/moderation.ts', `${N} export const getModeration = async () => net.moderation; export const getMessageModeration = async () => ({});`);
 fake('#lib/services/people.ts', `export const myAgent = async () => 'me'; export const namesOf = async (all) => Object.fromEntries(all.map((a) => [a, a.toUpperCase()]));`);
-fake('#lib/services/names.ts', `export const namesAsTheyCome = async (all, show) => all.forEach((a) => show(a, a.toUpperCase()));`);
+fake('#lib/services/names.ts', `${N} export const namesAsTheyCome = async (all, show) => all.forEach((a) => show(a, net.names[a] ?? a.toUpperCase()));`);
 fake('#lib/services/blocks.ts', 'export const blockedSet = async () => new Set(); export const blockedSince = async () => new Map();');
 fake('#lib/services/chat.ts', `export const deleteMessage = ${none}, queued = (f) => f();`);
 fake('#lib/services/discussions.ts', `${N} export const addComment = ${none}, voteComment = ${none}, listComments = () => net.comments;`);
@@ -62,6 +62,7 @@ const chat = (id, author) => ({
 beforeEach(() => {
   kept.clear();
   net.moderation = VISIBLE;
+  net.names = {};
 });
 
 test('a post shows while its comments are still being read', async () => {
@@ -89,6 +90,38 @@ test('a post seen before shows at once, a covered one never does', async () => {
   net.project = Promise.resolve(post);
   net.moderation = { state: 'removed', report: null };
   await new DiscussionState('post').open();
+  assert.equal(kept.size, 0);
+});
+
+test('a name kept with a post is still asked for again', async () => {
+  net.project = Promise.resolve(post);
+  net.comments = Promise.resolve([comment]);
+  await new DiscussionState('post').open();
+
+  net.names = { ann: 'Anneke', bob: 'Deleted account' };
+  const again = new DiscussionState('post');
+  await again.open();
+  assert.deepEqual({ ...again.names }, { ann: 'Anneke', bob: 'Deleted account' });
+  const kept3 = new DiscussionState('post');
+  net.project = never;
+  net.names = {};
+  void kept3.open();
+  assert.match([...kept.values()].join(), /Anneke.*Deleted account/, 'and the new one is kept');
+});
+
+test('a private space leaves nothing in the browser', async () => {
+  const id = 'abc.private.xyz';
+  net.project = Promise.resolve({ ...post, id });
+  net.comments = Promise.resolve([comment]);
+  await new DiscussionState(id).open();
+  assert.equal(kept.size, 0);
+
+  // What an earlier version of the app kept goes when the page is next opened.
+  kept.set(`project-page:me:${id}`, JSON.stringify({ at: Date.now(), page: { project: post, comments: [comment], names: {} } }));
+  net.project = never;
+  const again = new DiscussionState(id);
+  void again.open();
+  assert.equal(again.project, undefined);
   assert.equal(kept.size, 0);
 });
 

@@ -1,5 +1,5 @@
 // The notifications page opens on the list this device showed last (owner, 29 Dec 2026: slow), and
-// nothing out of a private chat is written down for that.
+// nothing out of a private chat or space is written down for that.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -20,14 +20,16 @@ const item = (id, target) => ({
   projectMode: 'productive', target, createdAt: 1, isUnread: true,
 });
 
-test('the last list is kept, without private chats, and goes on sign-out', async () => {
+test('the last list is kept, without private ones, and goes on sign-out', async () => {
   const first = await import('#lib/stores/notifications.svelte.ts');
   first.showNotifications([
     item('vote', { open: 'vote', voteTarget: 'x' }),
     item('secret chat', { conversation: 'c' }),
     item('shared with me', { space: 'p' }),
+    { ...item('secret meeting', { tab: 'chat', comment: 'x' }), seed: 'abc.private.xyz' },
+    { ...item('secret meetup', null), seed: 'abc.organized.xyz' },
   ]);
-  assert.equal(first.notifications.items.length, 3);
+  assert.equal(first.notifications.items.length, 5);
   const { readNotificationCopy, forgetNotificationCopies } = await import('#lib/stores/notificationCopies.ts');
   assert.deepEqual(readNotificationCopy('me').map((n) => n.id), ['vote']);
   assert.doesNotMatch([...kept.values()].join(), /secret|shared/);
