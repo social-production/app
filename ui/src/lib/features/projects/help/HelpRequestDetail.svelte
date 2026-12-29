@@ -1,5 +1,6 @@
 <script lang="ts">
   import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import { locale, msg, t } from '#lib/i18n/index.ts';
   import { nameIn } from '#lib/domain/people.ts';
   import FoldedText from '#lib/components/cards/FoldedText.svelte';
@@ -113,78 +114,80 @@
           ariaLabel={t('Request detail tabs')}
           onSelect={(t) => (tab = t)}
         />
-        {#if tab === 'context'}
-          <div class="context-tab help-overview">
-            <div class="context-panel">
-              <FeedCardTop
-                mode="help-request"
-                tags={charter.tags}
-                stage=""
-                createdAt={project.createdAt}
-              >
-                <ReportControl
-                  id={help.id}
-                  itemLabel={t('request')}
-                  moderation={help.moderation.value}
-                  owner={project.creator}
-                  copyUrl={`${location.origin}${location.pathname}`}
-                  onChange={(next) => help.moderation.set(next)}
-                />
-              </FeedCardTop>
-              <div class="heading overview-heading">
-                <RestrictionNotice active={isHidden(help.moderation.value)}>
-                  <h1>{charter.title}</h1>
-                </RestrictionNotice>
-                <p class="detail-by">
-                  <AvatarBadge size="sm" name={author} agent={help.project?.creator} />
-                  <span>
-                    {t('Asked by')}
-                    <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
-                    · {started}
-                  </span>
-                </p>
-                {#if help.activity || charter.location_label.trim()}
-                  <DetailFacts>
-                    {#if help.activity}
-                      <FactRow
-                        icon="when"
-                        title={localDateTime(help.activity.startsAt)}
-                        sub={t('Show in my calendar')}
-                        href={dateHref}
-                      />
-                    {/if}
-                    <PlaceFact place={charter.location_label} />
-                  </DetailFacts>
-                {/if}
-                {#if charter.description.trim()}
-                  <FoldedText text={charter.description} className="overview-copy" />
-                {/if}
-                {#if !isHidden(help.moderation.value)}<PostPhotos post={help.id} open />{/if}
+        <TabGate at={tab}>
+          {#if tab === 'context'}
+            <div class="context-tab help-overview">
+              <div class="context-panel">
+                <FeedCardTop
+                  mode="help-request"
+                  tags={charter.tags}
+                  stage=""
+                  createdAt={project.createdAt}
+                >
+                  <ReportControl
+                    id={help.id}
+                    itemLabel={t('request')}
+                    moderation={help.moderation.value}
+                    owner={project.creator}
+                    copyUrl={`${location.origin}${location.pathname}`}
+                    onChange={(next) => help.moderation.set(next)}
+                  />
+                </FeedCardTop>
+                <div class="heading overview-heading">
+                  <RestrictionNotice active={isHidden(help.moderation.value)}>
+                    <h1>{charter.title}</h1>
+                  </RestrictionNotice>
+                  <p class="detail-by">
+                    <AvatarBadge size="sm" name={author} agent={help.project?.creator} />
+                    <span>
+                      {t('Asked by')}
+                      <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
+                      · {started}
+                    </span>
+                  </p>
+                  {#if help.activity || charter.location_label.trim()}
+                    <DetailFacts>
+                      {#if help.activity}
+                        <FactRow
+                          icon="when"
+                          title={localDateTime(help.activity.startsAt)}
+                          sub={t('Show in my calendar')}
+                          href={dateHref}
+                        />
+                      {/if}
+                      <PlaceFact place={charter.location_label} />
+                    </DetailFacts>
+                  {/if}
+                  {#if charter.description.trim()}
+                    <FoldedText text={charter.description} className="overview-copy" />
+                  {/if}
+                  {#if !isHidden(help.moderation.value)}<PostPhotos post={help.id} open />{/if}
+                </div>
               </div>
+              <HelpRolesDock {help} />
             </div>
-            <HelpRolesDock {help} />
-          </div>
-        {:else if tab === 'links'}
-          <div class="context-tab"><LinksTab detail={help} /></div>
-        {/if}
-        {#if chatOpened}
-          <div class="request-chat" hidden={tab !== 'chat'} inert={tab !== 'chat'}>
-            <ProjectChat
-              projectId={id}
-              seed={project.networkSeed}
-              names={help.names}
-              fullscreen={compact}
-              active={tab === 'chat'}
-              highlighted={commentLink}
-              onWrote={() => (commentLink = null)}
-              copy={{
-                title: t('Request chat'),
-                placeholder: t('Write a message...'),
-                empty: t('No messages yet.'),
-              }}
-            />
-          </div>
-        {/if}
+          {:else if tab === 'links'}
+            <div class="context-tab"><LinksTab detail={help} /></div>
+          {/if}
+          {#if chatOpened}
+            <div class="request-chat" hidden={tab !== 'chat'} inert={tab !== 'chat'}>
+              <ProjectChat
+                projectId={id}
+                seed={project.networkSeed}
+                names={help.names}
+                fullscreen={compact}
+                active={tab === 'chat'}
+                highlighted={commentLink}
+                onWrote={() => (commentLink = null)}
+                copy={{
+                  title: t('Request chat'),
+                  placeholder: t('Write a message...'),
+                  empty: t('No messages yet.'),
+                }}
+              />
+            </div>
+          {/if}
+        </TabGate>
       </section>
     {/if}
   </section>

@@ -116,7 +116,7 @@ function goOn(socket: WebSocket, url: URL, options: ClientOptions): WsClient {
   cells.catch(() => undefined);
   const { request } = client;
   client.authenticate = async (as) => {
-    if (!same(as.token, token)) throw new Error('another session');
+    if (!same(as.token, token)) throw new Error('another-session');
     inner.authenticationToken = token;
   };
   client.request = (async (asked: { type?: string }) => {

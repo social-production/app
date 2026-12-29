@@ -50,7 +50,7 @@ async function write<T>(cell: string, fn: string, call: () => Promise<T>): Promi
 export function callZome<T>(role: Role, zome: string, fn: string, payload?: unknown): Promise<T> {
   const call = () => onRole<T>(role, zome, fn, payload);
   if (NOT_KEPT.has(fn)) return call();
-  const cell = isGuest() ? `guest ${role}` : role;
+  const cell = isGuest() ? `guest-${role}` : role;
   if (!changesNothing(fn)) return write(cell, fn, call);
   const open = role === 'directory' && PUBLIC.has(fn);
   return pageRead({ cell, fn: `${zome}.${fn}`, payload, open }, call);

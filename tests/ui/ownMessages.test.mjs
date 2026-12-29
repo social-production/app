@@ -1,4 +1,4 @@
-// Your own message opened right after a page loads, before the app knows who you are, still gets its
+// Your own message never shows as somebody else's while the app finds out who you are, so its menu has
 // Delete; and not finding out at once is made up for with the next refresh.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -19,16 +19,17 @@ function chat(viewer) {
   );
 }
 
-test('a menu opened before the app knows who you are follows what it learns', async () => {
+test('a chat shows once the app knows which messages are yours', async () => {
   let know;
   const state = chat(() => new Promise((done) => (know = done)));
   state.start(() => true);
-  await state.refresh();
-  const menu = new BubbleMenuState(() => state.lines);
-  menu.open = { message: state.lines[0], x: 0, y: 0 };
-  assert.equal(menu.message.own, false);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(state.loaded, false, 'your own message never shows as somebody else’s first');
   know({ agent: 'ann', name: 'Ann', paused: false });
   await new Promise((r) => setTimeout(r, 5));
+  assert.equal(state.loaded, true);
+  const menu = new BubbleMenuState(() => state.lines);
+  menu.open = { message: state.lines[0], x: 0, y: 0 };
   assert.equal(menu.message.own, true);
   state.dispose();
 });

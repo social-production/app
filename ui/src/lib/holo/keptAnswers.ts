@@ -137,12 +137,12 @@ async function change(edit: (store: IDBObjectStore) => void): Promise<void> {
 
 let opened: Promise<IDBDatabase> | undefined;
 function open(): Promise<IDBDatabase> {
-  if (typeof indexedDB === 'undefined') return Promise.reject(new Error('no storage'));
+  if (typeof indexedDB === 'undefined') return Promise.reject(new Error('no-storage'));
   opened ??= new Promise((resolve, reject) => {
     const request = indexedDB.open(DB, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE);
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('no storage'));
+    request.onerror = () => reject(request.error ?? new Error('no-storage'));
   });
   return opened;
 }
@@ -150,7 +150,7 @@ function open(): Promise<IDBDatabase> {
 const asked = <T>(request: IDBRequest<T>): Promise<T> =>
   new Promise((resolve, reject) => {
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('not read'));
+    request.onerror = () => reject(request.error ?? new Error('not-read'));
   });
 
 function sizeOf(value: unknown): number {

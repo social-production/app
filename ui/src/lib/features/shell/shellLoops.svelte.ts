@@ -44,6 +44,17 @@ const DEVICES_AFTER_MS = 10_000;
 const whole = (after: number, loop: () => () => void): (() => void) =>
   untrack(() => pageGate.spread(after, () => untrack(loop)));
 
+/** Signed out: nothing of the person stays on the device. */
+function forgetPerson(): void {
+  forgetRailCopies();
+  forgetFeedCopies();
+  forgetNames();
+  forgetReadAhead();
+  forgetNotificationCopies();
+  void forgetCallers().catch(() => undefined);
+  void forgetChats().catch(() => undefined);
+}
+
 /** Call from a component's script: registers the shell's effects for its lifetime. */
 export function startShellLoops(): void {
   // Appearance (theme, accent, font, text size) and the back-button preference, re-applied when
@@ -92,15 +103,7 @@ export function startShellLoops(): void {
   });
   $effect(() => {
     const current = connection.current;
-    if (current.status === 'signed-out') {
-      forgetRailCopies();
-      forgetFeedCopies();
-      forgetNames();
-      forgetReadAhead();
-      forgetNotificationCopies();
-      void forgetCallers().catch(() => undefined);
-      void forgetChats().catch(() => undefined);
-    }
+    if (current.status === 'signed-out') forgetPerson();
     if (current.status !== 'connected') return;
     untrack(() => useRailViewer(current.agent));
     return whole(RAIL_AFTER_MS, startActivityRail);

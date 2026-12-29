@@ -1,5 +1,6 @@
 <script lang="ts">
   import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { untrack, type Snippet } from 'svelte';
@@ -201,49 +202,51 @@
         </div>
 
         {#if menuError}<p class="pin-error" role="alert">{menuError}</p>{/if}
-        <div class="conversation-list">
-          {#if tab === 'public'}
-            <PublicChatList
-              {publicChats}
-              waiting={!!openProject}
-              onOpen={(id) => open(id, 'project')}
-              onMenu={(id, x, y) => openMenu('public', id, x, y)}
-            />
-          {:else if (openId || toAgent) && !inbox.loaded}
-            <Loading />
-          {:else if inbox.error && inbox.chats.length === 0}
-            <EmptyState icon="info" title={t("Your chats didn't load")} text={inbox.error} />
-          {:else if inbox.chats.length === 0}
-            {#if inbox.loaded}
-              <EmptyState
-                icon="send"
-                title={t('No messages yet')}
-                text={t('Start a chat with someone you work with.')}
-              >
-                <a class="empty-action" href={`${resolve('/messages')}?new=message`}
-                  >{t('New message')}</a
-                >
-              </EmptyState>
-            {:else}
-              <Loading />
-            {/if}
-          {:else}
-            {#each inbox.chats as chat (chat.id)}
-              <ChatRow
-                title={inbox.title(chat)}
-                agent={inbox.partner(chat)}
-                picture={chat.picture}
-                preview={inbox.preview(chat)}
-                time={relativeCompact(chat.last?.createdAt ?? chat.invitedAt)}
-                unread={chat.unread}
-                pinned={chat.pinned}
-                muted={chat.muted}
-                onOpen={() => open(chat.id)}
-                onMenu={(x, y) => openMenu('personal', chat.id, x, y)}
+        <TabGate at={tab}>
+          <div class="conversation-list">
+            {#if tab === 'public'}
+              <PublicChatList
+                {publicChats}
+                waiting={!!openProject}
+                onOpen={(id) => open(id, 'project')}
+                onMenu={(id, x, y) => openMenu('public', id, x, y)}
               />
-            {/each}
-          {/if}
-        </div>
+            {:else if (openId || toAgent) && !inbox.loaded}
+              <Loading />
+            {:else if inbox.error && inbox.chats.length === 0}
+              <EmptyState icon="info" title={t("Your chats didn't load")} text={inbox.error} />
+            {:else if inbox.chats.length === 0}
+              {#if inbox.loaded}
+                <EmptyState
+                  icon="send"
+                  title={t('No messages yet')}
+                  text={t('Start a chat with someone you work with.')}
+                >
+                  <a class="empty-action" href={`${resolve('/messages')}?new=message`}
+                    >{t('New message')}</a
+                  >
+                </EmptyState>
+              {:else}
+                <Loading />
+              {/if}
+            {:else}
+              {#each inbox.chats as chat (chat.id)}
+                <ChatRow
+                  title={inbox.title(chat)}
+                  agent={inbox.partner(chat)}
+                  picture={chat.picture}
+                  preview={inbox.preview(chat)}
+                  time={relativeCompact(chat.last?.createdAt ?? chat.invitedAt)}
+                  unread={chat.unread}
+                  pinned={chat.pinned}
+                  muted={chat.muted}
+                  onOpen={() => open(chat.id)}
+                  onMenu={(x, y) => openMenu('personal', chat.id, x, y)}
+                />
+              {/each}
+            {/if}
+          </div>
+        </TabGate>
 
         <button
           class="message-fab"

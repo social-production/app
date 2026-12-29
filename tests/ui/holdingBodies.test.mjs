@@ -37,14 +37,12 @@ test('without the quick copy your own cell answers', async () => {
   assert.equal((await services.holdingBodyOf('p-a'))?.id, 'a');
 });
 
-test('the managers to choose from show as they come, then as your own cell has them', async () => {
-  let answer;
-  net.own = new Promise((done) => (answer = done));
-  net.titles['p-b'] = never;
-  const shown = [];
-  const all = services.assetManagers((soFar) => shown.push(soFar.map((m) => m.id)));
-  await wait();
-  assert.deepEqual(shown, [['p-a']], 'one slow title holds up only itself');
-  answer([body('a', 'ended'), body('c')]);
-  assert.deepEqual((await all).map((m) => m.id), ['p-c']);
+test('the managers to choose from come in one go, without waiting for your own cell', async () => {
+  assert.deepEqual((await soon(services.assetManagers())).map((m) => m.id), ['p-a', 'p-b']);
+});
+
+test('with nothing in the quick copy the managers come from your own cell', async () => {
+  net.quick = Promise.resolve([]);
+  net.own = Promise.resolve([body('a', 'ended'), body('c')]);
+  assert.deepEqual((await services.assetManagers()).map((m) => m.id), ['p-c']);
 });

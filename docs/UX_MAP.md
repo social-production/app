@@ -796,7 +796,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `BubbleMenu.svelte`: web LiveChatPanel's bubble menu: profile, reply, copy, pin, edit and delete your own, and in a space's chat Report and the open report's votes (ADR 0…
 - `ChatBubble.svelte`: One message of web's LiveChatPanel (text, photos and files, reply quote, time, read receipt, hover reply), with web's "Removed for …" and serious-har…
 - `ChatComposer.svelte`: web LiveChatPanel's composer card: the reply bar, photos and files to send, the growing textarea and Send.
-- `ChatEmpty.svelte`: A chat with no messages: its empty line, or skeleton rows while it loads (no copy yet).
+- `ChatEmpty.svelte`: A chat with no messages: its empty line, or the loading mark (no copy yet).
 - `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051), a leave ("<name> left the group."), or where one of the two deleted the ch…
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
@@ -886,11 +886,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/loading/`
 
 - `ConnectionError.svelte`: Can't reach the network, after the quiet retries (option B, owner 2026-12-02):
-- `LoadingLine.svelte`: Owner's fix 3b: a thin brand line under the top bar while a page's data loads. Render it beside a skeleton; several at once draw as one (they share t…
+- `Loading.svelte`: The app's logo pulsing over three dots (drawing A, owner, 28 Dec 2026):
 - `OpeningScreen.svelte`: Owner's fix 3c (option A), without the status line (owner, 2026-12-15):
-- `SkeletonDetail.svelte`: A detail page while it loads (owner, 2026-11-18:
-- `SkeletonRows.svelte`: Owner's fix 3b: grey rows in the shape of what is coming, so the page doesn't jump when it arrives. `card` is a feed card (header, title, two lines);…
-- `StartingNote.svelte`: Above a skeleton: why it is taking minutes, when the server has just restarted (`on` is the `indexWait` store's).
+- `PageGate.svelte`: Keeps a page (or a tab) out of sight, under the loading animation, until all of it is here (ADR 0205).
+- `TabGate.svelte`: A page's tabs: one opened for the first time stays out of sight, under the loading animation, until all of it is here (ADR 0205). With the page itsel…
 
 #### `ui/src/lib/components/location/`
 
@@ -956,7 +955,6 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/people/`
 
 - `PausedBadge.svelte`: web's PausedBadge: a small "Paused" tag after a name that a bot review found to be a bot.
-- `PersonName.svelte`: A name, or a quiet grey bar in its place while it is being read (never "someone", which is only for a person who can't be found).
 - `PlaceStanding.svelte`: A picker row's second line: where they live and their standing (Detail Pages Cleanup §5). `load` reads the person (services' `cachedPerson`).
 - `ProfileHero.svelte`: The header of web's ProfilePage (classes styled by styles/profile.css).
 
@@ -1338,6 +1336,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).
+- `ShellPage.svelte`: The page in the shell: out of sight until all of it is here (ADR 0205).
 
 #### `ui/src/lib/features/urgent/`
 
@@ -1468,7 +1467,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `linkcomposer.css`: Link a project in the create flows' look (Owner Notes Mockups §5):
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
-- `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `loading.css`: What shows while something loads (ADR 0205), and the opening screen (owner's fix 3c).
 - `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):

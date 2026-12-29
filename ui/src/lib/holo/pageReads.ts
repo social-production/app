@@ -59,7 +59,7 @@ export function pageShown(): void {
   opening = false;
   release();
   clearTimeout(timer);
-  if (waiting.size > 0) giveUp(new TooLate('request timed out'));
+  if (waiting.size > 0) giveUp(new TooLate('too-late'));
   waiting.clear();
 }
 

@@ -7,7 +7,7 @@
 
 /** The engine's words for "I couldn't ask anyone", as opposed to an answer. */
 const NOT_REACHED =
-  /iroh (connect|send)|relay not connected|relay URL is known|no connection to|response timeout|No peers|Request timed out/i;
+  /iroh (connect|send)|relay not connected|relay URL is known|no connection to|response timeout|No peers|Request timed out|too-late/i;
 
 const WAITS_MS = [400, 1_200, 3_000];
 /** A read that has already taken this long isn't started over. */

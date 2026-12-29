@@ -1220,13 +1220,11 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Linux |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Linux app |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | List |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
-| Loading |  | ar bn es fr hi id pt ru zh | components/links/LinkVoteCard.svelte, components/loading/LoadingLine.svelte, components/people/PersonName.svelte |
+| Loading |  | ar bn es fr hi id pt ru zh | components/loading/Loading.svelte |
 | Loading history… |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte |
 | Loading its commons… |  | ar bn es fr hi id pt ru zh | components/assets/AssetPicker.svelte |
 | Loading older messages… |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
-| Loading open votes… |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksTab.svelte |
 | Loading your plans… The first time can take a minute. |  | ar bn es fr hi id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
-| Loading… |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/borrow/BorrowWho.svelte, features/projects/assets/RecordGiftSheet.svelte, features/projects/assets/StartFundSheet.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
 | Location |  | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, domain/eventCreate.ts, features/legal/privacy.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
 | Location intent |  | ar bn es fr hi id pt ru zh | components/create/LocationIntent.svelte |
 | Location is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
@@ -2399,7 +2397,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code. |  | ar bn es fr hi id pt ru zh | domain/policy.ts |
 | Software {noun} | `{noun}` | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Some private chats may not come back when you sign in again. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
-| Someone |  | ar bn es fr hi id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, services/calls.ts, services/chatList.ts, services/names.ts |
+| Someone |  | ar bn es fr hi id pt ru zh | components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, domain/activityNotifications.ts, domain/notifications.ts, domain/people.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, services/calls.ts, services/chatList.ts, services/names.ts, services/urgent.ts |
 | Someone else has asked for this for overlapping dates. Both go to a vote; the first to pass gets it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Someone sets up a holding body |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | Something needs a moderator now. |  | ar bn es fr hi id pt ru zh | domain/urgent.ts |
@@ -2463,7 +2461,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Stigmergy |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Still connecting. This can take a minute on a slow network. |  | ar bn es fr hi id pt ru zh | components/loading/OpeningScreen.svelte, features/shell/bootSplash.ts |
 | Still good |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Still loading |  | ar bn es fr hi id pt ru zh | components/loading/StartingNote.svelte |
+| Still loading |  | ar bn es fr hi id pt ru zh | components/loading/Loading.svelte |
 | Still open |  | ar bn es fr hi id pt ru zh | domain/activityRailHistory.ts |
 | Still out past its return date |  | ar bn es fr hi id pt ru zh | components/assets/OverdueWarning.svelte |
 | Stop managing |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte |
@@ -2610,7 +2608,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The seed keeps the private chats and sign-in records it holds for you for {n} days, then deletes them for good. | `{n}` | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it. |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | The server answered {status}. | `{status}` | ar bn es fr hi id pt ru zh | holo/gateway.ts, holo/guest.ts |
-| The server has just restarted. This can take about five minutes. |  | ar bn es fr hi id pt ru zh | components/loading/StartingNote.svelte |
+| The server has just restarted. This can take about five minutes. |  | ar bn es fr hi id pt ru zh | components/loading/Loading.svelte |
 | The short version |  | ar bn es fr hi id pt ru zh | features/legal/privacy.ts |
 | The site is updating. Please try again in a minute. |  | ar bn es fr hi id pt ru zh | holo/gateway.ts |
 | The spot under the pin |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |

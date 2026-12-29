@@ -1,5 +1,6 @@
 <script lang="ts">
   import Loading from '#lib/components/loading/Loading.svelte';
+  import TabGate from '#lib/components/loading/TabGate.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { LIVE_STAGES } from '#lib/domain/assets.ts';
@@ -186,24 +187,26 @@
   {#if error}
     <p class="assets-error" role="alert">{error}</p>
   {/if}
-  {#if shownTab === 'mine'}
-    {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<Loading />{/if}
-  {:else if shownTab === 'bodies'}
-    {#if bodies === null}
-      {#if !error}<Loading />{/if}
-    {:else}
-      <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
-      {#if !uncovered}
-        <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+  <TabGate at={shownTab}>
+    {#if shownTab === 'mine'}
+      {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<Loading />{/if}
+    {:else if shownTab === 'bodies'}
+      {#if bodies === null}
+        {#if !error}<Loading />{/if}
+      {:else}
+        <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
+        {#if !uncovered}
+          <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+        {/if}
       {/if}
+    {:else if net === null}
+      <Loading />
+    {:else if shownTab === 'assets'}
+      <NetworkAssetsTab assets={net.assets} managers={net.managers} />
+    {:else if shownTab === 'managers'}
+      <ManagersTab managers={net.managers} />
+    {:else}
+      <NetworkFundsTab funds={openFunds} bodies={bodies ?? []} />
     {/if}
-  {:else if net === null}
-    <Loading />
-  {:else if shownTab === 'assets'}
-    <NetworkAssetsTab assets={net.assets} managers={net.managers} />
-  {:else if shownTab === 'managers'}
-    <ManagersTab managers={net.managers} />
-  {:else}
-    <NetworkFundsTab funds={openFunds} bodies={bodies ?? []} />
-  {/if}
+  </TabGate>
 </section>
