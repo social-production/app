@@ -186,6 +186,61 @@
    "picture": "pictures/shell.create-menu.webp"
   },
   {
+   "id": "shell.sign-in-prompt",
+   "area": "Everywhere",
+   "name": "Sign in to take part",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "Asks someone signed out to log in or sign up, then brings them back to the same page, tab and open sheet.",
+   "from": [
+    [
+     "project.history",
+     "Yes or No, while signed out"
+    ],
+    [
+     "project.dock-guest",
+     "Sign up to join"
+    ],
+    [
+     "home.card",
+     "Support, while signed out"
+    ],
+    [
+     "thread.page",
+     "Vote or comment, while signed out"
+    ],
+    [
+     "shell.discover",
+     "Join, while signed out"
+    ]
+   ],
+   "leads": [
+    "account.sign-up"
+   ],
+   "who": "anyone",
+   "but": "Only while signed out.",
+   "on": "both",
+   "liveNear": {
+    "id": "search.results",
+    "url": "https://ui-production-333c.up.railway.app/search"
+   },
+   "file": "components/account/SignInPrompt.svelte",
+   "also": [
+    "features/shell/AuthActionNotice.svelte",
+    "features/shell/memberPages.ts",
+    "stores/signInPlace.ts"
+   ],
+   "data": "stores/authNotice.svelte.ts",
+   "tests": [
+    "sign-in-prompt",
+    "guests",
+    "sheets"
+   ],
+   "picture": "pictures/shell.sign-in-prompt.webp",
+   "sheet": "sign-in-prompt/open"
+  },
+  {
    "id": "shell.sign-in-to-create",
    "area": "Everywhere",
    "name": "Sign in to create",
@@ -375,6 +430,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "create.channel",
     "create.community",
     "channel.page",
@@ -1070,12 +1126,8 @@
      "Sign in / Sign up"
     ],
     [
-     "project.dock-guest",
-     "Sign up to join"
-    ],
-    [
-     "thread.page",
-     "Vote or comment, while signed out"
+     "shell.sign-in-prompt",
+     "Sign up"
     ],
     [
      "shell.signed-out-notice",
@@ -1790,6 +1842,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "shell.share",
     "shell.photo",
     "shell.options",
@@ -2894,6 +2947,7 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "plan.read",
     "vote.history-sheet"
    ],
@@ -2961,7 +3015,7 @@
     ]
    ],
    "leads": [
-    "account.sign-up"
+    "shell.sign-in-prompt"
    ],
    "who": "anyone",
    "but": "Only while signed out.",
@@ -5942,8 +5996,8 @@
     ]
    ],
    "leads": [
+    "shell.sign-in-prompt",
     "shell.options",
-    "account.sign-up",
     "thread.actions",
     "thread.sort-menu",
     "thread.comment"

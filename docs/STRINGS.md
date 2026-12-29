@@ -1234,7 +1234,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Location type |  | ar bn es fr hi id pt ru zh | components/location/PlaceModeRow.svelte |
 | Location will be decided later. |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte |
 | Locked |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte |
-| Log in |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte, features/account/Welcome.svelte |
+| Log in |  | ar bn es fr hi id pt ru zh | components/account/SignInPrompt.svelte, features/account/PhraseSignIn.svelte, features/account/Welcome.svelte |
 | Log in with a passkey |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
 | Look after the assets: record gifts, run funds and lend things out. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Look for what the network already has first. What you ask to borrow is voted on in Take part. |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsNote.svelte |
@@ -2364,13 +2364,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sign in to report this {item}. | `{item}` | ar bn es fr hi id pt ru zh | components/moderation/ReportControl.svelte |
 | Sign in to send it to people here. |  | ar bn es fr hi id pt ru zh | features/shell/ShareHost.svelte |
 | Sign in to support this project. |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte, features/projects/detail/detailState.svelte.ts, features/projects/feed/feedState.svelte.ts |
+| Sign in to take part |  | ar bn es fr hi id pt ru zh | components/account/SignInPrompt.svelte |
 | Sign out |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Sign out anyway |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
 | Sign out on this device. Sign back in with your 24 words, or from another device. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Sign that it went out |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
 | Sign that it’s back |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
 | Sign that you received it |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Sign up |  | ar bn es fr hi id pt ru zh | components/shell/MobileBottomNav.svelte, features/account/Welcome.svelte |
+| Sign up |  | ar bn es fr hi id pt ru zh | components/account/SignInPrompt.svelte, components/shell/MobileBottomNav.svelte, features/account/Welcome.svelte |
 | Sign up or log in |  | ar bn es fr hi id pt ru zh | components/shell/SignInToCreate.svelte |
 | Sign up to join |  | ar bn es fr hi id pt ru zh | features/projects/detail/JoinActions.svelte |
 | Sign-in failed: {e} | `{e}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
@@ -2897,6 +2898,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Voting |  | ar bn es fr hi id pt ru zh | domain/assets.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
 | Voting on #platform |  | ar bn es fr hi id pt ru zh | components/board/NetworkVoteSheet.svelte |
 | Voting passed and your pull request is approved for merge. |  | ar bn es fr hi id pt ru zh | domain/softwareNotifications.ts |
+| Voting, joining and commenting are for members. An account takes a minute and needs no email. You come straight back here afterwards. |  | ar bn es fr hi id pt ru zh | components/account/SignInPrompt.svelte |
 | Vouch for {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/ProfileMenu.svelte |
 | Vouchers |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | Waiting for a vote |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |

@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-291 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+292 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -157,6 +157,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
 | `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell |
+| `shell.sign-in-prompt` | Sign in to take part | `c/account/SignInPrompt.svelte`, `f/shell/AuthActionNotice.svelte`, `f/shell/memberPages.ts`, `stores/signInPlace.ts` | `stores/authNotice.svelte.ts` | sign-in-prompt, guests, sheets |
 | `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
 | `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
 | `shell.look-guest` | Light, dark and language, signed out | `c/shell/GuestLook.svelte`, `c/shell/ThemeChoice.svelte` | `stores/appearance.svelte.ts` | guest-look |
@@ -687,6 +688,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `JoinTicks.svelte`: The two ticks before joining, or before the first log-in on a device:
 - `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
+- `SignInPrompt.svelte`: "Sign in to take part" (owner's drawing 6, 29 Dec 2026; ADR 0204):
 
 #### `ui/src/lib/components/activities/`
 
@@ -1030,7 +1032,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `DeletingHost.svelte`: Shows an account being deleted over the app, and carries on with one that was interrupted.
 - `LockScreenOffer.svelte`: The Android app, once: Android doesn't let it ring over a locked screen yet (ADR 0181). The way there is deep in the phone's settings (owner, 29 Dec…
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
-- `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
+- `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only, or the place kept for them)…
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):
 - `PhraseSignIn.svelte`: A device that hasn't accepted this wording of the agreement asks once (ADR 0133).
 - `ProgressSteps.svelte`: Sign-up's step dots.
@@ -1329,7 +1331,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/features/shell/`
 
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
-- `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
+- `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; and "Sign in to take part" for a guest who tries something that needs an account,…
 - `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
