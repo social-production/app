@@ -2647,6 +2647,7 @@
     "commons.things",
     "commons.borrow",
     "commons.borrow-for-project",
+    "commons.asked",
     "commons.hand-over",
     "commons.start-fund",
     "commons.donate"
@@ -2659,6 +2660,7 @@
     "url": "https://ui-production-333c.up.railway.app/search"
    },
    "file": "features/projects/assets/AssetsTab.svelte",
+   "data": "features/projects/detail/detailState.svelte.ts",
    "tests": [
     "borrow",
     "sheets"
@@ -2686,6 +2688,7 @@
    ],
    "leads": [
     "commons.thing",
+    "commons.asked",
     "commons.hand-over",
     "commons.gift",
     "commons.start-fund",
@@ -2698,6 +2701,7 @@
     "url": "https://ui-production-333c.up.railway.app/assets"
    },
    "file": "features/projects/assets/AssetsTab.svelte",
+   "data": "features/projects/detail/detailState.svelte.ts",
    "tests": [
     "borrow",
     "sheets"
@@ -5207,6 +5211,44 @@
    ],
    "picture": "pictures/commons.borrow-for-project.webp",
    "sheet": "borrow/from a project"
+  },
+  {
+   "id": "commons.asked",
+   "area": "Commons",
+   "name": "Something asked for",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "What someone wants to borrow, who it is for and why, and No and Yes.",
+   "from": [
+    [
+     "project.commons",
+     "tapping something that waits for a vote"
+    ],
+    [
+     "project.commons-manager",
+     "tapping something that waits for a vote"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Voting is for members.",
+   "on": "both",
+   "liveNear": {
+    "id": "search.results",
+    "url": "https://ui-production-333c.up.railway.app/search"
+   },
+   "file": "features/projects/assets/AskedSheet.svelte",
+   "also": [
+    "features/projects/assets/AskedItem.svelte"
+   ],
+   "data": "features/projects/detail/detailState.svelte.ts",
+   "tests": [
+    "borrow",
+    "sheets"
+   ],
+   "picture": "pictures/commons.asked.webp",
+   "sheet": "asked/vote"
   },
   {
    "id": "commons.hand-over",

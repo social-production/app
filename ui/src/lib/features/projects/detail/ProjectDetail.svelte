@@ -213,7 +213,7 @@
           <ParticipationPanel {detail} {revealPlan} onRevealDone={clearVoteLink} />
         </TabPanel>
         {#if tab === 'assets'}
-          <div class="tab-panel"><AssetsTab {project} {charter} /></div>
+          <div class="tab-panel"><AssetsTab {detail} {project} {charter} /></div>
         {/if}
         {#if chatOpened}
           <TabPanel shown={tab === 'chat'} className="chat-tab">

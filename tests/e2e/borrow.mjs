@@ -60,6 +60,18 @@ await mine().getByText('Waiting for a vote').waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-3-mine.png` });
 log('asked for herself; it waits under Mine');
 
+// Tapping it under "Needs attention" opens that thing, to read about it and vote, on the same tab
+// (owner, 29 Dec 2026; it used to open Take part).
+await a.assetsTab(tomas, url.manager);
+await tomas.locator('.assets-tab .thing-row', { hasText: why }).first().locator('.thing-whole').click(slow);
+const asked = tomas.getByRole('dialog', { name: item });
+await asked.getByText(why).waitFor(slow);
+await asked.getByText('Managed by').waitFor(slow);
+await tomas.screenshot({ path: `${shots}/borrow-3b-needs-attention.png` });
+await asked.getByRole('button', { name: 'Yes', exact: true }).click(slow);
+assert.match(tomas.url(), /tab=assets/);
+log('tapping it under Needs attention opens it, with No and Yes');
+
 // 2. Only the group that keeps it is asked; it's a platform project, so founders vote too. Once enough
 // have, it is decided, and whoever comes later finds no open vote.
 const votes = [tomas, sam, maya, ann, bob].map((page) => a.voteAllYes(page, url.manager));

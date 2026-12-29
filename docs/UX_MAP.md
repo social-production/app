@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-282 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+283 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -256,8 +256,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `project.details` | Project page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte`, `c/DetailTopTabs.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, guests |
 | `project.event` | Event page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | events, private-events |
 | `project.take-part` | Project page: Take part | `f/projects/detail/ParticipationPanel.svelte`, `c/governance/PhaseStepper.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
-| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
-| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
+| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
+| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
 | `project.chat` | Project page: Chat | `f/projects/detail/ProjectChat.svelte`, `c/chat/ChatPanel.svelte` | `c/chat/chatState.svelte.ts` | public-chats, chat |
 | `project.links` | Project page: Links | `f/projects/detail/LinksTab.svelte` | `f/projects/detail/linksState.svelte.ts` | links |
 | `project.history` | Project page: History | `f/projects/detail/ProjectHistory.svelte`, `c/governance/HistoryTab.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
@@ -369,6 +369,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `commons.thing` | One thing in the commons | `c/assets/ThingSheet.svelte`, `f/projects/assets/CommonsItem.svelte` |  | borrow, sheets |
 | `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte`, `f/borrow/BorrowWho.svelte`, `f/borrow/BorrowDates.svelte` |  | borrow, oddities, sheets |
+| `commons.asked` | Something asked for | `f/projects/assets/AskedSheet.svelte`, `f/projects/assets/AskedItem.svelte` | `f/projects/detail/detailState.svelte.ts` | borrow, sheets |
 | `commons.hand-over` | Hand-over | `f/projects/assets/HandOverSheet.svelte`, `c/assets/HandOverTimeline.svelte` |  | borrow, sheets |
 | `commons.gift` | Record a gift | `f/projects/assets/RecordGiftSheet.svelte` |  | borrow, sheets |
 | `commons.start-fund` | Start a fund | `f/projects/assets/StartFundSheet.svelte` |  | sheets |
@@ -708,8 +709,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
-- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open. The whole row opens the vote, or the hand-over once it passed (owner, 24 Dec 2…
+- `RequestRows.svelte`: Requests to use assets: what, when, and Vote while one is open. The whole row opens the thing with its vote (owner, 29 Dec 2026), or the hand-over on…
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
+- `ThingAbout.svelte`: What one commons item is: its photo and description, how many there are, then who manages it and who legally holds it, each opening its own page.
 - `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
 - `ThingPic.svelte`: A commons item's own photo, or the picture for its kind while it has none (approved drawing "A project's Commons tab", 24 Dec 2026).
 - `ThingRows.svelte`: Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the network's list) or how its description starts, and in words wh…
@@ -1127,6 +1129,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 #### `ui/src/lib/features/projects/assets/`
 
+- `AskedItem.svelte`: What one request asks for, read from the project that keeps it (the borrowing side has no list of its own), with this page's vote on it.
+- `AskedSheet.svelte`: Something asked for, from "Needs attention" (owner, 29 Dec 2026:
+- `AssetsNote.svelte`: The Commons tab's last lines: how things get here, and the way to the network's commons.
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `CommonsItem.svelte`: An item opened in the Commons tab of the project that keeps it:
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
