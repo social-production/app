@@ -291,6 +291,6 @@
     onclick={() => (tab = id)}
   >
     <span class="surface-tab-label">{t(label)}</span>
-    {#if unread > 0}<CountBadge count={unread} />{/if}
+    {#if unread > 0}<span class="surface-tab-count"><CountBadge count={unread} /></span>{/if}
   </button>
 {/snippet}

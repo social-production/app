@@ -60,6 +60,18 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
 }
 
+/* The count takes no room, so the word beside it stays put when it comes (ADR 0205). */
+.shell .messages-page .surface-tab-count {
+  display: flex;
+  width: 0;
+  margin-inline-start: -6px;
+}
+
+.shell .messages-page .surface-tab-count > * {
+  flex-shrink: 0;
+  margin-inline-start: 6px;
+}
+
 .shell .messages-page .conversation-list {
   gap: 0;
   padding: 0 var(--page-gutter);
