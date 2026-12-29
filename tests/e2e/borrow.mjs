@@ -69,7 +69,7 @@ await asked.getByText(why).waitFor(slow);
 await asked.getByText('Managed by').waitFor(slow);
 await tomas.screenshot({ path: `${shots}/borrow-3b-needs-attention.png` });
 await asked.getByRole('button', { name: 'Yes', exact: true }).click(slow);
-assert.match(tomas.url(), /tab=assets/);
+assert.ok(await tomas.locator('.assets-tab').isVisible(), 'the Commons tab stays');
 log('tapping it under Needs attention opens it, with No and Yes');
 
 // 2. Only the group that keeps it is asked; it's a platform project, so founders vote too. Once enough
