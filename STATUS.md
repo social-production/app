@@ -9,7 +9,7 @@ and continue from Next."
 
 ## START HERE. The owner's list of ten (from 29 Dec 2026, ~4 pm Melbourne): before the switch and members' relays
 
-**Paused 29 Dec, 6:57 pm Melbourne, to 8:30 pm (the owner's usage). Then one agent at a time.**
+**Going again since 8:30 pm Melbourne, 29 Dec, one agent at a time (the owner's usage): first the speed branch, then the layout branch.**
 - `claude/speed-and-names` (1-3): fixes written, measured once (link votes 11.2 s to 6.6 s, notifications on a return visit 8.6 s to 2.1 s). The last commit is unfinished and untested: names in kept post copies are asked for again; nothing from private spaces is kept on the device; the grey "Send for votes" button. Also left: why `notifications.mjs` failed, `coming-back.mjs`, a check that signing out and deleting an account clear `sp_names`, `notification-copy:*`, `project-page:*` and `sp.resume`, and the full before/after table.
 - `claude/broken-and-layout`: 4, 5 and 8 done (235375e0). The last commit is unfinished and untested: 6. Then 7, 9 and 10, all approved.
 - The two branches clash only in `ui/src/lib/features/shell/shellLoops.svelte.ts`. No DNA changes in either.
