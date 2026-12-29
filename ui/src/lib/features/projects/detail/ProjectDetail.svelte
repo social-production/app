@@ -10,7 +10,7 @@
   import { slugOf } from '#lib/domain/scopes.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
-  import { linkVotesWaiting } from '#lib/services/links.ts';
+  import { linkVotesWaiting, readLinksAhead } from '#lib/services/links.ts';
   import { eventInvites, type EventInvite } from '#lib/services/eventInvites.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
@@ -71,6 +71,7 @@
 
   $effect(() => {
     void detail.open();
+    if (landing.tab === 'links') readLinksAhead(id);
     return onReturn(detail.check);
   });
 
@@ -213,7 +214,7 @@
           <ParticipationPanel {detail} {revealPlan} onRevealDone={clearVoteLink} />
         </TabPanel>
         {#if tab === 'assets'}
-          <div class="tab-panel"><AssetsTab {project} {charter} /></div>
+          <div class="tab-panel"><AssetsTab {detail} {project} {charter} /></div>
         {/if}
         {#if chatOpened}
           <TabPanel shown={tab === 'chat'} className="chat-tab">

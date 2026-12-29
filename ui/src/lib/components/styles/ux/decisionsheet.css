@@ -2,13 +2,15 @@
    kind line over a plain headline, the proposal unboxed, one thin bar and one line, and No /
    Yes at the bottom. Used by every project, plan and software vote. */
 .overlay-root.overlay-root .vote-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
   margin: 0 0 4px;
   color: var(--text-soft);
   font-size: 13px;
   font-weight: 500;
+}
+
+/* Parts wrap whole, in line with the title: centred on a phone. */
+.overlay-root.overlay-root .vote-kicker span {
+  display: inline-block;
 }
 
 .overlay-root.overlay-root .vote-kicker b {

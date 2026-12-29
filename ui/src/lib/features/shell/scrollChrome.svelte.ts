@@ -1,5 +1,7 @@
 import { untrack } from 'svelte';
 
+import { scrolled } from '#lib/stores/pageScroll.ts';
+
 /** Pages that read as a feed: home, the platform, profiles, channels and communities. */
 export function isFeedSurface(path: string): boolean {
   return (
@@ -36,7 +38,8 @@ const TOP = 60;
 
 /**
  * On a phone feed the top bar and bottom nav slide away while you scroll down and come back
- * as soon as you scroll up, as on other social apps. A route change shows them again.
+ * as soon as you scroll up, as on other social apps. A route change shows them again. On a
+ * computer those bars stay, and only what floats over the page itself goes (About's sections).
  */
 export class ScrollChrome {
   hidden = $state(false);
@@ -47,12 +50,12 @@ export class ScrollChrome {
       const { on } = route();
       untrack(() => (this.hidden = false));
       if (!on) return;
-      let last = window.scrollY;
+      let last = scrolled();
       let travel = 0;
       let frame = 0;
       const update = (): void => {
         frame = 0;
-        const y = Math.max(0, window.scrollY);
+        const y = scrolled();
         const delta = y - last;
         last = y;
         if (y < TOP) {
@@ -67,9 +70,10 @@ export class ScrollChrome {
       const onScroll = (): void => {
         if (!frame) frame = requestAnimationFrame(update);
       };
-      window.addEventListener('scroll', onScroll, { passive: true });
+      // `scroll` doesn't bubble: capturing also hears the middle column.
+      document.addEventListener('scroll', onScroll, { capture: true, passive: true });
       return () => {
-        window.removeEventListener('scroll', onScroll);
+        document.removeEventListener('scroll', onScroll, { capture: true });
         cancelAnimationFrame(frame);
       };
     });

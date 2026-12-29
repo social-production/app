@@ -13,6 +13,8 @@ const donate = (more) => ({ fund: s.fund, body: s.body, space: 'Community kitche
 const both = { ...s.body, pay: 'BSB 000-000, account 12345678' };
 const borrow = { thing: s.drill, manager: 'm1', onClose: nothing };
 const thing = { ...s.drill, managerTitle: 'Fitzroy tool library', holder: 'Fitzroy Commons Inc.' };
+const kept = { ...thing, id: 'a3', name: 'Ladder', description: 'Reaches 4 m. Two people carry it.', count: 1, lent: 0, manager: 'm1', managerTitle: 'Fitzroy tool library' };
+const wanted = (more) => ({ request: s.loan({ status: 'open', won: false, state: null, assetName: 'Ladder', note: 'Painting the hall on Saturday.' }), thing: kept, proposal: s.proposal(), asker: 'leila', canVote: true, onVote: nothing, onClose: nothing, ...more });
 const info = (item) => ({ item, busy: false, names: s.names, onVote: nothing, onDropOff: nothing, onClose: nothing });
 const batch = { open: true, here: { id: 'p1', seed: 's1', title: 'Community kitchen' }, methods: ['first_come', 'deliver'], earlier: [], onClose: nothing, onDone: nothing };
 const shared = (more) => ({ project: 'p1', view: s.list(more), title: 'Veggie boxes', me: 'maria', onChanged: async () => {}, onClose: nothing });
@@ -44,6 +46,15 @@ export default [
     states: {
       'can be borrowed': { props: { thing, manager: 'm1', managerHref: '#', holderHref: '#', onClose: nothing } },
       damaged: { props: { thing: { ...thing, damageReports: 1 }, manager: 'm1', managerHref: '#', holderHref: '#', onClose: nothing } },
+    },
+  },
+  {
+    id: 'asked', name: 'Something asked for', of: 'features/projects/assets/AskedSheet.svelte', load: () => import('#lib/features/projects/assets/AskedSheet.svelte'),
+    states: {
+      vote: { props: wanted() },
+      voted: { props: wanted({ proposal: s.proposal({ yes: 5, myVote: 'Yes' }) }) },
+      'before joining': { props: wanted({ canVote: false }) },
+      'still loading': { props: wanted({ thing: undefined, proposal: undefined, asker: undefined }) },
     },
   },
   {

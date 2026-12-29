@@ -8,13 +8,14 @@
     type DirectionsApp,
     type DirectionsTarget,
   } from '#lib/domain/directions.ts';
+  import { inNativeApp } from '#lib/services/outside.ts';
 
   /** Directions: pick a map app (owner, 2026-11-18). One row per app, the phone's own first,
    * and Copy address; each opens the app on its own and the sheet closes. */
   let { open, to, onClose }: { open: boolean; to: DirectionsTarget; onClose: () => void } =
     $props();
 
-  const apps = $derived(directionsApps(to, platformOf(navigator.userAgent)));
+  const apps = $derived(directionsApps(to, platformOf(navigator.userAgent), inNativeApp()));
   let copied = $state('');
 
   // Each app's mark: its own colour and initial (no brand artwork).
@@ -44,7 +45,13 @@
   <ul class="directions-list">
     {#each apps as app (app.id)}
       <li>
-        <a href={app.href} target="_blank" rel="noopener noreferrer" onclick={onClose}>
+        <a
+          href={app.href}
+          data-instead={app.instead}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick={onClose}
+        >
           <span class="directions-mark" style={`--app: ${TONES[app.id]}`} aria-hidden="true">
             {#if app.id === 'phone'}
               <svg viewBox="0 0 24 24"
