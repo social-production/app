@@ -24,7 +24,8 @@ A director session plans and reviews; at most two agents work, each on a branch:
 | 10 | Signed out: no light/dark switch to be found | | drawing first | | no |
 
 - **Decided by the owner, 29 Dec:** "Only call directly" is OK as drawn, but its note says more calls will **fail**, not that they will be silent. Members' relays: **one vote** for both jobs (waking phones and passing calls on), so no reset.
-- **Never make accounts on the live site.** The `phones` and `desktop` workflows sign up on live by themselves, also after each merge to main: the owner was told and decides.
+- **Test accounts on the live site are fine** (owner, 29 Dec): everything there goes before the launch.
+- **#615 approved** (all seven questions; the [brackets] are filled in before the launch). Its drawing had an old joined button; the built screen didn't. Brought up to today's main; merges when its checks and `delete-account.mjs` pass.
 
 ## Update (29 Dec 2026, ~3:45 pm Melbourne, cloud session): the switch "Only call directly" is drawn, waiting for the owner's OK
 - **Drawing:** `docs/mockups/only-call-directly.png`. Nothing is built yet. The switch is the last row of Settings › Privacy, off at first, kept on the device. A silent call says under "No audio" that the switch is on.
@@ -32,7 +33,7 @@ A director session plans and reviews; at most two agents work, each on a branch:
 - **Members' own relays need no network reset, from reading the rules (not tried):** the vote can be the one for push relays (`PushRelay`, its author is the computer), and its address can go in a note like `announce_server`, which the integrity rules already accept. That makes it one vote for both jobs, waking phones and passing calls on. A separate vote for calls would need new rules, and so a reset. The owner decides.
 - **Fake data on live:** nearly all in (signed-out feed read today). Left: the last three parts of `scripts/demo-data.sh`, all borrowing (the ladder, compost and pumpkins for the working bee, the planting day's wheelbarrow and seedlings). They need the demo people's words, which are on the owner's PC; no PC was connected to this session.
 - **Checks on GitHub:** the nightly of 29 Dec is green (`ci`, `desktop`, `phones`, on 9dc92b6b). The red `desktop` and `platforms` runs on a83ee41e are only the Mac and iPhone jobs, which were cancelled; the other systems passed.
-- **Open PRs:** #615 (18+, account deletion, privacy pages) and #609 (store texts) wait for the owner. #471 is replaced by #609. #603 and #578 clash with main and are from before the reset: look at whether anything in them is still wanted.
+- **Open PRs:** #615 (see above). #609 is merged as drafts, which closed #471. #603 and #578 clash with main: #603's fix of `scope_pictures` isn't on main yet, #578 (take out the nonce queue) belongs to the speed work.
 - **Next:** the list of ten above, then the switch, then members' relays.
 
 ## Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
