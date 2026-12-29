@@ -164,4 +164,8 @@ export const part28: Record<string, Entry> = {
   'Check your connection, then try again.': 'अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।',
   'This device already has an account. Close the app and open it again.':
     'इस डिवाइस पर पहले से एक खाता है। ऐप बंद करके फिर से खोलें।',
+  'New messages in your direct and group chats. Muted chats stay quiet.':
+    'आपकी सीधी और ग्रुप चैट के नए मैसेज। म्यूट की गई चैट शांत रहती हैं।',
+  'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
+    'आपके फ़ोन को एक बार आपकी अनुमति चाहिए। तब तक लॉक फ़ोन बजता है, लेकिन कॉल की जगह केवल एक छोटा संदेश दिखाता है।',
 };

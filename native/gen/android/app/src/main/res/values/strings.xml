@@ -7,5 +7,6 @@
     <string name="push_missed">"Missed call"</string>
     <string name="push_new">"Something new"</string>
     <string name="channel_notices">"Notifications"</string>
+    <string name="channel_messages">"Messages"</string>
     <string name="channel_calls">"Calls"</string>
 </resources>

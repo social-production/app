@@ -1,20 +1,36 @@
 /**
  * Device audio for a one-to-one call, ported from web/src/lib/calls/media.ts (ADR 0050).
  * The call screen never calls getUserMedia or RTCPeerConnection itself; the native app's
- * WebView uses these same APIs.
+ * WebView uses these same APIs, except for picking the loudspeaker (`#lib/holo/callSound.ts`).
  */
+import { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from '#lib/holo/index.ts';
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
+
+import { atDoor, guesses, likelyAfter, ownSocket } from '#lib/domain/callPorts.ts';
+import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
+
+import { PathRecorder, recordLine } from './callPathRecord.ts';
+
 /** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once
  * it is (re)connected. */
 export type AudioPathHandler = (state: 'ok' | 'failed') => void;
 
 export interface CallMedia {
   startLocalAudio(): Promise<void>;
-  createOffer(): Promise<RTCSessionDescriptionInit>;
-  acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit>;
+  /** A `round` after the first looks for a new path in the same call (an ICE restart). */
+  createOffer(round?: number): Promise<RTCSessionDescriptionInit>;
+  acceptOffer(offer: RTCSessionDescriptionInit, round?: number): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
+  /** From the next try on, also through this relay (ADR 0201). */
+  addRelay(relay: RTCIceServer): void;
+  /** This side's candidates for the present try, to say again (ADR 0200). */
+  localCandidates(): RTCIceCandidateInit[];
+  /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
+  look(): void;
+  /** The same record as one line for the call screen. */
+  keep(): Promise<string>;
   setMuted(muted: boolean): void;
   /** Route the other person's voice to the loudspeaker (true) or the default output. */
   setSpeaker(on: boolean): Promise<boolean>;
@@ -23,9 +39,10 @@ export interface CallMedia {
 
 /**
  * Browsers only let a page pick the audio output where `setSinkId` exists (Chrome, Edge,
- * Android Chrome). Safari on iPhone does not; that needs the native wrap.
+ * Android Chrome). The Android app does it for its page. Safari on iPhone does neither.
  */
 export function canSelectAudioOutput(): boolean {
+  if (phonePicksSpeaker()) return true;
   return (
     typeof window !== 'undefined' &&
     typeof HTMLMediaElement !== 'undefined' &&
@@ -65,7 +82,14 @@ class PeerAudio implements CallMedia {
   private localStream: MediaStream | null = null;
   private remoteDescriptionSet = false;
   private readonly pendingCandidates: RTCIceCandidateInit[] = [];
+  private mine: RTCIceCandidateInit[] = [];
+  /** Theirs, by their text: what is said again is added once. */
+  private theirs = new Map<string, RTCIceCandidateInit>();
+  private steps: number[] = [];
+  private readonly recorder: PathRecorder;
   private stopped = false;
+  /** The Android app: what the Speaker button says. */
+  private loud = false;
 
   constructor(
     iceServers: RTCIceServer[],
@@ -73,19 +97,44 @@ class PeerAudio implements CallMedia {
     onPath?: AudioPathHandler,
   ) {
     this.peer = new RTCPeerConnection({ iceServers });
+    this.recorder = new PathRecorder(this.peer);
     this.remoteAudio.autoplay = true;
     this.remoteAudio.setAttribute('playsinline', '');
     // In the page, not detached: some phone browsers only play an element that is.
     this.remoteAudio.hidden = true;
     document.body.append(this.remoteAudio);
-    this.peer.oniceconnectionstatechange = () => {
-      const state = this.peer.iceConnectionState;
-      if (state === 'failed') onPath?.('failed');
-      else if (state === 'connected' || state === 'completed') onPath?.('ok');
+    // Both states: where no route was ever found, Chrome's ICE state can stay "disconnected" while
+    // only the whole connection says "failed" (27 Dec 2026: a silent call that kept counting).
+    const look = (): void => {
+      const ice = this.peer.iceConnectionState;
+      if (ice === 'failed' || this.peer.connectionState === 'failed') onPath?.('failed');
+      else if (ice === 'connected' || ice === 'completed') {
+        // The page's own sound starts here and may move to the loudspeaker: put it back.
+        if (phonePicksSpeaker()) phoneSpeaker(this.loud);
+        onPath?.('ok');
+      }
+    };
+    this.peer.oniceconnectionstatechange = look;
+    this.peer.onconnectionstatechange = look;
+    const offer = (candidates: RTCIceCandidateInit[]): void => {
+      const [first] = candidates;
+      if (this.stopped || !first) return;
+      this.mine.push(...candidates);
+      // One signal for all of them: it carries `localCandidates()`.
+      onIceCandidate(first);
     };
     this.peer.onicecandidate = (event) => {
       if (this.stopped || !event.candidate) return;
-      onIceCandidate(event.candidate.toJSON());
+      const candidate = event.candidate.toJSON();
+      offer([candidate, ...likelyAfter(candidate, this.steps)]);
+      const socket = ownSocket(candidate);
+      if (!socket) return;
+      const { mine } = this;
+      void openCallDoors(socket).then(
+        // Not for a try or a call that is over by now.
+        (doors) => void (this.mine === mine && offer(doors.map((d) => atDoor(candidate, d)))),
+        () => undefined,
+      );
     };
     this.peer.ontrack = (event) => {
       const [stream] = event.streams;
@@ -100,7 +149,8 @@ class PeerAudio implements CallMedia {
   private async flushCandidates(): Promise<void> {
     this.remoteDescriptionSet = true;
     for (const candidate of this.pendingCandidates.splice(0)) {
-      await this.peer.addIceCandidate(candidate);
+      // One this browser can't read leaves the others; it must not end the call.
+      await this.addNow(candidate).catch(() => undefined);
     }
   }
 
@@ -112,6 +162,7 @@ class PeerAudio implements CallMedia {
       throw new Error('stopped');
     }
     this.localStream = stream;
+    if (phonePicksSpeaker()) phoneSpeaker(this.loud);
     for (const track of stream.getTracks()) {
       this.peer.addTrack(track, stream);
     }
@@ -120,13 +171,24 @@ class PeerAudio implements CallMedia {
     });
   }
 
-  async createOffer(): Promise<RTCSessionDescriptionInit> {
-    const offer = await this.peer.createOffer();
+  private newTry(caller: boolean, round: number): void {
+    this.mine = [];
+    this.theirs = new Map();
+    this.steps = guesses(caller, round);
+  }
+
+  async createOffer(round = 0): Promise<RTCSessionDescriptionInit> {
+    this.newTry(true, round);
+    const offer = await this.peer.createOffer({ iceRestart: round > 0 });
     await this.peer.setLocalDescription(offer);
     return this.peer.localDescription?.toJSON() ?? offer;
   }
 
-  async acceptOffer(offer: RTCSessionDescriptionInit): Promise<RTCSessionDescriptionInit> {
+  async acceptOffer(
+    offer: RTCSessionDescriptionInit,
+    round = 0,
+  ): Promise<RTCSessionDescriptionInit> {
+    this.newTry(false, round);
     await this.peer.setRemoteDescription(offer);
     await this.flushCandidates();
     const answer = await this.peer.createAnswer();
@@ -144,7 +206,31 @@ class PeerAudio implements CallMedia {
       this.pendingCandidates.push(candidate);
       return;
     }
+    await this.addNow(candidate);
+  }
+
+  private async addNow(candidate: RTCIceCandidateInit): Promise<void> {
+    const text = candidate.candidate ?? '';
+    if (this.theirs.has(text)) return;
     await this.peer.addIceCandidate(candidate);
+    this.theirs.set(text, candidate);
+  }
+
+  addRelay(relay: RTCIceServer): void {
+    const { iceServers = [], ...rest } = this.peer.getConfiguration();
+    this.peer.setConfiguration({ ...rest, iceServers: [...iceServers, relay] });
+  }
+
+  localCandidates(): RTCIceCandidateInit[] {
+    return this.mine;
+  }
+
+  look(): void {
+    void this.recorder.look().catch(() => undefined);
+  }
+
+  async keep(): Promise<string> {
+    return recordLine(await this.recorder.keep(this.mine, this.theirs.values()));
   }
 
   setMuted(muted: boolean): void {
@@ -154,6 +240,12 @@ class PeerAudio implements CallMedia {
   }
 
   async setSpeaker(on: boolean): Promise<boolean> {
+    if (phonePicksSpeaker()) {
+      const taken = phoneSpeaker(on);
+      // A phone that refuses stays as it was, and so does the button.
+      if (taken) this.loud = on;
+      return taken;
+    }
     if (!canSelectAudioOutput()) return false;
     const sinkable = this.remoteAudio as HTMLAudioElement & {
       setSinkId(id: string): Promise<void>;
@@ -174,9 +266,11 @@ class PeerAudio implements CallMedia {
 
   stop(): void {
     this.stopped = true;
+    closeCallDoors();
     this.peer.onicecandidate = null;
     this.peer.ontrack = null;
     this.peer.oniceconnectionstatechange = null;
+    this.peer.onconnectionstatechange = null;
     for (const track of this.localStream?.getTracks() ?? []) {
       track.stop();
     }
@@ -184,6 +278,7 @@ class PeerAudio implements CallMedia {
     this.remoteAudio.srcObject = null;
     this.remoteAudio.remove();
     this.peer.close();
+    phoneSoundDone();
   }
 }
 

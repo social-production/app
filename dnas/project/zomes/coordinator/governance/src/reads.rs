@@ -93,6 +93,12 @@ pub fn only_reading() {
     READING.with(|r| r.set(true));
 }
 
+/// From here on the call writes, so what it reads has to be asked for as it is then. The lists read
+/// ahead stay: a call that proposes adds nothing to the proposals it read before.
+pub fn now_writing() {
+    READING.with(|r| r.set(false));
+}
+
 /// Read `lists` hanging off each of `bases` at once, with the records in them, if this call
 /// writes nothing.
 pub fn ahead(bases: &[ActionHash], lists: &[LinkTypes]) -> ExternResult<()> {

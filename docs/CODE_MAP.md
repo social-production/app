@@ -58,6 +58,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | Vote sheets | `components/governance/` |
 | Chats and calls | `features/messages/`, `components/chat/`, `features/calls/`; network side `dnas/conversation` |
 | A call to a closed app | sending: `services/callNotices.ts`; who may ring: `services/callers.ts`; Android: `push/Calls.kt`, `push/CallNotification.kt`; browsers: `ui/static/sw-calls.js` (ADR 0181) |
+| A private message to a closed app | sending: `services/chatNotices.ts`; what a device knows of its chats: `services/chatList.ts`; the rules: `domain/chatNotices.ts`, Android `push/Chats.kt`, browsers `ui/static/sw-chats.js`; test: `tests/e2e/message-notices.mjs` (ADR 0199) |
 | The map | `features/map/`, `ui/src/lib/maps/`, pins in `domain/mapMarkers.ts` |
 | Notifications | text: `domain/*Notifications.ts`; page: `features/notifications/`; push: `services/push` |
 | Sign-up, log-in, linking a device | `features/account/`, `features/settings/link/`, `holo/account.ts`; seed side `services/gateway/src` |
@@ -68,6 +69,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | A size limit (title length, photo size) | `crates/sp_core/src/limits.rs` (changes every DNA hash) |
 | The seed node | `services/gateway/src` (`node/` runs the conductor and hosted accounts, `routes/` the HTTP API, `auth/` passkeys, proof-of-work and link codes) |
 | Desktop / phone app | `native/src` (Tauri); builds in `.github/workflows/{desktop,phones}.yml` |
+| A call's sound | `services/callMedia.ts`; finding a way: `features/calls/callPath.ts`, `domain/callPorts.ts`; on the phone's own hotspot: `native/hotspot`; why there was none: `services/callPathRecord.ts`; tried on simulated networks: `tests/net/calls.mjs` (ADR 0200); passed on by the seed: `services/call_relay` (ADR 0201) |
 | Helping while charging (Android, ADR 0183) | rules `crates/sp_charging`; `native/src/{charging,engine}.rs`; Android's side `native/gen/android/app/src/main/java/.../help`, called through `native/door`; page `ui/src/lib/features/network/PhoneStorage.svelte`; tests `tests/phone/helping.py`, `tests/e2e/charging.mjs`, scenario `helping_phone` |
 | Moving data to a new network after a rules change | `zomes/migrate`, `services/archive/src/{migrate,carry}.rs` (ADR 0131, 0146) |
 

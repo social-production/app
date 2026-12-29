@@ -4,6 +4,27 @@
  */
 export const micAsk = $state<{ open: boolean; blocked: boolean }>({ open: false, blocked: false });
 
+/** The microphone opened here before. The Android app's page and Safari are told "prompt" for ever, so
+ * without this the sheet came before every call (owner, 28 Dec 2026). */
+const WORKED = 'sp.mic.worked';
+
+export function micWorked(worked: boolean): void {
+  try {
+    if (worked) localStorage.setItem(WORKED, '1');
+    else localStorage.removeItem(WORKED);
+  } catch {
+    /* Private windows may refuse storage: it explains again next time. */
+  }
+}
+
+function workedBefore(): boolean {
+  try {
+    return localStorage.getItem(WORKED) === '1';
+  } catch {
+    return false;
+  }
+}
+
 let answer: ((go: boolean) => void) | null = null;
 
 async function micState(): Promise<PermissionState | 'unknown'> {
@@ -19,6 +40,7 @@ export async function micReady(): Promise<boolean> {
   if (navigator.webdriver) return true; // Browser tests grant a fake microphone.
   const state = await micState();
   if (state === 'granted' || state === 'unknown') return true;
+  if (state === 'prompt' && workedBefore()) return true;
   answer?.(false);
   micAsk.blocked = state === 'denied';
   micAsk.open = true;

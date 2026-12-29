@@ -84,8 +84,8 @@ self.spCalls = (() => {
     const chat = `/messages?conversation=${encodeURIComponent(caller.chat)}`;
     await registration.showNotification(caller.name, {
       body: ringing ? (list.words?.call ?? '') : (list.words?.missed ?? ''),
-      icon: '/icon-192.v5.png',
-      badge: '/badge-96.v1.png',
+      icon: caller.face ?? '/icon-192.v5.png',
+      badge: '/badge-96.v2.png',
       tag,
       renotify: ringing,
       requireInteraction: ringing,
@@ -96,5 +96,6 @@ self.spCalls = (() => {
     });
   }
 
-  return { isCall: (kind) => KINDS.includes(kind), personOf, blocked, callerOf, show };
+  const sameKey = (a, b) => same(core(a), core(b));
+  return { isCall: (kind) => KINDS.includes(kind), personOf, blocked, callerOf, sameKey, show };
 })();

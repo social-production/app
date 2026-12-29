@@ -3,5 +3,6 @@
     <string name="push_missed">"Chamada perdida"</string>
     <string name="push_new">"Há algo novo"</string>
     <string name="channel_notices">"Notificações"</string>
+    <string name="channel_messages">"Mensagens"</string>
     <string name="channel_calls">"Chamadas"</string>
 </resources>

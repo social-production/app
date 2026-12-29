@@ -1054,6 +1054,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "call_relay"
+version = "0.0.1"
+dependencies = [
+ "base64 0.22.1",
+ "crc32fast",
+ "hmac",
+ "md-5",
+ "rand 0.8.8",
+ "sha1 0.11.0",
+ "subtle",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "camino"
 version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2925,6 +2940,7 @@ dependencies = [
  "anyhow",
  "archive",
  "axum",
+ "call_relay",
  "futures-util",
  "geo",
  "holo_hash",
@@ -4285,6 +4301,13 @@ dependencies = [
  "cfg-if",
  "libc",
  "windows-link",
+]
+
+[[package]]
+name = "hotspot"
+version = "0.0.1"
+dependencies = [
+ "nix",
 ]
 
 [[package]]
@@ -6115,6 +6138,7 @@ dependencies = [
  "holo_hash",
  "holochain",
  "holochain_types",
+ "hotspot",
  "kitsune2_bootstrap_srv",
  "log",
  "mr_bundle",
@@ -6351,6 +6375,7 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "libc",
+ "memoffset",
 ]
 
 [[package]]

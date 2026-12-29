@@ -3,6 +3,7 @@
 
 pub mod account;
 mod awake;
+mod call_relay;
 mod devices;
 mod heap;
 pub mod index;
@@ -46,6 +47,9 @@ pub struct AppState {
     pub read_limit: Arc<SignupLimit>,
     /// Reach tests (`/reach`) per IP per day.
     pub reach_limit: Arc<SignupLimit>,
+    /// The relay for calls (ADR 0201), if this node runs one, and its passes per IP per day.
+    pub call_relay: Option<Arc<::call_relay::Relay>>,
+    pub call_relay_limit: Arc<SignupLimit>,
     /// Web Push to the browsers of hosted agents (ADR 0108).
     pub pusher: Arc<::push::Pusher>,
     /// Whose signals the seed node hears for push (ADR 0108).
@@ -93,6 +97,7 @@ pub fn router(state: AppState) -> Router {
         .route("/index/network", get(index::network))
         .route("/public/read", post(public::read))
         .route("/reach", post(reach::reach))
+        .route("/call/relay", post(call_relay::pass))
         .route("/locations/search", get(locations::search))
         .route("/locations/reverse", get(locations::reverse))
         .route("/ws", get(ws_proxy::upgrade))

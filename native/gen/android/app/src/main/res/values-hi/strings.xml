@@ -3,5 +3,6 @@
     <string name="push_missed">"मिस्ड कॉल"</string>
     <string name="push_new">"कुछ नया है"</string>
     <string name="channel_notices">"सूचनाएँ"</string>
+    <string name="channel_messages">"मैसेज"</string>
     <string name="channel_calls">"कॉल"</string>
 </resources>

@@ -8,6 +8,7 @@ import { t } from '#lib/i18n/index.ts';
 import { untrack } from 'svelte';
 import { page } from '$app/state';
 import { connect, finishSignUp } from '#lib/services/account.ts';
+import { forgetChats } from '#lib/services/chatList.ts';
 import { forgetCallers } from '#lib/services/callers.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
@@ -67,6 +68,7 @@ export function startShellLoops(): void {
       forgetPageCopies();
       forgetFeedCopies();
       void forgetCallers().catch(() => undefined);
+      void forgetChats().catch(() => undefined);
     }
     if (current.status !== 'connected') return;
     return untrack(() => startActivityRail(current.agent));

@@ -28,6 +28,7 @@ const pass = (who, ...steps) => ({ person: sodium.to_hex(who.raw), steps });
 const [ann, annPhone, annDesk, eve, evePhone, browser] = Array.from({ length: 6 }, person);
 const CHAT = 'ann.direct.1';
 let shown;
+let windows = [];
 let kept;
 const listeners = {};
 
@@ -36,6 +37,7 @@ const self = {
   navigator: { language: 'en' },
   location: { origin: 'https://example.org' },
   addEventListener: (name, listener) => (listeners[name] = listener),
+  clients: { matchAll: async () => windows },
   registration: {
     getNotifications: async ({ tag }) => shown.filter((n) => n.tag === tag),
     showNotification: async (title, options) => {
@@ -60,7 +62,10 @@ const indexedDB = {
 };
 const context = vm.createContext({
   self, indexedDB, atob, URL, URLSearchParams, TextEncoder, TextDecoder, Uint8Array, queueMicrotask,
-  importScripts: () => vm.runInContext(file('sw-calls.js'), context),
+  MessageChannel, setTimeout, clearTimeout,
+  importScripts: () => {
+    for (const name of ['sw-calls.js', 'sw-chats.js']) vm.runInContext(file(name), context);
+  },
 });
 vm.runInContext(file('sw.js'), context);
 
@@ -88,6 +93,7 @@ const fromPhone = () => pass(ann, step(ann, ann, annPhone));
 
 beforeEach(() => {
   shown = [];
+  windows = [];
   kept = {
     me: { secret: browser.secret },
     callers: {
@@ -158,4 +164,114 @@ test('other notices show as before', async () => {
   const reply = { kind: 'reply', category: 'comments', title: 'Eve replied', body: 'Hi', link: '/x' };
   const [n] = await push(evePhone, pass(eve, step(eve, eve, evePhone)), reply);
   assert.deepEqual([n.title, n.body], ['Eve replied', 'Hi']);
+});
+
+// Private chats (ADR 0199).
+const GROUP = 'bob.group.7';
+const message = (body, chat = CHAT, kind = 'message') => ({
+  kind, category: 'messages', title: 'Whatever they say', body, link: `/messages?conversation=${chat}`,
+});
+const annSays = (...args) => push(annPhone, fromPhone(), message(...args));
+const eveSays = (...args) => push(evePhone, pass(eve, step(eve, eve, evePhone)), message(...args));
+/** What the page wrote down: a chat with Ann and a group with her and the browser's owner. */
+function knows({ quiet = false } = {}) {
+  kept.chats = {
+    chats: [
+      { chat: CHAT, group: false, title: '', quiet, people: [agent(ann)] },
+      { chat: GROUP, group: true, title: 'Garden', quiet: false, people: [agent(ann)] },
+    ],
+    names: { [agent(ann)]: 'Ann' },
+    words: { message: 'New message', photo: 'Фото', hidden: 'Hidden' },
+  };
+}
+const texts = () => shown.map((n) => [n.title, n.body]);
+
+test('a message shows its sender as you know them, and in a group which one', async () => {
+  knows();
+  await annSays('See you at 6');
+  await annSays('Photo', GROUP);
+  assert.deepEqual(texts(), [['Ann', 'See you at 6'], ['Ann · Garden', 'Фото']]);
+  assert.equal(shown[0].data.link, `/messages?conversation=${CHAT}`);
+});
+
+test('ten quick messages: one notification with the last words, one sound', async () => {
+  knows();
+  const loud = [];
+  for (let i = 1; i <= 10; i++) loud.push((await annSays(`${i}`)).at(-1).renotify);
+  assert.deepEqual(texts(), [['Ann', '10']]);
+  assert.deepEqual(loud, [true, ...Array(9).fill(false)]);
+  assert.equal(shown[0].silent, true);
+  shown[0].data.heard -= 61_000;
+  assert.equal((await annSays('a minute later')).at(-1).renotify, true);
+});
+
+test('a mention in a chat is the same one notification', async () => {
+  knows();
+  await annSays('hello');
+  await annSays('@me look', CHAT, 'mention');
+  assert.deepEqual(texts(), [['Ann', '@me look']]);
+});
+
+test('a muted chat stays quiet, mentions included', async () => {
+  knows({ quiet: true });
+  await annSays('hello');
+  await annSays('@me', CHAT, 'mention');
+  assert.deepEqual(shown, []);
+});
+
+test('the words of someone who is not in the chat are never shown', async () => {
+  knows();
+  await eveSays('trust me');
+  assert.deepEqual(shown, [], 'a direct chat has two people');
+  await eveSays('trust me', GROUP);
+  await eveSays('trust me', 'eve.direct.9');
+  await eveSays('trust me', 'eve.direct.10');
+  assert.deepEqual(texts(), [['Garden', 'New message'], ['Social Production', 'New message']]);
+});
+
+test('a blocked person, and a copy that does not say who sent it, show nothing', async () => {
+  knows();
+  kept.callers.blocked = [agent(ann)];
+  await annSays('hello');
+  assert.deepEqual(shown, []);
+  let done;
+  listeners.push({ data: { json: () => message('unsealed') }, waitUntil: (p) => (done = p) });
+  await done;
+  assert.deepEqual(shown, []);
+});
+
+test('nothing while the chat is on screen here; another page in view changes nothing', async () => {
+  knows();
+  const page = (chats, visibilityState = 'visible') => ({
+    visibilityState,
+    postMessage: (_ask, [port]) => { port.postMessage(chats); port.close(); },
+  });
+  windows = [page([]), page([CHAT])];
+  await annSays('you are reading this');
+  assert.deepEqual(shown, []);
+  windows = [page([CHAT], 'hidden'), page([GROUP])];
+  await annSays('and not this');
+  assert.deepEqual(texts(), [['Ann', 'and not this']]);
+});
+
+test('Settings on this device: categories, and showing what it is about', async () => {
+  knows();
+  kept.choices = { off: ['messages'], details: true };
+  await annSays('hello');
+  assert.deepEqual(shown, []);
+  await annSays('@me', CHAT, 'mention');
+  assert.equal(shown.length, 1, 'mentions are Comments too');
+  kept.choices = { off: ['messages', 'comments'], details: true };
+  shown = [];
+  await annSays('@me', CHAT, 'mention');
+  const reply = { kind: 'reply', category: 'comments', title: 'Ann replied', body: 'x', link: '/x' };
+  await push(annPhone, fromPhone(), reply);
+  assert.deepEqual(shown, []);
+  kept.choices = { off: [], details: false };
+  await annSays('a secret');
+  await push(annPhone, fromPhone(), reply);
+  assert.deepEqual(texts(), [
+    ['Social Production', 'Hidden'],
+    ['Something new on Social Production', ''],
+  ]);
 });

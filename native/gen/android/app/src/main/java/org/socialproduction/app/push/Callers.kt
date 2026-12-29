@@ -10,7 +10,8 @@ import org.json.JSONObject
  * (`ui/src/lib/services/callers.ts`); until it has, nobody rings.
  */
 object Callers {
-    class Caller(val chat: String, val name: String)
+    /** `face`: their picture, as a `data:image/jpeg;base64,` address. */
+    class Caller(val chat: String, val name: String, val face: String = "")
 
     private const val PREFS = "sp-callers"
 
@@ -29,8 +30,8 @@ object Callers {
     fun find(ctx: Context, chat: String, person: ByteArray): Caller? {
         val callers = list(ctx).optJSONArray("callers") ?: return null
         return callers.objects()
-            .firstOrNull { it.optString("chat") == chat && same(it.optString("person"), person) }
-            ?.let { Caller(chat, it.optString("name")) }
+            .firstOrNull { it.optString("chat") == chat && Keys.same(it.optString("person"), person) }
+            ?.let { Caller(chat, it.optString("name"), it.optString("face")) }
     }
 
     /** Whether you blocked this person, or this device of theirs. */
@@ -38,12 +39,9 @@ object Callers {
         val blocked = list(ctx).optJSONArray("blocked") ?: return false
         return (0 until blocked.length()).any {
             val key = blocked.optString(it)
-            same(key, person) || same(key, from)
+            Keys.same(key, person) || Keys.same(key, from)
         }
     }
-
-    private fun same(agent: String, key: ByteArray): Boolean =
-        runCatching { Keys.core(Keys.agent(agent)).contentEquals(Keys.core(key)) }.getOrDefault(false)
 
     private fun JSONArray.objects() = (0 until length()).mapNotNull { optJSONObject(it) }
 }

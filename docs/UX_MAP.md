@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-287 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+288 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -198,6 +198,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `account.confirm-device` | Add this device? | `f/settings/link/LinkConfirm.svelte` |  | devices, sheets |
 | `account.offer-passkey` | Offer: a passkey | `f/account/PasskeyOffer.svelte` |  | accounts, sheets |
 | `account.offer-notifications` | Offer: notifications | `f/account/NotifyOffer.svelte` |  | sheets |
+| `account.offer-lock-screen` | Offer: calls on the lock screen | `f/account/LockScreenOffer.svelte` |  |  |
 | `account.not-saved-yet` | Signing out before the account is saved | `c/account/LeaveDialogs.svelte`, `f/account/AccountGate.svelte` |  | sheets |
 
 ### Home
@@ -616,7 +617,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | URL | Page file | Mounts |
 | --- | --- | --- |
-| `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
+| `/` | `ui/src/routes/+page.svelte` | `account/LockScreenOffer`, `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
 | `/agreement` | `ui/src/routes/agreement/+page.svelte` | `legal/AgreementPage` |
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
@@ -1020,6 +1021,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `AccountGate.svelte`: `guests`: signed-out people see the page too (web's public pages; reads go through the gateway, holo/guest.ts).
 - `DeleteAccountPage.svelte`: The public "how to delete your account" page both app stores ask for (ADR 0147).
 - `DeletingHost.svelte`: Shows an account being deleted over the app, and carries on with one that was interrupted.
+- `LockScreenOffer.svelte`: The Android app, once: Android doesn't let it ring over a locked screen yet (ADR 0181). The way there is deep in the phone's settings (owner, 29 Dec…
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
 - `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):

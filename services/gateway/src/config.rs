@@ -30,6 +30,10 @@ pub struct Config {
     /// Minutes without an open page after which a browser account's app sleeps (ADR 0149).
     /// `0` keeps every account awake.
     pub sleep_after_minutes: u32,
+    /// Where phones reach this node's relay for calls, `host:port` (ADR 0201); none, no relay.
+    pub call_relay: Option<String>,
+    /// The port the relay listens on, TCP.
+    pub call_relay_port: u16,
 }
 
 impl Config {
@@ -50,8 +54,19 @@ impl Config {
             db_max_readers: env_num("DB_MAX_READERS", 16),
             restart_after_upgrade: env_or("RESTART_AFTER_UPGRADE", "1") != "0",
             sleep_after_minutes: env_num("SLEEP_AFTER_MINUTES", 10),
+            call_relay: call_relay_address(|key| std::env::var(key).ok()),
+            call_relay_port: env_num("CALL_RELAY_PORT", 3478),
         }
     }
+}
+
+/// `CALL_RELAY_ADDRESS`, or what Railway sets by itself once the service has a TCP proxy.
+fn call_relay_address(env: impl Fn(&str) -> Option<String>) -> Option<String> {
+    let set = |key| env(key).filter(|v| !v.is_empty());
+    set("CALL_RELAY_ADDRESS").or_else(|| {
+        let domain = set("RAILWAY_TCP_PROXY_DOMAIN")?;
+        Some(format!("{domain}:{}", set("RAILWAY_TCP_PROXY_PORT")?))
+    })
 }
 
 /// `LAIR_PASSPHRASE` unlocks every hosted agent's key. Required; losing it loses them all.
@@ -70,4 +85,25 @@ fn env_num<T: std::str::FromStr>(key: &str, default: T) -> T {
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(default)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::call_relay_address;
+
+    #[test]
+    fn the_relay_is_where_it_was_set_or_where_railway_put_it() {
+        let railway = |key: &str| match key {
+            "RAILWAY_TCP_PROXY_DOMAIN" => Some("a.proxy.rlwy.net".to_string()),
+            "RAILWAY_TCP_PROXY_PORT" => Some("15140".to_string()),
+            _ => None,
+        };
+        assert_eq!(
+            call_relay_address(railway).as_deref(),
+            Some("a.proxy.rlwy.net:15140")
+        );
+        let own = |key: &str| (key == "CALL_RELAY_ADDRESS").then(|| "me:1".to_string());
+        assert_eq!(call_relay_address(own).as_deref(), Some("me:1"));
+        assert_eq!(call_relay_address(|_| None), None);
+    }
 }

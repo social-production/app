@@ -40,6 +40,9 @@ pub async fn serve(
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
     let relay = push_relay(&node, &store, &config).await?;
+    // Before the relay for calls takes its port: on 28 Dec 2026 Railway gave both the same one, the
+    // relay was first, and the site stayed down.
+    let listener = tokio::net::TcpListener::bind(config.bind_addr).await?;
     let state = routes::AppState {
         store,
         pusher,
@@ -57,6 +60,8 @@ pub async fn serve(
         // A guest's project page polls its chat every few seconds: an hour is ~1,500 reads.
         read_limit: Arc::new(auth::ratelimit::SignupLimit::new(20_000)),
         reach_limit: Arc::new(auth::ratelimit::SignupLimit::new(50)),
+        call_relay: call_relay(&config).await,
+        call_relay_limit: Arc::new(auth::ratelimit::SignupLimit::new(1000)),
         links: Arc::new(auth::linkcodes::LinkCodes::default()),
         started: std::time::Instant::now(),
         geo: Arc::new(geo::Geo::new(geo::Settings::from_env())?),
@@ -75,7 +80,6 @@ pub async fn serve(
         state.store.clone(),
         state.config.sleep_after_minutes,
     ));
-    let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
     tracing::info!(addr = %bound, "gateway listening");
     on_bound(bound);
@@ -83,6 +87,24 @@ pub async fn serve(
         .with_graceful_shutdown(shutdown)
         .await?;
     Ok(())
+}
+
+/// Passes the sound of calls on (ADR 0201), if phones can reach this node for it. A port that is taken
+/// costs only the relay, not the node.
+async fn call_relay(config: &Config) -> Option<Arc<::call_relay::Relay>> {
+    config.call_relay.as_ref()?;
+    let address = (std::net::Ipv4Addr::UNSPECIFIED, config.call_relay_port);
+    let listener = match tokio::net::TcpListener::bind(address).await {
+        Ok(listener) => listener,
+        Err(e) => {
+            tracing::warn!(error = %e, "call relay: not started");
+            return None;
+        }
+    };
+    tracing::info!(port = config.call_relay_port, "call relay");
+    let relay = Arc::new(::call_relay::Relay::default());
+    tokio::spawn(::call_relay::serve(relay.clone(), listener));
+    Some(relay)
 }
 
 /// The seed is the network's first push relay (ADR 0150).

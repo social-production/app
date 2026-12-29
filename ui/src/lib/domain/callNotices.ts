@@ -28,6 +28,8 @@ export interface Caller {
   chat: string;
   person: string;
   name: string;
+  /** Their picture, small, as a data address (services/callFaces.ts). */
+  face?: string;
 }
 
 /** What a device keeps so it can judge a push by itself, with the network out of reach. */

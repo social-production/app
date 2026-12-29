@@ -69,7 +69,9 @@ export async function approveRelay() {
     await phraseSignIn(page, phrase.split(' '));
     await page.goto(`${BASE}/network`);
     const support = page.locator('#push-relays').getByRole('button', { name: 'Support' });
-    await support.click({ timeout: 60_000 });
+    await support.waitFor({ timeout: 60_000 });
+    // Pressing it again would take the support back: an earlier test on this seed may have pressed it.
+    if ((await support.getAttribute('aria-pressed')) !== 'true') await support.click();
     await page.locator('#push-relays [aria-pressed="true"]', { hasText: 'Support' }).waitFor({ timeout: 60_000 });
     if (phrase === founders.at(-1).phrase)
       await page.locator('#push-relays .hb-standing', { hasText: 'Approved' }).waitFor({ timeout: 60_000 });

@@ -24,6 +24,10 @@
 -keepclassmembers class org.socialproduction.app.push.PushBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+# A call on the phone's own hotspot (ADR 0200): the page asks through window.SpNearby.
+-keepclassmembers class org.socialproduction.app.NearbyBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
 # Helping while charging (ADR 0183): the page calls HelpBridge through window.SpHelp, and the native
 # library knows HelpEngine by name.
 -keepclassmembers class org.socialproduction.app.help.HelpBridge {
@@ -38,6 +42,10 @@
 }
 # The page tells ScreenEdges its theme through window.SpTheme (ADR 0179).
 -keepclassmembers class org.socialproduction.app.ScreenEdges {
+    @android.webkit.JavascriptInterface <methods>;
+}
+# A call's Speaker button: the page calls CallSound through window.SpSound.
+-keepclassmembers class org.socialproduction.app.CallSound {
     @android.webkit.JavascriptInterface <methods>;
 }
 # The page takes Android's Back button through window.SpBack.

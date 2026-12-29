@@ -54,7 +54,20 @@ function stored(key: string): boolean {
 export async function sendSignal(to: string, data: Uint8Array): Promise<void> {
   const [dna] = await inboxCell();
   const { ws } = await connection();
-  await ws.sendDirectSignal({ dna_hash: dna, agents: await reachOf(to), signal: data });
+  await ws.sendDirectSignal({ dna_hash: dna, agents: await reachNow(to), signal: data });
+}
+
+/** A call sends a burst (an offer and each candidate, ADR 0200), and asking a phone's network who
+ * someone's devices are can take a second and a half: one answer serves the burst, in its order. */
+const REACH_MS = 5_000;
+const reached = new Map<string, { at: number; devices: Promise<Uint8Array[]> }>();
+function reachNow(person: string): Promise<Uint8Array[]> {
+  const known = reached.get(person);
+  if (known && Date.now() - known.at < REACH_MS) return known.devices;
+  const devices = reachOf(person);
+  reached.set(person, { at: Date.now(), devices });
+  devices.catch(() => reached.delete(person));
+  return devices;
 }
 
 function reachOf(person: string): Promise<Uint8Array[]> {
@@ -68,7 +81,7 @@ export async function devicesOf(person: string): Promise<string[]> {
 
 /** Whose device this is (ADR 0175); asked once for each. */
 const people = new Map<string, Promise<string>>();
-function personBehind(device: string): Promise<string> {
+export function personBehind(device: string): Promise<string> {
   let person = people.get(device);
   if (!person) {
     person = callZome<Uint8Array>(

@@ -1,6 +1,8 @@
 import { t } from '#lib/i18n/index.ts';
 import type { CallEnvelope } from '#lib/domain/calls.ts';
+import type { CallMedia } from '#lib/services/callMedia.ts';
 
+import { candidatesIn, roundIn } from './callPath.ts';
 import type { CallSession } from './callSession.svelte.ts';
 
 /** web's session.ts `handleEnvelope`: what each signal from the other person does. */
@@ -12,14 +14,6 @@ function descriptionFrom(
   const type = payload?.['type'];
   if (typeof sdp !== 'string' || (type !== 'offer' && type !== 'answer')) return null;
   return { type, sdp };
-}
-
-function candidateFrom(
-  payload: Record<string, unknown> | null | undefined,
-): RTCIceCandidateInit | null {
-  const candidate = payload?.['candidate'];
-  if (!candidate || typeof candidate !== 'object') return null;
-  return candidate as RTCIceCandidateInit;
 }
 
 /** Any failure while setting up audio ends the call on both phones. */
@@ -66,25 +60,64 @@ function accepted(session: CallSession, envelope: CallEnvelope): void {
   session.patch({ connecting: true });
   session.connectSoon();
   void orHangUp(session, async () => {
+    session.path.waiting = true;
     const offer = await (await session.ensureMedia()).createOffer();
     session.offer = { type: offer.type, sdp: offer.sdp, device };
     session.send('offer', session.offer);
+    session.path.begin();
   });
 }
 
 function offered(session: CallSession, envelope: CallEnvelope): void {
-  // Only the device that pressed Accept answers, and only once: the offer may be repeated.
-  if (session.role !== 'callee' || !session.view.connecting || session.answering) return;
+  // Only the device that pressed Accept answers.
+  if (session.role !== 'callee' || !(session.view.connecting || session.answering)) return;
   const to = deviceIn(envelope);
   const offer = descriptionFrom(envelope.payload);
   if (!offer || (to && to !== session.device)) return;
+  const { path } = session;
+  const round = roundIn(envelope.payload);
+  if (session.answering) {
+    // An offer said again: our answer got lost, or is still being made. A later round: the path
+    // failed, and the caller is trying another.
+    if (round === path.round && path.answer) session.send('answer', path.answer);
+    if (round > path.round) void answerAgain(session, offer, round).catch(() => path.stop());
+    return;
+  }
   session.answering = true;
+  path.round = round;
   void orHangUp(session, async () => {
     const media = session.media ?? (await session.ensureMedia());
-    const answer = await media.acceptOffer(offer);
-    session.send('answer', { type: answer.type, sdp: answer.sdp });
+    await answerWith(session, media, offer);
     session.patch({ phase: 'active', connectedAt: Date.now(), connecting: false });
   });
+}
+
+async function answerWith(
+  session: CallSession,
+  media: CallMedia,
+  offer: RTCSessionDescriptionInit,
+): Promise<void> {
+  const { path } = session;
+  const { round } = path;
+  const { type, sdp } = await media.acceptOffer(offer, round);
+  if (session.path !== path || path.round !== round) return;
+  path.answer = { type, sdp, round };
+  session.send('answer', path.answer);
+  path.begin();
+}
+
+async function answerAgain(
+  session: CallSession,
+  offer: RTCSessionDescriptionInit,
+  round: number,
+): Promise<void> {
+  if (!session.media) return;
+  session.path.round = round;
+  session.path.answer = null;
+  // The second new try: by now it is worth telling, as on the caller's side.
+  if (round > 1) session.path.tell();
+  await session.path.withRelay();
+  await answerWith(session, session.media, offer);
 }
 
 /** Another of this person's devices answered: stop ringing here. */
@@ -96,8 +129,13 @@ function taken(session: CallSession, envelope: CallEnvelope): void {
 
 function answered(session: CallSession, envelope: CallEnvelope): void {
   const answer = descriptionFrom(envelope.payload);
-  const media = session.media;
-  if (!answer || !media || session.view.phase !== 'calling') return;
+  const { media, path } = session;
+  if (!answer || !media || !path.waiting || roundIn(envelope.payload) !== path.round) return;
+  path.answered();
+  if (session.view.phase === 'active') {
+    void media.acceptAnswer(answer).catch(() => path.stop());
+    return;
+  }
   void orHangUp(session, async () => {
     await media.acceptAnswer(answer);
     session.patch({ phase: 'active', connectedAt: Date.now(), connecting: false });
@@ -144,13 +182,10 @@ export function handleEnvelope(session: CallSession, envelope: CallEnvelope): vo
     case 'answer':
       if (caller) answered(session, envelope);
       return;
-    case 'ice': {
-      const candidate = candidateFrom(envelope.payload);
-      if (candidate && session.media) {
-        void session.media.addIceCandidate(candidate).catch(() => {
-          /* A late candidate after hangup is ignored. */
+    case 'ice':
+      for (const candidate of candidatesIn(envelope.payload))
+        void session.media?.addIceCandidate(candidate).catch(() => {
+          /* One for a try or a call that is over; it is said again if it is still wanted. */
         });
-      }
-    }
   }
 }

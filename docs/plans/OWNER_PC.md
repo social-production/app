@@ -13,55 +13,42 @@ page or Railway's variables.
    account back, with its name, chats and projects, and not a new empty one.
 2. **Two desktops** (SEEDLESS B3). If you have a second computer: one desktop on the default
    Storage, the second with `SP_STORAGE=light`. The second should get its feed from the first.
+3. **Finish the fake data.** Only 3 people are in. It stopped at the old limit of 5 sign-ups a day per
+   connection; the limit is 50 now. Run `scripts/demo-data.sh` again with the folder used before (the
+   command is in [docs/DEPLOYMENT.md](../DEPLOYMENT.md), "The reset", step 5). It takes 30 to 60 minutes.
+   Keep that folder: it holds the made-up people's words, and it must never go into the repository.
 
-## 2. Desktop updates (about 10 minutes)
-Follow [docs/DESKTOP_UPDATES.md](../DESKTOP_UPDATES.md): make the update key, back it up in your
-password manager, add `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (secrets)
-and `SP_UPDATER_PUBKEY` (variable). Then tell Claude, who checks the first signed release and
-that an installed desktop offers "Update to … and restart".
+## 2. Keys: made, now keep them safe
+Nothing to make here any more. The desktop update key, the Android signing key and Firebase (the
+Google service that wakes a closed Android phone) are set up and in use. **Don't make new ones:**
+installed apps accept updates only from the keys they know. What is left:
+- Check that the desktop update key, the `.jks` file, their passwords and the Firebase JSON file are
+  in your password manager, and that a second trusted person can reach them.
+- Check that Firebase has a second trusted person as **Owner** (Project settings → Users and permissions).
 
-## 3. Android signing key (about 10 minutes)
-The key that proves future Android updates come from you. Lose it and phones can't update.
-1. With Java installed (Android Studio includes it):
-   ```
-   keytool -genkeypair -v -keystore social-production-upload.jks -alias upload \
-     -keyalg RSA -keysize 4096 -validity 10000
-   ```
-   Use one password for both prompts (the build reads one).
-2. Back up the `.jks` file and the password in your password manager.
-3. GitHub → `social-production/app` → Settings → Secrets and variables → Actions → New secret:
-   - `ANDROID_KEYSTORE`: the file as base64 (`base64 -w0 social-production-upload.jks` on Linux,
-     `base64 -i social-production-upload.jks` on macOS, `[Convert]::ToBase64String([IO.File]::ReadAllBytes("social-production-upload.jks"))` in PowerShell)
-   - `ANDROID_KEY_ALIAS`: `upload`
-   - `ANDROID_KEY_PASSWORD`: the password
-4. The next nightly (or Actions → phones → Run workflow) publishes a signed APK on the
-   `android-latest` release.
+How they were set up: [docs/DESKTOP_UPDATES.md](../DESKTOP_UPDATES.md) and ADR 0150.
 
-## 4. Firebase, so Android phones get notifications while closed (about 20 minutes)
-ADR 0150. Free.
-1. [console.firebase.google.com](https://console.firebase.google.com) → Add project
-   "Social Production" (analytics off).
-2. Add an Android app with package name `org.socialproduction.app`.
-3. From Project settings → General, copy into GitHub secrets: `FCM_APP_ID` (App ID),
-   `FCM_PROJECT_ID`, `FCM_API_KEY` (Web API key), `FCM_SENDER_ID` (Cloud Messaging sender ID).
-   These are app settings, not sending keys.
-4. Project settings → Service accounts → Generate new private key. That JSON file **is** a
-   sending key: put its whole contents in Railway's `seed-node` variable `RELAY_FCM_ACCOUNT`
-   (docs/DEPLOYMENT.md), and keep a copy in your password manager. Don't put it in GitHub.
-5. Project settings → Users and permissions → add a second trusted person as **Owner**, so the
-   group doesn't lose notifications if you lose access. Firebase only carries "something's new"
-   wake-ups; it never sees messages or accounts, and any relay the group approves can send them.
+## 3. Choose a relay for calls
+On 27 Dec a call between a phone and a PC connected without sound. When two networks can't reach
+each other directly, the sound needs a relay, and none is set up. The options, prices and a
+recommendation are in a comment on the pull request that brought this page up to date (28 Dec 2026).
+Say which one you want; Claude then builds our side and tells you which account to open.
 
-## 5. On your phones (about 30 minutes, after 3 and 4)
-- **Android:** install the APK from About › Get the app (allow installs from the browser once).
-  Sign up a test account, log in with a phrase on a second device, scan a QR code to link a
-  device, send a chat, join a project, close the app and have someone message you (a
-  notification should arrive), and take a call with the app closed (full-screen ring).
+## 4. On your phones (about 30 minutes)
+**First install Android version 0.1.167 or later**, from About › Get the app: older ones don't ring
+while closed. Private chat both ways and a call with the app open already worked on 27 Dec. Still to try:
+- **Ringing:** close the app and have someone call you. Then again with the screen locked.
+- **Messages:** close the app and have someone write to you. A notification should come.
+- **Votes:** vote and undo it within 5 seconds. Vote again and change it.
+- **Keyboard:** start a new proposal and type. The field should stay above the buttons.
+- **Call sound:** call between two separate networks, for example home Wi-Fi and another person's mobile
+  data. Not a PC on the phone's own hotspot. Without a relay it can stay silent; then the call should say so.
 - **iPhone (browser for now):** open the site in Safari, Share → Add to Home Screen, sign in,
   check the QR camera and notifications.
+
 Tell Claude anything that looks wrong, with a screenshot.
 
-## 6. Store accounts (when you can)
+## 5. Store accounts (when you can)
 - **Google Play** ($25 USD once): a personal developer account, then a closed test with 12+
   testers for 14 days before it can go public. The store texts and privacy answers are drafted
   in PR #471 (unpublished until you approve them). Add a second trusted person as an admin in
@@ -71,7 +58,8 @@ Tell Claude anything that looks wrong, with a screenshot.
 - Keep the Android signing key and the desktop update key in a password manager a second trusted
   person can also reach.
 
-## 7. Launch
-When the phone apps are ready, say **"launch"** to a session. It merges `claude/launch-dna`
-(a fresh network), and you and your wife sign up first: the first two accounts are the
-founders.
+## 6. Launch
+The big release of 27 Dec is live on a test network, and its first moderators are two test founders.
+When the phone apps are ready, say **"launch"** to a session. It starts one more fresh network, and
+you and one family member sign up there first, on the website: the first two accounts become the founders.
+No fake data goes on that network.

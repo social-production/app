@@ -22,13 +22,19 @@ struct Envelope {
 /// caller's pass, so its service worker can tell who is calling; this copy says neither.
 const CALLS: [&str; 3] = ["call", "missed-call", "call-over"];
 
+/// Whether a notice is about a private chat (ADR 0199). Like a call's it goes through the relays
+/// only: the browser itself knows whether that chat is muted and who is in it.
+fn of_chat(notice: &push::Notice) -> bool {
+    notice.kind == "message" || notice.link.starts_with("/messages?")
+}
+
 /// The notice a signal carries, if it is one to push (other signals are the UI's own).
 pub fn notice_of(signal: &Signal) -> Option<push::Notice> {
     let Signal::App { signal, .. } = signal else {
         return None;
     };
     let envelope: Envelope = signal.clone().into_inner().decode().ok()?;
-    Some(envelope.notice).filter(|n| !CALLS.contains(&n.kind.as_str()))
+    Some(envelope.notice).filter(|n| !CALLS.contains(&n.kind.as_str()) && !of_chat(n))
 }
 
 /// The agents being listened to, so each gets one listener.
@@ -129,5 +135,15 @@ mod tests {
             notice_of(&app_signal(&call)).is_none(),
             "the relays carry calls"
         );
+        for kind in ["message", "mention"] {
+            let chat = serde_json::json!({ "notice": {
+                "kind": kind, "category": "messages", "title": "Ann",
+                "body": "Hi", "link": "/messages?conversation=x"
+            }, "from": [1, 2, 3] });
+            assert!(
+                notice_of(&app_signal(&chat)).is_none(),
+                "and a private chat's messages"
+            );
+        }
     }
 }

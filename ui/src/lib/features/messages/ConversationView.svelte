@@ -15,6 +15,7 @@
   import ChatAboutPage from './ChatAboutPage.svelte';
   import ChatHeader from './ChatHeader.svelte';
   import type { ChatPin, ChatSummary } from '#lib/domain/messages.ts';
+  import { seedsOf } from '#lib/domain/oneChat.ts';
   import { reportChatMessage } from '#lib/services/chatReports.ts';
   import { explain } from '#lib/services/errors.ts';
   import {
@@ -25,7 +26,7 @@
     pinChatMessage,
     postChatMessage,
   } from '#lib/services/messages.ts';
-  import { notifyMentions } from '#lib/services/notices.ts';
+  import { chatInView, tellChat } from '#lib/services/chatNotices.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
 
@@ -78,9 +79,10 @@
       list: joined.list,
       older: joined.older,
       post: async (body, replyTo, files) => {
+        // Taken now: whoever leaves the page while it sends takes `chat` away with it.
+        const { title, members } = chat;
         const id = await inTurn(() => postChatMessage(seed, body, replyTo, files));
-        const link = `${location.pathname}?conversation=${encodeURIComponent(seed)}`;
-        notifyMentions(mentions.mentioned(body), 'in a chat', body, link);
+        tellChat({ id: seed, title, members }, body, files, mentions.mentioned(body));
         return id;
       },
       file: joined.file,
@@ -133,6 +135,8 @@
     untrack(() => thread.start(() => true));
     return () => thread.dispose();
   });
+
+  $effect(() => untrack(() => chatInView(seedsOf(chat))));
 
   // Pins and the read receipt follow each load of the chat (web reads `peer_read_at` with
   // the thread); receipts are for direct chats only, as on web.

@@ -13,6 +13,7 @@ import {
   renameGroup,
   setChatPrefs,
 } from '#lib/services/messages.ts';
+import { noteChats } from '#lib/services/chatList.ts';
 import { sendNewChat } from '#lib/services/newChat.ts';
 import { deleteChat, deleteLeftGroup } from '#lib/services/deletedChats.ts';
 import { moveLateMessages } from '#lib/services/lateMessages.ts';
@@ -82,6 +83,10 @@ export class InboxState {
           !chatTurnedAway(c, this.me, blocked),
       );
       this.read = rows;
+      noteChats(
+        settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+        invites.map((i) => i.seed),
+      );
       // web's byPinnedThenRecent.
       this.all = joinChats(shown, this.me).sort(
         (a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a),

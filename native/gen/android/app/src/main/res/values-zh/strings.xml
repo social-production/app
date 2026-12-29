@@ -3,5 +3,6 @@
     <string name="push_missed">"未接来电"</string>
     <string name="push_new">"有新内容"</string>
     <string name="channel_notices">"通知"</string>
+    <string name="channel_messages">"消息"</string>
     <string name="channel_calls">"通话"</string>
 </resources>
