@@ -50,13 +50,14 @@ export class ScrollChrome {
       const { on } = route();
       untrack(() => (this.hidden = false));
       if (!on) return;
-      let last = scrolled();
+      // Known from the first scroll on: asking now would make the page lay itself out at once.
+      let last: number | null = null;
       let travel = 0;
       let frame = 0;
       const update = (): void => {
         frame = 0;
         const y = scrolled();
-        const delta = y - last;
+        const delta = y - (last ?? y);
         last = y;
         if (y < TOP) {
           travel = 0;
