@@ -9,7 +9,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { createActivity } from './activityWizard.mjs';
 import { advanceTo, approvePlan, createEvent, daysFromNow, filePlan, signInFounders } from './event-flow.mjs';
-import { agreeIfAsked, BASE, browser, device, errors, log, tagTestChannel } from './lib.mjs';
+import { helpRequest } from './demo/social.mjs';
+import { agreeIfAsked, BASE, browser, device, errors, log, tagTestChannel, TEST_CHANNEL } from './lib.mjs';
+import { makeService } from './serviceFlow.mjs';
 
 const file = process.argv[3];
 const people = JSON.parse(readFileSync(file, 'utf8'));
@@ -67,16 +69,25 @@ async function make() {
   await ann.getByText(`Dark tiles ${stamp}`).first().click(slow);
   await ann.waitForURL(/\/feedback\/.+/);
   const suggestion = here(ann.url());
+
+  const help = here(
+    await helpRequest(ann, {
+      ...{ title: `Lift to the station ${stamp}`, text: 'Friday morning.', place: 'The gate' },
+      ...{ tag: TEST_CHANNEL, roles: [['Driver', 'A car with a big boot.']] },
+    }),
+  );
+  const service = here(await makeService(ann, bob, { title: `Bike repairs ${stamp}`, planTitle: `Weekend repairs ${stamp}` }));
+  log('a request for help with a role, and a service that takes requests');
   await ann.context().close();
   await bob.context().close();
   log('a thread with a comment, and a suggestion');
-  return { event, activity, thread, suggestion };
+  return { event, activity, thread, suggestion, help, service };
 }
 const kept = process.env.MADE;
 const made = kept && existsSync(kept) ? JSON.parse(readFileSync(kept, 'utf8')) : await make();
 if (kept) writeFileSync(kept, JSON.stringify(made));
 const { activity } = made;
-const [event, thread, suggestion] = [made.event, made.thread, made.suggestion].map(here);
+const [event, thread, suggestion, help, service] = ['event', 'thread', 'suggestion', 'help', 'service'].map((k) => here(made[k]));
 
 // ---- Signed out -------------------------------------------------------------------------------
 const prompt = (page) => page.getByRole('dialog', { name: 'Sign in to take part' });
@@ -103,6 +114,13 @@ const actions = [
   ['join a channel', `${BASE}/channels/testing`, css('.membership-join')],
   ['add feedback', `${BASE}/feedback`, css('.feedback-fab')],
   ['vote on feedback', suggestion, button(/^Vote up|^Support/)],
+  ['take a role in a request', help, (p) => p.locator('.role-bar', { hasText: 'Driver' }).getByRole('button', { name: 'Join' })],
+  ['support a request', help, button(/^Support/)],
+  ['vote Yes on a moderator', `${BASE}/platform`, button('Moderators'), button(/^Yes to /)],
+  ['vote No on a moderator', `${BASE}/platform`, button('Moderators'), button(/^No to /)],
+  ['join a channel in Discover', `${BASE}/about`, (p) => (p.viewportSize().width > 1000 ? p.locator('body') : button('Open channels and communities')(p)), button('Discover'), (p) => p.locator('.scope-discover .scope-row').getByRole('button', { name: /^Join/ }).first()],
+  ['support on the map', `${BASE}/map`, (p) => p.locator('.map-feed-card').getByRole('button', { name: /^Support/ }).first()],
+  ['ask a service for something', `${service}?tab=participation`, button('New request')],
   ['borrow', `${manager}?tab=assets`, (p) => p.locator('.thing-row', { hasText: 'Ladder' }).last(), (p) => p.getByRole('dialog', { name: 'Ladder' }).getByRole('button', { name: 'Borrow', exact: true })],
   ['support a holding body, on its page', body, button(/^Support/)],
   ['oppose a holding body, on its page', body, button(/^Oppose/)],
@@ -153,6 +171,20 @@ for (const [width, viewport] of Object.entries(sizes)) {
 for (const line of wrong) log(line);
 assert.equal(wrong.length, 0, `${wrong.length} actions don't ask people to sign in`);
 log('everything that needs an account asks people to sign in, where they are');
+
+// The comments on a suggestion are for people with an account: no likes or replies to press, and
+// its own Sign in brings them back to it.
+{
+  const guest = await device({ viewport: sizes[390] });
+  await guest.goto(suggestion);
+  await guest.getByText('Sign in to read the comments').waitFor(slow);
+  assert.equal(await guest.locator('.feedback-comment').count(), 0);
+  await guest.locator('.feedback-comments').getByRole('link', { name: 'Sign in' }).click();
+  await guest.waitForURL(/\/onboarding\?/);
+  assert.equal(new URL(guest.url()).searchParams.get('next'), new URL(suggestion).pathname);
+  await guest.context().close();
+  log('comments on a suggestion: nothing to press signed out but Sign in, which comes back to it');
+}
 
 // ---- And back ---------------------------------------------------------------------------------
 async function logIn(page, words) {
