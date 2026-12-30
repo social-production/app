@@ -74,6 +74,11 @@ pub async fn serve(
         relay,
         state.config.happ_path.clone(),
     ));
+    tokio::spawn(node::tell_jobs(
+        state.node.clone(),
+        state.config.happ_path.clone(),
+        state.call_relay.is_some(),
+    ));
     tokio::spawn(watchdog::watch());
     tokio::spawn(sleep_idle(
         state.node.clone(),

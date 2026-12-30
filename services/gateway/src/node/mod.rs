@@ -39,7 +39,7 @@ pub use archive::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex};
 pub use hosting::{app_id, NeedsWords, Start};
 
 pub use public::{PublicRead, Refused};
-pub use relaying::{relay_keys, relay_loop};
+pub use relaying::{relay_keys, relay_loop, tell_jobs};
 
 use crate::config::Config;
 

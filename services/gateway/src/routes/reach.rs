@@ -5,9 +5,10 @@
 //! A stranger could name any address, so this gives nothing away and harms nobody: only public
 //! addresses, one short GET of `/`, no redirects, and the same "no" whatever went wrong.
 
-use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::net::{IpAddr, SocketAddr};
 use std::time::Duration;
 
+use ::call_relay::is_public_v4;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
 use axum::Json;
@@ -88,17 +89,6 @@ fn is_public(ip: IpAddr) -> bool {
             None => v6.segments()[0] & 0xe000 == 0x2000 && v6.segments()[0] != 0x2002,
         },
     }
-}
-
-fn is_public_v4(ip: Ipv4Addr) -> bool {
-    let [a, b, c, _] = ip.octets();
-    let reserved = a == 0
-        || a >= 224
-        || (a == 100 && (64..128).contains(&b))
-        || (a == 192 && b == 0 && (c == 0 || c == 2))
-        || (a == 198 && (b == 18 || b == 19 || (b == 51 && c == 100)))
-        || (a == 203 && b == 0 && c == 113);
-    !(reserved || ip.is_private() || ip.is_loopback() || ip.is_link_local())
 }
 
 /// Whether `url` answers with `word`, asked at the addresses already checked.

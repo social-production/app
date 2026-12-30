@@ -6,10 +6,18 @@
 //! nowhere. So nobody can use it as a way into the computer's network or out to the internet.
 //! The sound is encrypted between the two phones; the relay sees sizes and times.
 
+mod address;
+mod keys;
+mod note;
 mod pass;
+mod relay;
 mod server;
 mod stun;
 mod table;
 
+pub use address::is_public_v4;
+pub use keys::Keys;
+pub use note::Note;
 pub use pass::{Pass, Passes};
-pub use server::{serve, Relay};
+pub use relay::{Limits, Relay};
+pub use server::serve;

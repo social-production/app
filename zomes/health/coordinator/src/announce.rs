@@ -1,5 +1,5 @@
-//! What nodes say about themselves (ADR 0094, 0124, 0132): bootstrap servers, index nodes, and
-//! every node's daily note.
+//! What nodes say about themselves (ADR 0094, 0124, 0132, 0209): bootstrap servers, index nodes,
+//! what a relay does, and every node's daily note.
 
 use hdk::prelude::*;
 use health_integrity::LinkTypes;
@@ -12,6 +12,11 @@ const SERVER_FRESH_US: i64 = 14 * 24 * 3600 * 1_000_000;
 const INDEX_NODES: &str = "index_nodes";
 /// An index node not re-announced for this long is not listed (desktops announce daily).
 const INDEX_FRESH_US: i64 = 2 * 24 * 3600 * 1_000_000;
+/// Relays (ADR 0150) say here which of their jobs they do now, and where they pass calls on (ADR
+/// 0209). Anyone can write here: readers keep only the notes of relays the members approved.
+const RELAY_NOTES: &str = "relay_notes";
+/// A relay not re-announced for this long does nothing for all anyone knows (they announce daily).
+const RELAY_FRESH_US: i64 = 2 * 24 * 3600 * 1_000_000;
 /// Every node says what it is about once a day (the Network page, ADR 0132).
 const NODES: &str = "nodes";
 /// A node not heard from for this long is not counted as online.
@@ -21,7 +26,8 @@ const HOUR_US: i64 = 3600 * 1_000_000;
 const WEEK_US: i64 = 7 * 24 * HOUR_US;
 /// A node's note is a short JSON object (`{"kind":"desktop","storage":"everything",…}`).
 const NODE_NOTE_MAX: usize = 400;
-/// An announcement is a short JSON note (`{"bootstrap":…,"relay":…}`), kept in the link tag.
+/// An announcement is a short JSON note (`{"bootstrap":…,"relay":…}`), kept in the link tag. A
+/// relay's is (`{"wakes":…,"calls":…,"at":…,"key":…}`) too.
 const SERVER_NOTE_MAX: usize = 280;
 
 /// Announce this node's bootstrap server: a link from the servers anchor to the author, the
@@ -157,4 +163,44 @@ pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
         });
     }
     Ok(nodes)
+}
+
+/// Say what this relay does now: a link from the relay notes' anchor to the author, the JSON note in
+/// its tag, as `announce_server`. A newer note takes the place of an older one; no reset.
+#[hdk_extern]
+pub fn announce_relay(note: String) -> ExternResult<ActionHash> {
+    if note.is_empty() || note.len() > SERVER_NOTE_MAX {
+        return Err(wasm_error!(WasmErrorInner::Guest(format!(
+            "a relay's note must be 1-{SERVER_NOTE_MAX} bytes"
+        ))));
+    }
+    let anchor = Path::from(RELAY_NOTES).path_entry_hash()?;
+    let me = agent_info()?.agent_initial_pubkey;
+    create_link(anchor, me, LinkTypes::AllHeartbeats, LinkTag::new(note))
+}
+
+/// The newest note of each relay, from the last two days. Readers check who wrote it.
+#[hdk_extern]
+pub fn list_relay_notes(_: ()) -> ExternResult<Vec<Announced>> {
+    let anchor = Path::from(RELAY_NOTES).path_entry_hash()?;
+    let mut links = migrate_origin::get_links(
+        LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
+        GetStrategy::default(),
+    )?;
+    let since = sys_time()?.as_micros() - RELAY_FRESH_US;
+    links.retain(|link| link.timestamp.as_micros() >= since);
+    links.sort_by_key(|link| std::cmp::Reverse(link.timestamp));
+    let mut notes: Vec<Announced> = Vec::new();
+    for link in links {
+        if notes.iter().any(|n| n.author == link.author) {
+            continue;
+        }
+        notes.push(Announced {
+            note: String::from_utf8(link.tag.into_inner()).unwrap_or_default(),
+            author: link.author,
+            at: link.timestamp,
+            hours: 0,
+        });
+    }
+    Ok(notes)
 }
