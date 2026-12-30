@@ -177,6 +177,7 @@ impl Host {
             return Ok(());
         }
         let text = serde_json::to_string(&note)?;
+        let _one = crate::push_relay_host::WRITES.lock().await;
         let _: ActionHash = calls
             .call(directory, "health", "announce_relay", text)
             .await?;

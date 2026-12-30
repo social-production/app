@@ -12,6 +12,10 @@ use tokio::sync::broadcast::{error::RecvError, Receiver};
 use super::archivist::provisioned;
 use super::Node;
 
+/// Setting up as a relay and saying what it does both write to the archivist's directory chain, and
+/// two writes at once make one fail (`HeadMoved`): one after the other.
+static WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[derive(Serialize, Debug)]
 struct PushRelay {
     name: String,
@@ -34,6 +38,7 @@ impl Node {
         let app = self.archivist_app(happ).await?;
         let me = app.agent_pub_key.clone();
         let cell = provisioned(&app, "directory")?;
+        let _one = WRITES.lock().await;
         let _: bool = self
             .call(&me, cell.clone(), "relays", "enable_relay", ())
             .await?;
@@ -58,6 +63,7 @@ impl Node {
         let app = self.archivist_app(happ).await?;
         let cell = provisioned(&app, "directory")?;
         let note = serde_json::to_string(note)?;
+        let _one = WRITES.lock().await;
         let _: ActionHash = self
             .call(&app.agent_pub_key, cell, "health", "announce_relay", note)
             .await?;
