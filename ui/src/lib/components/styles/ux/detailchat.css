@@ -20,7 +20,7 @@
 }
 
 @media (max-width: 1080px) {
-  .shell .help-request-page .chat-tab-active > .request-chat:not([hidden]) {
+  .shell .help-request-page .chat-tab-active > .page-gate > .request-chat:not([hidden]) {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -28,7 +28,7 @@
     overflow: hidden;
   }
 
-  .shell .help-request-page .chat-tab-active > .request-chat > .chat-shell {
+  .shell .help-request-page .chat-tab-active > .page-gate > .request-chat > .chat-shell {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;

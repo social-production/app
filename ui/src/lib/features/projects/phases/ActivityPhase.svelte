@@ -11,6 +11,7 @@
   import { inProgress, isSoftwareProject } from '#lib/domain/software.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { personHere } from '#lib/stores/connection.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import { page } from '$app/state';
   import { tick } from 'svelte';
@@ -40,6 +41,7 @@
   const me = $derived(personHere());
   // svelte-ignore state_referenced_locally
   const state = new ActivitiesState(detail.id, () => me, tellActivity(detail));
+  $effect(() => onPull(() => state.load()));
   const project = $derived(detail.project);
   // A collective service's requests (ADR 0089): planned requests are accepted once written.
   const collectiveService = $derived(project?.charter?.mode === 'collective-service');

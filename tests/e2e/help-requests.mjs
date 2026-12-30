@@ -160,6 +160,15 @@ await helper.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 })
 assert.equal(new URL(helper.url()).pathname, new URL(url).pathname);
 log('the helper opened it from the notification');
 
+// Its chat fills the phone down to its composer (it was a thin strip, 31 Dec 2026).
+await helper.setViewportSize({ width: 390, height: 844 });
+await helper.goto(`${url}?tab=chat`);
+await helper.getByRole('tab', { name: 'Chat' }).click();
+const composer = helper.locator('.request-chat textarea, .request-chat [role="textbox"]').first();
+await composer.waitFor({ timeout: 60_000 });
+const { y, height } = await composer.boundingBox();
+assert.ok(y + height > 844 * 0.85, `the composer is at the bottom, not at ${Math.round(y)}`);
+
 assert.deepEqual(errors, []);
 await browser.close();
 log('help-requests: ok');

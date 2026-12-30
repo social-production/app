@@ -13,6 +13,7 @@
   } from '#lib/domain/stock.ts';
   import { namesFor } from '#lib/services/names.ts';
   import type { Here } from '#lib/services/stock.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import BatchInfoSheet from './BatchInfoSheet.svelte';
   import BatchPic from './BatchPic.svelte';
@@ -56,6 +57,7 @@
     void changes;
     void stock.load();
   });
+  $effect(() => onPull(() => stock.load()));
   $effect(() => {
     const timer = setInterval(() => void stock.load(), 30_000);
     return () => clearInterval(timer);

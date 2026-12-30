@@ -5,6 +5,7 @@
   import { markSide, supportShare } from '#lib/domain/holding.ts';
   import { explain } from '#lib/services/errors.ts';
   import { markPushRelay, pushRelays, type PushRelay } from '#lib/services/pushRelays.ts';
+  import { onPull } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/ux/assets.css';
 
@@ -25,6 +26,7 @@
     );
   $effect(() => {
     void load();
+    return onPull(load);
   });
 
   /** What it does now, as it says itself; nothing for an approved one that hasn't said so lately. */

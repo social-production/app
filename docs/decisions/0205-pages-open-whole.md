@@ -23,6 +23,7 @@ first time is complete in under 2 s on an ordinary phone, and one seen before sh
   until the next opening.
 - **Kept answers** (`holo/keptAnswers.ts`): an answer the device has is given at once, and asked for again once the
   page shows. If anything changed the page changes in one go, never under a finger or while somebody types.
+  Every part of the page is told (`stores/returns.ts` `showNews`), so a part that reads its own data must register with `onPull` or `onReturn`, or it goes on showing what was kept.
   A write in a space forgets what was kept of it. In memory everything is kept; on the device only what `holo/calls.ts` lists by name:
   a commons space's page as anyone sees it, who people are, and whom you blocked, which every page needs. Private communities, their events and
   proposals, and chats are networks of their own (ADR 0061, 0068, 0126): nothing from them is written, nor are
