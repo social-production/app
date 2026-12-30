@@ -8,7 +8,7 @@ const PROBE = `localStorage.setItem('sp-trace', '1'); const m = document.querySe
   return { now: performance.now(), shell: document.querySelector('.shell')?.dataset.signedIn, gate: !!document.querySelector('.page-gate.closed') || !!document.querySelector('#boot-splash'), lines,
     seen: [...document.querySelectorAll('.main-content a, .main-content p, .main-content span, .main-content small, .main-content strong')].filter((e) => { const b = e.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0 }).map((e) => e.innerText?.replace(/\\b\\d+ ?[smhd]\\b/g, '').trim()).filter(Boolean) }`;
 const TRACE = `return (window.spTrace ?? []).map((t) => [Math.round(t.from), t.to ? Math.round(t.to - t.from) : null, t.what])`;
-async function watch(d, at, what) {
+async function watch(d, at, what, from0 = 0) {
   const rows = [];
   let last = '', signed, whole, before = [], shown;
   while (Date.now() - at < 150_000) {
@@ -16,7 +16,7 @@ async function watch(d, at, what) {
     const s = JSON.stringify([p.shell, p.gate, p.lines, p.err]);
     if (s !== last) {
       whole = Date.now(); last = s;
-      if (!p.gate && !shown && p.shell === 'true' && p.lines.length > 5) shown = whole;
+      if (!p.gate && !shown && (at === from0 || p.shell === 'true') && p.lines.length > 5) { shown = whole; if (process.env.LINES) console.log(p.lines.join(' | ')); }
       const came = p.lines.filter((l) => !before.includes(l)), went = before.filter((l) => !p.lines.includes(l));
       const small = came.length + went.length < 12;
       rows.push(`  ${((whole - at) / 1000).toFixed(2)} in ${p.shell} ${p.gate ? 'gate' : 'open'} ${p.lines.length} lines, page ${Math.round(p.now)} ms old ${p.err ?? ''}` + (small ? ` CAME ${came.map((l) => (p.seen.includes(l) ? '*' : '') + l.slice(0, 60)).join(' | ')} WENT ${went.map((l) => l.slice(0, 60)).join(' | ')}` : ''));
@@ -69,7 +69,7 @@ for (let i = 0; i < Number(n); i++) {
   log('--- start', i);
   const d = await start(app);
   log(`window after ${((Date.now() - at) / 1000).toFixed(1)} s`);
-  await watch(d, at, `start ${i}${process.env.LABEL ?? ''}`);
+  await watch(d, at, `start ${i}${process.env.LABEL ?? ''}`, at);
   if (i === Number(n) - 1) await projects(d);
   await d.close(); await wait(8000);
 }
