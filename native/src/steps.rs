@@ -4,7 +4,8 @@
 use std::sync::{LazyLock, OnceLock};
 use std::time::{Duration, Instant};
 
-use tauri_plugin_hc::Error;
+use tauri::AppHandle;
+use tauri_plugin_hc::{Error, HolochainExt, Runtime};
 
 static STARTED: LazyLock<Instant> = LazyLock::new(Instant::now);
 /// Why the node didn't start. The plugin itself doesn't know when Android's engine started it.
@@ -37,6 +38,11 @@ pub async fn node<T>(look: impl Fn() -> Result<T, Error>) -> Result<T, String> {
         }
         tokio::time::sleep(LOOK_AGAIN).await;
     }
+}
+
+/// The running node, for what a person can ask of the page before it is there.
+pub async fn running(app: &AppHandle) -> Result<Runtime, String> {
+    node(|| app.holochain()?.try_runtime()).await
 }
 
 #[cfg(test)]

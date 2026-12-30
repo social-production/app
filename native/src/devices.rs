@@ -11,7 +11,7 @@ use crate::account::{import, new_key, open, seed_bytes, text, Opened};
 /// The key this device will write with, for its code: a signed-in device signs it a pass.
 #[tauri::command]
 pub async fn new_device_key(app: AppHandle) -> Result<String, String> {
-    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
+    let runtime = crate::steps::running(&app).await?;
     Ok(AgentPubKeyB64::from(new_key(&runtime).await?).to_string())
 }
 

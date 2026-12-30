@@ -23,7 +23,7 @@ const POLL: Duration = Duration::from_millis(500);
 #[tauri::command]
 pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
     steps::reached("the page asked for the account");
-    let runtime = steps::node(|| app.holochain()?.try_runtime()).await?;
+    let runtime = steps::running(&app).await?;
     let Some(info) = find(&runtime).await? else {
         return Ok(false);
     };
@@ -65,7 +65,7 @@ pub async fn open_account(
     seed: Vec<u8>,
 ) -> Result<Opened, String> {
     let words = seed_bytes(seed)?;
-    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
+    let runtime = steps::running(&app).await?;
     let person = account::key_of(&words).map_err(text)?;
     if Box::pin(already_here(&app, &runtime, &person)).await? {
         return Box::pin(finish(&app, &window, person)).await;
