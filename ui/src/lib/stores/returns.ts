@@ -30,6 +30,12 @@ export function checkPage(): boolean {
   return known.length > 0;
 }
 
+/** Something the page shows has changed, and the new answers are here: every part of it looks again.
+ * Telling only those with a `check` left a tab with its own data on what the device had kept. */
+export function showNews(): void {
+  for (const page of [...pages]) void (page.check ?? page.renew)();
+}
+
 /** Ask every part of the page to look again, and wait for it. */
 export async function renewPage(): Promise<void> {
   await Promise.all([...pages].map((page) => page.renew()));

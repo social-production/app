@@ -7,7 +7,7 @@
 import { onIndexWait } from '#lib/holo/feed.ts';
 import { startPage, type Opening } from '#lib/holo/pageReads.ts';
 
-import { checkPage } from './returns.ts';
+import { showNews } from './returns.ts';
 
 export const LONGEST_MS = 20_000;
 /** How long the page may be busy with you before a newer version waits for its next opening. */
@@ -126,7 +126,7 @@ export class PageGate {
   #renew(at: number, tries: number): void {
     if (at !== this.#at || this.closed || tries === 0) return;
     if (inUse()) return void setTimeout(() => this.#renew(at, tries - 1), 100);
-    checkPage();
+    showNews();
   }
 }
 

@@ -55,7 +55,11 @@ async function until(page, locator, what) {
   for (let i = 0; i < 40; i++) {
     // Attached, not visible: the title sits in the Details tab, which may be hidden.
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    if (await locator().count()) return;
+    if (await locator().count()) {
+      // Under the loading animation the page is there but reads as empty (ADR 0205).
+      await page.locator('.page-gate.closed').first().waitFor({ state: 'detached', timeout: 60_000 });
+      return;
+    }
     await page.waitForTimeout(3000);
     await page.reload();
   }

@@ -134,9 +134,14 @@ const png = Buffer.from(
 );
 const caption = `Chain after ${stamp}`;
 await bob.goto(`${projectUrl}?tab=chat`);
+// The chat fills the phone down to its composer; it was a thin strip at the top (31 Dec 2026).
+const composer = bob.getByRole('textbox', { name: 'Message members...' });
+await composer.waitFor();
+const { y, height } = await composer.boundingBox();
+assert.ok(y + height > phone.height * 0.85, `the composer is at the bottom, not at ${Math.round(y)}`);
 await bob.locator('input.attach-input[accept]').setInputFiles({ name: 'chain.png', mimeType: 'image/png', buffer: png });
 await bob.locator('.attach-preview img').waitFor();
-await bob.getByRole('textbox', { name: 'Message members...' }).fill(caption);
+await composer.fill(caption);
 await bob.getByRole('button', { name: 'Send', exact: true }).click();
 await bob.locator('.chat-log').getByText('Sending…').waitFor({ state: 'detached', timeout: 120_000 });
 const photoIn = (page) => page.locator('.chat-message', { hasText: caption }).locator('.message-photo');

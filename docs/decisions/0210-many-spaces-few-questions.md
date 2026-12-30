@@ -1,6 +1,6 @@
 # 0210. Many spaces, few questions
 
-Status: **accepted** (2026-12-31; not live yet). Coordinators, gateway, vendored Holochain and UI: no DNA hash change, no reset.
+Status: **accepted** (2026-12-31; live with PR #662). Coordinators, gateway, vendored Holochain and UI: no DNA hash change, no reset.
 Builds on [0065](./0065-public-commons-network.md), [0163](./0163-glance-many-spaces.md) and [0205](./0205-pages-open-whole.md).
 
 ## Context

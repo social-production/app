@@ -13,6 +13,7 @@
   } from '#lib/services/requestChats.ts';
 
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
+  import { onPull } from '#lib/stores/returns.ts';
   import { page } from '$app/state';
 
   import type { ActivitiesState } from '../phases/activitiesState.svelte.ts';
@@ -111,7 +112,9 @@
   });
 
   $effect(() => {
-    if (me) void requests.load();
+    if (!me) return;
+    void requests.load();
+    return onPull(() => requests.load());
   });
   $effect(() => {
     if (member && requests.loaded && activities.loaded) {

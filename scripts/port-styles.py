@@ -53,6 +53,17 @@ def unwrap_global(css: str) -> str:
     return css
 
 
+# In the app a detail page's tabs sit in one more element than on web, `TabGate`'s (ADR 0205).
+IN_CARD = re.compile(
+    r"((?:\.hero-card|\.chat-tab-active)(?::has\()?\s*>\s*)"
+    r"(?=\.(?:context-tab|participation-tab|chat-tab|tab-panel|chat-shell|request-chat)\b)"
+)
+
+
+def through_gate(css: str) -> str:
+    return IN_CARD.sub(r"\1.page-gate > ", css)
+
+
 def port(css: str, root: str) -> str:
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = unwrap_global(css)
@@ -79,7 +90,7 @@ def port(css: str, root: str) -> str:
             sel = scope_selectors(sel, root)
         result.append(f"{lead}{sel} {{")
         pos = brace + 1
-    return "".join(result).strip()
+    return through_gate("".join(result).strip())
 
 
 def ported_block(src: str, root: str) -> str:
