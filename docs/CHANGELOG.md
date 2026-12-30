@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Members' computers can pass calls on (not live yet, no reset).** Network › Help has a new card, "Pass calls on". Once members said yes to a computer, it can carry a call between two phones that can't reach each other, if the seed can't. One vote covers this and waking phones. It can't hear the call and isn't told who is calling. "Push relays" is now "Relays" and says what each one does
 - **"Only call directly" (no reset).** A switch in Settings › Privacy, off at first and for this device only: calls never go through a relay, and more calls will fail. The other phone stays away from relays too. A call that finds no way says that the switch is on.
 - **The first feed after signing up in an app no longer waits (PR #659, 30 Dec, no reset).** Usually 3 seconds instead of 5, and 7 instead of 28 for somebody quick (measured on Linux). The parts it needs come ready-made in the app, so the Android download is 70 MB instead of 54. iPhones are unchanged.
 - **The apps open sooner (PR #658, live 30 Dec, ~6 pm Melbourne, no reset).** Opening the app again shows your last feed in about 2.6 seconds instead of 9 (measured on Linux). The feed appears whole after signing up, and a feed whose storage is slow to answer waits 2 seconds, not 20
