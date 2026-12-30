@@ -9171,7 +9171,7 @@
    "type": "part",
    "kind": "screen",
    "form": false,
-   "for": "Whether people need your OK to follow you, and what the app hides of your activity.",
+   "for": "Whether people need your OK to follow you, what the app hides of your activity, and whether calls may go through a relay.",
    "from": [
     [
      "settings.page",
@@ -9185,7 +9185,8 @@
    "file": "features/settings/FollowSettings.svelte",
    "tests": [
     "privacy",
-    "follows"
+    "follows",
+    "calls-direct"
    ],
    "picture": "pictures/settings.privacy.webp"
   },

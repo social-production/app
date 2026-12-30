@@ -57,8 +57,9 @@ const list = (value: unknown): string[] =>
     .map((url) => url.trim())
     .filter(Boolean);
 
-/** web's VITE_CALL_* settings: STUN (Google's by default) and optional TURN relays. */
-export function configuredIceServers(): RTCIceServer[] {
+/** web's VITE_CALL_* settings: STUN (Google's by default) and optional TURN relays (`relays`: whether this
+ * device's calls may use any). */
+export function configuredIceServers(relays = true): RTCIceServer[] {
   const env = import.meta.env;
   const stun = list(env.VITE_CALL_STUN_URLS);
   const servers: RTCIceServer[] = (stun.length ? stun : ['stun:stun.l.google.com:19302']).map(
@@ -66,7 +67,7 @@ export function configuredIceServers(): RTCIceServer[] {
   );
   const username = String(env.VITE_CALL_TURN_USERNAME ?? '').trim();
   const credential = String(env.VITE_CALL_TURN_CREDENTIAL ?? '').trim();
-  for (const urls of list(env.VITE_CALL_TURN_URLS)) {
+  for (const urls of relays ? list(env.VITE_CALL_TURN_URLS) : []) {
     servers.push({
       urls,
       ...(username ? { username } : {}),

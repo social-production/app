@@ -27,9 +27,16 @@ seed first, and no company's.
 - **A pass doesn't ask for an account yet.** Anyone can get one, but only to talk to somebody else who has the same call id.
 - A restart of the seed ends relayed calls; the app then tries again.
 
+## The switch "Only call directly" (30 Dec 2026)
+- The last row of Settings › Privacy, off at first, kept on the device (`stores/onlyDirect.svelte.ts`). The owner approved the drawing.
+- **Neither side uses a relay then.** A phone with a relay names the other's address to it, so the phone with the switch says
+  `direct: true` in its accept and its offers, before either side asks for a pass. An app from before this doesn't know the word and still asks;
+  with nobody to meet at the relay, that brings no sound.
+- When no way is found, the call screen says that the switch is on, only on the phone that has it.
+
 ## Rejected
 - **A ready-made TURN server:** it opens a socket for each phone and has to be told which addresses to refuse.
 - **Using the relay from the start:** quicker, but it would then see every call.
 
 ## Still to do
-The switch "Only call directly", members' computers with approval, UDP, and answering the address question instead of Google.
+Members' computers with approval, UDP, and answering the address question instead of Google.

@@ -17,6 +17,10 @@ export const part15: Record<string, Entry> = {
     'Setelah ini HP-mu akan meminta izin. Panggilan berjalan langsung antara kamu dan lawan bicaramu.',
   OK: 'Oke',
   'Allow microphone': 'Izinkan mikrofon',
+  'Only call directly': 'Hanya telepon langsung',
+  'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
+    'Di perangkat ini. Panggilanmu tidak pernah melewati relay, yaitu komputer yang meneruskan suara saat dua ponsel tidak bisa saling terhubung. Lebih banyak panggilan akan gagal.',
+  '“Only call directly” is on in Settings.': '“Hanya telepon langsung” aktif di Pengaturan.',
   "No audio: your networks can't reach each other":
     'Tidak ada suara: jaringan kalian tidak bisa saling terhubung',
   'Microphone unavailable. Allow microphone access to call.':

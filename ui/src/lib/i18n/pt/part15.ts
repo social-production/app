@@ -17,6 +17,11 @@ export const part15: Record<string, Entry> = {
     'Seu celular vai perguntar em seguida. As chamadas vão direto entre você e a outra pessoa.',
   OK: 'OK',
   'Allow microphone': 'Permitir microfone',
+  'Only call directly': 'Ligar só diretamente',
+  'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
+    'Neste dispositivo. Suas chamadas nunca passam por um retransmissor, um computador que repassa o som quando dois celulares não conseguem se conectar. Mais chamadas vão falhar.',
+  '“Only call directly” is on in Settings.':
+    '“Ligar só diretamente” está ativado em Configurações.',
   "No audio: your networks can't reach each other":
     'Sem áudio: as redes de vocês não conseguem se conectar',
   'Microphone unavailable. Allow microphone access to call.':

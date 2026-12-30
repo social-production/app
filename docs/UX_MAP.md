@@ -556,7 +556,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.notifications` | Settings: Notifications | `f/settings/NotificationSettings.svelte`, `f/settings/PushSettings.svelte` |  | notifications |
 | `settings.devices` | Settings: Devices | `f/settings/DeviceSettings.svelte` |  | devices |
 | `settings.follow-requests` | Settings: Follow requests | `f/settings/FollowSettings.svelte` |  | follows, oddities, sheets |
-| `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
+| `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows, calls-direct |
 | `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
 | `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |
 | `settings.rules` | Settings: Rules and privacy | `c/settings/RulesLinks.svelte`, `f/settings/SettingsPage.svelte` |  | delete-account |

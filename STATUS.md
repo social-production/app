@@ -10,8 +10,9 @@ and continue from Next."
 ## START HERE. The owner's list of ten (from 29 Dec 2026, ~4 pm Melbourne): before the switch and members' relays
 
 **All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: decide it with the next speed work. Times: `docs/plans/SPEED.md`.
-- **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** Start-up is live (PR #658, 30 Dec, ~6 pm Melbourne). The first feed after signing up is on `claude/first-feed-ready`, reviewed; **the owner decides whether a 70 MB Android download instead of 54 is OK**, and it isn't merged before that.
-- **Then:** the switch "Only call directly", members' relays. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
+- **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** Start-up is live (PR #658, 30 Dec, ~6 pm Melbourne). The first feed after signing up is merged (PR #659, 30 Dec, 8:58 pm Melbourne; the owner said yes to a 70 MB Android download).
+- **In flight:** the switch "Only call directly", built on `claude/only-call-directly` (ADR 0201, last section). Both phones stay away from relays when either has it on. Checked on a local seed: `calls-direct.mjs` (new), `calls.mjs`, unit tests of a call that finds no way; not on real phones.
+- **Then:** members' own relays, one vote for both jobs, no reset. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
 - **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
 - **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
@@ -35,7 +36,7 @@ and continue from Next."
 - **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
 
 ## Update (30 Dec 2026, evening Melbourne, cloud session): the first feed after signing up waits for no compiler (branch `claude/first-feed-ready`, no reset, ADR 0208)
-- **In flight:** the branch, waiting for the owner's answer about the download size. Nothing of it is live. `claude/tmp-app-times` can go once this is merged.
+- **Merged:** PR #659, 30 Dec, 8:58 pm Melbourne. `claude/tmp-app-times` can go once this is merged.
 - **What:** sixteen of the twenty zomes come compiled inside the app (Linux, Windows, Mac, Android); the other four are compiled behind the page. An iPhone is unchanged (Apple allows no compiled code there).
 - **Measured** in the real Linux app on the live network, three sign-ups each, against `claude/app-starts-sooner`, from "Create account" to the first feed, median (worst):
   words skipped 28.5 s (41.4) before, 6.7 s (10.2) after; at a person's pace 5.1 s (7.2) before, 3.2 s (3.4) after. Peak memory about 2.6 GB before, 1.9 to 2.0 after.

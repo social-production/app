@@ -17,6 +17,10 @@ export const part15: Record<string, Entry> = {
     'سيطلب هاتفك الإذن بعد ذلك. تنتقل المكالمات مباشرة بينك وبين الشخص الآخر.',
   OK: 'حسنًا',
   'Allow microphone': 'السماح بالميكروفون',
+  'Only call directly': 'الاتصال المباشر فقط',
+  'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
+    'على هذا الجهاز. لا تمر مكالماتك أبدًا عبر مُرحِّل، وهو حاسوب ينقل الصوت حين لا يستطيع هاتفان الوصول أحدهما إلى الآخر. ستفشل مكالمات أكثر.',
+  '“Only call directly” is on in Settings.': '«الاتصال المباشر فقط» مفعّل في الإعدادات.',
   "No audio: your networks can't reach each other":
     'لا صوت: لا تستطيع شبكتاكما الوصول إحداهما إلى الأخرى',
   'Microphone unavailable. Allow microphone access to call.':
