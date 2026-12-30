@@ -373,6 +373,16 @@ test("a relay that the other phone doesn't see as approved is refused by it", as
   assert.deepEqual(servers(), [["turn:home"], []]);
 });
 
+test("a relay that started during the call is found by the other phone too", async () => {
+  const lists = [[home], [shed]];
+  net.members = () => lists.shift() ?? [home, shed];
+  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  await talk();
+  await pass(4);
+  assert.deepEqual(servers(), [["turn:home"], ["turn:home"]]);
+  assert.equal(sound(), true);
+});
+
 test("an offer can't send a phone anywhere by itself", async () => {
   net.members = () => [home];
   net.lose = noSound;

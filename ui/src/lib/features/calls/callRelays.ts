@@ -127,7 +127,12 @@ export class CallRelays {
    * see. Its address and key come from there too, never from the offer. */
   private async useTold(agent: string): Promise<void> {
     if (agent === this.named) return;
-    const relay = (await this.list()).find((r) => r.agent === agent);
+    const known = async () => (await this.list()).find((r) => r.agent === agent);
+    let relay = await known();
+    if (!relay) {
+      this.members = null; // It may be newer than the list, read when the call began.
+      relay = await known();
+    }
     if (relay && !this.over()) await this.through(relay);
   }
 
