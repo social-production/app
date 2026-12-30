@@ -98,7 +98,7 @@ export function loadAnswers(person: string): Promise<void> {
   owner = person;
   const turn = turns;
   loading ??= inTime(
-    traced('kept answers', () => load(person)).then(() => void (turn === turns && (theirs = true))),
+    traced('kept-answers', () => load(person)).then(() => void (turn === turns && (theirs = true))),
   )
     .catch(() => undefined)
     .finally(() => void (turn === turns && (loaded = true)));

@@ -69,7 +69,7 @@ export function startPage(whenQuiet: () => void, tab = false): Opening {
     asked.clear();
     together = [];
   }
-  mark(tab ? 'a tab opens' : 'a page opens');
+  mark(tab ? 'tab:opens' : 'page:opens');
   const mine = ++openings;
   opening = true;
   still = false;
@@ -92,7 +92,7 @@ export function startPage(whenQuiet: () => void, tab = false): Opening {
 }
 
 function end(without: boolean): void {
-  mark('it shows');
+  mark('page:shows');
   opening = false;
   release();
   clearTimeout(timer);

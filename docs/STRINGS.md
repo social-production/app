@@ -3226,12 +3226,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | a longer time |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | a meetup |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | a member |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeState.svelte.ts |
-| a page opens |  |  | holo/pageReads.ts |
 | a project |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | a public event |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | a seat needs {n} votes and 66% yes | `{n}` | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | a service |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
-| a tab opens |  |  | holo/pageReads.ts |
 | a wider distance |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | about here |  | ar bn es fr hi id pt ru zh | features/map/MapPeek.svelte |
 | about {n} | `{n}` | ar bn es fr hi id pt ru zh | domain/distribution.ts |
@@ -3306,10 +3304,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | in those dates |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | invited by you, {when} | `{when}` | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
 | invited by {name}, {when} | `{name}` `{when}` | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
-| it shows |  |  | holo/pageReads.ts |
 | its holding body |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | its payment page |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| kept answers |  |  | holo/keptAnswers.ts |
 | kept by {body} | `{body}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | kg, litres, punnets |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
 | km |  | ar bn es fr hi id pt ru zh | components/map/RadiusChips.svelte, components/settings/DistanceChoice.svelte |
