@@ -97,8 +97,9 @@ export function loadAnswers(person: string): Promise<void> {
   if (owner && owner !== person) [turns, bytes] = [turns + 1, 0, answers.clear()];
   owner = person;
   const turn = turns;
-  loading ??= traced('kept answers', () => load(person))
-    .then(() => void (turn === turns && (theirs = true)))
+  loading ??= inTime(
+    traced('kept answers', () => load(person)).then(() => void (turn === turns && (theirs = true))),
+  )
     .catch(() => undefined)
     .finally(() => void (turn === turns && (loaded = true)));
   return loading;
@@ -108,7 +109,7 @@ export function loadAnswers(person: string): Promise<void> {
 export const answersLoading = (): Promise<void> | undefined => (loaded ? undefined : loading);
 
 async function load(person: string): Promise<void> {
-  const turn = turns;
+  const [turn, before] = [turns, new Map(changes)];
   const db = await open();
   const read = db.transaction(STORE).objectStore(STORE);
   const [keys, values] = await Promise.all([asked(read.getAllKeys()), asked(read.getAll())]);
@@ -123,8 +124,10 @@ async function load(person: string): Promise<void> {
   rows.sort((a, b) => at(a.i) - at(b.i));
   const old = rows.slice(0, Math.max(0, rows.length - MOST_WRITTEN));
   if (old.length > 0) void change((store) => old.forEach(({ key }) => store.delete(key)));
+  // The storage may answer late: what was written in the meantime makes its answers old.
+  const changed = [...changes].filter(([cell, n]) => n !== before.get(cell)).map(([c]) => `${c} `);
   for (const { key, i } of rows.slice(old.length)) {
-    if (answers.has(key)) continue;
+    if (answers.has(key) || changed.some((cell) => key.startsWith(cell))) continue;
     const { value } = values[i] as { value: unknown };
     const size = sizeOf(value);
     answers.set(key, { value, at: at(i), size, written: true });
@@ -135,39 +138,45 @@ async function load(person: string): Promise<void> {
 const write = (key: string, row: { value: unknown; at: number }): Promise<void> =>
   change((store) => store.put(row, key));
 
+async function edited(edit: (store: IDBObjectStore) => void): Promise<void> {
+  const db = await open();
+  const work = db.transaction(STORE, 'readwrite');
+  edit(work.objectStore(STORE));
+  await new Promise((done) => {
+    work.oncomplete = work.onabort = done;
+  });
+}
+
 async function change(edit: (store: IDBObjectStore) => void): Promise<void> {
   try {
-    const db = await open();
-    const work = db.transaction(STORE, 'readwrite');
-    edit(work.objectStore(STORE));
-    await new Promise((done) => {
-      work.oncomplete = work.onabort = done;
-    });
+    await inTime(edited(edit));
   } catch {
     // No room or private mode: the page is read again next time.
   }
 }
 
-/** WebKit (the app on Linux, Mac and iPhone) can leave every question to its storage unanswered
- * until the next start. The first feed after signing up then waited its whole 20 s. */
+/** WebKit (the app on Linux, Mac and iPhone) can leave its storage's questions unanswered until
+ * the next start, opening it or reading it. The first feed after signing up then waited its whole
+ * 20 s. */
 const STORAGE_MS = 2_000;
+
+/** `task`, or a refusal when the storage is quiet for too long; the task itself goes on. */
+function inTime(task: Promise<void>): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<void>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('no-storage')), STORAGE_MS);
+  });
+  return Promise.race([task, late]).finally(() => clearTimeout(timer));
+}
 
 let opened: Promise<IDBDatabase> | undefined;
 function open(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') return Promise.reject(new Error('no-storage'));
   opened ??= new Promise((resolve, reject) => {
     const request = indexedDB.open(DB, 1);
-    const timer = setTimeout(() => reject(new Error('no-storage')), STORAGE_MS);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE);
-    request.onsuccess = () => {
-      clearTimeout(timer);
-      opened = Promise.resolve(request.result); // also when it came late
-      resolve(request.result);
-    };
-    request.onerror = () => {
-      clearTimeout(timer);
-      reject(request.error ?? new Error('no-storage'));
-    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('no-storage'));
   });
   return opened;
 }
