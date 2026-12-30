@@ -15,11 +15,12 @@ signing up.
 - **Made while the app is built**, on Linux, for each kind of device (`native/ready/make`, `scripts/build-ready.sh`): Linux
   and Windows PCs, Macs with Apple's processors, 64-bit ARM Android, and 64-bit PC Android (the emulator). 32-bit
   ARM compiles for itself as before. An iPhone runs nothing compiled (Apple forbids it) and is unchanged.
-- **Inside the program** (`include_bytes!`, `native/src/ready_zomes.rs`): the signed app is the only place compiled zomes from us are
-  read from. No folder is looked at, so nothing else on the device can put code there. What the device
+- **Inside the program** (`include_bytes!`, `native/src/ready_zomes.rs`): the program is the only place compiled zomes from us are
+  read from. No folder is looked at. Whoever could change them could change the program itself, so they are as safe as
+  the download: signed on Android, not yet signed for Windows and macOS (0134). What the device
   compiles itself still goes to its own database, as Holochain does it.
 - **Loaded instead of asked for**: `ModuleCache` (`vendor/holochain`) looks in the program first. They aren't copied to the
-  database, which stays some 300 MB smaller on a new device.
+  database, which was 250 MB smaller after one sign-up (469 MB, not 720).
 - **Smaller**: without wasmer's table from each machine instruction to its place in the zome, a third of the size, used
   only for the position in a crash report. Each zome is packed against `health`, whose code they mostly share: 16 MB
   for sixteen, against about 85 MB as wasmer writes them, compressed the ordinary way.
@@ -30,7 +31,12 @@ Then the device compiles, as it always did. It never runs code that isn't for it
   build machine has. The app asks the processor first, and wasmer refuses code that needs what is missing.
 - **Another version.** A pack carries its target and a sum of the exact versions of wasmer, Cranelift, rkyv and Holochain's
   host, taken from `Cargo.lock` on both sides. Each zome is found by the hash of its source, so an old one is never found.
-- **Damage.** Each zome has a checksum. Against somebody changing it on purpose, the app's own signature counts.
+- **Damage.** Each zome has a checksum. It is against accidents; against somebody changing it on purpose it is no more than the program's own protection.
+
+## Measured
+The real Linux app on the live network, three sign-ups each, from "Create account" to the first feed, median (worst): with the
+words skipped 28.5 s (41.4) before and 6.7 s (10.2) after, at a person's pace 5.1 s (7.2) and 3.2 s (3.4). Peak memory
+2.6 GB and 2.0. The Android download grew from 54 to 70 MB.
 
 ## Considered
 - **Compile sooner or with all cores:** it already starts when the node runs, and Cranelift uses every core.

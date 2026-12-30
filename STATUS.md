@@ -34,6 +34,15 @@ and continue from Next."
 - **#615 is live** (29 Dec, 5:02 pm Melbourne; same three DNA hashes). Checked signed out at 390 and 1280 px: feed, a project, the three new pages, Network, About, no page errors. `delete-account.mjs` passed twice on a local seed. Fill in the [brackets] before the launch (`docs/DEPLOYMENT.md`).
 - **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
 
+## Update (30 Dec 2026, evening Melbourne, cloud session): the first feed after signing up waits for no compiler (branch `claude/first-feed-ready`, no reset, ADR 0208)
+- **In flight:** the branch, on top of `claude/app-starts-sooner`. Nothing of it is live. `claude/tmp-app-times` can go once this is merged.
+- **What:** sixteen of the twenty zomes come compiled inside the app (Linux, Windows, Mac, Android); the other four are compiled behind the page. An iPhone is unchanged (Apple allows no compiled code there).
+- **Measured** in the real Linux app on the live network, three sign-ups each, against `claude/app-starts-sooner`, from "Create account" to the first feed, median (worst):
+  words skipped 28.5 s (41.4) before, 6.7 s (10.2) after; at a person's pace 5.1 s (7.2) before, 3.2 s (3.4) after. Peak memory about 2.6 GB before, 1.9 to 2.0 after.
+- **Cost:** the Android download is 70 MB instead of 54, Google Play's bundle 187 instead of 156, the Linux and Windows builds about 15 MB more.
+- **Upgrades:** a new wasmer, Cranelift, rkyv or `holochain_wasmer` changes the pack by itself; `SP_READY=1` in the builds refuses one without a pack. A zome the first feed starts to call belongs in `FIRST_FEED` (`native/ready/make/src/main.rs`): `tests/desktop/first-feed.mjs` fails otherwise.
+- **Not checked:** a real phone; a real Mac or Windows computer (both compiled the same bytes in CI and loaded them, nobody signed up there); the first feed's time on Android; a processor without SSE4.2.
+
 ## Update (30 Dec 2026, cloud session): the app starts sooner and its feed shows whole (branch `claude/app-starts-sooner`, no reset, ADR 0207)
 - **In flight:** the branch, ready for a PR. Nothing of it is live. `claude/tmp-app-times` holds the timing job and can go once this is merged.
 - **The 34 s start:** 29 of them were GitHub's Linux machine, where GTK waits for a desktop portal that can't start. The app itself takes 3 to 5 s. The desktop checks now have a message bus of their own.

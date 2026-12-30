@@ -1,5 +1,5 @@
 //! The zomes the first feed needs come compiled with the app (ADR 0208): compiling them took 40 to 60 s,
-//! which somebody quick to sign up waited for. They sit in the signed program itself and are never read
+//! which somebody quick to sign up waited for. They sit in the program itself and are never read
 //! from a folder. Any that can't be used are compiled on the device, as all of them were before.
 
 use std::sync::{LazyLock, Mutex};
