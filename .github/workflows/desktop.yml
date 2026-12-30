@@ -28,21 +28,22 @@ jobs:
           export XDG_DATA_HOME=$PWD/data; mkdir -p data; ls -la data
           D=data/org.socialproduction.app
           run() { xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" "$@"; s=$?; kill $driver; exit $s' -- "$@"; }
-          SIGNUP=1 run 0
-          du -a $D | sort -n | tail -25
-          tar czf data.tgz data
-          run 3
-          echo "=== the log"; cat $D/logs/*.log | grep -v failed_to_send_publish | cut -c1-260 | tail -150
-          echo "=== stacks"
+          env | grep -iE "dbus|xdg|gtk|display"; systemctl --user status --no-pager 2>&1 | head -5; ls /usr/share/dbus-1/services | head -60
+          SIGNUP=1 STAY=20 run 0
+          echo "=== stacks, runner's bus"
           run 1 & w=$!
-          sleep 3
-          for i in 1 2 3 4 5; do
-            p=$(pgrep -f "$APP" | while read q; do [ "$(readlink /proc/$q/exe | xargs basename)" = social-production ] && echo $q; done | head -1)
-            echo "##### $i $(date +%T) pid $p cpu $(cut -d' ' -f14,15 /proc/$p/stat) io $(grep read_bytes /proc/$p/io)"
-            [ -n "$p" ] && timeout 60 gdb -p $p -batch -ex "thread apply all bt 30" 2>/dev/null | grep -E "^#|^Thread" | sed -E 's/0x[0-9a-f]+ in //' | cut -c1-170 > stack$i.txt
-            sleep 2
+          for i in 1 2 3 4 5 6; do
+            sleep 4; p=$(pgrep -x social-productio | head -1)
+            echo "##### $i $(date +%T.%N) pid $p cpu $(cut -d' ' -f14,15 /proc/$p/stat)"
+            timeout 60 sudo gdb -p $p -batch -ex "thread 1" -ex "bt 45" 2>/dev/null | grep -E "^#" | sed -E 's/0x[0-9a-f]+ in //' | cut -c1-200 | tee stack$i.txt | head -45
           done
           wait $w
+          journalctl --user --no-pager -n 60 2>&1 | cut -c1-220; systemctl --user list-units --failed --no-pager
+          echo "=== a bus of its own"
+          dbus-run-session bash -c "$(declare -f run); LABEL=' own bus' run 2"
+          echo "=== no bus"
+          DBUS_SESSION_BUS_ADDRESS=disabled: LABEL=" no bus" run 2
+          echo "=== the log"; cat $D/logs/*.log | grep "native_lib" | cut -c1-200 | tail -60
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "start-${{ matrix.label }}", path: "*.t*" }
+        with: { name: "start-${{ matrix.label }}", path: "stack*.txt" }
