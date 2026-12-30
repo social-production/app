@@ -19,6 +19,10 @@ export const part15: Record<string, Entry> = {
     '接下来手机会询问你。通话直接在你和对方之间进行。',
   OK: '好',
   'Allow microphone': '允许使用麦克风',
+  'Only call directly': '仅直接通话',
+  'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
+    '仅限此设备。你的通话绝不经过中继（在两部手机无法互相连通时转送声音的电脑）。会有更多通话失败。',
+  '“Only call directly” is on in Settings.': '设置中已开启“仅直接通话”。',
   "No audio: your networks can't reach each other": '没有声音：你们的网络无法互相连通',
   'Microphone unavailable. Allow microphone access to call.':
     '麦克风不可用。请允许使用麦克风后再通话。',

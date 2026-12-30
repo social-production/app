@@ -39,12 +39,30 @@ export class CallPath {
   private relay: Promise<RTCIceServer | null> | null = null;
   private relayReady = false;
 
+  /** The other person's device calls only directly. A relay used on this side alone would still be
+   * told their address, so neither side uses one. */
+  private theyDirect = false;
+
   constructor(private readonly session: CallSession) {}
+
+  private get noRelay(): boolean {
+    return this.theyDirect || this.session.onlyDirect;
+  }
+
+  /** For the accept and for each offer, which come before either side asks for a relay. */
+  says(): { direct?: true } {
+    return this.session.onlyDirect ? { direct: true } : {};
+  }
+
+  /** What the other side's accept or offer says about that. */
+  hears(payload: Record<string, unknown> | null | undefined): void {
+    if (payload?.['direct'] === true) this.theyDirect = true;
+  }
 
   /** The call is being set up: have a relay's pass at hand. */
   private askRelay(): void {
     const { callId } = this.session.view;
-    if (this.relay || !callId) return;
+    if (this.relay || !callId || this.noRelay) return;
     this.relay = callRelay(callId);
     void this.relay.then((relay) => (this.relayReady = relay !== null));
   }
@@ -52,7 +70,7 @@ export class CallPath {
   /** Before a new try, on both sides. */
   async withRelay(): Promise<void> {
     const relay = await this.relay;
-    if (!relay || this.session.path !== this) return;
+    if (!relay || this.noRelay || this.session.path !== this) return;
     this.relay = Promise.resolve(null); // Once is enough.
     this.session.media?.addRelay(relay);
   }
@@ -86,13 +104,17 @@ export class CallPath {
     this.stop();
     this.over = false;
     this.triesLeft = TRIES;
-    if (this.session.view.phase === 'active') this.session.patch({ notice: null, detail: null });
+    if (this.session.view.phase === 'active')
+      this.session.patch({ notice: null, hint: null, detail: null });
   }
 
   /** Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting but not
    * actually allowing talking"): say so instead of a silent timer. */
   tell(): void {
-    this.session.patch({ notice: t("No audio: your networks can't reach each other") });
+    this.session.patch({
+      notice: t("No audio: your networks can't reach each other"),
+      hint: this.session.onlyDirect ? t('“Only call directly” is on in Settings.') : null,
+    });
   }
 
   /** No way through: the caller starts the next round. A failure while that is under way is old. */
@@ -118,7 +140,7 @@ export class CallPath {
     await this.withRelay();
     const offer = await session.media?.createOffer(round);
     if (!offer || session.path !== this) return;
-    session.offer = { ...session.offer, type: offer.type, sdp: offer.sdp, round };
+    session.offer = { ...session.offer, type: offer.type, sdp: offer.sdp, round, ...this.says() };
     session.send('offer', session.offer);
     this.begin();
   }

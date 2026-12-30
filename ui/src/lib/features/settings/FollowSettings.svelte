@@ -10,6 +10,7 @@
     setFollowApproval,
     setPrivacy,
   } from '#lib/services/follows.ts';
+  import { onlyDirect, setOnlyDirect } from '#lib/stores/onlyDirect.svelte.ts';
   import { onPull } from '#lib/stores/returns.ts';
   import { PRIVACY_SWITCHES, type PrivacySwitch } from '#lib/domain/privacy.ts';
 
@@ -103,6 +104,14 @@
         onToggle={() => void run(item.name, () => setPrivacy(item.name, !on).then(() => undefined))}
       />
     {/each}
+    <SettingSwitch
+      label={t('Only call directly')}
+      note={t(
+        'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.',
+      )}
+      checked={onlyDirect.on}
+      onToggle={() => setOnlyDirect(!onlyDirect.on)}
+    />
   </div>
   {#if error}<p class="warning-card" role="alert">{error}</p>{/if}
 </section>

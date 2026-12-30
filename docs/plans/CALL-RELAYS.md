@@ -1,6 +1,6 @@
 # Sound relays run by members (plan, 28 Dec 2026)
 
-**Status: agreed by the owner. Steps 1 to 3 are built (ADR 0201).** It carries out the last line of
+**Status: agreed by the owner. Steps 1 to 4 are built (ADR 0201).** It carries out the last line of
 [ADR 0150](../decisions/0150-push-relays.md): "audio relays for calls behind strict networks follow the same
 approved-relay idea later". It comes after the direct calls of PR #647 (ADR 0200), and doesn't replace them.
 
@@ -63,7 +63,7 @@ those, calls no longer need Google for that. The seed on Railway can't do this p
 | 5 | Members' computers: approval, the directory's list, the desktop part, the UDP test | a call goes on through a second relay with the seed switched off |
 | 6 | Relays answer the address question; Google becomes the last resort | the lab's table with Google unreachable |
 
-Step 4 needs a drawing first (`docs/mockups/only-call-directly.png`, approved 29 Dec; its note must say that more calls will **fail**).
+Step 4's drawing: `docs/mockups/only-call-directly.png` (approved 29 Dec; its note says that more calls will **fail**).
 
 **Step 5 and a reset (rules read on 29 Dec, not tried):** no reset if one vote covers both jobs, waking phones and passing
 calls on: the vote is the push relays' own, and the address goes in a note like the meeting points'. A vote of its own for

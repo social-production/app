@@ -176,6 +176,7 @@
         </div>
         <h2 id="call-title">{view.peerName || t('Someone')}</h2>
         <p class="call-status" aria-live="polite">{t(status)}</p>
+        {#if view.hint}<p class="call-status">{view.hint}</p>{/if}
         {#if view.notice && view.detail}
           <small dir="ltr">{view.detail}</small>
         {/if}

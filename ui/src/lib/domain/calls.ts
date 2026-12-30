@@ -68,6 +68,8 @@ export interface CallView {
   muted: boolean;
   connectedAt: number | null;
   notice: string | null;
+  /** A second line under the notice: a setting here that has to do with it. */
+  hint: string | null;
   /** What this device saw of a path that failed, in codes (services/callPathRecord.ts). */
   detail: string | null;
   /** True between Accept and audio flowing. */
@@ -76,6 +78,22 @@ export interface CallView {
   /** Length of the call that just ended, for the "Call ended" line. */
   lastDurationMs: number | null;
 }
+
+/** No call. */
+export const idleView: CallView = {
+  phase: 'idle',
+  callId: null,
+  conversationId: null,
+  peerName: '',
+  muted: false,
+  connectedAt: null,
+  notice: null,
+  hint: null,
+  detail: null,
+  connecting: false,
+  speaker: false,
+  lastDurationMs: null,
+};
 
 export function formatElapsed(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));

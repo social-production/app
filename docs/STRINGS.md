@@ -1665,6 +1665,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | On the way |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockRow.svelte |
 | On this device |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | On this device. Turn off if your phone has its own back gesture. |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
+| On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail. |  | ar bn es fr hi id pt ru zh | features/settings/FollowSettings.svelte |
 | On your phone or computer that is signed in, open Settings › Devices. |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkWaiting.svelte |
 | Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too. |  | ar bn es fr hi id pt ru zh | components/board/BoardHowSheet.svelte |
 | Once enough people here report it, it’s hidden. The people here decide whether it goes. |  | ar bn es fr hi id pt ru zh | components/moderation/ReportComposer.svelte |
@@ -1682,6 +1683,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | One real person, one account |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | Ones I’m in |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Online |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/PlaceModeRow.svelte, components/plans/PlanPlace.svelte, domain/activities.ts, domain/activityForm.ts, domain/activityRail.ts, domain/myCalendar.ts, domain/places.ts, domain/planForm.ts, domain/shortPlace.ts, features/projects/create/createState.svelte.ts, features/projects/create/eventCreateState.svelte.ts, features/projects/help/helpCreateState.svelte.ts, features/projects/phases/activitiesState.svelte.ts |
+| Only call directly |  | ar bn es fr hi id pt ru zh | features/settings/FollowSettings.svelte |
 | Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds. |  | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
 | Only followers see your projects, threads, events and posts on your profile. |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone. |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
@@ -3587,6 +3589,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | · Private |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | · you manage it |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
 | “Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off. | `{goal}` | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
+| “Only call directly” is on in Settings. |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | ⚑ Past use-by |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockRow.svelte |
 
 ## Sent to other people
