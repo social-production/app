@@ -11,8 +11,8 @@ and continue from Next."
 
 **All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: decide it with the next speed work. Times: `docs/plans/SPEED.md`.
 - **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** Start-up is live (PR #658, 30 Dec, ~6 pm Melbourne). The first feed after signing up is merged (PR #659, 30 Dec, 8:58 pm Melbourne; the owner said yes to a 70 MB Android download).
-- **In flight:** the switch "Only call directly", built on `claude/only-call-directly` (ADR 0201, last section). Both phones stay away from relays when either has it on. Checked on a local seed: `calls-direct.mjs` (new), `calls.mjs`, unit tests of a call that finds no way; not on real phones.
-- **Then:** members' own relays, one vote for both jobs, no reset. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
+- **Merged:** the switch "Only call directly" (PR #660, 30 Dec, 9:37 pm Melbourne; ADR 0201, last section). Both phones stay away from relays when either has it on. Checked on a local seed: `calls-direct.mjs` (new), `calls.mjs`, unit tests of a call that finds no way; not on real phones.
+- **In flight:** members' own relays on `claude/members-call-relays`, one vote for both jobs, no reset. The owner approved the drawing on 30 Dec: `docs/mockups/members-relays.png`. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
 - **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
 - **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
