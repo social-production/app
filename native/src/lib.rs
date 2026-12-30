@@ -9,6 +9,9 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod call_doors;
+#[cfg(desktop)]
+mod call_relay_host;
+mod call_relaying;
 mod carrying;
 mod charging;
 mod clones;
@@ -87,6 +90,8 @@ pub fn run() {
             announced::remember_servers,
             call_doors::close_call_doors,
             call_doors::open_call_doors,
+            call_relaying::call_relay_state,
+            call_relaying::set_call_relay,
             charging::charging_help,
             charging::remove_network_copy,
             downloads::save_to_downloads,
@@ -144,6 +149,8 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
         steps::reached("the node runs");
         network::log_stats(handle.clone());
         compiling::start(handle.clone());
+        #[cfg(desktop)]
+        call_relaying::start(handle.clone());
         if index {
             feed::start(handle.clone());
         } else {

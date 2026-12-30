@@ -49,11 +49,7 @@ export const part28: Record<string, Entry> = {
     'Pedido enviado. Os membros estão votando sobre este computador.',
   'Paste the key you were given': 'Cole a chave que você recebeu',
   'It stays on this computer.': 'Ela fica neste computador.',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'Os membros votam em quem pode acordar os celulares das pessoas, porque isso precisa de um computador que fique ligado.',
   'What should we call it?': 'Como devemos chamá-lo?',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    'Se os membros concordarem, você receberá aqui uma mensagem com uma chave para colar. Nada muda até lá.',
   'Save key': 'Salvar chave',
   'Ask members': 'Pedir aos membros',
   'Only the desktop app can be a meeting point.':

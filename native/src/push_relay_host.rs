@@ -7,6 +7,7 @@
 //! the file this desktop is no relay (applying, from the Network page, is a separate step).
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use archive::Calls;
 use holochain::prelude::{CellId, Signal};
@@ -15,6 +16,13 @@ use serde::Deserialize;
 use tokio::sync::broadcast::error::RecvError;
 
 use crate::archivist::OnDevice;
+
+/// It hears and forwards now: what this desktop says of itself (`call_relay_host.rs`).
+pub static WAKING: AtomicBool = AtomicBool::new(false);
+
+/// Setting up as a relay and saying what it does (`call_relay_host.rs`) both write to this person's
+/// directory chain, and two writes at once make one fail (`HeadMoved`): one after the other.
+pub static WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 /// What `push-relay.json` holds: the phone keys this relay was given (either may be missing:
 /// it still wakes browsers and `UnifiedPush` phones).
@@ -42,6 +50,7 @@ pub fn serve(calls: OnDevice, directory: CellId, data_dir: PathBuf) {
         if let Err(e) = Box::pin(forward(calls, directory, &data_dir, keys)).await {
             log::warn!("push relay stopped: {e:#}");
         }
+        WAKING.store(false, Ordering::Relaxed);
     });
 }
 
@@ -62,10 +71,13 @@ async fn forward(
         .runtime
         .subscribe_to_app_signals(calls.app_id.clone())
         .await?;
+    let one = WRITES.lock().await;
     let _: bool = calls.call(&directory, "relays", "enable_relay", ()).await?;
     let _: bool = calls
         .call(&directory, "notices", "enable_notices", ())
         .await?;
+    drop(one);
+    WAKING.store(true, Ordering::Relaxed);
     loop {
         match signals.recv().await {
             Ok(Signal::App { signal, .. }) => {

@@ -8,10 +8,16 @@
     type DeviceStorage,
     type HelpState,
   } from '#lib/services/network.ts';
-  import { pushRelayState, type PushRelayState } from '#lib/services/pushRelays.ts';
+  import {
+    callRelayState,
+    pushRelayState,
+    type CallRelayState,
+    type PushRelayState,
+  } from '#lib/services/pushRelays.ts';
 
   import AdvancedServers from './AdvancedServers.svelte';
   import MeetingPointSheet from './MeetingPointSheet.svelte';
+  import PassCallsSheet from './PassCallsSheet.svelte';
   import WakePhonesSheet from './WakePhonesSheet.svelte';
 
   /**
@@ -23,13 +29,16 @@
   let device = $state<DeviceStorage | null>(null);
   let help = $state<HelpState | null>(null);
   let relay = $state<PushRelayState | null>(null);
-  let open = $state<'meeting' | 'phones' | null>(null);
+  let calls = $state<CallRelayState | null>(null);
+  let open = $state<'meeting' | 'phones' | 'calls' | null>(null);
 
   const loadRelay = () => pushRelayState().then((s) => (relay = s));
+  const loadCalls = () => callRelayState().then((s) => (calls = s));
   $effect(() => {
     void deviceStorage().then((d) => (device = d));
     void helpNetworkState().then((h) => (help = h));
     void loadRelay();
+    void loadCalls();
   });
 
   const MODES = { light: t('Light'), slice: t('A slice'), everything: t('Everything') };
@@ -38,14 +47,17 @@
     help?.running ? t('On now') : help?.settings.enabled ? t('Not working') : t('Off'),
   );
   const accepted = $derived(relay?.standing === 'approved' || relay?.standing === 'grace');
-  const phones = $derived(
-    relay?.keys
-      ? t('On')
-      : accepted
-        ? t('Members said yes')
-        : relay?.standing === 'pending'
-          ? t('Members are voting')
-          : t('Off'),
+  /** One vote for both jobs, waking phones and passing calls on (ADR 0209). */
+  const voted = $derived(
+    accepted
+      ? t('Members said yes')
+      : relay?.standing === 'pending'
+        ? t('Members are voting')
+        : t('Off'),
+  );
+  const phones = $derived(relay?.keys ? t('On') : voted);
+  const passing = $derived(
+    calls?.running ? t('On now') : accepted && calls?.error ? t('Not working') : voted,
   );
 </script>
 
@@ -119,6 +131,29 @@
     </HelpCard>
   {/if}
 
+  {#if relay?.possible && calls}
+    <HelpCard
+      icon="phone"
+      title={t('Pass calls on')}
+      text={t(
+        'When two phones can’t reach each other, their call goes through this computer. You can’t hear it. Members vote on who can do this.',
+      )}
+      state={passing}
+      on={calls.running || (accepted && !calls.error)}
+    >
+      {#if accepted && calls.error}<p class="help-note">{calls.error}</p>{/if}
+      {#if accepted || calls.enabled}
+        <button class="help-act" type="button" onclick={() => (open = 'calls')}
+          >{calls.enabled ? t('Change') : t('Set it up')}</button
+        >
+      {:else if relay.standing !== 'pending'}
+        <button class="help-act" type="button" onclick={() => (open = 'phones')}
+          >{t('Offer this computer')}</button
+        >
+      {/if}
+    </HelpCard>
+  {/if}
+
   <AdvancedServers />
 </div>
 
@@ -127,4 +162,11 @@
 {/if}
 {#if relay && open === 'phones'}
   <WakePhonesSheet {accepted} onClose={() => (open = null)} onChanged={() => void loadRelay()} />
+{/if}
+{#if calls && open === 'calls'}
+  <PassCallsSheet
+    relay={calls}
+    onClose={() => (open = null)}
+    onChanged={() => void loadCalls().then(() => (open = null))}
+  />
 {/if}

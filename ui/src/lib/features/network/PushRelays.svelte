@@ -9,9 +9,10 @@
   import '#lib/components/styles/ux/assets.css';
 
   /**
-   * Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed.
-   * Everyone votes on them like holding bodies; a relay only ever forwards sealed copies it
-   * can't read, so the vote is about trusting it to stay up and to be fair, not with content.
+   * Network › Relays (ADR 0150, 0209): the always-on nodes that wake people whose app is closed, and
+   * pass calls on when two phones can't reach each other. Everyone votes on them like holding
+   * bodies, once for both jobs. A relay only ever forwards what it can't read or hear, but it sees
+   * the internet addresses of the calls it passes on.
    */
   let relays = $state<PushRelay[] | null>(null);
   let busy = $state<string | null>(null);
@@ -25,6 +26,14 @@
   $effect(() => {
     void load();
   });
+
+  /** What it does now, as it says itself; nothing for an approved one that hasn't said so lately. */
+  function jobs({ standing, wakes, calls }: PushRelay): string {
+    if (standing === 'pending') return t('Offers to do both jobs');
+    if (standing === 'frozen') return '';
+    if (wakes && calls) return t('Wakes phones, passes calls on');
+    return calls ? t('Passes calls on') : wakes ? t('Wakes phones') : '';
+  }
 
   async function mark(relay: PushRelay, m: 'support' | 'oppose') {
     busy = relay.id;
@@ -41,10 +50,10 @@
 </script>
 
 <section class="settings-section" id="push-relays">
-  <h2>{t('Push relays')}</h2>
+  <h2>{t('Relays')}</h2>
   <p class="section-intro">
     {t(
-      'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.',
+      'Always-on computers that wake your phone while the app is closed, and pass calls on when two phones can’t reach each other. They can’t read or hear any of it, but they see the internet addresses of calls they pass on. One vote covers both jobs.',
     )}
   </p>
   {#if error}<p class="setting-hint error" role="alert">{error}</p>{/if}
@@ -61,6 +70,7 @@
                 ? t('{area} · the first relay', { area: relay.area })
                 : relay.area}</span
             >
+            {#if jobs(relay)}<span>{jobs(relay)}</span>{/if}
           </div>
           <div class="hb-facts">
             <StandingDot standing={relay.standing} />

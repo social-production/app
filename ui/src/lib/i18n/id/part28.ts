@@ -48,11 +48,7 @@ export const part28: Record<string, Entry> = {
     'Sudah diminta. Anggota sedang memberi suara untuk komputer ini.',
   'Paste the key you were given': 'Tempel kunci yang diberikan kepadamu',
   'It stays on this computer.': 'Kuncinya tetap di komputer ini.',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'Anggota memberi suara siapa yang bisa membangunkan HP orang, karena ini butuh komputer yang tetap menyala.',
   'What should we call it?': 'Mau diberi nama apa?',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    'Kalau anggota setuju, kamu akan mendapat pesan di sini dengan kunci untuk ditempel. Sampai saat itu tidak ada yang berubah.',
   'Save key': 'Simpan kunci',
   'Ask members': 'Minta ke anggota',
   'Only the desktop app can be a meeting point.':

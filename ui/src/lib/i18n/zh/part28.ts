@@ -48,11 +48,7 @@ export const part28: Record<string, Entry> = {
   'Asked. Members are voting on this computer.': '已提出请求。成员正在就这台电脑投票。',
   'Paste the key you were given': '粘贴你收到的密钥',
   'It stays on this computer.': '它只留在这台电脑上。',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    '谁可以唤醒大家的手机由成员投票决定，因为这需要一台一直开机的电脑。',
   'What should we call it?': '该怎么称呼它？',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    '如果成员同意，你会在这里收到一条消息，内含需要粘贴的密钥。在那之前什么都不会改变。',
   'Save key': '保存密钥',
   'Ask members': '询问成员',
   'Only the desktop app can be a meeting point.': '只有桌面应用可以成为汇合点。',

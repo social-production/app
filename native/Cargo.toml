@@ -74,6 +74,8 @@ tauri-plugin-autostart = "=2.7.0"
 tauri-plugin-single-instance = "=2.5.5"
 # A push relay, when the group approved this desktop and gave it the keys (ADR 0150).
 push = { workspace = true }
+# Passes calls on, when the group approved this desktop (ADR 0209).
+call_relay = { path = "../services/call_relay" }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }
 
 [lints]

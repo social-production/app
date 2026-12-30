@@ -41,6 +41,7 @@ import { guestLook } from './id/guestLook.ts';
 import { signInPrompt } from './id/signInPrompt.ts';
 import { storeScreens } from './id/storeScreens.ts';
 import { charging } from './id/charging.ts';
+import { relays } from './id/relays.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const id: Record<string, Entry> = {
@@ -86,4 +87,5 @@ export const id: Record<string, Entry> = {
   ...guestLook,
   ...feedLook,
   ...charging,
+  ...relays,
 };

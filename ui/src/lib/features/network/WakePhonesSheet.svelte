@@ -5,8 +5,9 @@
   import { applyPushRelay, setPushRelayKeys } from '#lib/services/pushRelays.ts';
 
   /**
-   * Offer this computer to wake people's phones (a push relay, ADR 0150). Members vote first;
-   * the box for the key shows only once they said yes (`accepted`). Keys stay on this computer.
+   * Offer this computer to wake people's phones and pass calls on (a relay, ADR 0150 and 0209).
+   * Members vote first, once for both jobs; the box for the key to wake phones shows only once they
+   * said yes (`accepted`). Keys stay on this computer.
    */
   interface Props {
     accepted: boolean;
@@ -70,7 +71,7 @@
   {:else}
     <p>
       {t(
-        'Members vote on who can wake people’s phones, because it needs a computer that stays on.',
+        'One vote covers both jobs: waking people’s phones and passing calls on. Both need a computer that stays on.',
       )}
     </p>
     <label class="help-field">
@@ -82,9 +83,7 @@
       <input bind:value={area} maxlength="60" />
     </label>
     <p>
-      {t(
-        'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.',
-      )}
+      {t('If members agree, you choose which jobs to turn on. Nothing changes until then.')}
     </p>
   {/if}
   {#if error}<p class="help-note" role="alert">{error}</p>{/if}

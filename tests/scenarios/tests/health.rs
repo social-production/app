@@ -132,3 +132,39 @@ async fn announced_nodes_list_once_each_newest_first() {
     assert!(servers.is_empty(), "node notes are not servers");
     common::shut_down(conductors).await;
 }
+
+/// What relays do now (ADR 0209): each relay's newest note reaches the others with who wrote it, so
+/// that readers can leave out whoever members didn't approve.
+#[tokio::test(flavor = "multi_thread")]
+async fn relays_say_what_they_do_now() {
+    let dna = common::load_dna("directory").await;
+    let mut conductors = SweetConductorBatch::standard(2).await;
+    let apps = conductors
+        .setup_app("sp", &[dna])
+        .await
+        .expect("install app");
+    conductors.exchange_peer_info().await;
+    let cells = apps.cells_flattened();
+    let (alice, bob) = (cells[0].zome("health"), cells[1].zome("health"));
+
+    let on = r#"{"wakes":false,"calls":true,"at":"101.180.1.2:3478","key":"k"}"#;
+    let off = r#"{"wakes":false,"calls":false}"#;
+    for note in [on, off] {
+        let _: ActionHash = conductors[0]
+            .call(&alice, "announce_relay", note.to_string())
+            .await;
+    }
+    let too_long: Result<ActionHash, _> = conductors[0]
+        .call_fallible(&alice, "announce_relay", "x".repeat(281))
+        .await;
+    assert!(too_long.is_err(), "long notes are refused");
+    await_consistency(&cells).await.expect("consistency");
+
+    let heard: Vec<Announced> = conductors[1].call(&bob, "list_relay_notes", ()).await;
+    assert_eq!(heard.len(), 1, "one note per relay");
+    assert_eq!(heard[0].note, off, "turned off, it says so");
+    assert_eq!(&heard[0].author, cells[0].agent_pubkey());
+    let nodes: Vec<Announced> = conductors[1].call(&bob, "list_nodes", ()).await;
+    assert!(nodes.is_empty(), "relay notes are not nodes");
+    common::shut_down(conductors).await;
+}

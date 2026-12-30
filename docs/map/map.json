@@ -8411,7 +8411,7 @@
    "type": "screen",
    "kind": "screen",
    "form": false,
-   "for": "How many people and computers there are, and the computers that wake phones.",
+   "for": "How many people and computers there are, and the computers that wake phones and pass calls on.",
    "from": [
     [
      "shell.more",
@@ -8560,7 +8560,8 @@
    ],
    "leads": [
     "network.meeting-point",
-    "network.wake-phones"
+    "network.wake-phones",
+    "network.pass-calls"
    ],
    "who": "member",
    "but": "Only in the installed computer app.",
@@ -8659,7 +8660,7 @@
    "type": "sheet",
    "kind": "popup",
    "form": true,
-   "for": "Offer this computer to tell phones that something new arrived; members vote on it.",
+   "for": "Offer this computer to wake phones and to pass calls on; members vote once for both jobs.",
    "from": [
     [
      "network.help",
@@ -8676,6 +8677,92 @@
    ],
    "picture": "pictures/network.wake-phones.webp",
    "sheet": "wake-phones/offer"
+  },
+  {
+   "id": "network.pass-calls",
+   "area": "Network",
+   "name": "Pass calls on",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "What it takes to pass on calls between two phones that can’t reach each other. Once it is on: turn it off.",
+   "from": [
+    [
+     "network.help",
+     "Set it up"
+    ],
+    [
+     "network.help",
+     "Change"
+    ]
+   ],
+   "leads": [
+    "network.pass-calls-address"
+   ],
+   "who": "member",
+   "but": "Only in the installed computer app.",
+   "on": "computer",
+   "file": "features/network/PassCallsSheet.svelte",
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.pass-calls.webp",
+   "sheet": "pass-calls/about"
+  },
+  {
+   "id": "network.pass-calls-address",
+   "area": "Network",
+   "name": "Pass calls on: address",
+   "type": "step",
+   "kind": "popup",
+   "form": true,
+   "for": "The address and port others can reach this computer at.",
+   "from": [
+    [
+     "network.pass-calls",
+     "Next"
+    ]
+   ],
+   "leads": [
+    "network.pass-calls-test"
+   ],
+   "who": "member",
+   "but": "Only in the installed computer app.",
+   "on": "computer",
+   "file": "features/network/PassCallsSheet.svelte",
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.pass-calls-address.webp",
+   "sheet": "pass-calls/address"
+  },
+  {
+   "id": "network.pass-calls-test",
+   "area": "Network",
+   "name": "Pass calls on: test",
+   "type": "step",
+   "kind": "popup",
+   "form": true,
+   "for": "Another computer tries to reach it, then it can be turned on, without a restart.",
+   "from": [
+    [
+     "network.pass-calls-address",
+     "Test"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "but": "Only in the installed computer app.",
+   "on": "computer",
+   "file": "features/network/PassCallsSheet.svelte",
+   "also": [
+    "components/network/ReachResult.svelte"
+   ],
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.pass-calls-test.webp",
+   "sheet": "pass-calls/reached"
   },
   {
    "id": "settings.page",

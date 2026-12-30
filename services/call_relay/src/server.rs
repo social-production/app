@@ -1,22 +1,27 @@
 //! The connections: one phone each, over TCP (Railway passes on nothing else).
 
-use std::{net::SocketAddr, sync::Arc, time::Duration};
+use std::{
+    collections::HashMap,
+    net::{IpAddr, SocketAddr},
+    sync::Arc,
+    time::Duration,
+};
 
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{tcp::OwnedReadHalf, TcpListener, TcpStream},
-    sync::{mpsc, Semaphore},
+    sync::mpsc,
+    task::JoinSet,
     time::{sleep, timeout_at, Instant},
 };
 
 use crate::{
-    pass::{Holder, Passes, REALM},
+    pass::{Holder, REALM},
+    relay::Relay,
     stun::{attr, method, u16_at, Class, Message, HEADER},
-    table::{inside, Table, INSIDE},
+    table::{inside, INSIDE},
 };
 
-/// Phones at once; each call has two, some with a second network.
-const MOST_PHONES: usize = 400;
 /// A connection without a pass is closed after this long.
 const TO_SHOW_A_PASS: Duration = Duration::from_secs(15);
 /// An address lasts this long unless the phone asks for more, which browsers do.
@@ -27,37 +32,39 @@ const WAITING: usize = 50;
 const LONGEST: usize = 4096;
 const UDP: u8 = 17;
 
-#[derive(Default)]
-pub struct Relay {
-    pub passes: Passes,
-    table: Table,
-}
-
-impl std::fmt::Debug for Relay {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "Relay({} phones)", self.table.count())
-    }
-}
-
-/// Answer phones until the listener fails.
+/// Answer phones until the listener fails. Dropped, it hangs up on every phone and gives the port
+/// back.
 pub async fn serve(relay: Arc<Relay>, listener: TcpListener) {
-    let places = Arc::new(Semaphore::new(MOST_PHONES));
+    let mut phones: JoinSet<IpAddr> = JoinSet::new();
+    let mut from_one: HashMap<IpAddr, usize> = HashMap::new();
     loop {
-        let (stream, from) = match listener.accept().await {
-            Ok(phone) => phone,
-            Err(e) => {
-                tracing::warn!(error = %e, "call relay: a phone could not connect");
-                sleep(Duration::from_millis(200)).await;
+        let (stream, from) = tokio::select! {
+            came = listener.accept() => match came {
+                Ok(phone) => phone,
+                Err(e) => {
+                    tracing::warn!(error = %e, "call relay: a phone could not connect");
+                    sleep(Duration::from_millis(200)).await;
+                    continue;
+                }
+            },
+            Some(gone) = phones.join_next() => {
+                if let Some(left) = gone.ok().and_then(|ip| from_one.get_mut(&ip)) {
+                    *left = left.saturating_sub(1);
+                }
+                from_one.retain(|_, n| *n > 0);
                 continue;
             }
         };
-        let Ok(place) = places.clone().try_acquire_owned() else {
+        let ip = from.ip();
+        let as_many = from_one.get(&ip).copied().unwrap_or(0);
+        if !relay.limits.allow(phones.len(), ip, as_many) {
             continue;
-        };
+        }
+        *from_one.entry(ip).or_default() += 1;
         let relay = relay.clone();
-        tokio::spawn(async move {
+        phones.spawn(async move {
             Phone::new(&relay, from).stay(stream).await;
-            drop(place);
+            ip
         });
     }
 }
@@ -68,6 +75,14 @@ struct Phone<'a> {
     nonce: String,
     port: Option<u16>,
     until: Instant,
+}
+
+impl Drop for Phone<'_> {
+    fn drop(&mut self) {
+        if let Some(port) = self.port {
+            self.relay.table.remove(port);
+        }
+    }
 }
 
 impl<'a> Phone<'a> {
@@ -85,7 +100,9 @@ impl<'a> Phone<'a> {
         let _ = stream.set_nodelay(true);
         let (mut read, mut write) = stream.into_split();
         let (out, mut waiting) = mpsc::channel::<Vec<u8>>(WAITING);
-        let writing = tokio::spawn(async move {
+        // Dropped with this phone, so that nothing of it stays behind.
+        let mut writing = JoinSet::new();
+        writing.spawn(async move {
             while let Some(packet) = waiting.recv().await {
                 if write.write_all(&packet).await.is_err() {
                     break;
@@ -99,10 +116,6 @@ impl<'a> Phone<'a> {
                 }
             }
         }
-        if let Some(port) = self.port {
-            self.relay.table.remove(port);
-        }
-        writing.abort();
     }
 
     fn hear(&mut self, packet: &[u8], out: &mpsc::Sender<Vec<u8>>) -> Option<Vec<u8>> {
@@ -243,4 +256,33 @@ async fn next(read: &mut OwnedReadHalf) -> Option<Vec<u8>> {
     packet.resize(whole, 0);
     read.read_exact(&mut packet[4..]).await.ok()?;
     Some(packet)
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use crate::{keys::Keys, stun::Writer};
+    use tokio::time::timeout;
+
+    #[tokio::test]
+    async fn stopped_it_hangs_up_on_everybody_and_frees_its_port() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let at = listener.local_addr().unwrap();
+        let relay = Arc::new(Relay::at_home(Keys::new().unwrap()));
+        let serving = tokio::spawn(serve(relay.clone(), listener));
+        let mut phone = TcpStream::connect(at).await.unwrap();
+        let hello = Writer::new(method::BINDING, Class::Request).done();
+        phone.write_all(&hello).await.unwrap();
+        let mut answer = [0; HEADER];
+        phone.read_exact(&mut answer).await.unwrap();
+
+        serving.abort();
+        let mut rest = Vec::new();
+        timeout(Duration::from_secs(5), phone.read_to_end(&mut rest))
+            .await
+            .expect("it hangs up")
+            .unwrap();
+        TcpListener::bind(at).await.expect("the port is free again");
+    }
 }

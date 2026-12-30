@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-293 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+296 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -543,6 +543,9 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `network.meeting-point-address` | Be a meeting point: address | `f/network/MeetingPointSheet.svelte` |  | sheets |
 | `network.meeting-point-test` | Be a meeting point: test | `f/network/MeetingPointSheet.svelte` |  | sheets |
 | `network.wake-phones` | Wake people’s phones | `f/network/WakePhonesSheet.svelte` |  | sheets |
+| `network.pass-calls` | Pass calls on | `f/network/PassCallsSheet.svelte` |  | sheets |
+| `network.pass-calls-address` | Pass calls on: address | `f/network/PassCallsSheet.svelte` |  | sheets |
+| `network.pass-calls-test` | Pass calls on: test | `f/network/PassCallsSheet.svelte`, `c/network/ReachResult.svelte` |  | sheets |
 
 ### Settings
 
@@ -936,6 +939,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 - `HelpCard.svelte`: One way to help (drawing "Helping the network"):
 - `NetworkOverview.svelte`: The Network page's Network tab (ADR 0132; owner's mockup, 2026-12-02):
+- `ReachResult.svelte`: What somebody outside found when they tried to reach this computer (ADR 0168), before it becomes a meeting point or passes calls on.
 
 #### `ui/src/lib/components/overlay/`
 
@@ -1128,11 +1132,12 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `LimitSheet.svelte`: How much space helping while charging may take (ADR 0183).
 - `MeetingPointSheet.svelte`: Become a meeting point (ADR 0094's bootstrap server, ADR 0168):
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
+- `PassCallsSheet.svelte`: Pass calls on (approved drawing docs/mockups/members-relays.png, ADR 0209), once members said yes:
 - `PhoneStorage.svelte`: Network › This device on Android (approved drawing "Help the network while charging", ADR 0183):
-- `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
+- `PushRelays.svelte`: Network › Relays (ADR 0150, 0209): the always-on nodes that wake people whose app is closed, and pass calls on when two phones can't reach each other…
 - `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
 - `UpdateOffer.svelte`: The installed app says when a newer one is out (ADR 0177), as it opens and when you come back to it.
-- `WakePhonesSheet.svelte`: Offer this computer to wake people's phones (a push relay, ADR 0150).
+- `WakePhonesSheet.svelte`: Offer this computer to wake people's phones and pass calls on (a relay, ADR 0150 and 0209).
 
 #### `ui/src/lib/features/notifications/`
 

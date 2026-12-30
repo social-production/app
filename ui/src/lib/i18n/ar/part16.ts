@@ -114,9 +114,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': 'مفاتيح الترحيل',
   'Relay keys (after approval)': 'مفاتيح الترحيل (بعد الموافقة)',
   'Save keys': 'حفظ المفاتيح',
-  'Push relays': 'مُرحِّلات الإشعارات',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'حواسيب دائمة التشغيل توقظ هاتفك عندما يصل شيء والتطبيق مغلق. تمرّر تنبيهات مشفَّرة لا تستطيع قراءتها؛ وتصوّت الشبكة على ما يُوثق به منها.',
   'No relays yet.': 'لا مُرحِّلات بعد.',
   '{area} · the first relay': '{area} · المُرحِّل الأول',
   'Project activity and event invites from your network.':

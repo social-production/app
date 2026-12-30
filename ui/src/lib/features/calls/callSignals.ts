@@ -55,7 +55,7 @@ function accepted(session: CallSession, envelope: CallEnvelope): void {
   }
   session.clearTimers();
   session.answeredBy = device;
-  session.path.hears(envelope.payload);
+  session.path.relays.hears(envelope.payload);
   session.notices?.over();
   session.send('taken', { device });
   session.patch({ connecting: true });
@@ -63,7 +63,7 @@ function accepted(session: CallSession, envelope: CallEnvelope): void {
   void orHangUp(session, async () => {
     session.path.waiting = true;
     const offer = await (await session.ensureMedia()).createOffer();
-    session.offer = { type: offer.type, sdp: offer.sdp, device, ...session.path.says() };
+    session.offer = { type: offer.type, sdp: offer.sdp, device, ...session.path.relays.says() };
     session.send('offer', session.offer);
     session.path.begin();
   });
@@ -76,7 +76,7 @@ function offered(session: CallSession, envelope: CallEnvelope): void {
   const offer = descriptionFrom(envelope.payload);
   if (!offer || (to && to !== session.device)) return;
   const { path } = session;
-  path.hears(envelope.payload);
+  path.relays.hears(envelope.payload);
   const round = roundIn(envelope.payload);
   if (session.answering) {
     // An offer said again: our answer got lost, or is still being made. A later round: the path
@@ -118,7 +118,7 @@ async function answerAgain(
   session.path.answer = null;
   // The second new try: by now it is worth telling, as on the caller's side.
   if (round > 1) session.path.tell();
-  await session.path.withRelay();
+  await session.path.relays.use();
   await answerWith(session, session.media, offer);
 }
 

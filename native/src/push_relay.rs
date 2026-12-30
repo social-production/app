@@ -15,7 +15,7 @@ pub(crate) fn keys_path(data_dir: &Path) -> PathBuf {
     data_dir.join("push-relay.json")
 }
 
-fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
+pub(crate) fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(app
         .path()
         .app_data_dir()

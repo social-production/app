@@ -23,8 +23,8 @@ export interface CallMedia {
   acceptOffer(offer: RTCSessionDescriptionInit, round?: number): Promise<RTCSessionDescriptionInit>;
   acceptAnswer(answer: RTCSessionDescriptionInit): Promise<void>;
   addIceCandidate(candidate: RTCIceCandidateInit): Promise<void>;
-  /** From the next try on, also through this relay (ADR 0201). */
-  addRelay(relay: RTCIceServer): void;
+  /** From the next try on, also through this relay, and no other (ADR 0201, 0209). */
+  useRelay(relay: RTCIceServer): void;
   /** This side's candidates for the present try, to say again (ADR 0200). */
   localCandidates(): RTCIceCandidateInit[];
   /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
@@ -93,7 +93,7 @@ class PeerAudio implements CallMedia {
   private loud = false;
 
   constructor(
-    iceServers: RTCIceServer[],
+    private readonly iceServers: RTCIceServer[],
     onIceCandidate: IceCandidateHandler,
     onPath?: AudioPathHandler,
   ) {
@@ -217,9 +217,9 @@ class PeerAudio implements CallMedia {
     this.theirs.set(text, candidate);
   }
 
-  addRelay(relay: RTCIceServer): void {
-    const { iceServers = [], ...rest } = this.peer.getConfiguration();
-    this.peer.setConfiguration({ ...rest, iceServers: [...iceServers, relay] });
+  useRelay(relay: RTCIceServer): void {
+    const iceServers = [...this.iceServers, relay];
+    this.peer.setConfiguration({ ...this.peer.getConfiguration(), iceServers });
   }
 
   localCandidates(): RTCIceCandidateInit[] {

@@ -15,18 +15,19 @@
         order: [],
       };
       L.peers.push(r);
+      this.lab = r;
       this.addEventListener('icecandidate', (e) => e.candidate && r.local.push(e.candidate.candidate));
       const s = () => r.states.push([Date.now() - r.t0, this.iceConnectionState, this.connectionState]);
       this.addEventListener('iceconnectionstatechange', s);
       this.addEventListener('connectionstatechange', s);
     }
     addIceCandidate(c) {
-      L.peers.at(-1).remote.push(c?.candidate);
-      L.peers.at(-1).order.push('cand');
+      this.lab.remote.push(c?.candidate);
+      this.lab.order.push('cand');
       return super.addIceCandidate(c);
     }
     setRemoteDescription(d) {
-      L.peers.at(-1).order.push(d.type);
+      this.lab.order.push(d.type);
       return super.setRemoteDescription(d);
     }
   };
@@ -105,7 +106,8 @@
     },
   });
   window.__report = async () => {
-    const r = L.peers.at(-1);
+    // The call's own; members' relays (ADR 0209) are tried out with peers that carry no sound.
+    const r = L.peers.findLast((p) => p.order.length) ?? L.peers.at(-1);
     const count = (list) => {
       const o = {};
       for (const c of list) {

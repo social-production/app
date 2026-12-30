@@ -60,7 +60,7 @@ pub async fn serve(
         // A guest's project page polls its chat every few seconds: an hour is ~1,500 reads.
         read_limit: Arc::new(auth::ratelimit::SignupLimit::new(20_000)),
         reach_limit: Arc::new(auth::ratelimit::SignupLimit::new(50)),
-        call_relay: call_relay(&config).await,
+        call_relay: call_relay_told(&config, &node).await,
         call_relay_limit: Arc::new(auth::ratelimit::SignupLimit::new(1000)),
         links: Arc::new(auth::linkcodes::LinkCodes::default()),
         started: std::time::Instant::now(),
@@ -87,6 +87,14 @@ pub async fn serve(
         .with_graceful_shutdown(shutdown)
         .await?;
     Ok(())
+}
+
+/// The relay for calls, if there is one; the network's list of relays hears either way (ADR 0209).
+async fn call_relay_told(config: &Config, node: &node::Node) -> Option<Arc<::call_relay::Relay>> {
+    let relay = call_relay(config).await;
+    let happ = config.happ_path.clone();
+    tokio::spawn(node::tell_jobs(node.clone(), happ, relay.is_some()));
+    relay
 }
 
 /// Passes the sound of calls on (ADR 0201), if phones can reach this node for it. A port that is taken

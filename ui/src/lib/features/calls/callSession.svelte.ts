@@ -240,7 +240,7 @@ export class CallSession {
     // Said again until the caller's offer arrives: an app opened by the call may not be in touch
     // with them yet, or not even connected.
     const say = (): void => {
-      if (!this.answering) this.send('accept', { device: this.device, ...this.path.says() });
+      if (!this.answering) this.send('accept', { device: this.device, ...this.path.relays.says() });
     };
     say();
     this.timers.push(setInterval(say, INVITE_REPEAT_MS));

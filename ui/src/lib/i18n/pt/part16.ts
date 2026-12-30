@@ -116,9 +116,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': 'Chaves de retransmissão',
   'Relay keys (after approval)': 'Chaves de retransmissão (após a aprovação)',
   'Save keys': 'Salvar chaves',
-  'Push relays': 'Retransmissores push',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'Computadores sempre ligados que acordam seu celular quando algo chega com o app fechado. Eles repassam avisos selados que não conseguem ler; a rede vota em quais confiar.',
   'No relays yet.': 'Ainda não há retransmissores.',
   '{area} · the first relay': '{area} · o primeiro retransmissor',
   'Project activity and event invites from your network.':

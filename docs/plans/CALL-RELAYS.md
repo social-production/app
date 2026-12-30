@@ -1,6 +1,6 @@
 # Sound relays run by members (plan, 28 Dec 2026)
 
-**Status: agreed by the owner. Steps 1 to 4 are built (ADR 0201).** It carries out the last line of
+**Status: agreed by the owner. Steps 1 to 4 are built (ADR 0201), step 5 too, not live yet (ADR 0209).** It carries out the last line of
 [ADR 0150](../decisions/0150-push-relays.md): "audio relays for calls behind strict networks follow the same
 approved-relay idea later". It comes after the direct calls of PR #647 (ADR 0200), and doesn't replace them.
 
@@ -33,7 +33,7 @@ work out who calls whom, which is why members approve relays, and why a person c
 1. **The relay itself** is a TURN server, the kind browsers and the Android app already know how to use, so the
    calling code keeps its present shape. There are ready Rust building blocks (`turn-server` has TCP and TLS); which one to take is
    settled in step 1. It runs inside the gateway, and later inside the desktop app beside "meeting point".
-2. **Both phones use the same relay.** The caller picks it from the approved ones that answer fastest, and tells the
+2. **Both phones use the same relay.** The caller picks it from the approved ones, one that answers, and tells the
    other side in the call's own messages.
 3. **It passes sound only between two people in one call.** It never forwards to any other address, so nobody
    can use it as a way into the computer's own network or out to the internet.
@@ -62,6 +62,11 @@ those, calls no longer need Google for that. The seed on Railway can't do this p
 | 4 | Settings switch, all languages | the owner has approved a drawing |
 | 5 | Members' computers: approval, the directory's list, the desktop part, the UDP test | a call goes on through a second relay with the seed switched off |
 | 6 | Relays answer the address question; Google becomes the last resort | the lab's table with Google unreachable |
+
+**Step 5 as built (30 Dec, ADR 0209):** the drawing is `docs/mockups/members-relays.png`. A phone writes its own pass, sealed to the relay's key, so
+point 4 above ("the relay gives a member's app a pass") holds only for the seed. TCP only: the UDP test isn't built. Tried with the real desktop
+app as the relay and two browsers whose networks can't reach each other, the seed's relay off: sound after 4 to 5 s
+(`tests/desktop/passes-calls.mjs` with `tests/net/plan-relay.json`).
 
 Step 4's drawing: `docs/mockups/only-call-directly.png` (approved 29 Dec; its note says that more calls will **fail**).
 

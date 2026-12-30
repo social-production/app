@@ -12,6 +12,10 @@ use tokio::sync::broadcast::{error::RecvError, Receiver};
 use super::archivist::provisioned;
 use super::Node;
 
+/// Setting up as a relay and saying what it does both write to the archivist's directory chain, and
+/// two writes at once make one fail (`HeadMoved`): one after the other.
+static WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[derive(Serialize, Debug)]
 struct PushRelay {
     name: String,
@@ -34,6 +38,7 @@ impl Node {
         let app = self.archivist_app(happ).await?;
         let me = app.agent_pub_key.clone();
         let cell = provisioned(&app, "directory")?;
+        let _one = WRITES.lock().await;
         let _: bool = self
             .call(&me, cell.clone(), "relays", "enable_relay", ())
             .await?;
@@ -52,6 +57,37 @@ impl Node {
             tracing::info!("applied as a push relay");
         }
         Ok(self.app_signals(&app.installed_app_id))
+    }
+
+    async fn announce_relay(&self, happ: &Path, note: &::call_relay::Note) -> anyhow::Result<()> {
+        let app = self.archivist_app(happ).await?;
+        let cell = provisioned(&app, "directory")?;
+        let note = serde_json::to_string(note)?;
+        let _one = WRITES.lock().await;
+        let _: ActionHash = self
+            .call(&app.agent_pub_key, cell, "health", "announce_relay", note)
+            .await?;
+        Ok(())
+    }
+}
+
+/// Say once a day what this relay does (ADR 0209), for the list where members vote. It wakes phones
+/// always, and passes calls on if `calls`; phones ask for that over the web, so it names no address.
+pub async fn tell_jobs(node: Node, happ: std::path::PathBuf, calls: bool) {
+    let note = ::call_relay::Note {
+        wakes: true,
+        calls,
+        ..::call_relay::Note::default()
+    };
+    loop {
+        let wait = match Box::pin(node.announce_relay(&happ, &note)).await {
+            Ok(()) => std::time::Duration::from_hours(24),
+            Err(e) => {
+                tracing::warn!(error = %e, "what this relay does is not announced");
+                std::time::Duration::from_mins(5)
+            }
+        };
+        tokio::time::sleep(wait).await;
     }
 }
 

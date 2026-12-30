@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import ReachResult from '#lib/components/network/ReachResult.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { addressTyped, meetingAddress, validPort } from '#lib/domain/helping.ts';
@@ -113,28 +114,7 @@
       <input bind:value={port} oninput={() => (found = null)} inputmode="numeric" />
       <small>{t('Use the same number on your router. Most people can leave this.')}</small>
     </label>
-    <div role="status">
-      {#if found === 'yes'}
-        <p class="help-ok">{t('Others can reach this computer.')}</p>
-      {:else if found === 'no'}
-        <p class="help-note">
-          <b>{t('Others can’t reach this computer yet.')}</b>
-          {t('Check that port {port} on your router points to this computer, then try again.', {
-            port,
-          })}
-        </p>
-      {:else if found === 'port_busy'}
-        <p class="help-note">
-          <b>{t('Another program on this computer uses port {port}.', { port })}</b>
-          {t('Choose another number here and on your router, then try again.')}
-        </p>
-      {:else if found === 'no_tester'}
-        <p class="help-note">
-          <b>{t('Nobody could test it right now.')}</b>
-          {t('Try again later, or turn it on without a test.')}
-        </p>
-      {/if}
-    </div>
+    <ReachResult {found} {port} />
   {/if}
   {#if error}<p class="help-note" role="alert">{error}</p>{/if}
 

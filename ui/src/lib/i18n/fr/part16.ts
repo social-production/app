@@ -117,9 +117,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': 'Clés de relais',
   'Relay keys (after approval)': 'Clés de relais (après approbation)',
   'Save keys': 'Enregistrer les clés',
-  'Push relays': 'Relais de notifications',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'Des ordinateurs toujours allumés qui réveillent votre téléphone quand quelque chose arrive et que l’application est fermée. Ils transmettent des signaux chiffrés qu’ils ne peuvent pas lire ; le réseau vote pour choisir ceux de confiance.',
   'No relays yet.': 'Pas encore de relais.',
   '{area} · the first relay': '{area} · le premier relais',
   'Project activity and event invites from your network.':

@@ -116,9 +116,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': 'Kunci relay',
   'Relay keys (after approval)': 'Kunci relay (setelah disetujui)',
   'Save keys': 'Simpan kunci',
-  'Push relays': 'Relay push',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'Komputer yang selalu menyala dan membangunkan HP-mu saat ada yang masuk ketika aplikasi tertutup. Mereka meneruskan sinyal tersegel yang tidak bisa mereka baca; jaringan memberi suara mana yang dipercaya.',
   'No relays yet.': 'Belum ada relay.',
   '{area} · the first relay': '{area} · relay pertama',
   'Project activity and event invites from your network.':

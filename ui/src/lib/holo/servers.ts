@@ -196,3 +196,23 @@ export function applyPushRelay(name: string, area: string): Promise<void> {
 export function setPushRelayKeys(keys: unknown): Promise<void> {
   return invoke<null>('set_push_relay_keys', { keys }).then(() => undefined);
 }
+
+/** This desktop passing calls on between phones that can't reach each other (ADR 0209). */
+export interface CallRelayState {
+  /** The person has it on; it runs only while members approve this computer. */
+  enabled: boolean;
+  running: boolean;
+  error: string | null;
+  port: number;
+  publicUrl: string;
+}
+
+/** Null outside the desktop app. */
+export function callRelayState(): Promise<CallRelayState | null> {
+  return invoke<CallRelayState | null>('call_relay_state').catch(() => null);
+}
+
+/** Turn it on at `publicUrl`, or off. No restart: it runs, or not, once this resolves. */
+export function setCallRelay(enabled: boolean, port: number, publicUrl: string): Promise<void> {
+  return invoke<null>('set_call_relay', { enabled, port, publicUrl }).then(() => undefined);
+}
