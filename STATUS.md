@@ -12,7 +12,7 @@ and continue from Next."
 **All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: decide it with the next speed work. Times: `docs/plans/SPEED.md`.
 - **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** Start-up is live (PR #658, 30 Dec, ~6 pm Melbourne). The first feed after signing up is merged (PR #659, 30 Dec, 8:58 pm Melbourne; the owner said yes to a 70 MB Android download).
 - **Merged:** the switch "Only call directly" (PR #660, 30 Dec, 9:37 pm Melbourne; ADR 0201, last section). Both phones stay away from relays when either has it on. Checked on a local seed: `calls-direct.mjs` (new), `calls.mjs`, unit tests of a call that finds no way; not on real phones.
-- **In flight:** members' own relays on `claude/members-call-relays`, one vote for both jobs, no reset. The owner approved the drawing on 30 Dec: `docs/mockups/members-relays.png`. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
+- **Built, waiting for review and merge:** members' own relays on `claude/members-call-relays` (ADR 0209), one vote for both jobs, no reset; see the update below. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
 - **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
 - **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
@@ -34,6 +34,16 @@ and continue from Next."
 - **Test accounts on the live site are fine** (owner, 29 Dec): everything there goes before the launch.
 - **#615 is live** (29 Dec, 5:02 pm Melbourne; same three DNA hashes). Checked signed out at 390 and 1280 px: feed, a project, the three new pages, Network, About, no page errors. `delete-account.mjs` passed twice on a local seed. Fill in the [brackets] before the launch (`docs/DEPLOYMENT.md`).
 - **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
+
+## Update (30 Dec 2026, cloud session): members' computers pass calls on (branch `claude/members-call-relays`, no reset, ADR 0209)
+- **Not live.** The approved drawing's seven screens: the card "Pass calls on" and its popup in Network › Help, one vote for both jobs, "Relays" with what each computer does.
+- **How:** an approved desktop runs the seed's own small relay and says where in a daily note. Phones write their own passes, sealed to that relay's key, so it isn't told who calls. The seed stays first; the caller picks a member's relay when the seed doesn't help, and the other phone checks the vote by itself.
+- **Tried for real** (`tests/desktop/passes-calls.mjs`, Linux): the desktop app offered itself, two founders voted, the port test passed, it was turned on without a restart; two browsers whose networks can't reach each other had sound after 4 to 6 s with the seed's relay off. main's page has none there.
+- **Checked:** unit tests (unapproved, private address, vote lost, older apps, "Only call directly"), `calls.mjs` and `calls-direct.mjs` on a local seed, scenarios `health`, `relays`, `index_relay`, the three DNA hashes, the sheet gallery at 360, 390, 1280 and 1440 px, light and dark, ten languages.
+- **Not tried:** a real home router, a real phone, Windows or Mac (the native crates compile for them), a member's relay on the live network, how sound copes with a weak line. The whole scenario suite.
+- **Not built:** UDP for relays (TCP only, as at the seed), IPv6.
+- **Good to know:** a desktop that is switched off without "Turn off" stays listed for up to two days; calls skip it within 3 seconds.
+- **In the lab:** a cloud session's Chromium sends relay connections to the proxy unless the address is in `NO_PROXY`; `tests/net/calls.mjs` sees to it.
 
 ## Update (30 Dec 2026, evening Melbourne, cloud session): the first feed after signing up waits for no compiler (branch `claude/first-feed-ready`, no reset, ADR 0208)
 - **Merged:** PR #659, 30 Dec, 8:58 pm Melbourne. `claude/tmp-app-times` can go once this is merged.
