@@ -2,6 +2,7 @@ import { decodeHashFromBase64, encodeHashToBase64 } from '@holochain/client';
 
 import { callZome, connection } from './connection.ts';
 import { onNoticeSignal } from './incoming.ts';
+import { lookAgain } from './quiet.ts';
 
 /**
  * Notices (ADR 0108): a write that makes a card for someone also tells them at once, through
@@ -60,6 +61,7 @@ function isNotice(value: unknown): value is Notice {
  * for it; empty from a node older than ADR 0199). */
 export function onNotice(listener: (notice: Notice, from: string) => void): () => void {
   return onNoticeSignal((payload) => {
+    lookAgain(); // news from some space
     const heard = payload as { notice?: unknown; from?: unknown } | null;
     const from = heard?.from instanceof Uint8Array ? encodeHashToBase64(heard.from) : '';
     if (isNotice(heard?.notice)) listener(heard.notice, from);

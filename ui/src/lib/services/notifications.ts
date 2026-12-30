@@ -22,7 +22,13 @@ import { urgentNotifications } from '#lib/domain/urgent.ts';
 import { activityNotifications } from '#lib/domain/activityNotifications.ts';
 import { shareNotifications } from '#lib/domain/share.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
-import { callCell, hashToString, projectCell, type AgentPubKey } from '#lib/holo/index.ts';
+import {
+  callCell,
+  commonsCell,
+  hashToString,
+  projectCell,
+  type AgentPubKey,
+} from '#lib/holo/index.ts';
 
 import { listActivities } from './activities.ts';
 import { myBotNotices, voteAskNotices } from './botReview.ts';
@@ -80,7 +86,7 @@ export async function myNotifications(
 }> {
   const planLeads = !off.includes('plan_leading');
   const prs = !off.includes('votes_needed');
-  const order = page ? latestFirst() : Promise.resolve(null);
+  const order = page ? latestFirst(commonsCell()) : Promise.resolve(null);
   const blocking = blockedSet();
   blocking.catch(() => undefined);
   const [{ agent: me, name }, seeds, chats] = await Promise.all([

@@ -147,7 +147,7 @@ pub fn delete_message(call: In<ActionHash>) -> ExternResult<()> {
         delete_entry(chunk)?;
     }
     delete_entry(id)?;
-    Ok(())
+    scope::touch()
 }
 
 /// Add up to ten photos to your own new post, thread or request, once (ADR 0101); their parts

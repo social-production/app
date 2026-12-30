@@ -111,12 +111,10 @@ pub fn active_spaces(hours: Vec<i64>) -> ExternResult<Vec<ActionHash>> {
     Ok(all.collect::<BTreeSet<_>>().into_iter().collect())
 }
 
-/// Spaces written to in each of `hours`, in the order asked: which to read first when a page shows
+/// Spaces written to in each of `hours`, in the order asked (400 at most): which to read first when a page shows
 /// the newest of many, and which a repeated look may skip (ADR 0210).
 #[hdk_extern]
-pub fn active_by_hour(hours: Vec<i64>) -> ExternResult<Vec<Vec<ActionHash>>> {
-    if hours.len() > MOST_HOURS {
-        return Err(space_scope::guest("That is too long ago."));
-    }
+pub fn active_by_hour(mut hours: Vec<i64>) -> ExternResult<Vec<Vec<ActionHash>>> {
+    hours.truncate(MOST_HOURS);
     space_scope::active_in(&hours)
 }

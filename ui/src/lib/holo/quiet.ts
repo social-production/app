@@ -6,9 +6,8 @@
  * Only in a browser, whose server keeps all of the commons. An app may keep only its own things and
  * would ask others for every hour.
  */
-import type { ActionHash } from '@holochain/client';
+import type { ActionHash, CellId } from '@holochain/client';
 
-import { commonsCell } from './cells.ts';
 import { callCell } from './connection.ts';
 import { keptAnswer } from './keptAnswers.ts';
 import { spaceInSeed } from './spaces.ts';
@@ -35,9 +34,8 @@ const thisHour = (): number => Math.floor(Date.now() / 3_600_000);
 const nameOf = (space: ActionHash): string => space.join('.');
 
 /** The last of `hours` each space was written to in. */
-async function lastHours(hours: number[]): Promise<Map<string, number>> {
-  const cell = await commonsCell();
-  const lists = await callCell<ActionHash[][]>(cell, 'project', 'active_by_hour', hours);
+async function lastHours(commons: CellId, hours: number[]): Promise<Map<string, number>> {
+  const lists = await callCell<ActionHash[][]>(commons, 'project', 'active_by_hour', hours);
   const last = new Map<string, number>();
   lists.forEach((spaces, i) => {
     for (const space of spaces) {
@@ -59,12 +57,12 @@ export type Order = (seeds: string[]) => Dated[];
 
 /** Asks when each space was last written to; null where that isn't known. It doesn't need to know
  * which spaces first, so it can be asked beside that. */
-export async function latestFirst(): Promise<Order | null> {
+export async function latestFirst(commons: Promise<CellId>): Promise<Order | null> {
   if (!inBrowser()) return null;
   const now = thisHour();
   // An hour ahead too: clocks differ.
   const hours = Array.from({ length: HOURS_BACK + 1 }, (_, i) => now + 1 - i);
-  const last = await lastHours(hours).catch(() => null);
+  const last = await commons.then((cell) => lastHours(cell, hours)).catch(() => null);
   if (!last) return null;
   const until = (seed: string): number => {
     const space = spaceInSeed(seed);
@@ -82,17 +80,18 @@ let look: { at: number; busy: Promise<Map<string, number> | null> } | undefined;
 /** Something is known to have happened: the next background read asks again. */
 export const lookAgain = (): void => void (look = undefined);
 
-function busySpaces(): Promise<Map<string, number> | null> {
+function busySpaces(commons: CellId): Promise<Map<string, number> | null> {
   if (!look || Date.now() - look.at > LOOK_MS) {
     const now = thisHour();
-    look = { at: Date.now(), busy: lastHours([now + 1, now, now - 1]).catch(() => null) };
+    look = { at: Date.now(), busy: lastHours(commons, [now + 1, now, now - 1]).catch(() => null) };
   }
   return look.busy;
 }
 
-/** A background read of the space `seed` names: what was answered last (kept under `key`) when
+/** A background read in `cell`, about the space `seed` names: what was answered last (kept under `key`) when
  * nothing was written there since, else what `read` answers. */
 export async function unlessQuiet<T>(
+  cell: CellId,
   seed: string | undefined,
   fn: string,
   key: string,
@@ -100,7 +99,7 @@ export async function unlessQuiet<T>(
 ): Promise<T> {
   const space = seed ? spaceInSeed(seed) : undefined;
   if (!space || !TOLD_BY_WRITES.has(fn) || !inBrowser() || !recent(key)) return read();
-  const busy = await busySpaces();
+  const busy = await busySpaces(cell);
   if (!busy || busy.has(nameOf(space))) return read();
   // Something of your own may have been written meanwhile, which forgets what was kept.
   const kept = recent(key);

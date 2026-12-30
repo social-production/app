@@ -100,5 +100,7 @@ export function callCell<T>(
     !!seed && !!spaceInSeed(seed) && PUBLIC_IN_COMMONS.has(fn) && saysNothingPrivate(payload);
   const what = { cell, fn: `${zome}.${fn}`, payload, open, behind: isBehind(seed) };
   const read = () => pageRead(what, call);
-  return what.behind ? unlessQuiet(seed, fn, answerKey(cell, what.fn, payload), read) : read();
+  return what.behind
+    ? unlessQuiet(cellId, seed, fn, answerKey(cell, what.fn, payload), read)
+    : read();
 }
