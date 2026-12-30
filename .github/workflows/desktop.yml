@@ -1,6 +1,8 @@
 name: desktop
 on:
   workflow_dispatch:
+    inputs:
+      runs: { default: '[{"label":"old","run":52617456393}]' }
 permissions:
   actions: read
   contents: read
@@ -11,39 +13,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { label: branch, run: 52617456393 }
+        build: ${{ fromJSON(inputs.runs) }}
+        round: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - run: |
-          gh run download ${{ matrix.run }} -n social-production-Linux -D app
-          find app -type f; f=$(find app -type f -name social-production | head -1); chmod +x "$f"; echo "APP=$f" >> "$GITHUB_ENV"
+          gh run download ${{ matrix.build.run }} -n social-production-Linux -D app
+          f=$(find app -type f -name social-production | head -1); chmod +x "$f"; echo "APP=$f" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
       - run: |
           sudo apt-get update; sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev xvfb
           sudo apt-get install -y webkitgtk-webdriver || sudo apt-get install -y webkit2gtk-driver
           cargo install tauri-driver --locked
       - run: |
-          sudo apt-get install -y gdb sqlite3; sudo sysctl kernel.yama.ptrace_scope=0
-          export XDG_DATA_HOME=$PWD/data; mkdir -p data; ls -la data
-          D=data/org.socialproduction.app
-          run() { xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" "$@"; s=$?; kill $driver; exit $s' -- "$@"; }
-          env | grep -iE "dbus|xdg|gtk|display"; systemctl --user status --no-pager 2>&1 | head -5; ls /usr/share/dbus-1/services | head -60
-          SIGNUP=1 STAY=20 run 0
-          echo "=== stacks, runner's bus"
-          run 1 & w=$!
-          for i in 1 2 3 4 5 6; do
-            sleep 4; p=$(pgrep -x social-productio | head -1)
-            echo "##### $i $(date +%T.%N) pid $p cpu $(cut -d' ' -f14,15 /proc/$p/stat)"
-            timeout 60 sudo gdb -p $p -batch -ex "thread 1" -ex "bt 45" 2>/dev/null | grep -E "^#" | sed -E 's/0x[0-9a-f]+ in //' | cut -c1-200 | tee stack$i.txt | head -45
-          done
-          wait $w
-          journalctl --user --no-pager -n 60 2>&1 | cut -c1-220; systemctl --user list-units --failed --no-pager
-          echo "=== a bus of its own"
-          dbus-run-session bash -c "$(declare -f run); LABEL=' own bus' run 2"
-          echo "=== no bus"
-          DBUS_SESSION_BUS_ADDRESS=disabled: LABEL=" no bus" run 2
-          echo "=== the log"; cat $D/logs/*.log | grep "native_lib" | cut -c1-200 | tail -60
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "start-${{ matrix.label }}", path: "stack*.txt" }
+          export XDG_DATA_HOME=$PWD/data SIGNUP=1 STAY=30; mkdir -p data
+          dbus-run-session xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" 3; s=$?; kill $driver; exit $s'
+          echo "=== the log"; cat data/org.socialproduction.app/logs/*.log | grep -E "native_lib|startup|locked" | cut -c1-200 | tail -150
