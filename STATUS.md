@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-28; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-30; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -6,6 +6,17 @@ Everything below is on GitHub, except the words of the demo people: they are kep
 **Merging:** the owner approved cloud sessions merging a PR once its CI is green (CLAUDE.md).
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
+
+## Update (30 Dec 2026, cloud session): the app starts sooner and its feed shows whole (branch `claude/app-starts-sooner`, not merged, no reset, ADR 0207)
+- **In flight:** the branch, ready for a PR. Nothing of it is live. `claude/tmp-app-times` holds the timing job and can go once this is merged.
+- **The 34 s start:** 29 of them were GitHub's Linux machine, where GTK waits for a desktop portal that can't start. The app itself takes 3 to 5 s. The desktop checks now have a message bus of their own.
+- **Measured** in the real Linux app on the live network, main's build against this one, 12 starts and 3 to 6 sign-ups each, median (worst):
+  the last feed shows after 9.2 s (10.2) before, 2.6 s (6.5) after; signed in after 3.8 s (4.3) before, 4.6 s (4.8) after, because the page and the node now start together;
+  the first feed after signing up, at a person's pace, 18.9 s (21.4) before, 8.2 s (11.4) after.
+- **Found on the way:** WebKit's storage sometimes goes quiet right after signing up; at the 20 s limit the feed opened empty until every card had its photos.
+- **Checked:** unit tests, `whole-pages.mjs` at 390 px and `left-behind.mjs` on a local seed, `tests/desktop/restart.mjs` (new) in the real app, DNA hashes the same as main's, the virtual Android phone (opens, signs up, helps while charging; one step of that failed once and passed on the second run).
+- **Not checked:** a real phone, a real Mac or Windows computer (only built), the scenarios (no zome changed), whole pages at 360 and 1920 px. The final macOS build got no machine from GitHub; the one before it passed.
+- **Would make it faster still:** shipping the zomes compiled, the repository line in the index's cards.
 
 ## START HERE. Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
 - **Real phones, Android app 0.1.175 to a phone on the website:** sound after 7 s with both on mobile data, 3 s over the hotspot. 0.1.172 was still silent both ways.
