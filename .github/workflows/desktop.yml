@@ -159,7 +159,8 @@ jobs:
         run: |
           cargo install tauri-driver --locked
           export SP_NET_LOG=1
-          xvfb-run -a bash -c '
+          # A bus of its own: on the runner's, GTK waits 25 s for a desktop portal that can't start.
+          dbus-run-session xvfb-run -a bash -c '
             tauri-driver & driver=$!
             sleep 2
             node tests/desktop/smoke.mjs target/release/social-production; status=$?
@@ -173,10 +174,11 @@ jobs:
         if: runner.os == 'Linux'
         timeout-minutes: 20
         run: |
-          xvfb-run -a bash -c '
+          dbus-run-session xvfb-run -a bash -c '
             tauri-driver & driver=$!
             sleep 2
-            node tests/desktop/feed.mjs target/release/social-production; status=$?
+            node tests/desktop/feed.mjs target/release/social-production &&
+              sleep 5 && node tests/desktop/restart.mjs target/release/social-production; status=$?
             kill $driver
             if [ $status -ne 0 ]; then
               echo "--- app log (tauri-plugin-log) ---"
