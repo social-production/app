@@ -69,6 +69,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | A size limit (title length, photo size) | `crates/sp_core/src/limits.rs` (changes every DNA hash) |
 | The seed node | `services/gateway/src` (`node/` runs the conductor and hosted accounts, `routes/` the HTTP API, `auth/` passkeys, proof-of-work and link codes) |
 | How the app starts, and what a slow start waited for | `native/src/{lib,steps,compiling}.rs`; the page's part: `holo/{connection,keptAnswers,trace}.ts`; test: `tests/desktop/restart.mjs` (ADR 0207) |
+| The zomes that come compiled with the app | which: `native/ready/make/src/main.rs` (`FIRST_FEED`); made by `scripts/build-ready.sh`; format `native/ready`; used by `native/src/ready_zomes.rs`; test: `tests/desktop/first-feed.mjs` (ADR 0208) |
 | Desktop / phone app | `native/src` (Tauri); builds in `.github/workflows/{desktop,phones}.yml` |
 | A call's sound | `services/callMedia.ts`; finding a way: `features/calls/callPath.ts`, `domain/callPorts.ts`; on the phone's own hotspot: `native/hotspot`; why there was none: `services/callPathRecord.ts`; tried on simulated networks: `tests/net/calls.mjs` (ADR 0200); passed on by the seed: `services/call_relay` (ADR 0201) |
 | Helping while charging (Android, ADR 0183) | rules `crates/sp_charging`; `native/src/{charging,engine}.rs`; Android's side `native/gen/android/app/src/main/java/.../help`, called through `native/door`; page `ui/src/lib/features/network/PhoneStorage.svelte`; tests `tests/phone/helping.py`, `tests/e2e/charging.mjs`, scenario `helping_phone` |

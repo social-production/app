@@ -67,6 +67,6 @@ mod tests {
                 found += 1;
             }
         }
-        assert!(found >= 15, "only {found}");
+        assert!(found >= 16, "only {found}");
     }
 }

@@ -3,7 +3,7 @@
 //! app holds its own inside its signed program and never reads one from a folder.
 //!
 //! A pack: `MAGIC`, the recipe, the target, and for each zome its hash and packed code. Zomes share
-//! much of their code, so each is packed against the first one: 15 MB for fifteen instead of 35.
+//! much of their code, so each is packed against the first one: 16 MB for sixteen instead of 37.
 
 use std::io::{self, Read, Write};
 
