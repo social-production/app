@@ -161,3 +161,28 @@ test('what is being read from the device while somebody signs out does not come 
   assert.equal(again.keptAnswer(key), undefined);
   assert.deepEqual(written(), []);
 });
+
+test('a storage that never answers holds up neither the page nor signing out, and gets nothing', async () => {
+  const real = globalThis.indexedDB;
+  let late;
+  globalThis.indexedDB = { open: () => (late = { result: undefined }) };
+  try {
+    const mute = await import('#lib/holo/keptAnswers.ts?mute');
+    void mute.loadAnswers('me');
+    assert.ok(mute.answersLoading(), 'the page waits for it');
+    const within = (ms, task) => Promise.race([task.then(() => 'done'), new Promise((r) => setTimeout(r, ms, 'waiting'))]);
+    assert.equal(await within(3_000, mute.answersLoading()), 'done');
+    assert.equal(mute.answersLoading(), undefined);
+    assert.equal(await within(3_000, mute.forgetEveryAnswer()), 'done');
+    // It answers after all: nobody's rows were checked, so nothing is added to them.
+    await mute.loadAnswers('me');
+    disk.set('owner', 'somebody else');
+    late.result = { transaction: () => ({ objectStore: () => store }) };
+    late.onsuccess();
+    mute.keepAnswer('directory my_blocks null', ['x'], true);
+    await wait();
+    assert.deepEqual(written(), []);
+  } finally {
+    globalThis.indexedDB = real;
+  }
+});
