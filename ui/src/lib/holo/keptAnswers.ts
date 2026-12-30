@@ -3,6 +3,8 @@
  * (ADR 0205). Everything is kept while the app is open; what is public anyway is also written to
  * the device, for the next start. Never a private space's or a chat's: that is said in private.
  */
+import { traced } from './trace.ts';
+
 interface Answer {
   value: unknown;
   at: number;
@@ -28,6 +30,8 @@ let owner: string | null = null;
 let turns = 0;
 let loading: Promise<void> | undefined;
 let loaded = false;
+/** The device's storage was read and holds only `owner`'s: before that nothing is added to it. */
+let theirs = false;
 
 /** What a read is kept under: the person's cell for its space, what was asked and of what. */
 export const answerKey = (cell: string, fn: string, payload: unknown): string =>
@@ -52,7 +56,7 @@ export function keepAnswer(key: string, value: unknown, written: boolean): void 
     if (bytes <= MOST_BYTES || oldest === key) break;
     drop(oldest);
   }
-  if (written && owner) void write(key, { value, at: Date.now() });
+  if (written && theirs) void write(key, { value, at: Date.now() });
 }
 
 function drop(key: string): void {
@@ -81,18 +85,21 @@ export function forgetEveryAnswer(): Promise<void> {
   answers.clear();
   bytes = 0;
   owner = null;
+  theirs = false;
   loading = undefined;
   return change((store) => store.clear());
 }
 
 /** What this device kept for `person`; anybody else's goes. */
 export function loadAnswers(person: string): Promise<void> {
-  if (owner !== person) [loading, loaded] = [undefined, false];
+  if (owner !== person) [loading, loaded, theirs] = [undefined, false, false];
   // Somebody else was here since this start: theirs goes from memory too.
   if (owner && owner !== person) [turns, bytes] = [turns + 1, 0, answers.clear()];
   owner = person;
   const turn = turns;
-  loading ??= load(person)
+  loading ??= inTime(
+    traced('kept-answers', () => load(person)).then(() => void (turn === turns && (theirs = true))),
+  )
     .catch(() => undefined)
     .finally(() => void (turn === turns && (loaded = true)));
   return loading;
@@ -102,7 +109,7 @@ export function loadAnswers(person: string): Promise<void> {
 export const answersLoading = (): Promise<void> | undefined => (loaded ? undefined : loading);
 
 async function load(person: string): Promise<void> {
-  const turn = turns;
+  const [turn, before] = [turns, new Map(changes)];
   const db = await open();
   const read = db.transaction(STORE).objectStore(STORE);
   const [keys, values] = await Promise.all([asked(read.getAllKeys()), asked(read.getAll())]);
@@ -117,8 +124,10 @@ async function load(person: string): Promise<void> {
   rows.sort((a, b) => at(a.i) - at(b.i));
   const old = rows.slice(0, Math.max(0, rows.length - MOST_WRITTEN));
   if (old.length > 0) void change((store) => old.forEach(({ key }) => store.delete(key)));
+  // The storage may answer late: what was written in the meantime makes its answers old.
+  const changed = [...changes].filter(([cell, n]) => n !== before.get(cell)).map(([c]) => `${c} `);
   for (const { key, i } of rows.slice(old.length)) {
-    if (answers.has(key)) continue;
+    if (answers.has(key) || changed.some((cell) => key.startsWith(cell))) continue;
     const { value } = values[i] as { value: unknown };
     const size = sizeOf(value);
     answers.set(key, { value, at: at(i), size, written: true });
@@ -129,17 +138,35 @@ async function load(person: string): Promise<void> {
 const write = (key: string, row: { value: unknown; at: number }): Promise<void> =>
   change((store) => store.put(row, key));
 
+async function edited(edit: (store: IDBObjectStore) => void): Promise<void> {
+  const db = await open();
+  const work = db.transaction(STORE, 'readwrite');
+  edit(work.objectStore(STORE));
+  await new Promise((done) => {
+    work.oncomplete = work.onabort = done;
+  });
+}
+
 async function change(edit: (store: IDBObjectStore) => void): Promise<void> {
   try {
-    const db = await open();
-    const work = db.transaction(STORE, 'readwrite');
-    edit(work.objectStore(STORE));
-    await new Promise((done) => {
-      work.oncomplete = work.onabort = done;
-    });
+    await inTime(edited(edit));
   } catch {
     // No room or private mode: the page is read again next time.
   }
+}
+
+/** WebKit (the app on Linux, Mac and iPhone) can leave its storage's questions unanswered until
+ * the next start, opening it or reading it. The first feed after signing up then waited its whole
+ * 20 s. */
+const STORAGE_MS = 2_000;
+
+/** `task`, or a refusal when the storage is quiet for too long; the task itself goes on. */
+function inTime(task: Promise<void>): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<void>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('no-storage')), STORAGE_MS);
+  });
+  return Promise.race([task, late]).finally(() => clearTimeout(timer));
 }
 
 let opened: Promise<IDBDatabase> | undefined;

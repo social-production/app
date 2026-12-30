@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-28; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-30; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -7,7 +7,55 @@ Everything below is on GitHub, except the words of the demo people: they are kep
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
+## START HERE. The owner's list of ten (from 29 Dec 2026, ~4 pm Melbourne): before the switch and members' relays
+
+**All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: decide it with the next speed work. Times: `docs/plans/SPEED.md`.
+- **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** The first part is in the update below. **Still too slow: the first feed after signing up** (8 to 20 s); next is shipping the zomes compiled, which that feed waits for.
+- **Then:** the switch "Only call directly", members' relays. Later: notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
+- **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
+- **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
+- `my_blocks` stays on the device until sign-out (owner, 30 Dec).
+
+| # | Problem | Cause | Fix | Tested | Live |
+|---|---|---|---|---|---|
+| 1 | The app is slow overall | the app asked to be let back in only after its first screen was built; project pages loaded the map's code first; posts, chats and notifications waited for their slowest part | the page's own questions first, everything else after; pages show whole and are kept; Holochain reads only the records asked for (ADR 0205) | measured, 5 runs: notifications on a return visit 8.6 to 2.1 s, messages 6.0 to 4.1, post 4.4 to 3.5, project 5.1 to 4.6, feed with nothing kept 7.4 to 5.6; opening on a kept feed is unchanged (2.6 s). `slowPages`, `mapCode`, `early-start` | **live** 30 Dec |
+| 2 | "Open a vote" on links loads for ages | the tab waited for every linked project's own network | its own votes show at once; a link to the tab asks for them while the project is read | 11.2 to 6.6 s, before that last step (not measured again); `linkVotes` | **live** 30 Dec |
+| 3 | "someone" shows before the name | names weren't kept, and one slow person held up all | names are read before the page shows (ADR 0205) | `names`, `names-loading` at 360, 390, 1920 | **live** 30 Dec |
+| 4 | Android: directions do nothing | Holochain's Tauri plugin refuses every link that leaves the app, and nothing handed them to the system: all outside links were dead. Also, in a phone's browser without a map app, "Your map app" opened an empty tab | `tauri-plugin-opener` and `lib/holo/outside.ts`; an `intent:` link with a page to fall back on in browsers | Virtual Android 14, with and without Maps: nothing opened before, Maps or Chrome after (runs 52451021974, 52460225144, 52460899162). The desktop app compiles on Linux; not run there | **live** 30 Dec |
+| 5 | "Needs attention" opens Take part, not the common | `RequestRows.svelte` linked to `?open=vote` | its own sheet on the Commons tab, with No and Yes; the row says what you voted | `borrow.mjs` stops at the new step on main and passes now; sheet gallery passes (391 pictures) | **live** 30 Dec |
+| 6 | Signed out: a vote fails, with no way to sign in | `heldVotes.hold` never asks for an account; other actions go to sign-up and forget the page | every action asks first with "Sign in to take part"; Log in and Sign up come back to the same page, tab, sheet and place (ADR 0204) | `sign-in-prompt.mjs`, 26 actions at 360, 390, 1920; the first 19 all failed before; `signInPlace` shows no action is ever pressed for you | **live** 30 Dec |
+| 7 | Pull down to reload | missing | everything the page asked for is asked again, and it changes in one go (ADR 0206) | `pull-to-reload.mjs`, ten pages at 360 and 390; `pull-is-fresh.mjs` fails when kept answers are used | **live** 30 Dec |
+| 8 | About's toolbar doesn't hide on scrolling | `scrollChrome` listened to the window; on a computer the middle column scrolls | it follows whichever part scrolls | `about-bar.mjs`: 8 failures on main, none now | **live** 30 Dec |
+| 9 | Feed too narrow on desktop | one 720 px column | a button beside the filter on computers: 1 to 3 columns, width, plain or cards; starts at 960 px (ADR 0203) | `feed-look.mjs`, `feedColumns` | **live** 30 Dec |
+| 10 | Signed out: no light/dark switch to be found | none on a computer; on a phone it is under the menu | a round button beside "Sign in" on computers; phones unchanged | `guest-look.mjs` | **live** 30 Dec |
+
+- **Decided by the owner, 29 Dec:** "Only call directly" is OK as drawn, but its note says more calls will **fail**, not that they will be silent. Members' relays: **one vote** for both jobs (waking phones and passing calls on), so no reset.
+- **Test accounts on the live site are fine** (owner, 29 Dec): everything there goes before the launch.
+- **#615 is live** (29 Dec, 5:02 pm Melbourne; same three DNA hashes). Checked signed out at 390 and 1280 px: feed, a project, the three new pages, Network, About, no page errors. `delete-account.mjs` passed twice on a local seed. Fill in the [brackets] before the launch (`docs/DEPLOYMENT.md`).
+- **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
+
+## Update (30 Dec 2026, cloud session): the app starts sooner and its feed shows whole (branch `claude/app-starts-sooner`, no reset, ADR 0207)
+- **In flight:** the branch, ready for a PR. Nothing of it is live. `claude/tmp-app-times` holds the timing job and can go once this is merged.
+- **The 34 s start:** 29 of them were GitHub's Linux machine, where GTK waits for a desktop portal that can't start. The app itself takes 3 to 5 s. The desktop checks now have a message bus of their own.
+- **Measured** in the real Linux app on the live network, main's build against this one, 12 starts and 3 to 6 sign-ups each, median (worst):
+  the last feed shows after 9.2 s (10.2) before, 2.6 s (6.5) after; signed in after 3.8 s (4.3) before, 4.6 s (4.8) after, because the page and the node now start together;
+  the first feed after signing up, at a person's pace, 18.9 s (21.4) before, 8.2 s (11.4) after; with the words skipped at once 24.8 s (28.9) before and still 19.7 s (20.0) after.
+- **Found on the way:** WebKit's storage sometimes goes quiet right after signing up; at the 20 s limit the feed opened empty until every card had its photos.
+- **Checked:** unit tests, `whole-pages.mjs` at 390 px and `left-behind.mjs` on a local seed, `tests/desktop/restart.mjs` (new) in the real app, DNA hashes the same as main's, the virtual Android phone (opens, signs up, helps while charging; one step of that failed once and passed on the second run).
+- **Not checked:** a real phone, a real Mac or Windows computer (only built), the scenarios (no zome changed), whole pages at 360 and 1920 px. The final macOS build got no machine from GitHub; the one before it passed.
+- **Would make it faster still:** shipping the zomes compiled, the repository line in the index's cards.
+
+## Update (29 Dec 2026, ~3:45 pm Melbourne, cloud session): the switch "Only call directly" is drawn, waiting for the owner's OK
+- **Drawing:** `docs/mockups/only-call-directly.png`. Nothing is built yet. The switch is the last row of Settings › Privacy, off at first, kept on the device. A silent call says under "No audio" that the switch is on.
+- **How to build it:** a store like `backButtons.svelte.ts`; `CallPath.askRelay` stays out of it when the switch is on. **The other phone must be told too** (`direct: true` in `accept` and in `offer`): a browser with a relay names the other side's addresses to it, so a switch on one phone alone would still give that address away. Apps from before this can't be told.
+- **Members' own relays need no network reset, from reading the rules (not tried):** the vote can be the one for push relays (`PushRelay`, its author is the computer), and its address can go in a note like `announce_server`, which the integrity rules already accept. That makes it one vote for both jobs, waking phones and passing calls on. A separate vote for calls would need new rules, and so a reset. The owner decides.
+- **Fake data on live:** nearly all in (signed-out feed read today). Left: the last three parts of `scripts/demo-data.sh`, all borrowing (the ladder, compost and pumpkins for the working bee, the planting day's wheelbarrow and seedlings). They need the demo people's words, which are on the owner's PC; no PC was connected to this session. The script also gave up after 30 s on a button that can take minutes on a busy seed; fixed on `claude/broken-and-layout` (a full local run passes), so wait for that merge before running it on live.
+- **To delete on GitHub (a cloud session can't):** branches `claude/tmp-geo` and `claude/tmp-links-phone`, only temporary phone tests.
+- **Checks on GitHub:** the nightly of 29 Dec is green (`ci`, `desktop`, `phones`, on 9dc92b6b). The red `desktop` and `platforms` runs on a83ee41e are only the Mac and iPhone jobs, which were cancelled; the other systems passed.
+- **Open PRs:** #609 is merged as drafts, which closed #471. #603 and #578 clash with main: #603's fix of `scope_pictures` isn't on main yet, #578 (take out the nonce queue) belongs to the speed work.
+- **Next:** the list of ten above, then the switch, then members' relays.
+
+## Update (29 Dec 2026, ~1 am Melbourne, cloud session): calls work on real phones
 - **Real phones, Android app 0.1.175 to a phone on the website:** sound after 7 s with both on mobile data, 3 s over the hotspot. 0.1.172 was still silent both ways.
 - **What it took:** #647 (likely ports, retries, the hotspot door), #650 (Android 17's `ACCESS_LOCAL_NETWORK`, a line of codes under "No audio"), #651 (the seed's relay, ADR 0201). Which of #650 and #651 fixed the hotspot isn't known.
 - **Railway, `seed-node`:** a TCP proxy to port 3478, and `PORT=8080` set by hand. Without the second, Railway gave both the same port and the site was down for 19 minutes on 28 Dec. #652 keeps the relay from doing that again.
@@ -61,7 +109,7 @@ One branch, `claude/call-speaker-and-logo`, so there is one app to test and one 
   - Undoing a vote and changing one work. Starting a phase vote showed "Working…" for about 40 seconds (looked into in PR #646).
   - **Call sound is still unproven between two separate connections:** in the only test the PC was behind the phone's own hotspot. The "No audio" message does show.
 - **Still to test on a real phone:** call sound between two separate networks, the text field staying above the buttons while the keyboard is open, and the list in the PR #646 section above.
-- **The fake data is only partly in: 3 people.** It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
+- **The fake data was only partly in then: 3 people** (nearly all of it is in now, see the top). It stopped at the live limit of 5 sign-ups a day per connection. The owner's choice of 50 (`docs/DEPLOYMENT.md`) is now set on the live server and works from the restart for #644 (a cloud session can't see that setting). The rest is put in from the owner's PC with `scripts/demo-data.sh` and the same folder as before.
 - **Next:** the phone tests above, the rest of the fake data, and the owner's choice of a relay.
 
 ## Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (PR #642, live; network reset)

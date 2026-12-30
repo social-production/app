@@ -6,6 +6,7 @@
  */
 
 import { GatewayError, type RemovalBody, type SignedRemoval } from './gateway.ts';
+import { traced } from './trace.ts';
 
 interface TauriWindow {
   __TAURI_INTERNALS__?: {
@@ -21,7 +22,8 @@ interface TauriWindow {
 function invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   const internals = (window as TauriWindow).__TAURI_INTERNALS__;
   if (!internals) return Promise.reject(new Error('Not running in the app.'));
-  return internals.invoke<T>(command, args);
+  const name = ['device', command, args?.route].join(' ').trim();
+  return traced(name, () => internals.invoke<T>(command, args));
 }
 
 /** Whether this device has an account (and, if so, the window is now bound to it). */

@@ -161,3 +161,58 @@ test('what is being read from the device while somebody signs out does not come 
   assert.equal(again.keptAnswer(key), undefined);
   assert.deepEqual(written(), []);
 });
+
+test('a storage that never answers holds up neither the page nor signing out, and gets nothing', async () => {
+  const real = globalThis.indexedDB;
+  let late;
+  globalThis.indexedDB = { open: () => (late = { result: undefined }) };
+  try {
+    const mute = await import('#lib/holo/keptAnswers.ts?mute');
+    void mute.loadAnswers('me');
+    assert.ok(mute.answersLoading(), 'the page waits for it');
+    const within = (ms, task) => Promise.race([task.then(() => 'done'), new Promise((r) => setTimeout(r, ms, 'waiting'))]);
+    assert.equal(await within(3_000, mute.answersLoading()), 'done');
+    assert.equal(mute.answersLoading(), undefined);
+    assert.equal(await within(3_000, mute.forgetEveryAnswer()), 'done');
+    // It answers after all: nobody's rows were checked, so nothing is added to them.
+    await mute.loadAnswers('me');
+    disk.set('owner', 'somebody else');
+    late.result = { transaction: () => ({ objectStore: () => store }) };
+    late.onsuccess();
+    mute.keepAnswer('directory my_blocks null', ['x'], true);
+    await wait();
+    assert.deepEqual(written(), []);
+  } finally {
+    globalThis.indexedDB = real;
+  }
+});
+
+test('a storage that opens and then goes quiet holds nothing up either; what it says late is used', async () => {
+  const real = globalThis.indexedDB;
+  const quiet = [];
+  const ask = (of) => () => (quiet.push([of, {}]), quiet.at(-1)[1]);
+  const mute = { ...store, getAll: ask('getAll'), getAllKeys: ask('getAllKeys') };
+  globalThis.indexedDB = {
+    open: () => later({}, { transaction: (_s, mode) => ({ objectStore: () => (mode ? store : mute) }) }),
+  };
+  disk.clear();
+  disk.set('owner', 'me');
+  for (const cell of ['directory', 'changed']) disk.set(`${cell} f null`, { value: cell, at: Date.now() });
+  try {
+    const kept = await import('#lib/holo/keptAnswers.ts?quiet');
+    const within = (ms, task) => Promise.race([task.then(() => 'done'), new Promise((r) => setTimeout(r, ms, 'waiting'))]);
+    void kept.loadAnswers('me');
+    assert.equal(await within(3_000, kept.answersLoading()), 'done');
+    kept.keepAnswer('directory g null', ['x'], true);
+    assert.equal(disk.has('directory g null'), false, 'nothing is written before its owner was checked');
+    kept.forgetAnswers('changed');
+    for (const [of, request] of quiet) later(request, of === 'getAll' ? [...disk.values()] : [...disk.keys()]);
+    await wait();
+    assert.equal(kept.keptAnswer('directory f null')?.value, 'directory');
+    assert.equal(kept.keptAnswer('changed f null'), undefined, 'from before a change');
+    // Signing out never waits for it: no transaction here ever says it is complete.
+    assert.equal(await within(3_000, kept.forgetEveryAnswer()), 'done');
+  } finally {
+    globalThis.indexedDB = real;
+  }
+});

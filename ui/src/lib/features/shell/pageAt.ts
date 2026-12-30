@@ -10,6 +10,7 @@ export function pageAt(
   url: Pick<URL, 'pathname'> & { searchParams: { get(key: string): string | null } },
 ): string {
   if (AT_ONCE.test(url.pathname)) return '';
-  if (url.pathname !== '/messages') return url.pathname;
+  // The app on Linux, Mac and iPhone starts at `tauri://localhost`, whose path is empty.
+  if (url.pathname !== '/messages') return url.pathname || '/';
   return url.pathname + OPENS.map((key) => url.searchParams.get(key) ?? '').join('|');
 }

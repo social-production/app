@@ -15,7 +15,7 @@ import { relaySignals } from './incoming.ts';
 import { forgetEveryAnswer, loadAnswers } from './keptAnswers.ts';
 import { inTurn } from './priority.ts';
 import { changesNothing, forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
-import { traced } from './trace.ts';
+import { mark, traced } from './trace.ts';
 import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
@@ -57,6 +57,7 @@ export function onConnectionChange(listener: (state: ConnectionState) => void): 
 }
 
 function emit(next: ConnectionState): void {
+  mark(next.status);
   state = next;
   for (const listener of listeners) listener(state);
 }

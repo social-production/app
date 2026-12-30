@@ -19,7 +19,7 @@ const WINDOW: &str = "main";
 static TRAY: AtomicBool = AtomicBool::new(false);
 /// The window may open: started by hand, or someone asked for it.
 static WANTED: AtomicBool = AtomicBool::new(false);
-/// The node is running, so a window can be opened.
+/// The node is starting, so a window can be opened.
 static READY: AtomicBool = AtomicBool::new(false);
 /// Left by a restart with the window open: the new process gets the same arguments (`--hidden`)
 /// but the person is looking at the app, so it opens its window.
@@ -55,7 +55,7 @@ pub fn setup(app: &AppHandle, data_dir: &Path) {
     }
 }
 
-/// The node is up: whether to open the window now.
+/// The node is starting: whether to open the window now.
 pub fn ready() -> bool {
     READY.store(true, Ordering::SeqCst);
     WANTED.load(Ordering::SeqCst)
@@ -107,7 +107,7 @@ fn tray(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
-/// Bring the window up: the open one, or a new one once the node is running.
+/// Bring the window up: the open one, or a new one once the node is starting.
 fn show(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(WINDOW) {
         let shown = window

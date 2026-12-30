@@ -35,7 +35,7 @@ pub struct Unsaved {
 /// What of the account other nodes don't hold yet.
 #[tauri::command]
 pub async fn account_unsaved(app: AppHandle) -> Result<Unsaved, String> {
-    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
+    let runtime = crate::steps::running(&app).await?;
     match find(&runtime).await? {
         Some(info) => Ok(Box::pin(unsaved(&runtime, &info)).await),
         None => Ok(Unsaved::default()),
@@ -46,8 +46,8 @@ pub async fn account_unsaved(app: AppHandle) -> Result<Unsaved, String> {
 /// `false` and changes nothing while a chain isn't saved elsewhere up to its head.
 #[tauri::command]
 pub async fn sign_out(app: AppHandle, window: WebviewWindow, anyway: bool) -> Result<bool, String> {
+    let runtime = crate::steps::running(&app).await?;
     let plugin = app.holochain().map_err(text)?;
-    let runtime = plugin.try_runtime().map_err(text)?;
     let check = !anyway;
     if let Some(info) = find(&runtime).await? {
         if check && Box::pin(unsaved(&runtime, &info)).await != Unsaved::default() {

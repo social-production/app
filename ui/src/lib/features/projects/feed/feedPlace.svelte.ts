@@ -15,18 +15,15 @@ import { untrack } from 'svelte';
 import { beforeNavigate } from '$app/navigation';
 import { SvelteSet } from 'svelte/reactivity';
 
-import {
-  PHOTO_MODES,
-  postPhotoSource,
-  readyPosts,
-  warmPostPhotos,
-} from '#lib/components/cards/postPhotoSource.ts';
+import { postPhotoSource, readyPosts } from '#lib/components/cards/postPhotoSource.ts';
+import { repositorySource } from '#lib/components/cards/repositorySource.ts';
 
 import { askForPictures } from '#lib/services/pictures.ts';
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 
 import type { ProjectCard } from '#lib/domain/projects.ts';
 
+import { cardPart, getParts, partReady, type CardSources } from './cardParts.ts';
 import { feedColumns } from './feedColumns.svelte.ts';
 
 /** How long a kept place and feed are worth coming back to. */
@@ -138,46 +135,37 @@ export class FeedPlace {
   }
 }
 
-/** What a row's photos are kept under: a post's, thread's or request's id, or `space/message`
- * for a comment row that has photos (ADR 0151); null for rows without photos. */
-export function photoPost(row: unknown): string | null {
-  const comment = (
-    row as { comment?: { photos?: boolean; message: string; space: { id: string } } }
-  )?.comment;
-  if (comment) return comment.photos ? `${comment.space.id}/${comment.message}` : null;
-  const card = (row as { card?: { id: string; mode: string } } | null)?.card ?? row;
-  const c = card as { id?: unknown; mode?: unknown } | null;
-  return c && typeof c.id === 'string' && typeof c.mode === 'string' && PHOTO_MODES.has(c.mode)
-    ? c.id
-    : null;
-}
+const cardSources = (): CardSources => ({
+  photos: postPhotoSource(),
+  repositories: repositorySource(),
+});
 
-/** Gets the photos of `rows` ready, so they show whole when they come in ("New posts"). Call it
- * while the component starts. */
+/** Gets the photos of `rows` ready, and what else their cards read, so they show whole when they
+ * come in ("New posts"). Call it while the component starts. */
 export function photoWarmer(): (rows: unknown[]) => Promise<void> {
-  const photos = postPhotoSource();
+  const sources = cardSources();
   return async (rows) => {
-    const posts = rows.map(photoPost).filter((p): p is string => p !== null);
-    if (posts.length > 0) await warmPostPhotos(photos, posts);
+    const parts = rows.map(cardPart).filter((p): p is string => p !== null);
+    if (parts.length > 0) await getParts(sources, parts);
   };
 }
 
 /** Enough cards to fill the first screen: a phone's column, or a computer's columns. */
 const firstScreen = (): number => (innerWidth > 1080 ? 12 : 6);
 
-/** Holds `rows` back from the first card whose photos are still loading. Call it while the
- * component starts. While its page is still out of sight (ADR 0205) only the first screenful is
- * asked for, so that shows sooner; the rest follows below it. `warmPostPhotos` gives up after
- * 20 s, so a lost photo can't hold it forever. `atOnce`: a feed you come back to, all of it. */
+/** Holds `rows` back from the first card whose photos or repository line are still loading. Call it
+ * while the component starts. While its page is still out of sight (ADR 0205) only the first screenful is
+ * asked for, so that shows sooner; the rest follows below it. `getParts` gives up after
+ * 20 s, so a lost one can't hold it forever. `atOnce`: a feed you come back to, all of it. */
 export function photoGate<T>(
   all: () => T[],
   atOnce: () => boolean = () => false,
 ): { readonly rows: T[] } {
   // Photos this page already loaded count as warm, so a feed you come back to shows at once.
   const warmed = new SvelteSet<string>(readyPosts);
-  const photos = postPhotoSource();
-  // The first rows show together, all at once (owner, 2026-12-17: a profile showed some cards,
-  // then the rest); rows that come later (scrolling) show in order as their photos arrive.
+  const sources = cardSources();
+  // The first screenful shows together, all at once (owner, 2026-12-17: a profile showed some cards,
+  // then the rest); rows below it and later ones show in order as their photos arrive.
   let whole = $state(false);
   let first = $state(pageGate.closed);
   $effect(() => {
@@ -187,11 +175,13 @@ export function photoGate<T>(
   const rows = $derived.by(() => {
     if (atOnce()) return all();
     const waiting = asked.findIndex((row) => {
-      const post = photoPost(row);
-      return post !== null && !warmed.has(post) && !readyPosts.has(post);
+      const part = cardPart(row);
+      return part !== null && !warmed.has(part) && !partReady(part);
     });
     if (waiting < 0) return asked;
-    return whole ? asked.slice(0, waiting) : [];
+    // The page may open at its 20 s limit before any card could show: cards further down the list
+    // are asked for from then on, and must not hold back the first ones.
+    return whole || waiting >= firstScreen() ? asked.slice(0, waiting) : [];
   });
   $effect(() => {
     // A reload empties the list: its new first rows wait for each other again.
@@ -205,10 +195,10 @@ export function photoGate<T>(
   });
   $effect(() => {
     const fresh = asked
-      .map(photoPost)
+      .map(cardPart)
       .filter((p): p is string => p !== null && !untrack(() => warmed.has(p)));
     if (fresh.length === 0) return;
-    void warmPostPhotos(photos, fresh).then(() => fresh.forEach((p) => warmed.add(p)));
+    void getParts(sources, fresh, (part) => warmed.add(part));
   });
   return {
     get rows() {

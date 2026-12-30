@@ -174,13 +174,14 @@ export async function proposeSoftware(
 
 const repositories = new Map<string, Promise<string | null>>();
 
-/** A software space's repository URL for its card (cached per run; null when it has none). */
+/** A software space's repository URL for its card (cached per run; null when it has none, and
+ * for now when nobody could be asked). */
 export function repositoryOf(id: string): Promise<string | null> {
   let found = repositories.get(id);
   if (!found) {
     found = loadSoftware(id).then(
       (w) => w.repositoryUrl || null,
-      () => null,
+      () => (repositories.delete(id), null),
     );
     repositories.set(id, found);
   }
