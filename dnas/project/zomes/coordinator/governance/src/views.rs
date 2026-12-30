@@ -139,13 +139,17 @@ pub fn batch_decisions() -> ExternResult<Vec<ProposalView>> {
 }
 
 fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {
+    let mut kept = reads::proposals()?;
+    kept.retain(|p| keep(&p.entry.kind));
+    // Most spaces have nothing to list: then nobody needs to know who the members are.
+    if kept.is_empty() {
+        return Ok(Vec::new());
+    }
     let me = acting::me()?;
     let roll = Roll::load()?;
     // One for the whole list: each proposal used to ask about the same voters again.
     let mut standing = Standing::default();
     let mut out = Vec::new();
-    let mut kept = reads::proposals()?;
-    kept.retain(|p| keep(&p.entry.kind));
     reads::ahead_of(&kept)?;
     for p in kept {
         let t = tally_view(&p, &me, &roll, &mut standing)?;

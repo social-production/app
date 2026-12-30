@@ -23,16 +23,16 @@ impl Node {
     pub async fn sleep_idle(&self, store: &Store, minutes: u32) -> anyhow::Result<usize> {
         let _nobody_moves = STAY_AWAKE.lock().await;
         let now = unix_now();
+        // Whose is awake, asked once: most have slept for long, and there are many of them.
+        let awake = self.conductor.list_enabled_apps().await;
+        let awake = awake.map_err(|e| anyhow::anyhow!("enabled apps: {e:?}"))?;
         let mut slept = 0;
         for agent in store.idle_since(now - i64::from(minutes) * 60).await? {
             let Ok(key) = AgentPubKeyB64::from_b64_str(&agent) else {
                 continue;
             };
             let id = app_id(&AgentPubKey::from(key), &self.happ_version);
-            let Some(app) = self.find_app(&id).await? else {
-                continue;
-            };
-            if matches!(app.status, AppStatus::Enabled) {
+            if awake.contains(&id) {
                 self.admin(AdminRequest::DisableApp {
                     installed_app_id: id,
                 })

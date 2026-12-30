@@ -121,10 +121,13 @@ async fn it_stops_when_the_vote_is_lost_and_says_so() {
     look(&mut host, &network, &settings).await.expect("looked");
     let mut rest = Vec::new();
     let hung_up = phone.read_to_end(&mut rest);
-    tokio::time::timeout(Duration::from_secs(5), hung_up)
+    let ended = tokio::time::timeout(Duration::from_secs(5), hung_up)
         .await
-        .expect("it hangs up")
-        .expect("read");
+        .expect("it hangs up");
+    // A call the relay had not picked up yet is cut off instead of ended: over all the same.
+    if let Err(e) = ended {
+        assert_eq!(e.kind(), std::io::ErrorKind::ConnectionReset);
+    }
     assert!(TcpStream::connect(("127.0.0.1", port)).await.is_err());
     assert_eq!(network.heard().last(), Some(&Note::default()));
     look(&mut host, &network, &settings).await.expect("looked");

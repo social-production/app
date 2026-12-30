@@ -39,6 +39,16 @@ pub struct ActionRow {
     pub record_validity: Option<i64>,
 }
 
+/// Row of a live `Action` with its entry (Social Production patch, ADR 0210).
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub(crate) struct LiveRecordRow {
+    /// The action columns (see [`ActionRow`]).
+    #[sqlx(flatten)]
+    pub action: ActionRow,
+    /// Serialized entry: the public one, else the asking author's private one.
+    pub entry_blob: Option<Vec<u8>>,
+}
+
 /// Row from an agent-activity scan: an `Action` row (flattened) plus the
 /// joined `ChainOp.validation_status` and, in Full mode, the public `Entry`
 /// blob (`NULL` in Hashes mode or when the entry is absent/private).

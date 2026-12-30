@@ -239,6 +239,10 @@ async fn create_pool(opts: SqliteConnectOptions, max_readers: u16) -> sqlx::Resu
         .min_connections(0)
         .idle_timeout(std::time::Duration::from_secs(30))
         .acquire_timeout(std::time::Duration::from_secs(30))
+        // Social Production patch (ADR 0210): sqlx asks "are you still there?" before every use.
+        // The other end is a thread of this process and a file, not a server that may hang up,
+        // and each asking is two switches between threads: more work than most of the questions.
+        .test_before_acquire(false)
         .connect_with(opts)
         .await?;
 

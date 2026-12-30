@@ -10,7 +10,7 @@ use sp_governance::returns::{can_return, reopens_subtype};
 pub use crate::decide::{Decision, Standing};
 use crate::plans::{self, Approved};
 use crate::roll::Roll;
-use crate::{calls, decide};
+use crate::{calls, decide, reads};
 
 /// Everything the decisions add up to, for the views and for the next proposal's checks.
 pub struct State {
@@ -58,6 +58,11 @@ impl State {
 }
 
 pub fn applied() -> ExternResult<Applied> {
+    // Nothing proposed, nothing decided: true of most spaces, and seen without the members, the
+    // charter or anybody's standing.
+    if !reads::any_proposals()? {
+        return Ok(Applied::default());
+    }
     Ok(state(&mut Standing::default(), &Roll::load()?)?.applied)
 }
 

@@ -625,11 +625,16 @@ mod dna_impls {
         ) -> ConductorResult<IndexMap<CellId, DnaDefHashed>> {
             let mut dna_defs = IndexMap::new();
             for cell_id in app.all_cells() {
-                let def = match self.spaces.dna_def_store.as_read().get(&cell_id).await? {
+                // Social Production patch (ADR 0210): what runs here is in memory. Upstream asked
+                // the database three questions for every cell of every app that is listed.
+                let def = match self.get_dna_def(&cell_id) {
                     Some(def) => def,
-                    None => return Err(ConductorError::DnaDefMissing(cell_id)),
+                    None => self
+                        .get_dna_definition(&cell_id)
+                        .await?
+                        .ok_or_else(|| ConductorError::DnaDefMissing(cell_id.clone()))?,
                 };
-                dna_defs.insert(cell_id.to_owned(), def.to_owned());
+                dna_defs.insert(cell_id, def);
             }
             Ok(dna_defs)
         }

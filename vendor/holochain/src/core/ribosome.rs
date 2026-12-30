@@ -450,6 +450,22 @@ impl ZomeCallInvocation {
         }
     }
 
+    /// Social Production patch (ADR 0210): [`is_authorized`](Self::is_authorized) for a call that a
+    /// zome call made in its own cell. A nonce keeps what somebody signed from being sent twice;
+    /// this one was made a moment ago in this process and never left it. Upstream writes it to the
+    /// one conductor database all the same, one call after another: a page makes hundreds.
+    pub async fn is_authorized_inside(
+        &self,
+        host_access: &ZomeCallHostAccess,
+    ) -> ConductorResult<ZomeCallAuthorization> {
+        Ok(match self.verify_grant(host_access).await? {
+            ZomeCallAuthorization::Authorized => {
+                self.verify_blocked_provenance(host_access).await?
+            }
+            unauthorized => unauthorized,
+        })
+    }
+
     /// to verify if the zome call is authorized:
     /// - the nonce must not have already been seen
     /// - the grant must be valid
@@ -462,12 +478,7 @@ impl ZomeCallInvocation {
         host_access: &ZomeCallHostAccess,
     ) -> ConductorResult<ZomeCallAuthorization> {
         Ok(match self.verify_nonce(host_access).await? {
-            ZomeCallAuthorization::Authorized => match self.verify_grant(host_access).await? {
-                ZomeCallAuthorization::Authorized => {
-                    self.verify_blocked_provenance(host_access).await?
-                }
-                unauthorized => unauthorized,
-            },
+            ZomeCallAuthorization::Authorized => self.is_authorized_inside(host_access).await?,
             unauthorized => unauthorized,
         })
     }
