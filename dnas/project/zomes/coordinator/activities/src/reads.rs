@@ -1,6 +1,8 @@
 //! Reading activity records off the DHT, plus the caller's own fresh writes (network reads lag
 //! right after a write).
 
+use std::collections::BTreeSet;
+
 use acting::query;
 use hdk::prelude::*;
 use project_integrity::{LinkTypes, UnitEntryTypes};
@@ -10,14 +12,22 @@ pub fn anchor() -> ExternResult<AnyLinkableHash> {
     space_scope::base()
 }
 
-/// Whether the `Members` link at `membership` belongs to the current space (own records span
-/// every space a person is in).
-pub fn in_space(membership: &ActionHash) -> ExternResult<bool> {
-    let Some(record) = get(membership.clone(), GetOptions::default())? else {
-        return Ok(false);
-    };
+/// Those of `memberships` that (`Members` links) that belong to the current space, asked for
+/// all at once: a person's own records span every space they are in.
+pub fn all_in_space(memberships: Vec<ActionHash>) -> ExternResult<BTreeSet<ActionHash>> {
     let base = space_scope::base()?;
-    Ok(matches!(&record.action().data, ActionData::CreateLink(l) if l.base_address == base))
+    let asked: BTreeSet<ActionHash> = memberships.into_iter().collect();
+    let records = migrate_origin::records(asked.iter().cloned().collect())?;
+    let here = |r: Option<Record>| {
+        r.is_some_and(
+            |r| matches!(&r.action().data, ActionData::CreateLink(l) if l.base_address == base),
+        )
+    };
+    Ok(asked
+        .into_iter()
+        .zip(records)
+        .filter_map(|(hash, record)| here(record).then_some(hash))
+        .collect())
 }
 
 #[derive(Debug)]
@@ -31,16 +41,18 @@ pub struct Found<T> {
 pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
 ) -> ExternResult<Option<Found<T>>> {
-    found_of(hash, None)
+    let record = get(hash.clone(), GetOptions::default())?;
+    read_as(hash, record, None)
 }
 
-/// The record at `hash` as a `T`; `None` when it is missing or (with `kind`) of another type,
+/// `record`, found at `hash`, as a `T`; `None` when it is missing or (with `kind`) of another type,
 /// since suggestions and declines share one link type.
-fn found_of<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+fn read_as<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
+    record: Option<Record>,
     kind: Option<&EntryType>,
 ) -> ExternResult<Option<Found<T>>> {
-    let Some(record) = get(hash.clone(), GetOptions::default())? else {
+    let Some(record) = record else {
         return Ok(None);
     };
     if kind.is_some_and(|k| record.action().entry_type() != Some(k)) {
@@ -79,9 +91,11 @@ pub fn linked<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hashes.extend(mine.iter().map(|r| r.action_address().clone()));
     hashes.sort();
     hashes.dedup();
+    let records = migrate_origin::records(hashes.clone())?;
     let mut out: Vec<Found<T>> = hashes
         .into_iter()
-        .filter_map(|h| found_of::<T>(h, Some(&kind)).transpose())
+        .zip(records)
+        .filter_map(|(h, r)| read_as::<T>(h, r, Some(&kind)).transpose())
         .collect::<ExternResult<_>>()?;
     out.sort_by(|a, b| (a.at, &a.hash).cmp(&(b.at, &b.hash)));
     Ok(out)

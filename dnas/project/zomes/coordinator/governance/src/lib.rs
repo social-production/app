@@ -3,6 +3,7 @@
 //! plans with their tallies, links between projects (ADR 0042), software projects' pull
 //! requests (ADR 0086), and the applied state the project view is built from.
 
+mod applied;
 mod apply;
 mod asset_write;
 mod ballots;
@@ -113,7 +114,7 @@ pub fn challenge(call: In<ActionHash>) -> ExternResult<ActionHash> {
 pub fn applied(call: In<()>) -> ExternResult<Applied> {
     enter(call)?;
     reads::only_reading();
-    apply::applied()
+    applied::applied()
 }
 
 /// web's "Add value" (Proposal phase only; a label already listed is refused).

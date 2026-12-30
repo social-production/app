@@ -5,6 +5,10 @@ use project_integrity::{Applied, LinkTypes};
 
 /// Passed decisions, from the governance zome of this cell.
 pub fn applied() -> ExternResult<Applied> {
+    // Most spaces never voted on anything (ADR 0210).
+    if links(LinkTypes::Proposals)?.is_empty() {
+        return Ok(Applied::default());
+    }
     match call(
         CallTargetCell::Local,
         ZomeName::from("governance"),
@@ -28,7 +32,7 @@ pub fn links(link_type: LinkTypes) -> ExternResult<Vec<Link>> {
 }
 
 /// Read what hangs off the space at once, for a call that only reads: one trip to the network
-/// instead of four in a row (ADR 0193).
+/// instead of five in a row (ADR 0193).
 pub fn look_ahead() -> ExternResult<()> {
     let space = space_scope::base()?;
     let queries = [
@@ -36,6 +40,7 @@ pub fn look_ahead() -> ExternResult<()> {
         LinkTypes::Signals,
         LinkTypes::Organizers,
         LinkTypes::Lineage,
+        LinkTypes::Proposals,
     ]
     .map(|list| LinkQuery::try_new(space.clone(), list));
     let queries = queries.into_iter().collect::<ExternResult<Vec<_>>>()?;

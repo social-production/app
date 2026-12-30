@@ -10,6 +10,7 @@ mod people;
 mod reads;
 mod scope_items;
 mod spaces;
+mod unused;
 mod view;
 
 use hdk::prelude::*;
@@ -160,8 +161,8 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
         return Ok(None);
     };
     let base = charter::base()?;
-    let applied = applied()?;
     reads::look_ahead()?;
+    let applied = applied()?;
     let people = people::read_without(&applied.removed)?;
     let created_at = base.as_ref().map(|(_, at)| *at);
     let charter = base.map(|(c, _)| charter::merge(c, &applied));

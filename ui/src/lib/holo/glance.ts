@@ -26,8 +26,8 @@ interface Glanced {
   error: string | null;
 }
 
-/** Spaces per call: each runs all its reads in turn, and a call must end within a minute. */
-const PER_CALL = 3;
+/** Spaces per call. Most of a space's reads find nothing there and cost no call (ADR 0210). */
+const PER_CALL = 6;
 /** A server without `glance` turns it off until reload. */
 let unsupported = false;
 /**

@@ -22,7 +22,13 @@ import { urgentNotifications } from '#lib/domain/urgent.ts';
 import { activityNotifications } from '#lib/domain/activityNotifications.ts';
 import { shareNotifications } from '#lib/domain/share.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
-import { callCell, hashToString, projectCell, type AgentPubKey } from '#lib/holo/index.ts';
+import {
+  callCell,
+  commonsCell,
+  hashToString,
+  projectCell,
+  type AgentPubKey,
+} from '#lib/holo/index.ts';
 
 import { listActivities } from './activities.ts';
 import { myBotNotices, voteAskNotices } from './botReview.ts';
@@ -33,6 +39,8 @@ import { followView } from './follows.ts';
 import { chatSummary, listChatMessages, myChats } from './messages.ts';
 import { listProposals, planLeadChanges } from './governance.ts';
 import { myAgent, namesOf, viewer } from './people.ts';
+import { latestFirst } from '#lib/holo/quiet.ts';
+import { newestFirst, type Newest } from './newestFirst.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
@@ -68,11 +76,19 @@ interface GlanceWire {
  */
 export async function myNotifications(
   off: NotificationCategory[] = [],
-  /** For the Notifications page itself: it waits for nothing in the background. */
+  /** For the Notifications page itself: it waits for nothing in the background, and reads only as
+   * many projects as the first screenful needs. */
   page = false,
-): Promise<{ items: NotificationItem[] }> {
+): Promise<{
+  items: NotificationItem[];
+  /** Older ones (before this, µs) weren't all read; 0 when they were. */
+  since: number;
+}> {
   const planLeads = !off.includes('plan_leading');
   const prs = !off.includes('votes_needed');
+  const order = page ? latestFirst(commonsCell()) : Promise.resolve(null);
+  const blocking = blockedSet();
+  blocking.catch(() => undefined);
   const [{ agent: me, name }, seeds, chats] = await Promise.all([
     viewer(),
     myProjectSeeds(),
@@ -84,17 +100,15 @@ export async function myNotifications(
   const reads = planLeads
     ? [...BELL_READS, ['governance', 'plan_lead_changes'] as const]
     : BELL_READS;
-  const projects = glanceEach(
-    seeds,
-    reads,
-    gate,
-    (seed) => fromProject(seed, me, name, { planLeads, prs }),
-    page,
-  );
+  const some = (of: string[]) =>
+    glanceEach(of, reads, gate, (seed) => fromProject(seed, me, name, { planLeads, prs }), page);
+  const dates = (r: PromiseSettledResult<Space>) =>
+    r.status === 'fulfilled' ? r.value.items.map((i) => i.createdAt) : [];
+  const newest = page ? newestFirst(seeds, some, dates, order) : some(seeds).then(whole);
   const direct = Promise.allSettled(
     chats.map((c) => gate(() => behind(c.seed, () => fromChat(c.seed, c.at, me, name)))),
   );
-  const spaces = Promise.all([projects, direct]).then((all) =>
+  const spaces = Promise.all([newest.then((n) => n.found), direct]).then((all) =>
     all.flat().flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
   );
   const settled = await Promise.allSettled([
@@ -106,12 +120,15 @@ export async function myNotifications(
     urgentReports().then(urgentNotifications),
   ]);
   // Nothing from people you blocked (ADR 0133).
-  const blocked = await blockedSet();
+  const blocked = await blocking;
+  const { since } = await newest;
   const all = settled
     .flatMap((r) => (r.status === 'fulfilled' ? r.value : []))
-    .filter((n) => !blocked.has(n.actor));
-  return { items: withReadMarks(all, marksOf(me)) };
+    .filter((n) => !blocked.has(n.actor) && n.createdAt >= since);
+  return { items: withReadMarks(all, marksOf(me)), since };
 }
+
+const whole = <T>(found: T[]): Newest<T> => ({ found, since: 0 });
 
 const atOnce = <T>(task: () => Promise<T>): Promise<T> => task();
 

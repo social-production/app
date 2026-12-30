@@ -10,6 +10,8 @@ mod removed;
 use std::cell::RefCell;
 
 use acting::{create_link, query};
+use std::collections::BTreeSet;
+
 use hdk::prelude::*;
 use holo_hash::{ActionHashB64, AgentPubKeyB64};
 use project_integrity::{creator, space_creator, LinkTypes, UnitEntryTypes, SPACE_SEED_WORD};
@@ -169,19 +171,25 @@ fn record_active() {
     );
 }
 
-/// Spaces active in `hour` (hours since the Unix epoch), each once.
-pub fn active_in(hour: i64) -> ExternResult<Vec<ActionHash>> {
-    let bucket = Path::from(format!("recent.{hour}")).path_entry_hash()?;
-    let mut out: Vec<ActionHash> = Vec::new();
-    for link in migrate_origin::get_links(
-        LinkQuery::try_new(bucket, LinkTypes::Recent)?,
-        GetStrategy::default(),
-    )? {
-        if let Some(space) = link.target.into_action_hash() {
-            if !out.contains(&space) {
-                out.push(space);
-            }
-        }
-    }
-    Ok(out)
+/// Spaces active in each of `hours` (hours since the Unix epoch), each once an hour. Asked together,
+/// and without a look at who marked them: that an hour's list holds a space is all it says.
+pub fn active_in(hours: &[i64]) -> ExternResult<Vec<Vec<ActionHash>>> {
+    let asked: Vec<GetLinksInput> = hours
+        .iter()
+        .map(|hour| {
+            let bucket = Path::from(format!("recent.{hour}")).path_entry_hash()?;
+            let query = LinkQuery::try_new(bucket, LinkTypes::Recent)?;
+            Ok(GetLinksInput::from_query(query, GetStrategy::default()))
+        })
+        .collect::<ExternResult<_>>()?;
+    let found = HDK.with(|h| h.borrow().get_links(asked))?;
+    Ok(found
+        .into_iter()
+        .map(|links| {
+            let spaces = links
+                .into_iter()
+                .filter_map(|l| l.target.into_action_hash());
+            spaces.collect::<BTreeSet<_>>().into_iter().collect()
+        })
+        .collect())
 }

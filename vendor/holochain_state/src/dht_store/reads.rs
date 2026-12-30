@@ -11,7 +11,7 @@ use crate::prelude::ActionSequenceAndHash;
 use crate::query::{StateQueryError, StateQueryResult};
 use crate::scratch::SyncScratch;
 use holo_hash::{
-    ActionHash, AgentPubKey, AnyLinkableHash, DhtOpHash, EntryHash, ExternalHash, HasHash,
+    AgentPubKey, AnyLinkableHash, DhtOpHash, EntryHash, ExternalHash, HasHash,
 };
 use holochain_data::kind::Dht;
 use holochain_data::DbRead;
@@ -24,7 +24,7 @@ use holochain_types::prelude::{
 use holochain_types::warrant::WarrantOp;
 use holochain_zome_types::prelude::{
     Action, ActionData, CapAccess, CapSecret, ChainFilter, ChainFork, ChainHead, ChainQueryFilter,
-    ChainStatus, EntryType, EntryVisibility, GrantConstraintType, HighestObserved, LimitConditions,
+    ChainStatus, EntryType, EntryVisibility, HighestObserved, LimitConditions,
     LinkTag, LinkTypeFilter, Record, RecordEntry, RecordValidity, SignedActionHashed,
     SignedWarrant, ValidationReceiptSet,
 };
@@ -815,6 +815,19 @@ impl DhtStore<DbRead<Dht>> {
         author: Option<&holo_hash::AgentPubKey>,
         scratch: &SyncScratch,
     ) -> StateQueryResult<Option<Record>> {
+        // Social Production patch (ADR 0210): nearly every record is held here whole, and one
+        // question says so where upstream asks three. Anything else goes on below as before.
+        let held = self.db().get_live_action_with_entry(hash, author).await?;
+        if let Some((action, entry)) = held {
+            let content = &action.hashed.content;
+            let wanted = content.data.entry_hash().is_some();
+            let shown = wanted && private_entry_visible_to(content, author);
+            if (entry.is_some() || !shown) && !scratch_delete_targets(scratch)?.contains(hash) {
+                let kind = action_entry_type(content).map(|et| et.visibility());
+                let record_entry = RecordEntry::new(kind, entry.filter(|_| shown));
+                return Ok(Some(Record::new(action, record_entry)));
+            }
+        }
         // An integrated delete in the store is decisive — record is dead. So is a refusal
         // (Social Production patch, ADR 0194).
         if self.db().is_gone(hash).await? {
@@ -2298,64 +2311,17 @@ impl DhtStore<DbRead<Dht>> {
         author: &AgentPubKey,
         check_secret: Option<&CapSecret>,
     ) -> StateQueryResult<Vec<CapAccess>> {
-        // A secret-bearing check looks only at the grants that carry a secret; an
-        // unrestricted check only at unrestricted grants.
-        let constraint_types: &[GrantConstraintType] = if check_secret.is_some() {
-            &[
-                GrantConstraintType::Transferable,
-                GrantConstraintType::Assigned,
-            ]
-        } else {
-            &[GrantConstraintType::Unrestricted]
-        };
-
-        let mut grants = Vec::new();
-        for &constraint_type in constraint_types {
-            let rows = self
-                .db()
-                .get_cap_grants_by_access(author.clone(), constraint_type.into())
-                .await?;
-
-            // Resolve each grant's entry hash (from its create/update action)
-            // and drop grants whose entry was updated or deleted by the author.
-            // The per-grant `get_action` / modification checks stay one-by-one
-            // (cap-grant counts are small), but the grant entries are then read
-            // in a single batch rather than one query per grant.
-            let mut candidate_hashes: Vec<EntryHash> = Vec::new();
-            for row in rows {
-                let action_hash = ActionHash::from_raw_36(row.action_hash);
-                let Some(sah) = self.db().get_action(action_hash).await? else {
-                    continue;
-                };
-                let Some(entry_hash) = sah.hashed.content.data.entry_hash().cloned() else {
-                    continue;
-                };
-                // Skip grants whose entry was updated or deleted by the author.
-                if self
-                    .entry_updated_or_deleted_by_author(&entry_hash, author)
-                    .await?
-                {
-                    continue;
-                }
-                candidate_hashes.push(entry_hash);
-            }
-
-            // Cap-grant entries are private; resolve them from the author's
-            // `PrivateEntry` store in one batch and deserialize. Iterating
-            // `candidate_hashes` (which preserves row order and any duplicates)
-            // keeps the produced grants identical to the per-grant lookup.
-            let entries = self
-                .db()
-                .get_entries_by_hashes(&candidate_hashes, Some(author))
-                .await?;
-            for entry_hash in candidate_hashes {
-                let Some(entry) = entries.get(&entry_hash) else {
-                    continue;
-                };
-                if let Some(grant) = entry.as_cap_access() {
-                    grants.push(grant);
-                }
-            }
+        // Social Production patch (ADR 0210): one question for all of them. Upstream asked three for
+        // each grant, and every device a person ever signed in on has one, on every zome call.
+        let blobs = self
+            .db()
+            .get_live_cap_grant_entries(author, check_secret.is_some())
+            .await?;
+        let mut grants = Vec::with_capacity(blobs.len());
+        for blob in blobs {
+            let entry: holochain_types::prelude::Entry =
+                holochain_serialized_bytes::decode(&blob)?;
+            grants.extend(entry.as_cap_access());
         }
         Ok(grants)
     }
@@ -3495,6 +3461,19 @@ mod tests {
             matches!(*record.entry(), RecordEntry::Present(_)),
             "the author sees their own private entry"
         );
+
+        // The same when asked in one question (Social Production patch, ADR 0210).
+        let scratch = crate::scratch::Scratch::new().into_sync();
+        for (who, shown) in [(Some(&alice), true), (Some(&bobbo), false), (None, false)] {
+            let record = store
+                .as_read()
+                .get_live_record_with_scratch(&action_hash, who, &scratch)
+                .await
+                .unwrap()
+                .expect("the action is public");
+            assert_eq!(record.action_address(), &action_hash);
+            assert_eq!(matches!(*record.entry(), RecordEntry::Present(_)), shown);
+        }
     }
 
     /// Builds the `(EntryHash, Entry, Action)` for a committed countersigning

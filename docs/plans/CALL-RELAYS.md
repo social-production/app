@@ -1,6 +1,6 @@
 # Sound relays run by members (plan, 28 Dec 2026)
 
-**Status: agreed by the owner. Steps 1 to 4 are built (ADR 0201), step 5 too, not live yet (ADR 0209).** It carries out the last line of
+**Status: agreed by the owner. Steps 1 to 4 (ADR 0201) and step 5 (ADR 0209) are live.** It carries out the last line of
 [ADR 0150](../decisions/0150-push-relays.md): "audio relays for calls behind strict networks follow the same
 approved-relay idea later". It comes after the direct calls of PR #647 (ADR 0200), and doesn't replace them.
 

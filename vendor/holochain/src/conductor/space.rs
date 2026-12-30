@@ -237,22 +237,8 @@ impl Spaces {
             .await
             .map_err(ConductorError::other)?;
 
-        if target_blocked {
-            return Ok(true);
-        }
-
-        // Check if any of the cell_ids are blocked
-        let cell_targets: Vec<BlockTargetId> =
-            cell_ids.into_iter().map(BlockTargetId::Cell).collect();
-
-        let any_cells_blocked = self
-            .conductor_store
-            .as_read()
-            .is_any_blocked(cell_targets, timestamp)
-            .await
-            .map_err(ConductorError::other)?;
-
-        Ok(any_cells_blocked)
+        // Social Production patch (ADR 0210): upstream asked the same of the same cell again here.
+        Ok(target_blocked)
     }
 
     /// Get the holochain conductor state

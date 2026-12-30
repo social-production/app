@@ -6,6 +6,7 @@ use super::sys_validation_workflow::counterfeit_check_authored_record;
 use super::sys_validation_workflow::sys_validate_record;
 use crate::conductor::api::CellConductorApi;
 use crate::conductor::api::CellConductorApiT;
+use crate::conductor::error::ConductorResult;
 use crate::conductor::ConductorHandle;
 use crate::core::queue_consumer::TriggerSender;
 use crate::core::ribosome::error::RibosomeResult;
@@ -161,7 +162,7 @@ async fn call_zome_workflow_inner(
         signal_tx,
         conductor_handle,
         cell_id,
-        ..
+        is_root_zome_call,
     } = args;
 
     let call_zome_handle =
@@ -176,7 +177,13 @@ async fn call_zome_workflow_inner(
         call_zome_handle,
     );
     let (ribosome, result) =
-        call_zome_function_authorized(ribosome, host_access, invocation).await?;
+        if is_root_zome_call {
+            call_zome_function_authorized(ribosome, host_access, invocation).await?
+        } else {
+            // Social Production patch (ADR 0210).
+            let allowed = invocation.is_authorized_inside(&host_access).await;
+            call_if(allowed, ribosome, host_access, invocation).await?
+        };
     tracing::trace!("After zome call");
 
     // If the zome call failed, don't try to validate and store any data it created.
@@ -248,11 +255,17 @@ pub async fn call_zome_function_authorized(
     host_access: ZomeCallHostAccess,
     invocation: ZomeCallInvocation,
 ) -> WorkflowResult<(Ribosome, RibosomeResult<ZomeCallResponse>)> {
-    match invocation
-        .is_authorized(&host_access)
-        .await
-        .map_err(WorkflowError::other)?
-    {
+    let allowed = invocation.is_authorized(&host_access).await;
+    call_if(allowed, ribosome, host_access, invocation).await
+}
+
+async fn call_if(
+    allowed: ConductorResult<ZomeCallAuthorization>,
+    ribosome: Ribosome,
+    host_access: ZomeCallHostAccess,
+    invocation: ZomeCallInvocation,
+) -> WorkflowResult<(Ribosome, RibosomeResult<ZomeCallResponse>)> {
+    match allowed.map_err(WorkflowError::other)? {
         ZomeCallAuthorization::Authorized => {
             let r = ribosome.call_zome_function(host_access, invocation).await;
             Ok((ribosome, r))

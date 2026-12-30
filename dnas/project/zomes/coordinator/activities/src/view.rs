@@ -73,7 +73,7 @@ pub struct ActivityView {
 
 /// Every activity, soonest first.
 pub fn list() -> ExternResult<Vec<ActivityView>> {
-    let all = reads::linked::<Activity>(
+    let mut all = reads::linked::<Activity>(
         reads::anchor()?,
         LinkTypes::Activities,
         UnitEntryTypes::Activity,
@@ -87,16 +87,12 @@ pub fn list() -> ExternResult<Vec<ActivityView>> {
     } else {
         BTreeMap::new()
     };
-    let mut here = Vec::new();
-    for a in all {
-        if calls::lapsed(&ends, a.entry.organizer.as_ref(), a.at) {
-            continue;
-        }
-        if reads::in_space(&a.entry.membership)? {
-            here.push(a);
-        }
-    }
-    let all = here;
+    // The caller's own are of every space they are in.
+    let here = reads::all_in_space(all.iter().map(|a| a.entry.membership.clone()).collect())?;
+    all.retain(|a| {
+        here.contains(&a.entry.membership)
+            && !calls::lapsed(&ends, a.entry.organizer.as_ref(), a.at)
+    });
     // Who the members are takes the whole project to read; most spaces have nothing planned.
     if all.is_empty() {
         return Ok(Vec::new());

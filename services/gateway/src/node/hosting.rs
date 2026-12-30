@@ -177,17 +177,11 @@ impl Node {
     }
 
     pub async fn find_app(&self, id: &str) -> anyhow::Result<Option<AppInfo>> {
-        match self
-            .admin(AdminRequest::ListApps {
-                status_filter: None,
-            })
-            .await?
-        {
-            AdminResponse::AppsListed(apps) => {
-                Ok(apps.into_iter().find(|a| a.installed_app_id == id))
-            }
-            other => Err(anyhow!("unexpected list response: {other:?}")),
-        }
+        // Only this one: a list of all reads every space of everybody (ADR 0210).
+        self.conductor
+            .get_app_info(&id.to_string())
+            .await
+            .map_err(|e| anyhow!("app info: {e:?}"))
     }
 }
 

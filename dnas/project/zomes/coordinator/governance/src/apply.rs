@@ -57,10 +57,6 @@ impl State {
     }
 }
 
-pub fn applied() -> ExternResult<Applied> {
-    Ok(state(&mut Standing::default(), &Roll::load()?)?.applied)
-}
-
 pub fn state(standing: &mut Standing, roll: &Roll) -> ExternResult<State> {
     let decisions = decide::passed(standing, roll)?;
     let charter = calls::base_charter()?;

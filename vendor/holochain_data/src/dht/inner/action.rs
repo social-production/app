@@ -1,6 +1,8 @@
 //! Free-standing operations against the `Action` table.
 
-use crate::models::dht::{ActionRow, AgentActivityItem, AgentActivityRow, ValidatedActionRow};
+use crate::models::dht::{
+    ActionRow, AgentActivityItem, AgentActivityRow, LiveRecordRow, ValidatedActionRow,
+};
 use holo_hash::{ActionHash, AgentPubKey, AnyLinkableHash, EntryHash, HoloHashed};
 use holochain_integrity_types::prelude::{
     Action, ActionData, ActionHeader, ActionType, Entry, EntryVisibility, RecordValidity, Signature,
@@ -8,6 +10,8 @@ use holochain_integrity_types::prelude::{
 };
 use holochain_zome_types::prelude::{ChainOpType, SignedActionHashed};
 use sqlx::{Executor, QueryBuilder, Sqlite};
+
+use super::entry::decode_entry_blob;
 
 /// Insert an `Action` row. `record_validity` is `Some(Accepted)` for
 /// self-authored actions and `None` for incoming network actions.
@@ -113,6 +117,38 @@ where
     .fetch_optional(executor)
     .await?;
     row.map(row_to_signed_action_hashed).transpose()
+}
+
+/// Social Production patch (ADR 0210): what `is_gone`, `get_action` and `get_entry` say of the
+/// record at `hash`, in one question: the action, unless it is gone, and its entry if that is held.
+pub(crate) async fn get_live_action_with_entry<'e, E>(
+    executor: E,
+    hash: &ActionHash,
+    author: Option<&AgentPubKey>,
+) -> sqlx::Result<Option<(SignedActionHashed, Option<Entry>)>>
+where
+    E: Executor<'e, Database = Sqlite>,
+{
+    let row: Option<LiveRecordRow> = sqlx::query_as(
+        "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
+                a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
+                COALESCE(e.blob, p.blob) AS entry_blob
+         FROM Action a
+         LEFT JOIN Entry e ON e.hash = a.entry_hash
+         LEFT JOIN PrivateEntry p ON p.hash = a.entry_hash AND p.author = ?2
+         WHERE a.hash = ?1 AND a.record_validity IS NOT 2
+           AND NOT EXISTS (SELECT 1 FROM DeletedRecord d JOIN Action da ON da.hash = d.action_hash
+                           WHERE d.deletes_action_hash = ?1 AND da.record_validity IS NOT 2)",
+    )
+    .bind(hash.get_raw_36())
+    .bind(author.map(|a| a.get_raw_36().to_vec()))
+    .fetch_optional(executor)
+    .await?;
+    let Some(row) = row else {
+        return Ok(None);
+    };
+    let entry = row.entry_blob.as_deref().map(decode_entry_blob).transpose()?;
+    Ok(Some((row_to_signed_action_hashed(row.action)?, entry)))
 }
 
 /// The author's committed source chain, ordered by sequence.

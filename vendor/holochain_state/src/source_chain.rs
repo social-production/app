@@ -43,6 +43,21 @@ pub struct SourceChain<Db = DbWrite<Dht>> {
     head_info: Option<HeadInfo>,
     public_only: bool,
     zomes_initialized: Arc<AtomicBool>,
+    own_reads: OwnReads,
+}
+
+/// Social Production patch (ADR 0210): what this zome call, and the calls it made in its own cell,
+/// read of the author's committed chain. A `glance` runs a dozen reads side by side for each of
+/// several spaces, and every one asked for the same rows again.
+type OwnReads = Arc<std::sync::Mutex<Vec<OwnRead>>>;
+
+#[derive(Clone)]
+struct OwnRead {
+    query: QueryFilter,
+    public_only: bool,
+    /// The committed head it was read at: a chain that grew is read again.
+    head: Option<ActionHash>,
+    records: Arc<tokio::sync::OnceCell<Vec<Record>>>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -662,6 +677,7 @@ impl SourceChain<DbWrite<Dht>> {
             head_info,
             public_only: false,
             zomes_initialized: Arc::new(AtomicBool::new(false)),
+            own_reads: OwnReads::default(),
         })
     }
 
@@ -693,6 +709,7 @@ impl SourceChain<DbWrite<Dht>> {
             head_info,
             public_only: false,
             zomes_initialized: Arc::new(AtomicBool::new(false)),
+            own_reads: OwnReads::default(),
         })
     }
 
@@ -707,6 +724,7 @@ impl SourceChain<DbWrite<Dht>> {
             head_info: self.head_info.clone(),
             public_only: self.public_only,
             zomes_initialized: self.zomes_initialized.clone(),
+            own_reads: self.own_reads.clone(),
         }
     }
 }
@@ -859,16 +877,10 @@ where
         &self,
         query: QueryFilter,
     ) -> SourceChainResult<Vec<holochain_zome_types::prelude::Record>> {
-        let public_only = self.public_only;
-
         // Fetch the author's committed records from the DhtStore (no filtering
         // applied here). Ordering and filtering are handled below;
         // `ChainQueryFilter::filter_records` is the final authority.
-        let mut records = self
-            .dht_store
-            .as_read()
-            .source_chain_records(self.author.as_ref(), &query, public_only)
-            .await?;
+        let mut records = self.committed_records(&query).await?;
 
         // The store returns committed records in ascending sequence order.
         // `order_descending` applies to the committed records only (the scratch
@@ -897,6 +909,40 @@ where
         })?;
 
         Ok(query.filter_records(records))
+    }
+
+    /// Social Production patch (ADR 0210): the committed records behind [`Self::query`], read once
+    /// for a zome call and all it calls in its own cell, as long as the chain hasn't grown.
+    async fn committed_records(&self, query: &QueryFilter) -> SourceChainResult<Vec<Record>> {
+        let store = self.dht_store.as_read();
+        let head = store.chain_head_for_author(self.author.as_ref()).await?;
+        let head = head.map(|h| h.action);
+        let read = {
+            let mut reads = self.own_reads.lock().expect("poisoned");
+            reads.retain(|r| r.head == head);
+            let known = reads
+                .iter()
+                .find(|r| r.public_only == self.public_only && r.query == *query);
+            match known {
+                Some(read) => read.records.clone(),
+                None => {
+                    let records = Arc::default();
+                    reads.push(OwnRead {
+                        query: query.clone(),
+                        public_only: self.public_only,
+                        head,
+                        records: Arc::clone(&records),
+                    });
+                    records
+                }
+            }
+        };
+        let records = read
+            .get_or_try_init(|| {
+                store.source_chain_records(self.author.as_ref(), query, self.public_only)
+            })
+            .await?;
+        Ok(records.clone())
     }
 
     pub async fn get_chain_lock(&self) -> SourceChainResult<Option<ChainLock>> {
@@ -1492,6 +1538,138 @@ mod tests {
             result,
             SourceChainError::InvalidAgentKey(invalid_key, _) if invalid_key == agent_key
         );
+    }
+
+    /// Social Production patch (ADR 0210): what was read of the chain is kept while it stays the
+    /// same, for this question alone, and not once somebody else's call added to it.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_chain_that_grew_is_read_again() -> SourceChainResult<()> {
+        let TestCase {
+            chain,
+            agent_key,
+            dht_store,
+            keystore,
+        } = TestCase::new().await;
+        let creates = || QueryFilter::new().action_type(ActionType::Create);
+        let with_entries = || creates().include_entries(true);
+        let grant = |n: u8| {
+            let secret = GrantConstraint::from(CapSecret::from([n; 64]));
+            CapGrant::new_zome_call_grant(format!("{n}"), secret, GrantedFunctions::All)
+        };
+        let write = |chain: SourceChain, n: u8| async move {
+            let (entry, entry_hash) =
+                EntryHashed::from_content_sync(Entry::CapGrant(grant(n))).into_inner();
+            let entry_type = EntryType::CapGrant;
+            let data = ActionData::Create(CreateData { entry_type, entry_hash });
+            let put = chain.put(data, Some(entry), ChainTopOrdering::Relaxed);
+            put.await.unwrap()
+        };
+        let before = chain.query(creates()).await?;
+        assert_eq!(before, chain.clone().query(creates()).await?);
+        assert_eq!(chain.own_reads.lock().unwrap().len(), 1, "read once");
+        assert!(before.iter().all(|r| r.entry().as_option().is_none()));
+        let whole = chain.query(with_entries()).await?;
+        assert!(whole.iter().all(|r| r.entry().as_option().is_some()));
+
+        // Its own write shows at once, before it is committed.
+        write(chain.clone(), 1).await;
+        assert_eq!(chain.query(creates()).await?.len(), before.len() + 1);
+
+        // Another call of the same person commits.
+        let other = SourceChain::new(dht_store, keystore, agent_key).await?;
+        let added = write(other.clone(), 2).await;
+        other.flush(vec![DhtArc::Empty]).await?;
+        let after = chain.query(creates()).await?;
+        assert_eq!(after.len(), before.len() + 2);
+        assert!(after.iter().any(|r| r.action_address() == &added));
+        Ok(())
+    }
+
+    /// Social Production patch (ADR 0210): of many grants, those that still hold and no others, in the
+    /// order they were made.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn many_cap_grants_are_read_at_once() -> SourceChainResult<()> {
+        let TestCase {
+            chain,
+            agent_key: alice,
+            dht_store,
+            keystore,
+            ..
+        } = TestCase::new().await;
+        let bob = keystore.new_sign_keypair_random().await.unwrap();
+        genesis(
+            dht_store.clone(),
+            keystore.clone(),
+            fake_dna_hash(1),
+            bob.clone(),
+            None,
+        )
+        .await
+        .unwrap();
+        let bobs = SourceChain::new(dht_store.clone(), keystore.clone(), bob.clone()).await?;
+        let secret = |n: u8| CapSecret::from([n; 64]);
+        let grant = |n: u8, constraint: GrantConstraint| {
+            CapGrant::new_zome_call_grant(format!("{n}"), constraint, GrantedFunctions::All)
+        };
+        let write = |chain: SourceChain, grant: CapGrant, of: Option<(ActionHash, EntryHash)>| async move {
+            let (entry, entry_hash) =
+                EntryHashed::from_content_sync(Entry::CapGrant(grant)).into_inner();
+            let entry_type = EntryType::CapGrant;
+            let data = match of {
+                None => ActionData::Create(CreateData { entry_type, entry_hash: entry_hash.clone() }),
+                Some((original_action_address, original_entry_address)) => {
+                    ActionData::Update(UpdateData {
+                        entry_type,
+                        entry_hash: entry_hash.clone(),
+                        original_action_address,
+                        original_entry_address,
+                    })
+                }
+            };
+            let action = chain
+                .put(data, Some(entry), ChainTopOrdering::Relaxed)
+                .await
+                .unwrap();
+            (action, entry_hash)
+        };
+        let mut made = Vec::new();
+        for n in 0..8 {
+            let one = grant(n, GrantConstraint::from(secret(n)));
+            made.push(write(chain.clone(), one, None).await);
+        }
+        write(chain.clone(), grant(20, GrantConstraint::Unrestricted), None).await;
+        // The third is replaced and the sixth is taken back.
+        let newer = grant(12, GrantConstraint::from(secret(12)));
+        write(chain.clone(), newer, Some(made[2].clone())).await;
+        let (deletes_address, deletes_entry_address) = made[5].clone();
+        let gone = ActionData::Delete(DeleteData { deletes_address, deletes_entry_address });
+        chain.put(gone, None, ChainTopOrdering::Relaxed).await?;
+        chain.flush(vec![DhtArc::Empty]).await.unwrap();
+        // The same grant as one of alice's, so the same entry, and one of bob's own. He takes the
+        // first back, which leaves hers alone.
+        let same = grant(1, GrantConstraint::from(secret(1)));
+        let (deletes_address, deletes_entry_address) = write(bobs.clone(), same, None).await;
+        let gone = ActionData::Delete(DeleteData { deletes_address, deletes_entry_address });
+        bobs.put(gone, None, ChainTopOrdering::Relaxed).await?;
+        write(bobs.clone(), grant(9, GrantConstraint::from(secret(9))), None).await;
+        bobs.flush(vec![DhtArc::Empty]).await.unwrap();
+
+        let tags = |grants: Vec<CapAccess>| -> Vec<String> {
+            grants
+                .into_iter()
+                .map(|g| match g {
+                    CapAccess::RemoteAgent(grant) => grant.tag,
+                    CapAccess::ChainAuthor(_) => panic!("not a grant"),
+                })
+                .collect()
+        };
+        let read = dht_store.as_read();
+        let with = read.valid_cap_grants(&alice, Some(&secret(0))).await?;
+        assert_eq!(tags(with), ["0", "1", "3", "4", "6", "7", "12"]);
+        assert_eq!(tags(read.valid_cap_grants(&alice, None).await?), ["20"]);
+        let his = read.valid_cap_grants(&bob, Some(&secret(0))).await?;
+        assert_eq!(tags(his), ["9"]);
+        Ok(())
     }
 
     #[tokio::test(flavor = "multi_thread")]
