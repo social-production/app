@@ -1,6 +1,6 @@
 //! Zomes that come compiled with the app (ADR 0208), so the first feed after signing up waits for
 //! no compiler. `make` packs them while the app is built, one pack for each kind of computer; the
-//! app holds its own inside its signed program and never reads one from a folder.
+//! app holds its own inside its own program and never reads one from a folder.
 //!
 //! A pack: `MAGIC`, the recipe, the target, and for each zome its hash and packed code. Zomes share
 //! much of their code, so each is packed against the first one: 16 MB for sixteen instead of 37.
