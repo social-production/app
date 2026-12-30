@@ -1,5 +1,6 @@
 // Where the time goes when the desktop app starts (temporary).
 //   node tests/desktop/start-times.mjs <app> <starts>   SIGNUP=1 makes the account first
+import { execSync } from 'node:child_process';
 import { log, start } from './lib.mjs';
 const [app, n = '3', keep = '14'] = process.argv.slice(2);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -62,7 +63,10 @@ if (process.env.SIGNUP) {
   await d.js(`localStorage.setItem('sp-trace', '1'); window.__from = performance.now()`);
   await d.click('Create account');
   await watch(d, at, 'signing up');
+  const memory = () => execSync(`for p in $(pgrep -f '^[^ ]*social-production$'); do grep -hE 'VmHWM|VmRSS' /proc/$p/status; done | tr -s '\\n\\t ' ' '`).toString();
+  log('RESULT memory at the first feed:', memory());
   await wait(Number(process.env.STAY ?? 60) * 1000);
+  log('RESULT memory after', process.env.STAY, 's more:', memory());
   await d.close(); await wait(8000);
 }
 for (let i = 0; i < Number(n); i++) {
