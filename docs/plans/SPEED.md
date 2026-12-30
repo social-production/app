@@ -75,6 +75,24 @@ start (about 1 s passes before the first question), one question per page, a not
 **Review:** the four faults sent back are fixed and read right. Open: `my_blocks` is written to the device unencrypted
 until sign-out (the owner agreed, 30 Dec). `changed_votes` (2 of 3 tests) and `vote_speed` not run: run them before the merge.
 
+## Notifications (`claude/notifications-speed`, 31 Dec; ADR 0210)
+The version live since 31 Dec against this branch, in turn, each with a fresh server and its own site; an account in 64 spaces, 390 px, CPU 4x
+slower, 50 ms line, three runs each, median (worst). The browser and the server share one machine.
+
+| Page | First opening, live | New | Tapped 9 s after start, live | New |
+|---|---|---|---|---|
+| **Notifications** | 5.3 (5.8) | 4.2 (5.3) | 3.8 (4.4) | 2.6 (3.6) |
+| Project | 3.0 (3.2) | 2.7 (2.9) | 1.5 (1.9) | 1.1 (1.1) |
+| Messages | 2.4 (2.4) | 2.1 (2.2) | 0.3 | 0.4 |
+| Post | 2.0 (2.5) | 2.2 (2.4) | 1.2 | 1.0 |
+| Chat | 3.0 (3.1) | 2.8 (3.3) | 0.9 | 1.0 |
+| Feed | 2.8 (3.0) | 2.9 (3.0) | | |
+
+Only notifications and the tapped project differ by more than the runs do. All of the bell's reads for the 64 spaces: 1.6 to 1.0 s, and 5.4 to 3.3 s
+of the server's work. **Notifications still miss 2 s.** Reading the newest first saves nothing here: the lab's data was all written within
+30 hours and this account has only 20 cards, so every space is read. Next: a summary the server keeps ready, so that the page asks one
+question; the names and vote notices in the same answer (three questions one after the other now, about 0.3 s).
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.

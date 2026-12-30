@@ -9,10 +9,12 @@ and continue from Next."
 
 ## START HERE. The owner's list of ten (from 29 Dec 2026, ~4 pm Melbourne): before the switch and members' relays
 
-**All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: decide it with the next speed work. Times: `docs/plans/SPEED.md`.
+**All ten are live: PR #657, 30 Dec, ~10:57 am Melbourne, same three DNA hashes.** Checked live signed out at 390, 1280 and 1600 px: feed, a project, the new pages, the vote prompt, the feed's layout button, light/dark; no page errors. #656 and #603 are closed. #578 (nonce queue) is open: nested calls write no nonce since ADR 0210, so decide it once that is live. Times: `docs/plans/SPEED.md`.
 - **Now (owner, 30 Dec): the apps' start-up and first feed, before the switch.** Start-up is live (PR #658, 30 Dec, ~6 pm Melbourne). The first feed after signing up is live too (PR #659, 30 Dec, ~9:11 pm Melbourne; the owner said yes to a 70 MB Android download).
 - **Live:** the switch "Only call directly" (PR #660, 30 Dec, 9:50 pm Melbourne; ADR 0201, last section). Both phones stay away from relays when either has it on. Checked on a local seed: `calls-direct.mjs` (new), `calls.mjs`, unit tests of a call that finds no way; not on real phones.
-- **Reviewed, PR #661:** members' own relays (ADR 0209), one vote for both jobs, no reset; see the update below. Later: the feed took 18 s in the first seconds after a restart of the seed (30 Dec, usual 2.5 to 3 s a minute later); notifications the first time (6.1 s), every first opening from closed (2.2 to 2.8 s against a goal of 2).
+- **Live:** members' own relays (PR #661, 31 Dec, 12:12 am Melbourne; ADR 0209), one vote for both jobs, no reset; checked signed out at phone and computer sizes; see the update below. The Android, Windows, Mac and Linux apps with it are published.
+- **In flight:** speed, notifications first (branch `claude/notifications-speed`, ADR 0210, no reset): 5.3 to 4.2 s the first time, 3.8 to 2.6 s from the feed (`docs/plans/SPEED.md`), short of the goal of 2. **Next:** a notifications summary kept on the server; then every first opening from closed. Also seen: the feed took 18 s in the first seconds after a restart of the seed (30 Dec, usual 2.5 to 3 s a minute later).
+- **Main's check was red** after #661 in one test only (`call_relay_host::tests::it_stops_when_the_vote_is_lost_and_says_so`: a closed port can also answer "connection reset"); fixed in the same branch.
 - **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
 - **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
@@ -36,7 +38,7 @@ and continue from Next."
 - **Every merge restarts the live site, documents too:** #609 changed only documents, and the seed restarted 13 minutes later.
 
 ## Update (30 Dec 2026, cloud session): members' computers pass calls on (branch `claude/members-call-relays`, no reset, ADR 0209)
-- **Not live.** The approved drawing's seven screens: the card "Pass calls on" and its popup in Network › Help, one vote for both jobs, "Relays" with what each computer does.
+- **Live** since 31 Dec, 12:12 am Melbourne (PR #661). The approved drawing's seven screens: the card "Pass calls on" and its popup in Network › Help, one vote for both jobs, "Relays" with what each computer does.
 - **How:** an approved desktop runs the seed's own small relay and says where in a daily note. Phones write their own passes, sealed to that relay's key, so it isn't told who calls. The seed stays first; when it doesn't help, the caller tries members' relays one at a time, so that only the one in use learns its address, and the other phone checks the vote by itself.
 - **Tried for real** (`tests/desktop/passes-calls.mjs`, Linux): the desktop app offered itself, two founders voted, the port test passed, it was turned on without a restart; two browsers whose networks can't reach each other had sound after 4 to 6 s with the seed's relay off. main's page has none there.
 - **Checked:** unit tests (unapproved, private address, vote lost, older apps, "Only call directly"), `calls.mjs` and `calls-direct.mjs` on a local seed, scenarios `health`, `relays`, `index_relay`, the three DNA hashes, the sheet gallery at 360, 390, 1280 and 1440 px, light and dark, ten languages.
