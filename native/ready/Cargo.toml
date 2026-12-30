@@ -1,0 +1,16 @@
+[package]
+name = "ready"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Already in the tree. `long`: the zomes are packed against the first one, up to 64 MB back.
+zstd = { version = "0.13", default-features = false }
+
+[build-dependencies]
+sha2 = "0.10"
+
+[lints]
+workspace = true

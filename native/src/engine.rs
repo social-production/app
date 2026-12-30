@@ -30,6 +30,7 @@ impl Engine {
         dir: &Path,
         network: NetworkConfig,
     ) -> Result<Runtime, String> {
+        crate::ready_zomes::offer(); // Android may start the node without the app's page
         if let Some(runtime) = &self.runtime {
             log::info!("the node is running already");
             return Ok(runtime.clone());

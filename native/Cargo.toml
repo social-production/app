@@ -31,6 +31,9 @@ account = { workspace = true }
 door = { path = "door" }
 # A call with a device on this phone's own hotspot (ADR 0200).
 hotspot = { path = "hotspot" }
+# The zomes the first feed needs, compiled while the app was built (ADR 0208).
+ready = { path = "ready" }
+bytes = "1"
 sp_charging = { workspace = true }
 anyhow = "1"
 futures = "0.3"

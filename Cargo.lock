@@ -6151,6 +6151,7 @@ dependencies = [
  "account",
  "anyhow",
  "archive",
+ "bytes",
  "door",
  "futures",
  "geo",
@@ -6163,6 +6164,7 @@ dependencies = [
  "mr_bundle",
  "push",
  "rand 0.8.8",
+ "ready",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -8161,6 +8163,30 @@ dependencies = [
  "x509-parser 0.18.1",
  "yasna",
  "zeroize",
+]
+
+[[package]]
+name = "ready"
+version = "0.0.1"
+dependencies = [
+ "sha2 0.10.9",
+ "zstd",
+]
+
+[[package]]
+name = "ready_make"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "holo_hash",
+ "holochain_types",
+ "holochain_wasmer_host",
+ "mr_bundle",
+ "ready",
+ "tokio",
+ "wasmer",
+ "wasmer-compiler",
+ "wasmer-middlewares",
 ]
 
 [[package]]
