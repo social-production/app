@@ -63,8 +63,11 @@ those, calls no longer need Google for that. The seed on Railway can't do this p
 | 5 | Members' computers: approval, the directory's list, the desktop part, the UDP test | a call goes on through a second relay with the seed switched off |
 | 6 | Relays answer the address question; Google becomes the last resort | the lab's table with Google unreachable |
 
-Step 4 needs a drawing first. Step 5 may need new network rules, and so a **network reset**: whether today's lists can
-carry this kind of relay has to be checked before it is promised.
+Step 4 needs a drawing first (`docs/mockups/only-call-directly.png`, approved 29 Dec; its note must say that more calls will **fail**).
+
+**Step 5 and a reset (rules read on 29 Dec, not tried):** no reset if one vote covers both jobs, waking phones and passing
+calls on: the vote is the push relays' own, and the address goes in a note like the meeting points'. A vote of its own for
+calls would need new network rules, and so a **network reset**. The owner chose one vote (29 Dec).
 
 ## Risks
 - **The seed's bill and load:** many long calls at once would show. The limits in step 2 come first.
