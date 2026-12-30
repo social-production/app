@@ -17,6 +17,8 @@ in a trace of the real Linux app on the live network:
 - **The browser part's storage can go quiet.** In WebKit an IndexedDB question sometimes gets no answer until the next
   start: opening it, or reading it once it is open. Every read waits for the kept answers, so nothing was asked
   for 20 s. Seen only right after signing up, in about half of the test's rounds.
+- **At the 20 s limit the feed opened empty.** From that moment its list was all cards instead of the first screenful, and
+  nothing showed until every one of them had its photos: 3 to 14 s more.
 - **Cards grew later.** A software project's card read its repository line by itself, after it was on screen.
 
 ## Decision
@@ -27,14 +29,15 @@ in a trace of the real Linux app on the live network:
 - **The storage has 2 s** (`holo/keptAnswers.ts`), for opening and reading together, and for signing out. What it says
   later is still used, except for spaces written to meanwhile. Nothing is written to it before its owner was checked.
 - **A card comes with its repository line** (`features/projects/feed/cardParts.ts`), like a post with its photo.
-  Each card further down comes when its own parts are there.
+  Each card further down comes when its own parts are there, and none of them holds back the first screenful
+  (`photoGate` in `feedPlace.svelte.ts`).
 - **`discussion` is compiled ahead third** (`native/src/compiling.rs`): the first feed needs it.
 - **The log says how far a start got** (`native/src/steps.rs`): `start: … after …`. In the page,
   `localStorage['sp-trace'] = '1'` keeps every question and its time in `window.spTrace`.
 
 ## Tests
 `tests/desktop/restart.mjs` opens the real app a second time: the last feed shows before the node runs, and what is
-on screen doesn't change when it does. `tests/ui/{pageAt,keptAnswers,cardParts}.test.mjs`, and the tests in
+on screen doesn't change when it does. `tests/ui/{pageAt,keptAnswers,cardParts,firstCards}.test.mjs`, and the tests in
 `steps.rs` and `compiling.rs`. The desktop checks on GitHub have a message bus of their own.
 
 ## Not done

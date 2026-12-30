@@ -164,8 +164,8 @@ export function photoGate<T>(
   // Photos this page already loaded count as warm, so a feed you come back to shows at once.
   const warmed = new SvelteSet<string>(readyPosts);
   const sources = cardSources();
-  // The first rows show together, all at once (owner, 2026-12-17: a profile showed some cards,
-  // then the rest); rows that come later (scrolling) show in order as their photos arrive.
+  // The first screenful shows together, all at once (owner, 2026-12-17: a profile showed some cards,
+  // then the rest); rows below it and later ones show in order as their photos arrive.
   let whole = $state(false);
   let first = $state(pageGate.closed);
   $effect(() => {
@@ -179,7 +179,9 @@ export function photoGate<T>(
       return part !== null && !warmed.has(part) && !partReady(part);
     });
     if (waiting < 0) return asked;
-    return whole ? asked.slice(0, waiting) : [];
+    // The page may open at its 20 s limit before any card could show: cards further down the list
+    // are asked for from then on, and must not hold back the first ones.
+    return whole || waiting >= firstScreen() ? asked.slice(0, waiting) : [];
   });
   $effect(() => {
     // A reload empties the list: its new first rows wait for each other again.
