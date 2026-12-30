@@ -33,7 +33,7 @@ work out who calls whom, which is why members approve relays, and why a person c
 1. **The relay itself** is a TURN server, the kind browsers and the Android app already know how to use, so the
    calling code keeps its present shape. There are ready Rust building blocks (`turn-server` has TCP and TLS); which one to take is
    settled in step 1. It runs inside the gateway, and later inside the desktop app beside "meeting point".
-2. **Both phones use the same relay.** The caller picks it from the approved ones that answer fastest, and tells the
+2. **Both phones use the same relay.** The caller picks it from the approved ones, one that answers, and tells the
    other side in the call's own messages.
 3. **It passes sound only between two people in one call.** It never forwards to any other address, so nobody
    can use it as a way into the computer's own network or out to the internet.

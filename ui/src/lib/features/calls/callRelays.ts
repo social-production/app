@@ -1,15 +1,15 @@
 import {
   callRelay,
-  fastestRelay,
   memberRelays,
+  relayAnswers,
   relayServer,
   type MemberRelay,
 } from '#lib/services/callRelay.ts';
 
 import type { CallSession } from './callSession.svelte.ts';
 
-/** Members' relays tried at once; the first to answer is used. */
-const AT_ONCE = 3;
+/** Members' relays tried for one new way: a few may be switched off, but a call can't wait long. */
+const MOST_TRIED = 3;
 /** An agent's key as text is 53 characters. */
 const KEY_MAX = 64;
 
@@ -113,14 +113,18 @@ export class CallRelays {
     return this.none || this.session.path.relays !== this;
   }
 
-  /** Caller: the fastest of a few that this call hasn't tried. */
+  /** Caller: one that this call hasn't tried and that answers. One after the other, so that nobody but
+   * who passes the call on learns this phone's internet address. */
   private async pick(): Promise<void> {
     const untried = (await this.list()).filter((r) => !this.tried.has(r.agent));
     if (this.over()) return;
-    const some = shuffled(untried).slice(0, AT_ONCE);
-    const best = await fastestRelay(some);
-    for (const relay of best ? [best] : some) this.tried.add(relay.agent);
-    if (best) await this.through(best);
+    const some = shuffled(untried).slice(0, MOST_TRIED);
+    for (const relay of some) {
+      this.tried.add(relay.agent);
+      const works = await relayAnswers(relay);
+      if (this.over()) return;
+      if (works) return this.through(relay);
+    }
   }
 
   /** Callee: the relay the caller named, if members approved it as far as this phone's own node can

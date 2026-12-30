@@ -20,18 +20,18 @@ Only the seed passes a call on when two phones can't reach each other. If it sto
   desktop looks up the name its person typed.
 - **A phone writes its own pass.** It seals a random password to the relay's key; the relay opens it and asks for that password. Nobody is asked
   over Holochain, because that would hand the relay the account key of everybody in the call, and the plan promises it isn't told.
-- **Both phones use the same one.** The caller tries up to three at once, picked at random, with a made-up call id; the first to give it a place is used and
-  named in the next offer. The other phone looks that relay up by itself: the offer holds no address, and an unapproved name is ignored.
+- **Both phones use the same one.** The caller tries up to three, picked at random, one after the other, with a made-up call id; the first to give it a place is
+  used and named in the next offer. All at once would find the nearest, but tell two computers that carry nothing where the caller is. The other phone looks that relay up by itself: the offer holds no address, and an unapproved name is ignored.
 - **The seed stays first,** and a member's relay is next when the seed gives no pass or its way brings no sound. The seed is always on, apps from before
   this know no other, and it adds nobody who learns the phones' addresses. To be looked at again when several members' relays have run for some weeks.
 - **Older apps:** each side says `relays: true` in its accept and offers. Without it only the seed is used, as before.
 - **"Only call directly" on either phone:** no relay is asked, tried or even looked up.
 
 ## Consequences
-- A relay that is tried but not used learns one internet address and the time, not which call. The one used learns both addresses and when, as the seed does.
+- Only a relay that is used learns anything: both addresses and when, as the seed does.
 - Everybody can see the address of a home that passes calls on. The popup says so before it is turned on.
 - **A pass doesn't prove that somebody is a member,** as at the seed. A stranger can only use a relay to talk to someone who has the same call id.
-- A computer that is switched off without turning this off stays listed for up to two days. Calls notice within 3 seconds and take another.
+- A computer that is switched off without turning this off stays listed for up to two days. Calls notice within 3 seconds and try another.
 - TCP only, as at the seed. IPv4 only.
 
 ## Rejected
