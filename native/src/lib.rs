@@ -107,6 +107,7 @@ pub fn run() {
             steps::reached("the window system runs");
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
                 log::error!("holochain setup failed: {}", event.payload());
+                steps::failed(event.payload());
             });
             start(app.handle())
         })
@@ -121,7 +122,8 @@ pub fn run() {
         });
 }
 
-/// Start the device's node, and open the window once it runs.
+/// Start the device's node, and open the window beside it: the page loads while the node starts, and
+/// its first question waits for the node (`account::account_state`).
 fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let data_dir = app.path().app_data_dir()?.join("holochain");
     std::fs::create_dir_all(&data_dir)?;
@@ -138,12 +140,6 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
         } else {
             nodes::start_light(handle.clone());
         }
-        let handle = handle.clone();
-        #[cfg(desktop)]
-        if !background::ready() {
-            return;
-        }
-        open_window(handle);
     });
 
     let passphrase = keystore::passphrase(&data_dir)?;
@@ -159,6 +155,11 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     } else {
         app.plugin(tauri_plugin_hc::init(passphrase, config))?;
     }
+    #[cfg(desktop)]
+    if !background::ready() {
+        return Ok(());
+    }
+    open_window(app.clone());
     Ok(())
 }
 

@@ -23,8 +23,7 @@ const POLL: Duration = Duration::from_millis(500);
 #[tauri::command]
 pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
     steps::reached("the page asked for the account");
-    let plugin = app.holochain().map_err(text)?;
-    let runtime = plugin.try_runtime().map_err(text)?;
+    let runtime = steps::node(|| app.holochain()?.try_runtime()).await?;
     let Some(info) = find(&runtime).await? else {
         return Ok(false);
     };
