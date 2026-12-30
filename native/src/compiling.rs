@@ -20,12 +20,14 @@ const LOOK_AGAIN: Duration = Duration::from_millis(500);
 /// The networks in the order a new person needs them.
 const ROLES: [&str; 3] = ["directory", "project", "conversation"];
 
-/// What someone needs first: every network's rules when the account opens, then these, for signing up
+/// What someone needs first: every network's rules when the account opens, then these, for signing up,
+/// the first feed (your spaces need `project` and, for your chats, `discussion`; so do photos)
 /// and reading a first project. The rest follows in the bundle's own order.
-const FIRST: [&str; 7] = [
+const FIRST: [&str; 8] = [
     "health",
     "identity",
     "project",
+    "discussion",
     "governance",
     "assets",
     "relays",
@@ -119,12 +121,16 @@ mod tests {
     #[test]
     fn signing_up_comes_before_a_project_and_both_before_the_rest() {
         let mut zomes = [
-            ("discussion", false),
+            ("messages", false),
             ("governance", false),
+            ("discussion", false),
             ("identity", false),
         ];
         zomes.sort_by_key(|(name, integrity)| turn(name, *integrity));
-        assert_eq!(zomes.map(|z| z.0), ["identity", "governance", "discussion"]);
+        assert_eq!(
+            zomes.map(|z| z.0),
+            ["identity", "discussion", "governance", "messages"]
+        );
         assert!(turn("messages_integrity", true) < turn("health", false));
     }
 }
