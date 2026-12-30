@@ -107,6 +107,18 @@ the first opening on a device (about 3.3 to 4.1 s). A project is all the phone's
 **Chat:** marking it read made it read every other chat before it showed, and its messages were asked for only once its summary was here. Median of
 15 reopenings each, in turn: 2360 before, 2000 after; one of the three rounds went the other way, so call it 0.3 to 0.4 s.
 
+## First openings, small account beside big (`main` with #664, 31 Dec)
+The kept data emptied before each run (the person is signed in and the site's files are in the browser's cache); CPU 4x slower, 50 ms line, 390 px;
+browser and server on one machine. Until all of the page shows, in ms, median of three:
+
+| Account | Feed | Project | Messages | Notifications | Links | Post | Thread | Chat | Profile |
+|---|---|---|---|---|---|---|---|---|---|
+| In few spaces | 1976 | 2007 | 1568 | 1732 (it has no cards) | 2014 | | | | |
+| In 64 spaces | 2265 | 2137 | 1816 | **3722** | 2491 | 1812 | 1940 | 1929 | 2018 |
+
+About 0.9 s of each is the app starting, before its first question. Notifications with 64 spaces reads them in two rounds (24, then 40), because
+the lab's data is all fresh and the account has few cards; the second round is 0.9 s of the server's work. It happens once per device.
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.
