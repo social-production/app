@@ -21,8 +21,9 @@ own chain read again and again.
   last answer. A notice makes the next look ask again, and after 15 minutes everything is read anyway: who may vote changes without a write.
   Deleting a message now marks its space too.
 - **Only in browsers,** whose server keeps all of the commons. An app may keep only its own things, and would ask others for every hour.
-- **One call, one permission.** The gateway looks up the one app it needs, permissions are read in one question, and a call that a zome makes to its own cell needs
-  no permission of its own: it is the same person, already let in. Calls to other cells and from outside are checked as before.
+- **Less around each call.** The gateway looks up the one app it needs, permissions are read in one question, and a call that a zome makes to its own cell
+  writes no nonce: that number keeps a signed call from being sent twice, and this one never leaves the process. Its permission is still checked, and calls from other
+  people, to other cells and from outside are checked in full.
 - **The writer's chain is read once per call,** kept only while its newest record is the same (`vendor/README.md`).
 
 ## Consequences
