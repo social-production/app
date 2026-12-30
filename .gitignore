@@ -21,3 +21,4 @@ result
 
 # Browser-test screenshots (tests/e2e/*.mjs)
 screens/
+/happ/ready/

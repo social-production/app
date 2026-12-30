@@ -80,7 +80,7 @@ fn opening(app: &AppHandle) -> bool {
 
 /// Every zome in the app, in the order they are needed; one in several networks comes once per
 /// network, and is found compiled the next time.
-async fn bundled() -> anyhow::Result<Vec<DnaWasm>> {
+pub async fn bundled() -> anyhow::Result<Vec<DnaWasm>> {
     let app = AppBundle::unpack(HAPP).context("unpack hApp")?;
     let mut zomes = Vec::new();
     for name in ROLES {

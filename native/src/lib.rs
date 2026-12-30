@@ -31,6 +31,7 @@ mod push_relay;
 #[cfg(desktop)]
 mod push_relay_host;
 mod reach;
+mod ready_zomes;
 mod relay;
 mod servers;
 mod startup;
@@ -52,10 +53,17 @@ static HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 /// Warnings from everything, and this app's own notes.
 fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri_plugin_log::Builder::default()
+        // The usual 40 KB lost how a start went within the first minute.
+        .max_file_size(500_000)
         .level(log::LevelFilter::Warn)
         .level_for("native_lib", log::LevelFilter::Info)
         // The conductor's own steps as it starts (steps.rs).
         .level_for("holochain::conductor::conductor", log::LevelFilter::Info)
+        // The zomes somebody waited for (ADR 0208).
+        .level_for(
+            "holochain::core::ribosome::real_ribosome::module_cache",
+            log::LevelFilter::Info,
+        )
         .build()
 }
 
@@ -66,6 +74,7 @@ fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     steps::begin();
+    ready_zomes::offer();
     plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
             account::account_state,

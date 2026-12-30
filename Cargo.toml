@@ -19,6 +19,8 @@ members = [
   "native",
   "native/door",
   "native/hotspot",
+  "native/ready",
+  "native/ready/make",
   "tests/scenarios",
   "tests/mobile-conductor",
 ]

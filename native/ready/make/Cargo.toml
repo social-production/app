@@ -1,0 +1,21 @@
+[package]
+name = "ready_make"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+repository.workspace = true
+
+[dependencies]
+ready = { path = ".." }
+anyhow = "1"
+holo_hash = "=0.7.1"
+holochain_types = "=0.7.1"
+holochain_wasmer_host = { version = "=0.0.103", default-features = false, features = ["wasmer-sys-cranelift"] }
+mr_bundle = "=0.7.1"
+tokio = { workspace = true }
+wasmer = { version = "=7.1.0", default-features = false, features = ["sys", "cranelift"] }
+wasmer-compiler = { version = "=7.1.0", default-features = false, features = ["std", "compiler", "translator"] }
+wasmer-middlewares = "=7.1.0"
+
+[lints]
+workspace = true

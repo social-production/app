@@ -59,6 +59,18 @@ fn step_back() {
 #[cfg(not(any(target_os = "linux", target_os = "android")))]
 fn step_back() {}
 
+/// Social Production patch (ADR 0208): compiled code that came inside the app.
+#[derive(Debug, Clone, Copy)]
+pub struct Shipped {
+    /// Whether there is any for this zome.
+    pub has: fn(&WasmHash) -> bool,
+    /// It, or `None` when it is damaged. It may take a while (unpacking).
+    pub code: fn(&WasmHash) -> Option<bytes::Bytes>,
+}
+
+/// Set by the app before its conductor starts; without it every zome is compiled here.
+pub static SHIPPED: std::sync::OnceLock<Shipped> = std::sync::OnceLock::new();
+
 /// A module cache for working with WASM modules more efficiently.
 #[derive(Debug)]
 pub struct ModuleCache {
@@ -177,6 +189,9 @@ impl ModuleCache {
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         self.cache.try_get_with(wasm_hash.clone(), async {
             if let Some(builder) = self.builder.clone() {
+                if let Some(module) = Self::load_shipped(&builder, wasm_hash).await {
+                    return Ok(module);
+                }
                 // Wasm is not cached in memory, so try to load an already built module from the database
                 if let Some(module) = self.load_compiled(&builder, wasm_hash).await? {
                     return Ok(module);
@@ -192,6 +207,28 @@ impl ModuleCache {
                 self.get_interpreted(wasm_hash).await
             }
         }).await.map_err(|e| (*e).clone())
+    }
+
+    /// Social Production patch (ADR 0208): the module that came with the app. Refused by wasmer when
+    /// this processor lacks something it uses; then, or damaged, the zome is compiled as before.
+    async fn load_shipped(
+        builder: &Arc<ModuleBuilder>,
+        wasm_hash: &WasmHash,
+    ) -> Option<Arc<wasmer::Module>> {
+        let shipped = SHIPPED.get().filter(|shipped| (shipped.has)(wasm_hash))?;
+        let (builder, hash) = (builder.clone(), wasm_hash.clone());
+        let loading = tokio::task::spawn_blocking(move || {
+            let code = (shipped.code)(&hash).ok_or_else(|| "damaged".to_string())?;
+            let module = builder.from_serialized_module(code);
+            module.map_err(|e| e.to_string())
+        });
+        match loading.await.map_err(|e| e.to_string()).and_then(|m| m) {
+            Ok(module) => Some(module),
+            Err(err) => {
+                tracing::warn!(%err, ?wasm_hash, "the compiled zome in the app can't be used here");
+                None
+            }
+        }
     }
 
     /// The module compiled earlier and kept in the database. (A function of its own for ADR 0193.)
@@ -275,6 +312,10 @@ impl ModuleCache {
         let Some(builder) = self.builder.clone() else {
             return Ok(false); // interpreted: there is nothing to compile
         };
+        // Social Production patch (ADR 0208): it came with the app.
+        if SHIPPED.get().is_some_and(|shipped| (shipped.has)(wasm_hash)) {
+            return Ok(false);
+        }
         let _under_way = self.under_way.lock().await;
         let _ahead = Ahead::start(self, wasm_hash);
         let compiling = tokio::task::spawn_blocking(move || {
@@ -394,6 +435,8 @@ impl ModuleCache {
             return Err(wasmer::RuntimeError::new("Missing WASM source"));
         };
 
+        // Social Production patch (ADR 0208): the app's log says when somebody waits for this.
+        tracing::info!(?wasm_hash, "compiling a zome that is needed now");
         // Run the compile step, on a thread where blocking is acceptable.
         let module = match tokio::task::spawn_blocking({
             let builder = builder.clone();
