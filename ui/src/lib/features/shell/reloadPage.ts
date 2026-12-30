@@ -1,5 +1,5 @@
 import { wakeAccount } from '#lib/services/awake.ts';
-import { readPageAgain } from '#lib/services/priority.ts';
+import { forgetRecentAnswers, readPageAgain } from '#lib/services/priority.ts';
 import { inUse } from '#lib/stores/pageGate.svelte.ts';
 import { renewPage } from '#lib/stores/returns.ts';
 
@@ -22,7 +22,10 @@ export async function reloadPage(): Promise<void> {
     // A server out of reach may leave this hanging; the page's own questions say so as well.
     await Promise.race([wakeAccount(), wait(WAKE_MS)]);
     // The calendar shows what the side panel read.
-    if (location.pathname === '/calendar') await refreshActivityRail();
+    if (location.pathname === '/calendar') {
+      forgetRecentAnswers();
+      await refreshActivityRail(true);
+    }
     if (!(await readPageAgain())) return;
     // Not under a finger: the next pull, or a tap, may have begun.
     while (inUse() && !over) await wait(100);

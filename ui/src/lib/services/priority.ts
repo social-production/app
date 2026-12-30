@@ -1,11 +1,15 @@
 /** The page you opened goes before background refreshes (holo/priority.ts, ADR 0161). */
 import { askPageAgain, pageStillOpening, pageWaits } from '#lib/holo/index.ts';
 import { inForeground, wantNow } from '#lib/holo/priority.ts';
+import { forgetSharedReads } from '#lib/holo/sharedReads.ts';
 
 import { cellOf } from './projects.ts';
 
 /** Pulled down: all the page on screen asked for, asked again (ADR 0206). */
 export const readPageAgain = askPageAgain;
+
+/** What was answered in the last seconds isn't used again: somebody pulled the page down. */
+export const forgetRecentAnswers = forgetSharedReads;
 
 /** Load the page of the project, event, thread or scope `id`, ahead of everything else. */
 export function pageFirst<R>(id: string, task: () => Promise<R>): Promise<R> {

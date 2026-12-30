@@ -106,9 +106,10 @@ async function railLinks(cell: CellId): Promise<RailLink[]> {
 
 /**
  * web's bootstrap `activityRail` and `activityRailHistory`, built from the projects this
- * person is in, as notifications are (ADR 0046, 0065).
+ * person is in, as notifications are (ADR 0046, 0065). `page`: for the calendar on screen, so it
+ * waits for nothing in the background.
  */
-export async function myActivityRail(): Promise<{
+export async function myActivityRail(page = false): Promise<{
   items: RailItem[];
   history: RailItem[];
   /** Your calendar's sessions and loans (ADR 0155), from the same reads. */
@@ -116,7 +117,7 @@ export async function myActivityRail(): Promise<{
 }> {
   const [me, seeds] = await Promise.all([myAgent(), myProjectSeeds()]);
   const [settled, requests, openHelp, loans] = await Promise.all([
-    glanceEach(seeds, RAIL_READS, inBackground, railProject),
+    glanceEach(seeds, RAIL_READS, page ? atOnce : inBackground, railProject, page),
     railRequests().catch(() => []),
     scopeHelpRequests().catch(() => []),
     myLoans().catch(() => []),
@@ -142,6 +143,8 @@ export async function myActivityRail(): Promise<{
     calendar: [...sessionItems(projects), ...loanItems(loans)],
   };
 }
+
+const atOnce = <T>(task: () => Promise<T>): Promise<T> => task();
 
 /** Hand-out sessions' pick-up lines (what's handed out, your place) in Activity-phase projects. */
 async function railPickups(projects: RailProject[], me: string): Promise<Record<string, Pickup>> {

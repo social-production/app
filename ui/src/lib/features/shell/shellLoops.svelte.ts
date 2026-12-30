@@ -16,7 +16,7 @@ import { getPerson } from '#lib/services/people.ts';
 import { forgetReadAhead } from '#lib/services/readAhead.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
-import { forgetRailCopies, useRailViewer } from '#lib/stores/activityRail.svelte.ts';
+import { activityRail, forgetRailCopies, useRailViewer } from '#lib/stores/activityRail.svelte.ts';
 import { forgetFeedCopies } from '#lib/stores/feedCopies.ts';
 import { forgetNotificationCopies } from '#lib/stores/notificationCopies.ts';
 import { dropPageCopies } from '#lib/stores/pageCopies.ts';
@@ -24,7 +24,7 @@ import { connection } from '#lib/stores/connection.svelte.ts';
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
 
-import { startActivityRail } from './activityRailLoop.ts';
+import { refreshActivityRail, startActivityRail } from './activityRailLoop.ts';
 import { startAndroidBack } from './androidBack.ts';
 import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
@@ -107,6 +107,11 @@ export function startShellLoops(): void {
     if (current.status !== 'connected') return;
     untrack(() => useRailViewer(current.agent));
     return whole(RAIL_AFTER_MS, startActivityRail);
+  });
+  // The calendar is made of the same: opened before the rail's first read, it doesn't wait for its turn.
+  $effect(() => {
+    if (page.url.pathname !== '/calendar' || !activityRail.viewer) return;
+    if (!untrack(() => activityRail.loaded)) void untrack(() => refreshActivityRail(true));
   });
 
   $effect(() => settleBootSplash(connection.current.status, pageGate.closed));

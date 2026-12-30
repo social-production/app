@@ -6,7 +6,7 @@ import { beforeEach, test } from 'node:test';
 
 import { fake } from './load.mjs';
 
-const net = (globalThis.net = { nameWait: null, comments: null, project: null, chats: {}, moderation: null, names: {} });
+const net = (globalThis.net = { nameWait: null, comments: null, project: null, chats: {}, moderation: null, names: {}, listed: [] });
 const kept = new Map();
 globalThis.localStorage = {
   get length() { return kept.size; },
@@ -39,6 +39,7 @@ fake(
   `${N}
    export const myChats = async () => Object.keys(net.chats).map((seed) => ({ seed, at: 1 }));
    export const chatSummary = (seed) => net.chats[seed];
+   export const listChatMessages = async (seed) => (net.listed.push(seed), []);
    export const addGroupMember = ${none}, contacts = async () => [], leaveGroup = ${none}, removeGroupMember = ${none}, renameGroup = ${none}, setChatPrefs = ${none};`,
 );
 fake('#lib/services/groupAdmin.ts', `export const setGroupManager = ${none}, setGroupPicture = ${none};`);
@@ -108,4 +109,18 @@ test('the chat list opens on what was last read', async () => {
   const again = new InboxState();
   assert.deepEqual(again.chats.map((c) => c.id), ['a']);
   assert.equal(again.loaded, true);
+});
+
+test('the chat a page opens on asks for its messages beside its summary, and no other chat does', async () => {
+  let summary;
+  net.listed = [];
+  net.chats = { one: new Promise((done) => (summary = done)), two: chat('two', 'cat') };
+  const inbox = new InboxState();
+  const opening = inbox.refresh('one');
+  await wait(5);
+  assert.deepEqual(net.listed, ['one'], 'asked before the summary is here');
+  summary(chat('one', 'bob'));
+  await opening;
+  await inbox.refresh();
+  assert.deepEqual(net.listed, ['one']);
 });
