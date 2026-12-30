@@ -53,6 +53,7 @@ if (process.env.SIGNUP) {
   await d.signedIn('false'); await d.goto('/onboarding'); await d.click('Sign up');
   await d.fill('Username', `time${Date.now().toString(36).slice(-6)}`); await d.click('Next');
   const words = await d.until('the phrase', `const w = [...document.querySelectorAll('ol.grid li')].map((li) => li.innerText.split(/\\s+/).pop()); return w.length === 24 ? w : null;`);
+  await wait(Number(process.env.WORDS_S ?? 0) * 1000); // a person writes down 24 words
   await d.click("I've written them down");
   const asked = await d.until('the words asked', `const n = [...document.querySelectorAll('.field-label')].map((l) => Number(l.innerText.match(/Word #(\\d+)/)?.[1])).filter(Boolean); return n.length ? n : null`);
   for (const w of asked) await d.fill(`Word #${w}`, words[w - 1]);

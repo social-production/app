@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       runs: { default: '[{"label":"old","run":52617456393}]' }
+      words: { default: '0' }
+      starts: { default: '3' }
 permissions:
   actions: read
   contents: read
@@ -26,6 +28,6 @@ jobs:
           sudo apt-get install -y webkitgtk-webdriver || sudo apt-get install -y webkit2gtk-driver
           cargo install tauri-driver --locked
       - run: |
-          export XDG_DATA_HOME=$PWD/data SIGNUP=1 STAY=30; mkdir -p data
-          dbus-run-session xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" 3; s=$?; kill $driver; exit $s'
+          export XDG_DATA_HOME=$PWD/data SIGNUP=1 STAY=30 WORDS_S=${{ inputs.words }}; mkdir -p data
+          dbus-run-session xvfb-run -a bash -c 'tauri-driver & driver=$!; sleep 2; node tests/desktop/start-times.mjs "$APP" ${{ inputs.starts }}; s=$?; kill $driver; exit $s'
           echo "=== the log"; cat data/org.socialproduction.app/logs/*.log | grep -E "native_lib|startup|locked" | cut -c1-200 | tail -150
