@@ -113,9 +113,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': '中继密钥',
   'Relay keys (after approval)': '中继密钥（批准后）',
   'Save keys': '保存密钥',
-  'Push relays': '推送中继',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    '常开的电脑，在应用关闭时有新内容到达就唤醒你的手机。它们转发的是自己无法读取的加密提醒；由网络投票决定信任哪些。',
   'No relays yet.': '还没有中继。',
   '{area} · the first relay': '{area} · 第一个中继',
   'Project activity and event invites from your network.': '来自你的网络的项目动态和活动邀请。',

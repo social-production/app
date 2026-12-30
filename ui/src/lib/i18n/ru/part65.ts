@@ -49,9 +49,6 @@ export const part65: Record<string, string> = {
     'Не удалось определить ваше местоположение. Проверьте доступ к геолокации или двигайте карту сами.',
   person: 'человек',
   people: 'человек',
-  'Push relays': 'Push-ретрансляторы',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'Постоянно включённые компьютеры, которые будят ваш телефон, когда что-то приходит, а приложение закрыто. Они передают запечатанные сигналы, которые не могут прочитать; сеть голосует, каким из них доверять.',
   'No relays yet.': 'Ретрансляторов пока нет.',
   '{area} · the first relay': '{area} · первый ретранслятор',
   'Push relay': 'Push-ретранслятор',

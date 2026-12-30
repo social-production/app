@@ -97,6 +97,7 @@ import { charging } from './ru/charging.ts';
  */
 import type { Entry } from './languages.ts';
 import { moderators } from './ru/moderators.ts';
+import { relays } from './ru/relays.ts';
 
 export const ru: Record<string, Entry> = {
   ...part1,
@@ -191,4 +192,5 @@ export const ru: Record<string, Entry> = {
   ...guestLook,
   ...feedLook,
   ...charging,
+  ...relays,
 };

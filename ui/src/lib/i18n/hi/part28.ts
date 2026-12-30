@@ -48,11 +48,7 @@ export const part28: Record<string, Entry> = {
     'पूछ लिया गया। सदस्य इस कंप्यूटर पर वोट दे रहे हैं।',
   'Paste the key you were given': 'आपको मिली कुंजी पेस्ट करें',
   'It stays on this computer.': 'यह इसी कंप्यूटर पर रहती है।',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'लोगों के फ़ोन कौन जगा सकता है, इस पर सदस्य वोट देते हैं, क्योंकि इसके लिए ऐसा कंप्यूटर चाहिए जो चालू रहे।',
   'What should we call it?': 'इसका नाम क्या रखें?',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    'अगर सदस्य सहमत हुए, तो आपको यहाँ एक मैसेज मिलेगा, जिसमें पेस्ट करने के लिए कुंजी होगी। तब तक कुछ नहीं बदलता।',
   'Save key': 'कुंजी सेव करें',
   'Ask members': 'सदस्यों से पूछें',
   'Only the desktop app can be a meeting point.': 'सिर्फ़ डेस्कटॉप ऐप मीटिंग पॉइंट बन सकता है।',

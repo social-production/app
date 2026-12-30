@@ -43,7 +43,7 @@ fake(
      acceptAnswer: async () => {}, addIceCandidate: async () => {}, localCandidates: () => [], look() {}, keep: async () => '',
    });`,
 );
-fake('#lib/services/callRelay.ts', `export const callRelay = async (id) => globalThis.net.relay?.(id) ?? null;`);
+fake('#lib/services/callRelay.ts', `export const callRelay = async (id) => globalThis.net.relay?.(id) ?? null; export const memberRelays = async () => []; export const fastestRelay = async () => null; export const relayServer = async () => null;`);
 fake('#lib/services/messages.ts', `export const logChatCall = async (chat, id, outcome) => { globalThis.net.lines.push(outcome); };`);
 fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true; export const micWorked = () => {};`);
 

@@ -38,7 +38,11 @@ fake(
 );
 fake(
   "#lib/services/callRelay.ts",
-  `export const callRelay = async (id) => globalThis.net.relay?.(id) ?? null;`,
+  `const { net } = globalThis;
+   export const callRelay = async (id) => net.relay?.(id) ?? null;
+   export const memberRelays = async () => (net.reads++, net.members?.() ?? []);
+   export const fastestRelay = async (list) => { if (list.length) net.tried.push(list.map((r) => r.agent).sort().join()); return net.fastest ? net.fastest(list) : (list[0] ?? null); };
+   export const relayServer = async (relay, room) => ({ urls: "turn:" + relay.at, room });`,
 );
 fake("#lib/services/messages.ts", `export const logChatCall = async () => {};`);
 fake(
@@ -62,7 +66,7 @@ fake(
          m.look();
        },
        addIceCandidate: async (c) => { m.theirs.add(c.candidate); m.look(); },
-       localCandidates: () => m.mine, relays: [], addRelay(r) { m.relays.push(r); }, kept: 0, look() {}, keep: async () => { m.kept++; return 'seen'; },
+       localCandidates: () => m.mine, relays: [], useRelay(r) { m.relays.push(r); }, kept: 0, look() {}, keep: async () => { m.kept++; return 'seen'; },
        get through() { return m.described === m.round && m.theirs.has('c' + m.round); },
        look() { const all = globalThis.net.media; if (all.length === 2 && all.every((x) => x.through)) for (const x of all) x.onPath('ok'); },
      };
@@ -109,6 +113,10 @@ beforeEach(() => {
     media: [],
     lose: () => false,
     relay: undefined,
+    members: undefined,
+    fastest: undefined,
+    reads: 0,
+    tried: [],
   });
 });
 
@@ -317,3 +325,121 @@ test("switched on during a call: the relay that was asked for is not used", asyn
     onlyDirect.on = false;
   }
 });
+
+// Members' own relays (ADR 0209). The two devices share this process, so `net.members` answers the
+// caller first: it reads the list as soon as the seed has none, before the other phone has its offer.
+const [home, shed] = ["home", "shed"].map((agent) => ({ agent, at: agent }));
+const servers = () => net.media.map((m) => m.relays.map((r) => r.urls));
+const noSound = (who, e) => e.type === "ice";
+
+test("without the seed's relay both sides use the member's that the caller picked", async () => {
+  net.members = () => [home];
+  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  const { ann } = await talk();
+  assert.deepEqual([servers(), net.tried], [[[], []], []], "direct first");
+  await pass(4);
+  assert.equal(net.media[0].round, 1, "as soon as with the seed's");
+  assert.deepEqual(servers(), [["turn:home"], ["turn:home"]]);
+  for (const m of net.media) assert.equal(m.relays[0].room, ann.view.callId);
+  assert.equal(sound(), true);
+});
+
+test("a call that goes direct tries no member's relay", async () => {
+  net.members = () => [home];
+  await talk();
+  await pass(30);
+  assert.deepEqual([servers(), net.tried], [[[], []], []]);
+});
+
+test("the seed's comes first; when that brings no sound, a member's, and then another", async () => {
+  net.relay = () => ({ urls: "turn:seed" });
+  net.members = () => [home, shed];
+  net.lose = noSound;
+  await talk();
+  await pass(60);
+  const [ann, bob] = servers();
+  assert.equal(ann[0], "turn:seed");
+  assert.deepEqual(ann.slice(1).sort(), ["turn:home", "turn:shed"]);
+  assert.deepEqual(bob, ann, "always the same one");
+  assert.deepEqual(net.tried, ["home,shed", ann[1] === "turn:home" ? "shed" : "home"]);
+});
+
+test("a relay that the other phone doesn't see as approved is refused by it", async () => {
+  const lists = [[home], [shed], [shed]];
+  net.members = () => lists.shift() ?? [shed];
+  net.lose = noSound;
+  await talk();
+  await pass(4);
+  assert.deepEqual(servers(), [["turn:home"], []]);
+});
+
+test("an offer can't send a phone anywhere by itself", async () => {
+  net.members = () => [home];
+  net.lose = noSound;
+  const { ann, bob } = await talk();
+  const { callId } = bob.view;
+  const offer = { type: "offer", sdp: "o9", round: 9, relays: true };
+  for (const relay of ["203.0.113.5:3478", "eve", { urls: "turn:eve" }, "x".repeat(5000)])
+    for (const to of net.devices.filter((d) => d.me === "bob"))
+      to.onEnvelope({
+        ...{ type: "offer", callId, conversationId: "ann.direct.1", fromUsername: "ann" },
+        payload: { ...offer, round: offer.round++, relay },
+      });
+  await pass(2);
+  assert.deepEqual(servers()[1], []);
+  ann.hangUpCall();
+});
+
+/** An app from before this: it says nothing about members' relays and reads nothing about them. */
+const old = (who) => (from, e) => {
+  if (from === who) for (const word of ["relays", "relay"]) delete e.payload[word];
+  return false;
+};
+for (const who of ["ann", "bob"])
+  test(`${who} has an app from before this: the seed's relay as always, and no member's`, async () => {
+    net.relay = () => ({ urls: "turn:seed" });
+    net.members = () => [home];
+    const before = old(who);
+    net.lose = (from, e) => before(from, e) || (e.type === "ice" && net.media[0].round === 0);
+    // What the other side says reaches it too, but an old app doesn't read it.
+    await talk();
+    await pass(4);
+    assert.deepEqual(servers(), [["turn:seed"], ["turn:seed"]]);
+    assert.equal(sound(), true);
+  });
+
+test("Bob's app is from before this and the seed has no relay: no member's is asked", async () => {
+  net.members = () => [home];
+  const before = old("bob");
+  net.lose = (from, e) => before(from, e) || e.type === "ice";
+  await talk();
+  await pass(60);
+  assert.deepEqual([servers()[0], net.tried], [[], []]);
+});
+
+test("the relay in use is kept when a path breaks, and changed if it is what broke", async () => {
+  net.members = () => [home, shed];
+  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  await talk();
+  await pass(4);
+  assert.equal(sound(), true);
+  const [first] = servers()[0];
+  net.lose = noSound;
+  for (const m of net.media) m.theirs.clear();
+  for (const m of [...net.media]) m.onPath("failed");
+  await pass(1);
+  assert.deepEqual(servers()[0], [first], "the same once more");
+  await pass(8);
+  const other = first === "turn:home" ? "turn:shed" : "turn:home";
+  assert.deepEqual(servers(), [
+    [first, other],
+    [first, other],
+  ]);
+});
+
+for (const who of ["ann", "bob"])
+  test(`only direct on ${who}'s phone: no member's relay either, not even the list is read`, async () => {
+    net.members = () => [home];
+    const { asked, relays } = await directFor(who);
+    assert.deepEqual([asked, relays, net.tried, net.reads], [[], [0, 0], [], 0]);
+  });

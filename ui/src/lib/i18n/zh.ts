@@ -41,6 +41,7 @@ import { guestLook } from './zh/guestLook.ts';
 import { signInPrompt } from './zh/signInPrompt.ts';
 import { storeScreens } from './zh/storeScreens.ts';
 import { charging } from './zh/charging.ts';
+import { relays } from './zh/relays.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const zh: Record<string, Entry> = {
@@ -86,4 +87,5 @@ export const zh: Record<string, Entry> = {
   ...guestLook,
   ...feedLook,
   ...charging,
+  ...relays,
 };

@@ -1,0 +1,142 @@
+import {
+  callRelay,
+  fastestRelay,
+  memberRelays,
+  relayServer,
+  type MemberRelay,
+} from '#lib/services/callRelay.ts';
+
+import type { CallSession } from './callSession.svelte.ts';
+
+/** Members' relays tried at once; the first to answer is used. */
+const AT_ONCE = 3;
+/** An agent's key as text is 53 characters. */
+const KEY_MAX = 64;
+
+const shuffled = <T>(list: T[]): T[] =>
+  list
+    .map((one) => ({ one, at: Math.random() }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ one }) => one);
+
+/**
+ * Who passes this call's sound on when the two can't reach each other: the seed first (ADR 0201), and
+ * a member's computer when the seed doesn't answer or its way brings no sound (ADR 0209). Both phones
+ * must use the same one. For the seed they need no words; a member's relay is picked by the caller,
+ * who names it in the offer, and the other phone looks it up by itself.
+ *
+ * A call that can go direct touches none: the seed is asked for a pass at the start, a member's relay
+ * hears nothing before the direct way has failed.
+ */
+export class CallRelays {
+  /** There is somebody to pass the sound on, so the direct way gets less time. */
+  ready = false;
+  private seed: Promise<RTCIceServer | null> | null = null;
+  private seedUsed = false;
+  private members: Promise<MemberRelay[]> | null = null;
+  /** The member's relay this call uses now. */
+  private named: string | null = null;
+  /** The one the caller names in its newest offer. */
+  private told: string | null = null;
+  private readonly tried = new Set<string>();
+  /** There was sound with the present way, so the next try keeps it. */
+  private good = false;
+
+  /** The other person's device calls only directly. A relay used on this side alone would still be
+   * told their address, so neither side uses one. */
+  private theyDirect = false;
+  /** Their app knows members' relays; one from before asks only the seed. */
+  private theyKnow = false;
+
+  constructor(private readonly session: CallSession) {}
+
+  private get none(): boolean {
+    return this.theyDirect || this.session.onlyDirect;
+  }
+
+  /** For the accept and for each offer, which come before either side asks for a relay. */
+  says(): { direct?: true; relays?: true; relay?: string } {
+    if (this.session.onlyDirect) return { direct: true };
+    const relay = this.session.role === 'caller' ? this.named : null;
+    return { relays: true, ...(relay ? { relay } : {}) };
+  }
+
+  /** What the other side's accept or offer says about that. */
+  hears(payload: Record<string, unknown> | null | undefined): void {
+    if (payload?.['direct'] === true) this.theyDirect = true;
+    if (payload?.['relays'] === true) this.theyKnow = true;
+    const relay = payload?.['relay'];
+    this.told = typeof relay === 'string' && relay.length <= KEY_MAX ? relay : null;
+  }
+
+  /** There is a way for the sound. */
+  works(): void {
+    this.good = true;
+  }
+
+  /** The call is being set up: have the seed's pass at hand, or know who else there is. */
+  ask(): void {
+    const { callId } = this.session.view;
+    if (this.seed || !callId || this.none) return;
+    this.seed = callRelay(callId);
+    void this.seed.then(async (seed) => {
+      if (!seed && (this.none || !this.theyKnow)) return;
+      if (seed || (await this.list()).length) this.ready = true;
+    });
+  }
+
+  /** Members' relays, read once; again if there were none. */
+  private async list(): Promise<MemberRelay[]> {
+    this.members ??= memberRelays();
+    const list = await this.members;
+    if (!list.length) this.members = null;
+    return list;
+  }
+
+  /** Before a new try, on both sides. */
+  async use(): Promise<void> {
+    if (this.none) return;
+    if (this.session.role === 'callee' && this.told) return this.useTold(this.told);
+    const keep = this.good && (this.seedUsed || !!this.named);
+    this.good = false;
+    if (keep) return;
+    const seed = await this.seed;
+    if (this.over()) return;
+    if (seed && !this.seedUsed) {
+      this.seedUsed = true;
+      this.session.media?.useRelay(seed);
+    } else if (this.session.role === 'caller' && this.theyKnow) await this.pick();
+  }
+
+  /** The call ended meanwhile, or somebody wants no relay. */
+  private over(): boolean {
+    return this.none || this.session.path.relays !== this;
+  }
+
+  /** Caller: the fastest of a few that this call hasn't tried. */
+  private async pick(): Promise<void> {
+    const untried = (await this.list()).filter((r) => !this.tried.has(r.agent));
+    if (this.over()) return;
+    const some = shuffled(untried).slice(0, AT_ONCE);
+    const best = await fastestRelay(some);
+    for (const relay of best ? [best] : some) this.tried.add(relay.agent);
+    if (best) await this.through(best);
+  }
+
+  /** Callee: the relay the caller named, if members approved it as far as this phone's own node can
+   * see. Its address and key come from there too, never from the offer. */
+  private async useTold(agent: string): Promise<void> {
+    if (agent === this.named) return;
+    const relay = (await this.list()).find((r) => r.agent === agent);
+    if (relay && !this.over()) await this.through(relay);
+  }
+
+  private async through(relay: MemberRelay): Promise<void> {
+    const { callId } = this.session.view;
+    if (!callId) return;
+    const server = await relayServer(relay, callId);
+    if (this.over()) return;
+    this.named = relay.agent;
+    this.session.media?.useRelay(server);
+  }
+}

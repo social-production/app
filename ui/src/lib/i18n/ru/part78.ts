@@ -70,11 +70,7 @@ export const part78: Record<string, Entry> = {
     'Запрос отправлен. Участники голосуют об этом компьютере.',
   'Paste the key you were given': 'Вставьте ключ, который вам дали',
   'It stays on this computer.': 'Он остаётся на этом компьютере.',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'Кто может будить телефоны людей, решают участники голосованием: для этого нужен компьютер, который всегда включён.',
   'What should we call it?': 'Как его назвать?',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    'Если участники согласятся, вам придёт сюда сообщение с ключом, который нужно вставить. До тех пор ничего не изменится.',
   'Save key': 'Сохранить ключ',
   'Ask members': 'Спросить участников',
   'Only the desktop app can be a meeting point.':

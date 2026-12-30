@@ -48,11 +48,7 @@ export const part28: Record<string, Entry> = {
   'Asked. Members are voting on this computer.': 'أُرسل الطلب. يصوّت الأعضاء على هذا الحاسوب.',
   'Paste the key you were given': 'لصق المفتاح الذي وصلك',
   'It stays on this computer.': 'يبقى على هذا الحاسوب.',
-  'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'يصوّت الأعضاء على من يمكنه إيقاظ هواتف الناس، لأن ذلك يحتاج إلى حاسوب يبقى قيد التشغيل.',
   'What should we call it?': 'ماذا نسميه؟',
-  'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
-    'إذا وافق الأعضاء، تصلك رسالة هنا مع مفتاح للصقه. ولا يتغير شيء حتى ذلك الحين.',
   'Save key': 'حفظ المفتاح',
   'Ask members': 'سؤال الأعضاء',
   'Only the desktop app can be a meeting point.':

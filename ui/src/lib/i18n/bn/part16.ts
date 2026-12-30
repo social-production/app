@@ -117,9 +117,6 @@ export const part16: Record<string, Entry> = {
   'Relay keys': 'রিলে চাবি',
   'Relay keys (after approval)': 'রিলে চাবি (অনুমোদনের পর)',
   'Save keys': 'চাবি সেভ করুন',
-  'Push relays': 'পুশ রিলে',
-  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'সব সময় চালু কম্পিউটার, যেগুলো অ্যাপ বন্ধ থাকতে কিছু এলে আপনার ফোন জাগিয়ে দেয়। এগুলো শুধু সিল করা সংকেত পাঠিয়ে দেয়, যা এরা পড়তে পারে না; কোনগুলোর ওপর ভরসা করা হবে তা নেটওয়ার্ক ভোটে ঠিক করে।',
   'No relays yet.': 'এখনো কোনো রিলে নেই।',
   '{area} · the first relay': '{area} · প্রথম রিলে',
   'Project activity and event invites from your network.':
