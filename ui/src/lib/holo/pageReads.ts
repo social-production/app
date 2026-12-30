@@ -14,6 +14,7 @@ import {
 } from './keptAnswers.ts';
 import { holdBack, wantNothing } from './priority.ts';
 import { forgetSharedReads } from './sharedReads.ts';
+import { mark } from './trace.ts';
 
 /** Nothing asked for this long: the page has what it needs. Long enough for one answer to lead
  * to the next question. */
@@ -68,6 +69,7 @@ export function startPage(whenQuiet: () => void, tab = false): Opening {
     asked.clear();
     together = [];
   }
+  mark(tab ? 'a tab opens' : 'a page opens');
   const mine = ++openings;
   opening = true;
   still = false;
@@ -90,6 +92,7 @@ export function startPage(whenQuiet: () => void, tab = false): Opening {
 }
 
 function end(without: boolean): void {
+  mark('it shows');
   opening = false;
   release();
   clearTimeout(timer);

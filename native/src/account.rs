@@ -14,7 +14,7 @@ use tauri_plugin_hc::{HolochainExt, Runtime};
 
 use crate::migrating::app_id;
 use crate::opening::{self, Found, Opening};
-use crate::HAPP;
+use crate::{steps, HAPP};
 
 const POLL: Duration = Duration::from_millis(500);
 
@@ -22,6 +22,7 @@ const POLL: Duration = Duration::from_millis(500);
 /// the page's start-up script unbound, so the UI asks on every start).
 #[tauri::command]
 pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
+    steps::reached("the page asked for the account");
     let plugin = app.holochain().map_err(text)?;
     let runtime = plugin.try_runtime().map_err(text)?;
     let Some(info) = find(&runtime).await? else {
@@ -35,6 +36,7 @@ pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool
     tauri::async_runtime::spawn(crate::migrating::move_records(runtime.clone()));
     Box::pin(refresh(&runtime, &info)).await;
     Box::pin(bind(&app, &window)).await?;
+    steps::reached("the account is open");
     Ok(true)
 }
 

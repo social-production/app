@@ -34,6 +34,7 @@ mod reach;
 mod relay;
 mod servers;
 mod startup;
+mod steps;
 mod storage;
 mod stripe;
 mod update;
@@ -53,6 +54,8 @@ fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri_plugin_log::Builder::default()
         .level(log::LevelFilter::Warn)
         .level_for("native_lib", log::LevelFilter::Info)
+        // The conductor's own steps as it starts (steps.rs).
+        .level_for("holochain::conductor::conductor", log::LevelFilter::Info)
         .build()
 }
 
@@ -62,6 +65,7 @@ fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
 /// If Tauri cannot start (no display, broken bundle): there is nothing to fall back to.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    steps::begin();
     plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
             account::account_state,
@@ -100,6 +104,7 @@ pub fn run() {
             update::install_update,
         ])
         .setup(|app| {
+            steps::reached("the window system runs");
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
                 log::error!("holochain setup failed: {}", event.payload());
             });
@@ -125,6 +130,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let index = storage::mode(&data_dir).runs_index();
     let handle = app.clone();
     app.listen(EVENT_READY, move |_| {
+        steps::reached("the node runs");
         network::log_stats(handle.clone());
         compiling::start(handle.clone());
         if index {
@@ -144,6 +150,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let own = helping::start(&data_dir);
     let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
+    steps::reached("a server was chosen");
     let config = HolochainPluginConfig::new(data_dir, network::config(&server));
     // On Android a job may have started the node already (ADR 0183).
     if cfg!(target_os = "android") {
@@ -185,10 +192,12 @@ async fn open_main_window(handle: AppHandle) -> Result<(), Box<dyn std::error::E
     let plugin = handle.holochain()?;
     let options = WindowOptions {
         title: Some("Social Production".into()),
-        ..Default::default()
+        // `tauri://localhost` alone has an empty path, which the UI took for no page at all.
+        url: Some(tauri::WebviewUrl::App("/".into())),
     };
     Box::pin(plugin.main_window_builder("main", None, options))
         .await?
         .build()?;
+    steps::reached("the window is open");
     Ok(())
 }
