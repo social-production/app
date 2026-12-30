@@ -1,6 +1,6 @@
 # 0209. Members' computers pass calls on
 
-Status: **accepted** (2026-12-30, the owner approved the drawing `docs/mockups/members-relays.png`; not live yet). Coordinators, gateway,
+Status: **accepted** (2026-12-30, the owner approved the drawing `docs/mockups/members-relays.png`; live since 31 Dec, 12:12 am Melbourne, PR #661). Coordinators, gateway,
 native and UI: no DNA hash change, no reset. Builds on [0150](./0150-push-relays.md), [0168](./0168-helping-the-network.md) and
 [0201](./0201-a-relay-for-calls.md). Step 5 of [docs/plans/CALL-RELAYS.md](../plans/CALL-RELAYS.md).
 
