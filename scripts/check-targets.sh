@@ -16,6 +16,9 @@ rustup target add "${targets[@]}"
 
 packages=()
 for manifest in native/*/Cargo.toml; do
+  # It unpacks with zstd, which is C, so it needs each system's C compiler too. It has no code for
+  # one system; the app builds compile it for all of them.
+  [ "$manifest" = native/ready/Cargo.toml ] && continue
   packages+=(-p "$(sed -n 's/^name = "\(.*\)"/\1/p' "$manifest" | head -1)")
 done
 
