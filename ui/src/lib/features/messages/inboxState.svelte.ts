@@ -8,6 +8,7 @@ import {
   chatSummary,
   contacts,
   leaveGroup,
+  listChatMessages,
   myChats,
   removeGroupMember,
   renameGroup,
@@ -94,6 +95,8 @@ export class InboxState {
       const [me, every, blocked] = await Promise.all([myAgent(), myChats(), blockedSince()]);
       const one = only ? every.filter((i) => i.seed === only) : [];
       const invites = one.length > 0 ? one : every;
+      // Its messages come beside what it is, not after it: the view finds them here (ADR 0205).
+      for (const { seed } of one) void listChatMessages(seed).catch(() => undefined);
       this.me = me;
       pageLists(invites.map((i) => i.seed));
       const settled = await Promise.allSettled(invites.map((i) => chatSummary(i.seed, i.at)));

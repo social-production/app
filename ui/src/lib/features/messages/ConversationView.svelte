@@ -31,6 +31,7 @@
   import { namesFor } from '#lib/services/names.ts';
   import { viewer } from '#lib/services/people.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
+  import { pageGate } from '#lib/stores/pageGate.svelte.ts';
 
   import type { InboxState } from './inboxState.svelte.ts';
   import { joinedChat } from './joinedChat.ts';
@@ -97,7 +98,8 @@
       // Marking read waits its turn with your messages, so the next one would wait for it.
       seen: (theirs) =>
         void (theirs ? inTurn(joined.markRead) : Promise.resolve()).then(
-          () => inbox.refresh(),
+          // The list is out of sight on a phone: the chat doesn't wait for it.
+          () => pageGate.whenWhole(() => void inbox.refresh()),
           () => undefined,
         ),
     },
@@ -158,8 +160,12 @@
     const shown = moderated(thread.lines, reports.byId);
     return direct ? withReceipts(shown, peerReadAt, earlierReadAt) : shown;
   });
+  let asked = false;
   $effect(() => {
     void thread.messages;
+    // The first messages come while these are being read: once is enough for the page to open.
+    if (asked && untrack(() => pageGate.closed)) return;
+    asked = true;
     void chatPins(seed).then(
       (list) => (pins = list),
       () => undefined,

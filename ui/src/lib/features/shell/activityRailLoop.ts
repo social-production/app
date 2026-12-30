@@ -1,33 +1,31 @@
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
 import { myActivityRail } from '#lib/services/activityRail.ts';
-import { clearRail, setRail } from '#lib/stores/activityRail.svelte.ts';
+import { activityRail, clearRail, setRail } from '#lib/stores/activityRail.svelte.ts';
 
-let refreshNow: (() => Promise<void>) | null = null;
+/** Read the rail's cards and the calendar now; a failed read keeps the old ones. The calendar on
+ * screen (`page`) waits for nothing in the background. */
+export async function refreshActivityRail(page = false): Promise<void> {
+  const { viewer } = activityRail;
+  if (!viewer) return;
+  try {
+    const rail = await myActivityRail(page);
+    // Signed out, or in as somebody else, meanwhile.
+    if (activityRail.viewer === viewer) setRail(rail.items, rail.history, rail.calendar);
+  } catch {
+    // The next round tries again.
+  }
+}
 
 /**
  * Keep the right rail's cards fresh while someone is signed in (web reloads its bootstrap
  * rail on focus and after changes): every 3 minutes, and at once when the rail opens. Each
- * round reads every project you're in, so it isn't run more often. A failed round keeps the
- * old cards.
+ * round reads every project you're in, so it isn't run more often.
  */
 export function startActivityRail(): () => void {
-  const refresh = async (): Promise<void> => {
-    try {
-      const rail = await myActivityRail();
-      setRail(rail.items, rail.history, rail.calendar);
-    } catch {
-      // The next round tries again.
-    }
-  };
-  refreshNow = refresh;
-  void refresh();
-  const stop = startVisibilityPoll(refresh, { activeMs: 180_000 });
+  void refreshActivityRail();
+  const stop = startVisibilityPoll(() => refreshActivityRail(), { activeMs: 180_000 });
   return () => {
     stop();
-    refreshNow = null;
     clearRail();
   };
 }
-
-/** web's requestActivityRailRefresh: opening the rail reloads it. */
-export const refreshActivityRail = async (): Promise<void> => refreshNow?.();

@@ -93,6 +93,20 @@ of the server's work. **Notifications still miss 2 s.** Reading the newest first
 30 hours and this account has only 20 cards, so every space is read. Next: a summary the server keeps ready, so that the page asks one
 question; the names and vote notices in the same answer (three questions one after the other now, about 0.3 s).
 
+## Reopened from closed (`claude/notifications-summary`, 31 Dec)
+The tables above empty the device before each run, so they are a **first opening ever**. Somebody who comes back has the last list and public pages
+on the device. Same account, line and CPU; from the start of the page until all of it shows, in ms, one run of three or more reopenings each:
+
+| Notifications | Feed | Messages | Post, thread | Project | Chat |
+|---|---|---|---|---|---|
+| 1180 to 1400 | 1530 to 1780 | 1640 to 1760 | 2000 to 2170 | 1610 to 1910 (2200 to 2770 in a noisier run) | 2360, now 2000 |
+
+Notifications tapped after 1.5 s or more on the feed: about 350, as the bell has read them by then. **So no summary on the server:** it would help only
+the first opening on a device (about 3.3 to 4.1 s). A project is all the phone's own work by now (building the page), not the server.
+
+**Chat:** marking it read made it read every other chat before it showed, and its messages were asked for only once its summary was here. Median of
+15 reopenings each, in turn: 2360 before, 2000 after; one of the three rounds went the other way, so call it 0.3 to 0.4 s.
+
 ## Order of work
 1. Measure an account in many spaces first, complete pages only (`speedlab`-style, local seed with an optimised build).
 2. The page's own questions go first; everything in the background waits until the page is complete.

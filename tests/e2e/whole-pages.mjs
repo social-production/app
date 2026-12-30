@@ -23,7 +23,7 @@ const holdOf = (n) => 100 + ((n * 137) % 900);
 const WATCH_MS = 5_000;
 
 /** What a page may ask before it shows, a first visit by somebody new: about a third more than now. */
-const CALLS = { feed: 45, project: 24, links: 26, post: 20, thread: 20, messages: 16, chat: 26, notifications: 34, profile: 26 };
+const CALLS = { feed: 45, project: 24, links: 26, post: 20, thread: 20, messages: 16, chat: 26, notifications: 34, profile: 26, calendar: 34 };
 
 const [founder] = JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
 const [ann, bob, fay] = [await device(), await device(), await device()];
@@ -73,6 +73,7 @@ const PAGES = {
   post: [postAt, `Yes please ${stamp}`],
   thread: [threadAt, `Try the market ${stamp}`],
   messages: ['/messages', `bob${stamp}`],
+  calendar: ['/calendar', /\S/],
   chat: [chatAt, `Hello ${stamp}`],
   notifications: ['/notifications', `bob${stamp}`],
   profile: [new URL(`${BASE}/profile/${await keyOf(bob)}`).pathname, `bob${stamp}`],

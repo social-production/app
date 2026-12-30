@@ -6,11 +6,13 @@
   import { spaceHref } from '#lib/components/cards/spaceHref.ts';
   import { icsOf, type CalItem } from '#lib/domain/myCalendar.ts';
   import type { CharterMode } from '#lib/domain/projects.ts';
+  import { rememberedAccount } from '#lib/services/account.ts';
   import { projectPageOf } from '#lib/services/notifications.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { activityRail } from '#lib/stores/activityRail.svelte.ts';
 
   import CalendarItem from '#lib/components/calendar/CalendarItem.svelte';
+  import { pageHold } from '#lib/components/loading/pageHold.ts';
   import { CalendarState } from './calendarState.svelte.ts';
   import { tappedFrom } from './tapped.ts';
   import DayCard from '#lib/components/calendar/DayCard.svelte';
@@ -45,6 +47,12 @@
       if (cal.near) void cal.loadNear();
     });
   });
+
+  // The first time on a device there is nothing kept to show: the page comes with your plans in it.
+  const hold = pageHold();
+  $effect(() =>
+    !activityRail.loaded && (activityRail.viewer || rememberedAccount()) ? hold() : undefined,
+  );
 
   // What you're in comes from the side panel's own read (features/shell/reloadPage.ts).
   $effect(() => onPull(() => (cal.near ? cal.loadNear() : undefined)));
@@ -117,7 +125,7 @@
 </script>
 
 <section class="calendar-page">
-  <header class="page-header cal-header">
+  <header class="cal-header">
     <button type="button" class="cal-back" aria-label={t('Back')} onclick={() => history.back()}
       ><svg class="flip" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
         ><path

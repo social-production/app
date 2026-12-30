@@ -94,6 +94,7 @@ export function setRail(items: RailItem[], history: RailItem[], calendar: CalIte
 
 /** Signing out forgets every remembered rail on this device. */
 export function forgetRailCopies(): void {
+  activityRail.viewer = null; // a read still under way isn't kept
   try {
     for (const key of Object.keys(localStorage)) {
       if (key.startsWith('rail-cache-')) localStorage.removeItem(key);
