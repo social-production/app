@@ -39,23 +39,23 @@ export function cardPart(row: unknown): string | null {
 
 export const partReady = (part: string): boolean => readyPosts.has(part) || readyLines.has(part);
 
-/** Resolves when all of `parts` are here, or after 20 s. */
-export async function getParts(
-  { photos, repositories }: CardSources,
-  parts: string[],
-): Promise<void> {
-  const lines = parts.filter((p) => p.startsWith(REPOSITORY));
-  const posts = parts.filter((p) => !p.startsWith(REPOSITORY));
-  const read = lines.map(async (line) => {
-    // Without an answer the card shows without the line.
-    await repositories?.of(line.slice(REPOSITORY.length)).catch(() => null);
-    readyLines.add(line);
-  });
+async function getPart({ photos, repositories }: CardSources, part: string): Promise<void> {
+  if (!part.startsWith(REPOSITORY)) return warmPostPhotos(photos, [part]);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise((done) => (timer = setTimeout(done, LONGEST_MS)));
-  await Promise.all([
-    posts.length > 0 ? warmPostPhotos(photos, posts) : undefined,
-    Promise.race([Promise.all(read), late]),
-  ]);
+  // Without an answer the card shows without the line.
+  const read = repositories?.of(part.slice(REPOSITORY.length)).catch(() => null);
+  await Promise.race([read, late]);
   clearTimeout(timer);
+  readyLines.add(part);
+}
+
+/** Resolves when all of `parts` are here, or after 20 s; `here` hears of each as it comes, so one
+ * slow answer doesn't hold up the cards above it. */
+export async function getParts(
+  sources: CardSources,
+  parts: string[],
+  here: (part: string) => void = () => undefined,
+): Promise<void> {
+  await Promise.all(parts.map((part) => getPart(sources, part).then(() => here(part))));
 }

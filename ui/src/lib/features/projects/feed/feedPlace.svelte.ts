@@ -196,7 +196,7 @@ export function photoGate<T>(
       .map(cardPart)
       .filter((p): p is string => p !== null && !untrack(() => warmed.has(p)));
     if (fresh.length === 0) return;
-    void getParts(sources, fresh).then(() => fresh.forEach((p) => warmed.add(p)));
+    void getParts(sources, fresh, (part) => warmed.add(part));
   });
   return {
     get rows() {

@@ -36,3 +36,10 @@ test('posts and comments wait for their photos, and other projects for nothing',
   await getParts({ photos, repositories: undefined }, ['p1']);
   assert.equal(partReady('p1'), true);
 });
+
+test('a slow repository line does not hold up the cards above it', async () => {
+  const here = [];
+  void getParts({ photos, repositories: { of: () => new Promise(() => {}) } }, ['p2', cardPart({ id: 's3', mode: 'x', subtype: 'software' })], (part) => here.push(part));
+  await settle();
+  assert.deepEqual(here, ['p2']);
+});
