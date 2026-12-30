@@ -7,7 +7,8 @@
 //   node tests/net/calls.mjs . 4174 8080 tests/net/plan.json /tmp/out.json [n]
 // `repo` may be another checkout, to try an older version with its own seed; `n` (1 to 9) lets
 // several run side by side. The plan's fields: a, b (networks in internet.py), lan, from, rules
-// (probe.js), same, hairpin, reload, woken, second, quick, switch, wait, long, name.
+// (probe.js), same, hairpin, reload, woken, second, quick, switch, wait, long, name, must (no
+// sound ends this with an error).
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -31,10 +32,21 @@ process.on('exit', () => {
   rmSync(lab, { recursive: true, force: true });
 });
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(1));
+// RELAY=<port>: the node's relay for calls listens there, and tells phones it is at 198.18.0.1:3478
+// (CALL_RELAY_ADDRESS). Each device has a link of its own to that address, over which only this goes.
+// RELAY_AT=1.2.3.4 moves it: a member's relay (ADR 0209, tests/desktop/passes-calls.mjs) must have an
+// address of the open internet, which 198.18.0.1 isn't.
+const relayPort = process.env.RELAY;
+const relayAt = process.env.RELAY_AT ?? '198.18.0.1';
 for (const d of ['deva' + I, 'devb' + I]) {
   spawnSync('ip', ['netns', 'add', d]);
   spawnSync('ip', ['netns', 'exec', d, 'ip', 'link', 'set', 'lo', 'up']);
-  writeFileSync(`${lab}/chrome-${d}`, `#!/bin/sh\nexec ip netns exec ${d} ${CHROMIUM} "$@"\n`);
+  // The relay's address exists only in the lab: a cloud session's proxy can't lead there.
+  const direct = 'export NO_PROXY="$NO_PROXY,$RELAY_AT" no_proxy="$no_proxy,$RELAY_AT"';
+  writeFileSync(
+    `${lab}/chrome-${d}`,
+    `#!/bin/sh\nRELAY_AT=${relayAt}\n${direct}\nexec ip netns exec ${d} ${CHROMIUM} "$@"\n`,
+  );
   chmodSync(`${lab}/chrome-${d}`, 0o755);
 }
 // HOTSPOT=1: b is on a's own hotspot, and a's page behaves like Android's: it knows only its mobile
@@ -64,9 +76,6 @@ table ip t {
   ip('deva', `nft -f ${lab}/nft`);
 }
 mkdirSync(`${lab}/s`);
-// RELAY=<port>: the node's relay for calls listens there, and tells phones it is at 198.18.0.1:3478
-// (CALL_RELAY_ADDRESS). Each device has a link of its own to that address, over which only this goes.
-const relayPort = process.env.RELAY;
 const sock = (n) => `${lab}/s/${n}${I}.sock`;
 for (const [n, port] of [
   ['site', site],
@@ -85,9 +94,9 @@ if (relayPort) {
     for (const [n, line] of [
       [d, 'link set rl0 up'],
       [far, 'link set rl1 up'],
-      [far, 'addr add 198.18.0.1/32 dev rl1'],
+      [far, `addr add ${relayAt}/32 dev rl1`],
       [far, 'route add default dev rl1'],
-      [d, 'route replace 198.18.0.1/32 dev rl0'],
+      [d, `route replace ${relayAt}/32 dev rl0`],
     ])
       spawnSync('ip', ['netns', 'exec', n, 'ip', ...line.split(' ')]);
     run('ip', [
@@ -288,4 +297,4 @@ for (const s of plan) {
       .catch(() => {});
 }
 
-process.exit(0);
+process.exit(results.some((r) => r.must && !r.sound.every(Boolean)) ? 1 : 0);

@@ -1,0 +1,4 @@
+[
+  { "a": "mobile-random", "b": "home", "wait": 40, "long": true, "must": true, "name": "through a relay" },
+  { "a": "mobile-random", "b": "mobile-random", "from": "b", "wait": 40, "long": true, "must": true, "name": "the other way round" }
+]

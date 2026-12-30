@@ -158,6 +158,16 @@ export const reach = { answer: 'yes' };
 export const help = (enabled) => ({
   settings: { enabled, port: 8787, publicUrl: enabled ? 'http://203.0.113.7:8787' : '' }, running: true, error: null, announce: null,
 });
+/** Passing calls on (ADR 0209): this computer's state, and how the vote on it stands. */
+export const passing = (enabled, running = enabled, error = null) => ({ enabled, running, error, port: 3478, publicUrl: enabled ? 'http://203.0.113.7:3478' : '' });
+export const helping = { relay: { possible: true, keys: false, standing: null }, calls: passing(false) };
+const relayRow = (id, name, area, standing, share, more = {}) => ({ id, name, area, standing, share, quorum: 5, support: share / 10, oppose: 10 - share / 10, myMark: 'neutral', founding: false, wakes: false, calls: false, ...more });
+export const relays = [
+  relayRow('r1', 'Social Production seed', 'Online', 'approved', 100, { founding: true, wakes: true, calls: true }),
+  relayRow('r2', 'Kitchen PC', 'Fitzroy', 'approved', 80, { calls: true, myMark: 'support' }),
+  relayRow('r3', 'Library server', 'Porto', 'pending', 40),
+  relayRow('r4', 'Old laptop', 'Ghent', 'approved', 70),
+];
 export const device = (id, more = {}) => ({ id, kind: 'app', name: 'Old phone', seen: micros(-DAY), this: false, via: [], ...more });
 
 // What the commons pages read: empty, or a small tool library (`fillCommons(true)`).

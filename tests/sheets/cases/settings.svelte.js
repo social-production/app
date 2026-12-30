@@ -22,6 +22,11 @@ const reach = (answer) => async () => {
   await next();
 };
 const point = (on) => ({ help: s.help(on), onClose: nothing });
+const pass = (state) => ({ relay: state, onClose: nothing, onChanged: nothing });
+const helpTab = (relay, calls) => () => {
+  Object.assign(s.helping, { relay: { possible: true, keys: false, standing: null, ...relay }, calls });
+  return { onStorage: nothing };
+};
 const phrase = async () => {
   await type('[data-step=name] input', 'maria');
   await next();
@@ -118,6 +123,32 @@ export default [
       'nobody to test it': { props: point(false), writes: 'done', act: reach('no_tester') },
       'already on': { props: point(true) },
     },
+  },
+  {
+    id: 'pass-calls', name: 'Pass calls on', of: 'features/network/PassCallsSheet.svelte, network/ReachResult.svelte', load: () => import('#lib/features/network/PassCallsSheet.svelte'),
+    states: {
+      about: { props: pass(s.passing(false)) },
+      address: { props: pass(s.passing(false)), act: next },
+      reached: { props: pass(s.passing(false)), writes: 'done', act: reach('yes') },
+      'not reached': { props: pass(s.passing(false)), writes: 'done', act: reach('no') },
+      'nobody to test it': { props: pass(s.passing(false)), writes: 'done', act: reach('no_tester') },
+      'already on': { props: pass(s.passing(true)) },
+      'on, but not working': { props: pass(s.passing(true, false, 'could not open port 3478')) },
+    },
+  },
+  {
+    id: 'help-tab', name: 'Ways to help the network', of: 'features/network/HelpTab.svelte', load: () => import('#lib/features/network/HelpTab.svelte'), popup: false, wrap: ['settings-page settings-scope'],
+    states: {
+      off: { props: helpTab({}, s.passing(false)) },
+      voting: { props: helpTab({ standing: 'pending' }, s.passing(false)) },
+      'members said yes': { props: helpTab({ standing: 'approved' }, s.passing(false)) },
+      on: { props: helpTab({ standing: 'approved', keys: true }, s.passing(true)) },
+      'not working': { props: helpTab({ standing: 'approved' }, s.passing(true, false, 'could not open port 3478')) },
+    },
+  },
+  {
+    id: 'relays', name: 'Relays', of: 'features/network/PushRelays.svelte', load: () => import('#lib/features/network/PushRelays.svelte'), popup: false, wrap: ['settings-page settings-scope'],
+    states: { list: {} },
   },
   {
     id: 'app-update', name: 'A new version is ready', of: 'features/network/UpdateOffer.svelte', load: () => import('#lib/features/network/UpdateOffer.svelte'),
