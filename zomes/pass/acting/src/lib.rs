@@ -13,9 +13,11 @@ use pass_proof::{Cites, Joining, Letterbox};
 mod chains;
 mod sealed;
 mod shown;
+mod used;
 pub use chains::{carried, now_writing, only_reading, query, query_shared};
 pub use sealed::{keep, keep_again, kept, opened, seal, Note, Opener};
 pub use shown::{own_pass, person_of};
+pub use used::any_links;
 
 #[derive(Clone)]
 struct Caller {

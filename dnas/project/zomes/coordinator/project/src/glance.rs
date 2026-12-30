@@ -6,6 +6,8 @@
 use hdk::prelude::*;
 use space_scope::In;
 
+use crate::unused;
+
 /// The reads a glance may run: reads only, so it can never write on the caller's behalf.
 const READS: &[(&str, &str)] = &[
     ("project", "get_project"),
@@ -55,24 +57,18 @@ pub fn glance(input: GlanceInput) -> ExternResult<Vec<Glanced>> {
             ))));
         }
     }
-    let mut out = Vec::new();
-    for space in &input.spaces {
-        out.extend(read_space(space, &input.reads)?);
-    }
-    Ok(out)
-}
-
-/// One space's reads, side by side: the host runs a list of calls together, where one `call`
-/// after another made a glance of three busy projects take up to 30 s on live (2026-12-22).
-fn read_space(space: &ActionHash, reads: &[(String, String)]) -> ExternResult<Vec<Glanced>> {
-    let scoped = ExternIO::encode(In {
-        space: Some(space.clone()),
-        input: (),
-    })
-    .map_err(|e| wasm_error!(e))?;
-    let calls = reads
-        .iter()
-        .map(|(zome, func)| {
+    // Side by side, all of them: the host runs a list of calls together, where one `call` after
+    // another made a glance of three busy projects take up to 30 s on live (2026-12-22).
+    let known = unused::answers(&input.spaces, &input.reads);
+    let mut calls = Vec::new();
+    for (space, known) in input.spaces.iter().zip(&known) {
+        let scoped = ExternIO::encode(In {
+            space: Some(space.clone()),
+            input: (),
+        })
+        .map_err(|e| wasm_error!(e))?;
+        let missing = input.reads.iter().zip(known).filter(|(_, k)| k.is_none());
+        calls.extend(missing.map(|((zome, func), _)| {
             Call::new(
                 CallTarget::ConductorCell(CallTargetCell::Local),
                 ZomeName::from(zome.as_str()),
@@ -80,24 +76,24 @@ fn read_space(space: &ActionHash, reads: &[(String, String)]) -> ExternResult<Ve
                 None,
                 scoped.clone(),
             )
-        })
-        .collect();
-    let answers = HDK.with(|h| h.borrow().call(calls))?;
-    Ok(reads
-        .iter()
-        .zip(answers)
-        .map(|((zome, func), answer)| {
-            let (ok, error) = match answer {
-                ZomeCallResponse::Ok(io) => (Some(io), None),
+        }));
+    }
+    let mut answers = HDK.with(|h| h.borrow().call(calls))?.into_iter();
+    let mut out = Vec::new();
+    for (space, known) in input.spaces.iter().zip(known) {
+        for ((zome, func), known) in input.reads.iter().zip(known) {
+            let (ok, error) = match known.map(ZomeCallResponse::Ok).or_else(|| answers.next()) {
+                Some(ZomeCallResponse::Ok(io)) => (Some(io), None),
                 other => (None, Some(format!("{other:?}"))),
             };
-            Glanced {
+            out.push(Glanced {
                 space: space.clone(),
                 zome: zome.clone(),
                 func: func.clone(),
                 ok,
                 error,
-            }
-        })
-        .collect())
+            });
+        }
+    }
+    Ok(out)
 }

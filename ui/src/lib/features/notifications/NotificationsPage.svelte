@@ -38,6 +38,8 @@
 
   let error = $state('');
   let loaded = $state(false);
+  /** Older ones are still being read, below the first screenful. */
+  let more = $state(false);
 
   // The last list this device had shows whole at once; the fresh one replaces it in one go.
   // With none, the page waits for it (ADR 0205).
@@ -53,14 +55,28 @@
 
   async function refresh(): Promise<void> {
     try {
-      const { items } = await myNotifications(notificationsOff.categories, true);
+      const { items, since } = await myNotifications(notificationsOff.categories, true);
       await nameAll(items);
-      showNotifications(items);
+      // The older ones on screen stay until they are read again.
+      showNotifications([...items, ...notifications.items.filter((n) => n.createdAt < since)]);
       error = '';
+      more = since > 0;
+      if (more) pageGate.whenWhole(() => void readOlder());
     } catch (e) {
       error = explain(e);
     }
     loaded = true;
+  }
+
+  async function readOlder(): Promise<void> {
+    try {
+      const { items } = await myNotifications(notificationsOff.categories);
+      await nameAll(items);
+      showNotifications(items);
+    } catch {
+      // The bell's next round brings them.
+    }
+    more = false;
   }
 
   const nameAll = (items: NotificationItem[]): Promise<void> =>
@@ -198,4 +214,5 @@
       />
     {/each}
   </div>
+  {#if more && loaded}<Loading />{/if}
 </section>

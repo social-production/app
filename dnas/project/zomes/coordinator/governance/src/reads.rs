@@ -141,11 +141,6 @@ pub fn ahead_of(proposals: &[Found<Proposal>]) -> ExternResult<()> {
     ahead(&hashes(true), &[LinkTypes::ProposalToRatings])
 }
 
-/// Whether anything was ever proposed here.
-pub fn any_proposals() -> ExternResult<bool> {
-    Ok(!targets(space_scope::base()?, LinkTypes::Proposals)?.is_empty())
-}
-
 /// Every proposal, oldest first.
 pub fn proposals() -> ExternResult<Vec<Found<Proposal>>> {
     let mut hashes = targets(space_scope::base()?, LinkTypes::Proposals)?;

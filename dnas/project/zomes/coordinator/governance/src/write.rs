@@ -5,11 +5,10 @@ use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{EntryTypes, LinkTypes, Proposal, ProposalKind, VoteChoice};
 
-use crate::apply;
 use crate::decide::Standing;
 use crate::roll::Roll;
 use crate::vote_write::{decide_now, vote};
-use crate::{calls, link_write, moves, plan_write, software, voters};
+use crate::{applied, apply, calls, link_write, moves, plan_write, software, voters};
 
 /// Why someone can't propose or vote: only an account found to be a bot (ADR 0118).
 pub const NOT_FULL: &str =
@@ -69,7 +68,7 @@ fn propose_member(kind: ProposalKind) -> ExternResult<ActionHash> {
     let charter =
         calls::base_charter()?.ok_or_else(|| guest("This project has no charter yet."))?;
     // What the space is now: a proposal's plan may have given it its type (ADR 0059).
-    let mode = apply::applied()?
+    let mode = applied::applied()?
         .mode
         .unwrap_or_else(|| charter.mode.clone());
     accepts(&mode, &kind)?;

@@ -16,6 +16,7 @@ mod reports;
 mod scope;
 mod standing;
 mod takedown;
+mod unused;
 mod votes;
 
 use acting::{create_entry, create_link, delete_entry, delete_link};

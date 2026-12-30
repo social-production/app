@@ -1,11 +1,16 @@
 //! Which spaces to look at (ADR 0065): the caller's own, for the rail, notifications and
 //! public chats; and the ones written to lately, for an index.
 
+use std::collections::BTreeSet;
+
 use hdk::prelude::*;
 use project_integrity::{space_creator, LinkTypes, OPPOSE};
 
 use crate::own;
 use crate::Stance;
+
+/// Two weeks and a little.
+const MOST_HOURS: usize = 400;
 
 /// Spaces whose chat the caller wrote in (the discussion zome of this cell).
 fn chat_spaces() -> ExternResult<Vec<ActionHash>> {
@@ -102,13 +107,16 @@ pub fn my_signals(_: ()) -> ExternResult<Vec<MySignal>> {
 /// Spaces written to in any of `hours` (hours since the Unix epoch): what an index re-reads.
 #[hdk_extern]
 pub fn active_spaces(hours: Vec<i64>) -> ExternResult<Vec<ActionHash>> {
-    let mut out: Vec<ActionHash> = Vec::new();
-    for hour in hours {
-        for space in space_scope::active_in(hour)? {
-            if !out.contains(&space) {
-                out.push(space);
-            }
-        }
+    let all = space_scope::active_in(&hours)?.into_iter().flatten();
+    Ok(all.collect::<BTreeSet<_>>().into_iter().collect())
+}
+
+/// Spaces written to in each of `hours`, in the order asked: which to read first when a page shows
+/// the newest of many, and which a repeated look may skip (ADR 0210).
+#[hdk_extern]
+pub fn active_by_hour(hours: Vec<i64>) -> ExternResult<Vec<Vec<ActionHash>>> {
+    if hours.len() > MOST_HOURS {
+        return Err(space_scope::guest("That is too long ago."));
     }
-    Ok(out)
+    space_scope::active_in(&hours)
 }

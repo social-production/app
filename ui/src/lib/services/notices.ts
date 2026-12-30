@@ -1,10 +1,18 @@
 import { categoryOf } from '#lib/domain/notificationCategories.ts';
 import type { NotificationKind } from '#lib/domain/notifications.ts';
-import { sendNotice } from '#lib/holo/index.ts';
+import { onNotice as onAnyNotice, sendNotice } from '#lib/holo/index.ts';
+import { lookAgain } from '#lib/holo/quiet.ts';
 
-export { enableNotices, onNotice } from '#lib/holo/index.ts';
+export { enableNotices } from '#lib/holo/index.ts';
 
 import { viewer } from './people.ts';
+
+/** Told as notices arrive. Each is news from some space, so the next look asks which (ADR 0210). */
+export const onNotice: typeof onAnyNotice = (told) =>
+  onAnyNotice((notice, from) => {
+    lookAgain();
+    told(notice, from);
+  });
 
 /** The longest body a notice carries (the zome refuses more than 500 characters). */
 const BODY_MAX = 280;

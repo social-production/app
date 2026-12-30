@@ -6,9 +6,10 @@
 import type { CellId } from '@holochain/client';
 
 import { callCell as onCell, callZome as onRole, isGuest, type Role } from './connection.ts';
-import { forgetAnswers } from './keptAnswers.ts';
+import { answerKey, forgetAnswers } from './keptAnswers.ts';
 import { pageRead } from './pageReads.ts';
 import { isBehind } from './priority.ts';
+import { unlessQuiet } from './quiet.ts';
 import { changesNothing } from './sharedReads.ts';
 import { seedOf, spaceInSeed } from './spaces.ts';
 
@@ -97,5 +98,7 @@ export function callCell<T>(
   if (!changesNothing(fn)) return write(cell, fn, call);
   const open =
     !!seed && !!spaceInSeed(seed) && PUBLIC_IN_COMMONS.has(fn) && saysNothingPrivate(payload);
-  return pageRead({ cell, fn: `${zome}.${fn}`, payload, open, behind: isBehind(seed) }, call);
+  const what = { cell, fn: `${zome}.${fn}`, payload, open, behind: isBehind(seed) };
+  const read = () => pageRead(what, call);
+  return what.behind ? unlessQuiet(seed, fn, answerKey(cell, what.fn, payload), read) : read();
 }
