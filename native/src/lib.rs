@@ -53,6 +53,8 @@ static HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 /// Warnings from everything, and this app's own notes.
 fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri_plugin_log::Builder::default()
+        // The usual 40 KB lost how a start went within the first minute.
+        .max_file_size(500_000)
         .level(log::LevelFilter::Warn)
         .level_for("native_lib", log::LevelFilter::Info)
         // The conductor's own steps as it starts (steps.rs).
