@@ -172,7 +172,7 @@ async fn background(node: node::Node, store: store::Store, happ: std::path::Path
         Ok(_) => {}
         Err(e) => tracing::warn!(error = %e, "carrying public records failed"),
     }
-    let mut last = usize::MAX;
+    let (mut last, mut kept) = (usize::MAX, None);
     for round in 0_u64.. {
         match Box::pin(node.archive_round(&happ, round)).await {
             Ok(count) if count != last => {
@@ -194,7 +194,18 @@ async fn background(node: node::Node, store: store::Store, happ: std::path::Path
                 tracing::warn!(error = %e, "network round failed");
             }
         }
+        keep_index(&node, last != usize::MAX, &mut kept).await;
         tokio::time::sleep(ARCHIVE_EVERY).await;
+    }
+}
+
+/// Keep the feed for the next start (ADR 0211), once a round has read it.
+async fn keep_index(node: &node::Node, read: bool, kept: &mut Option<u64>) {
+    if !read {
+        return;
+    }
+    if let Err(e) = node.keep_index(kept).await {
+        tracing::warn!(error = %e, "keeping the feed index failed");
     }
 }
 

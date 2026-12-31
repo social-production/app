@@ -37,7 +37,7 @@ function fromNode<T>(
   });
 }
 
-const RETRY_MS = 5_000;
+const RETRY_MS = 1_000;
 const GIVE_UP_MS = 10 * 60_000;
 const hears = new Set<(waiting: boolean) => void>();
 let waiting = 0;

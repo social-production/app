@@ -10,6 +10,9 @@ use holo_hash::ActionHashB64;
 use holochain_types::prelude::*;
 use serde::Deserialize;
 
+/// What a link can be (`CardLink::kind`).
+pub(crate) const KINDS: [&str; 5] = ["voted", "lent", "used", "produce", "fund"];
+
 /// One link as one space's records state it. `to` names the other space by listing id;
 /// `to_seed` by network seed when only that is known (a request names the space it is for).
 #[derive(Clone, Debug, PartialEq, Eq)]

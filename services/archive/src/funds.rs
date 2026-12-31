@@ -28,7 +28,7 @@ pub struct FundRecord {
 }
 
 /// The fund line a feed card shows.
-#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FundCard {
     pub id: String,

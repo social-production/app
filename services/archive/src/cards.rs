@@ -153,7 +153,7 @@ pub struct RoleView {
 }
 
 /// web's help-request card fields: when, who signed up, how many places there are.
-#[derive(Clone, Debug, Default, Serialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct HelpCard {
     pub needed_at: Option<i64>,

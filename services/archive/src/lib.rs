@@ -21,6 +21,7 @@ mod importing;
 mod index;
 mod introducing;
 mod joining;
+pub mod kept;
 pub mod links;
 mod markers;
 pub mod migrate;

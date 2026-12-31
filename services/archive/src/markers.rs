@@ -31,7 +31,7 @@ impl PlaceMirror {
 }
 
 /// A card's coordinates, as rounded by its writer (`sp_place`).
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CardPlace {
     pub latitude: f64,
     pub longitude: f64,
@@ -40,7 +40,7 @@ pub struct CardPlace {
 
 /// Where an activity is on the map: web joins the activity's location, or its parent's when it
 /// has none (`coalesce`); an online one has no pin.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum ActivityPlace {
     Own(CardPlace),
     Parent,
@@ -48,7 +48,7 @@ pub enum ActivityPlace {
 }
 
 /// What the index keeps of an activity (ADR 0083).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CardActivity {
     pub id: String,
     pub title: String,
