@@ -14,7 +14,7 @@ use tokio::sync::RwLock;
 use crate::network::NetworkIndex;
 use crate::Calls;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PersonCard {
     pub agent: String,
@@ -56,16 +56,26 @@ impl PeopleIndex {
         rank(&self.0.read().await, query, limit)
     }
 
-    /// Whether the directory has a profile for `agent`; `None` until the first round has
-    /// finished (right after a start), when nobody can tell yet. A log-in uses it to tell a
+    /// Whether the directory has a profile for `agent`; `None` for somebody
+    /// unknown until the first round has finished (right after a start): nobody can tell yet. A log-in uses it to tell a
     /// phrase with an account here from one without (ADR 0128). On a new network with no
     /// profiles yet the answer is `false`: a restore would otherwise wait forever for a
     /// history that doesn't exist.
     pub async fn knows(&self, agent: &str) -> Option<bool> {
-        if !self.2.load(Ordering::Acquire) {
-            return None;
+        if self.0.read().await.iter().any(|p| p.agent == agent) {
+            return Some(true);
         }
-        Some(self.0.read().await.iter().any(|p| p.agent == agent))
+        self.2.load(Ordering::Acquire).then_some(false)
+    }
+
+    /// Everyone the last run of this node knew (`kept.rs`), until the first round has finished:
+    /// somebody who isn't among them may still have joined since.
+    pub(crate) async fn remember(&self, people: Vec<PersonCard>) {
+        *self.0.write().await = people;
+    }
+
+    pub(crate) async fn everyone(&self) -> Vec<PersonCard> {
+        self.0.read().await.clone()
     }
 
     /// Everyone a bot review paused, for web's "Paused" badge on author lines.

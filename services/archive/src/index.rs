@@ -4,11 +4,11 @@
 
 use std::sync::Arc;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sp_index::{query, FeedQuery, ItemKind, ItemStats};
 use tokio::sync::RwLock;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ProjectCard {
     /// Base64 action hash of the original listing.

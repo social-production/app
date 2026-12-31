@@ -53,8 +53,8 @@ pub struct Node {
     coordinators: Arc<BTreeMap<String, CoordinatorBundle>>,
     /// Feed index over every listed public space (refreshed in the background).
     pub index: ProjectIndex,
-    /// Set by the first full round: until then the index is empty because it hasn't been read,
-    /// not because the network has nothing in it.
+    /// Set by the first full round, or by what the last run kept (ADR 0211): until then the index is
+    /// empty because it hasn't been read, not because the network has nothing in it.
     index_read: Arc<AtomicBool>,
     /// Names and bios of everyone in the directory, for search (refreshed every minute).
     pub people: PeopleIndex,
@@ -109,6 +109,7 @@ impl Node {
             read_cache: read_cache::ReadCache::default(),
             erasing: erasing::Erasing::new(&data_root, passphrase),
         };
+        node.restore_index().await;
         node.ensure_app_interface(config.app_ws_port).await?;
         let removed = Box::pin(node.remove_stale_apps()).await?;
         tracing::info!(version = %node.happ_version, removed, "hosting hApp version");
@@ -135,7 +136,7 @@ impl Node {
         }
     }
 
-    /// Whether the feed index has been read since this process started.
+    /// Whether the feed index holds the network: read since the start, or kept by the last run.
     pub fn index_ready(&self) -> bool {
         self.index_read.load(Ordering::Relaxed)
     }

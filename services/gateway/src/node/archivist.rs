@@ -59,6 +59,32 @@ impl Node {
         Ok(count)
     }
 
+    /// The feed and people as they are, for the next start (ADR 0211).
+    pub async fn keep_index(&self, last: &mut Option<u64>) -> anyhow::Result<()> {
+        archive::kept::keep(
+            &self.index_file(),
+            &self.happ_version,
+            &self.index,
+            &self.people,
+            last,
+        )
+        .await
+    }
+
+    /// Serve what the last run knew until the first round has read everything anew.
+    pub(super) async fn restore_index(&self) {
+        let file = self.index_file();
+        let found =
+            archive::kept::restore(&file, &self.happ_version, &self.index, &self.people).await;
+        self.index_read
+            .store(found, std::sync::atomic::Ordering::Relaxed);
+        tracing::info!(found, "feed index of the last run");
+    }
+
+    fn index_file(&self) -> std::path::PathBuf {
+        self.data_root.join("feed-index.json")
+    }
+
     /// Re-read every profile in the directory into the people index. Returns how many.
     pub async fn people_round(&self, happ: &Path) -> anyhow::Result<usize> {
         let app = self.archivist_app(happ).await?;

@@ -1,12 +1,12 @@
 //! A space's next planned activity on its feed card (owner, 2026-11-24: "all content that has a
 //! next activity planned should show" it, as the Meetup mockup's card does).
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use super::index::ProjectCard;
 use super::markers::CardActivity;
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NextActivity {
     pub id: String,
