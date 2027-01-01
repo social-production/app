@@ -1,6 +1,6 @@
-// The trial's call: the bare program with Chromium, on a computer with made-up sound devices (PulseAudio).
+// A call of the bare program (or of the Linux app, tests/desktop/answers-call.mjs) with Chromium, on a computer with made-up sound devices (PulseAudio).
 // Says whether each hears the other, and how much of Chromium's own sound comes back to it as an echo.
-//   node services/call_engine/call.mjs <program>
+//   node services/call_engine/call.mjs <program> [its arguments]
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
@@ -54,7 +54,9 @@ const browser = await chromium.launch({
   ],
 });
 const page = await browser.newPage();
-const program = spawn(process.argv[2], { stdio: ["pipe", "pipe", "inherit"] });
+const program = spawn(process.argv[2], process.argv.slice(3), {
+  stdio: ["pipe", "pipe", "inherit"],
+});
 const tell = (o) => program.stdin.write(`${JSON.stringify(o)}\n`);
 await page.exposeFunction("tell", tell);
 await page.goto(`http://localhost:${site.address().port}`);
@@ -103,7 +105,13 @@ async function heard() {
   return Math.sqrt((e1 - e0) / Math.max(t1 - t0, 0.001));
 }
 
-await wait(5000);
+// The app takes its time to start; the sound a moment after connecting.
+await page
+  .waitForFunction(() => window.peer.connectionState === "connected", null, {
+    timeout: 90_000,
+  })
+  .catch(() => console.log("never connected"));
+await wait(3000);
 const out = {};
 out.speaker = await loud("speaker.monitor");
 out.quiet = await heard();
