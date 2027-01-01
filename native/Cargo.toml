@@ -78,5 +78,12 @@ push = { workspace = true }
 call_relay = { path = "../services/call_relay" }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }
 
+# The Linux app's calls (ADR 0212), in the builds people get: building it downloads the engine.
+[target.'cfg(target_os = "linux")'.dependencies]
+call_engine = { path = "../services/call_engine", optional = true }
+
+[features]
+calls = ["dep:call_engine"]
+
 [lints]
 workspace = true

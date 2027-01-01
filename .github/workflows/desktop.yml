@@ -15,6 +15,7 @@ on:
       - Cargo.lock
       - native/**
       - services/geo/**
+      - services/call_engine/**
       - ui/**
       - crates/**
       - zomes/**
@@ -110,6 +111,14 @@ jobs:
             sleep 60
           done
           exit 1
+      # The Linux app's calls (ADR 0212): what building their engine needs, and sound devices to test with.
+      - name: The call engine's libraries and a made-up sound card
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -o Acquire::Retries=5 install -y clang lld libglib2.0-dev libdrm-dev libgbm-dev \
+            libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev libxext-dev \
+            pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg
+          echo "CALLS=--features calls" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -157,7 +166,7 @@ jobs:
           # tauri-plugin-hc's build script writes permission files into its registry source,
           # which the cache doesn't keep (as in ci.yml): rerun it.
           cargo clean --release -p tauri-plugin-hc
-          cargo build --release -p native
+          cargo build --release -p native $CALLS
       # They were made on Linux: this computer's own compiler has to make the same, byte for byte.
       - name: The compiled zomes are what this computer makes (ADR 0208)
         shell: bash
@@ -219,7 +228,7 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Windows ]; then export OPENSSL_SRC_PERL=C:/Strawberry/perl/bin/perl.exe; fi
           case "$RUNNER_OS" in Linux) b=appimage ;; macOS) b=app ;; Windows) b=nsis ;; esac
-          (cd native && npx --yes @tauri-apps/cli@2.12.6 build --bundles "$b")
+          (cd native && npx --yes @tauri-apps/cli@2.12.6 build $CALLS --bundles "$b")
           mkdir -p update
           find target/release/bundle -type f \( -name '*.AppImage' -o -name '*.AppImage.sig' \
             -o -name '*.app.tar.gz' -o -name '*.app.tar.gz.sig' -o -name '*-setup.exe' -o -name '*-setup.exe.sig' \) \

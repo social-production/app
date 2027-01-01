@@ -127,5 +127,7 @@ export function callStatusLine(view: CallView, elapsed: string): string {
 }
 
 /** Linux's WebKit, which the computer app runs in there, has no calls at all (checked with 2.52 and
- * every setting on, 1 Jan 2027). Browsers have. */
+ * every setting on, 1 Jan 2027), so that app brings its own. Browsers have them. */
 export const canCall = (): boolean => typeof RTCPeerConnection !== 'undefined';
+/** The app's own engine instead of the browser's (the Linux app, ADR 0212). */
+export const ownEngine = (): boolean => canCall() && 'ownEngine' in RTCPeerConnection;

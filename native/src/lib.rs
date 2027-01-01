@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod call_doors;
+mod call_engine;
 #[cfg(desktop)]
 mod call_relay_host;
 mod call_relaying;
@@ -88,6 +89,7 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            call_engine::call_engine,
             call_doors::close_call_doors,
             call_doors::open_call_doors,
             call_relaying::call_relay_state,
@@ -117,6 +119,11 @@ pub fn run() {
             update::check_update,
             update::install_update,
         ])
+        .on_page_load(|_, page| {
+            if matches!(page.event(), tauri::webview::PageLoadEvent::Started) {
+                call_engine::hang_up();
+            }
+        })
         .setup(|app| {
             steps::reached("the window system runs");
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
@@ -131,6 +138,7 @@ pub fn run() {
             #[cfg(desktop)]
             background::on_event(app, &event);
             if matches!(event, tauri::RunEvent::Exit) {
+                call_engine::hang_up();
                 network::leave(app);
             }
         });
