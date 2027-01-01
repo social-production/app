@@ -13,8 +13,8 @@ export const part15: Record<string, Entry> = {
   'Allow your microphone for calls': 'কলের জন্য মাইক্রোফোনের অনুমতি দিন',
   "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.":
     'ব্রাউজারের সেটিংসে (ঠিকানার পাশের আইকন, বা সাইট সেটিংস) এই সাইটের জন্য মাইক্রোফোনের অনুমতি দিন, তারপর আবার কল করুন।',
-  'Your phone will ask next. Calls go straight between you and the other person.':
-    'এরপর আপনার ফোন অনুমতি চাইবে। কল সরাসরি আপনার ও অন্যজনের মধ্যে চলে।',
+  "You'll be asked next. Only you and the other person can hear the call.":
+    'এরপর আপনার অনুমতি চাওয়া হবে। কলটি শুধু আপনি ও অন্যজন শুনতে পারবেন।',
   OK: 'ঠিক আছে',
   'Allow microphone': 'মাইক্রোফোনের অনুমতি দিন',
   'Only call directly': 'শুধু সরাসরি কল করুন',

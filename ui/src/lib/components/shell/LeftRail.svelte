@@ -53,7 +53,7 @@
       bind:value={find}
       type="search"
       aria-label={t('Find channels and communities')}
-      placeholder={t('Find channels and communities')}
+      placeholder={t('Channels and communities')}
     />
   </form>
 

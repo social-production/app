@@ -406,7 +406,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Channel name |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Channels |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, features/projects/create/CreateProject.svelte, features/projects/help/CreateHelpRequest.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | Channels & communities |  | ar bn es fr hi id pt ru zh | components/overlay/ScopeSheet.svelte |
-| Channels and communities |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
+| Channels and communities |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, components/shell/Topbar.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
 | Channels to explore |  | ar bn es fr hi id pt ru zh | features/search/SearchOverlay.svelte |
 | Channels, communities, projects, usernames... |  | ar bn es fr hi id pt ru zh | features/search/SearchPage.svelte |
 | Charitable incorporated organisation |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -3156,6 +3156,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You were mentioned. |  | ar bn es fr hi id pt ru zh | domain/notifications.ts |
 | You were ticked off as having received one. If you didn’t, this keeps you on the list. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | You withdrew. You can volunteer again any time. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| You'll be asked next. Only you and the other person can hear the call. |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
 | You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. / You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. | `{n}` | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the board straight away. To come back, volunteer again. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the candidates list. You can volunteer again later. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
@@ -3205,7 +3206,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your own things, plus a share of what’s public. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your phone downloads it and asks you to confirm. |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call. |  | ar bn es fr hi id pt ru zh | features/account/LockScreenOffer.svelte |
-| Your phone will ask next. Calls go straight between you and the other person. |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
 | Your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte, features/projects/discussions/EditSpace.svelte |
 | Your post is up |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |
 | Your posts, projects and private chats, and what you opened. |  | ar bn es fr hi id pt ru zh | features/network/PhoneStorage.svelte |

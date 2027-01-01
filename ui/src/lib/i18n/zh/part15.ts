@@ -15,8 +15,8 @@ export const part15: Record<string, Entry> = {
   'Allow your microphone for calls': '允许在通话中使用麦克风',
   "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.":
     '请在浏览器设置中允许此网站使用麦克风（地址栏旁的图标，或网站设置），然后重新拨打。',
-  'Your phone will ask next. Calls go straight between you and the other person.':
-    '接下来手机会询问你。通话直接在你和对方之间进行。',
+  "You'll be asked next. Only you and the other person can hear the call.":
+    '接下来会请求你的许可。只有你和对方能听到通话。',
   OK: '好',
   'Allow microphone': '允许使用麦克风',
   'Only call directly': '仅直接通话',

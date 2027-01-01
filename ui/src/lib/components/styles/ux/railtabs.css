@@ -19,7 +19,8 @@
    raised white pill, each label with its count beside it. */
 .right-rail .rail-tabs-panel .rail-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* As wide as their words: in three equal parts "Coming up" was cut off. */
+  grid-template-columns: repeat(3, minmax(0, auto));
   gap: 4px;
   padding: 4px;
   border-radius: 16px;
