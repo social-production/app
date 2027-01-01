@@ -16,7 +16,10 @@ const secs = (from) => ((Date.now() - from) / 1000).toFixed(1);
 const asked = async () => {
   const lines = await app.js('const t = window.asked ?? []; window.asked = []; return t;');
   const ms = (line) => Number(line.split(' ').at(-1));
-  return lines.sort((a, b) => ms(b) - ms(a)).slice(0, 14).join(' | ');
+  return lines
+    .sort((a, b) => ms(b) - ms(a))
+    .slice(0, 14)
+    .join(' | ');
 };
 try {
   await app.signedIn('true');
@@ -32,17 +35,38 @@ try {
     await app.js(`window.asked = []; const w = console.warn;
       console.warn = (...a) => { if (String(a[0]).startsWith('[sp-trace]')) window.asked.push(String(a[0]).slice(11)); w(...a); };`);
     let from = Date.now();
-    await app.until('the Message button', `return document.querySelector('a[href*="/messages?to="]')`, 120_000);
+    await app.until(
+      'the Message button',
+      `return document.querySelector('a[href*="/messages?to="]')`,
+      120_000,
+    );
     log(`round ${round}: the profile shows after ${secs(from)} s:`, await asked());
     from = Date.now();
     await app.js(`document.querySelector('a[href*="/messages?to="]').click()`);
-    await app.until('the empty chat', `return document.body.innerText.includes('No messages here yet')`, 120_000);
+    await app.until(
+      'the empty chat',
+      `return document.body.innerText.includes('No messages here yet')`,
+      120_000,
+    );
     log(`round ${round}: the empty chat opens after ${secs(from)} s:`, await asked());
     await app.fill('Write a message...', 'Hello there');
-    await app.js(`const s = () => [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'Send' || b.innerText.trim() === 'Send'); setTimeout(() => s()?.click(), 200)`);
+    await app.js(
+      `const s = () => [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'Send' || b.innerText.trim() === 'Send'); setTimeout(() => s()?.click(), 200)`,
+    );
     from = Date.now();
-    const there = page.getByText('Hello there').first().waitFor({ timeout: 120_000 }).then(() => secs(from), () => 'never');
-    await app.until('the chat', `return location.search.includes('conversation=') && /Call /.test([...document.querySelectorAll('button')].map((b) => b.getAttribute('aria-label')).join())`, 180_000);
+    const there = page
+      .getByText('Hello there')
+      .first()
+      .waitFor({ timeout: 120_000 })
+      .then(
+        () => secs(from),
+        () => 'never',
+      );
+    await app.until(
+      'the chat',
+      `return location.search.includes('conversation=') && /Call /.test([...document.querySelectorAll('button')].map((b) => b.getAttribute('aria-label')).join())`,
+      180_000,
+    );
     log(`round ${round}: the first message stands after ${secs(from)} s:`, await asked());
     log(`round ${round}: ${bob}'s open list shows it after ${await there} s`);
     assert.notEqual(await there, 'never');

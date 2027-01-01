@@ -15,6 +15,7 @@ jobs:
           U=$(curl -sL https://github.com/social-production/app/releases/download/desktop-latest/latest.json | jq -r '.platforms["linux-x86_64"].url')
           echo "$U"; curl -sL -o app.AppImage "$U"; chmod +x app.AppImage; ./app.AppImage --appimage-extract >/dev/null; ls squashfs-root/usr/bin
       - run: |
+          export XDG_DATA_HOME=$RUNNER_TEMP/new-here; mkdir -p "$XDG_DATA_HOME"
           dbus-run-session xvfb-run -a bash -c '
             tauri-driver & driver=$!
             sleep 2
