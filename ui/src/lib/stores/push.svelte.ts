@@ -100,6 +100,20 @@ export async function loadPush(): Promise<void> {
   push.on = push.where === 'browser' && (await pushIsOn().catch(() => false));
 }
 
+/** Reads it now and each time somebody is back from the phone's own settings, where a permission may
+ * have changed. Android's page comes into view again without always getting the focus (a real phone,
+ * 1 Jan 2027: calls on the lock screen stayed Off once allowed). Returns the clean-up. */
+export function watchPush(): () => void {
+  const again = (): void => void (document.hidden || loadPush());
+  again();
+  window.addEventListener('focus', again);
+  document.addEventListener('visibilitychange', again);
+  return () => {
+    window.removeEventListener('focus', again);
+    document.removeEventListener('visibilitychange', again);
+  };
+}
+
 /**
  * A notice reached the desktop app (ADR 0108): the OS shows it when the window isn't in front,
  * its category is on and the switch is on. In front, the bell already shows it.

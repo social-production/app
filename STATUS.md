@@ -31,8 +31,9 @@ and continue from Next."
 | Pulling the calendar down does nothing | its month and week count as owning every swipe, but only turn sideways | only the side panels leave them alone (`railSwipe.ts`) | `pull-to-reload.mjs`, "month" |
 | Android's Back from the map skips the page | the map isn't a page of its own and Back didn't know it was open | Back closes the map first (`androidBack.ts`) | `phone-back.mjs` |
 | "Sign in / Sign up" for somebody signed in, and the + arriving late | the bars waited for the connection | they go by who is signed in on the device (`signedInHere`) | `coming-back.mjs` |
+| "Show calls on the lock screen" stays Off after allowing it on Android's page | Settings looked again only when the page got the focus, which Android's page doesn't always send | also when it comes into view (`watchPush`) | `pushAgain` fails before; not on a phone |
 | A chat in a large window scrolls, with the message box cut off (also seen by the owner) | its height left out the top bar and the page's margins | as tall as the room (`ux/chathead.css`); the side column's sideways scrollbar went too | `messages.mjs` at 1920 and 1280 px |
-| Calls between two networks are silent for the first 8 to 9 s (both on the seed's relay, 0.38 s round trip) | partly read from the code, not measured: a direct way gets 2 s, but that is looked at every 2.5 s (`callPath.ts`), and only then the relay is asked for a place | none yet: **after these fixes**, in the lab (`tests/net/calls.mjs`) | |
+| Calls between two networks are silent for the first 8 to 9 s, heard by the owner too (both on the seed's relay, 0.38 s round trip) | partly read from the code, not measured: a direct way gets 2 s, but that is looked at every 2.5 s (`callPath.ts`), and only then the relay is asked for a place | none yet: **after these fixes**, in the lab (`tests/net/calls.mjs`) | |
 | A call that finds no way shows raw codes on the website, and nothing about the other side's "Only call directly" | the codes were for the owner's photographs | none yet, with the one above | |
 | The Linux app opens in 4.5 s, goal 3 | not looked at yet | none yet | |
 
