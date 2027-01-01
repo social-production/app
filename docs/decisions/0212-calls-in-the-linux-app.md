@@ -1,6 +1,6 @@
 # 0212. The Linux app brings its own call engine
 
-Status: **proposed** (2027-01-01; accepted once the real app has called a browser). Native and UI only: no DNA hash change, no reset.
+Status: **accepted** (2027-01-01). Native and UI only: no DNA hash change, no reset.
 Builds on [0050](./0050-voice-calls-direct-signals.md), [0201](./0201-a-relay-for-calls.md) and [0209](./0209-members-computers-pass-calls-on.md).
 
 ## Context
@@ -19,11 +19,15 @@ setting on (2.52.6). Windows, Mac, Android and all browsers bring their own. The
   call fails and the app goes on. Its crate is outside the workspace, because its build downloads the engine from LiveKit's GitHub release; only
   `desktop.yml` and `linux-calls.yml` build it.
 
-## Checked
-- `.github/workflows/linux-calls.yml`: the bare engine on a call with Chromium, with made-up sound devices: sound both ways, and its echo.
-- `tests/desktop/answers-call.mjs`, in `desktop.yml`: the same with the real app, and with the AppImage people download.
-- `tests/ui/callEngine.test.mjs`: the page's call code on the engine.
+## Checked (GitHub's computers, made-up sound devices, 1 Jan 2027)
+- `tests/desktop/calls.mjs`, two accounts on the live network: a browser calls the real app (1.2 s from Accept to the running timer), then the app calls
+  the browser, which may use nothing but the relay. Sound measured both ways each time.
+- `services/call_engine/call.mjs`, with the bare engine (`linux-calls.yml`, minutes), the real app and the AppImage people download (`desktop.yml`): sound
+  both ways, and with the speaker beside the microphone no more echo than a browser leaves: 4 calls of 4, from the first seconds.
+  With a beep each second instead of speech the engine learned the echo in only 2 calls of 4 (a browser in 4): tests use speech.
+- `tests/ui/callEngine.test.mjs`: the page's call code on the engine, also when the engine stops in the middle.
 
 ## Consequences
-- The Linux download grows. The engine's security fixes come with LiveKit's releases, so its version needs looking at with each of ours.
+- The AppImage grows by 8 MB, to 165. The engine isn't started before the first call, so the app's start is the same.
+- The engine's security fixes come with LiveKit's releases, so its version needs looking at with each of ours.
 - Not tried yet: a real microphone and speaker.

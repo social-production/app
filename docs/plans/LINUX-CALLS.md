@@ -1,5 +1,7 @@
 # Calls in the Linux app (owner, 1 Jan 2027: before the launch)
 
+**Done, 1 Jan 2027: [ADR 0212](../decisions/0212-calls-in-the-linux-app.md).** The first way below, as a program of its own beside the app. Left: a real microphone (the owner's PC).
+
 The Linux app shows the same pages as the others through the system's WebKit, and that one has no calls
 in it (`RTCPeerConnection` is missing with every setting on; tried with 2.52.6). Windows, Mac, Android and
 every browser bring their own. So the Linux app gets its own engine, in `native/`, Linux only.
