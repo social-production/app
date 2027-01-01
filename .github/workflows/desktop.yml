@@ -117,9 +117,10 @@ jobs:
       - name: The call engine's libraries and a made-up sound card
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get -o Acquire::Retries=5 install -y clang lld libglib2.0-dev libdrm-dev libgbm-dev \
+          sudo apt-get -o Acquire::Retries=5 install -y libglib2.0-dev libdrm-dev libgbm-dev \
             libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev libxext-dev \
             pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg espeak-ng
+          bash scripts/call-engine-clang.sh
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -177,7 +178,7 @@ jobs:
       - name: The Linux app's call engine (ADR 0212)
         if: runner.os == 'Linux'
         run: |
-          cargo build --release --locked --manifest-path services/call_engine/Cargo.toml
+          CC=clang-21 CXX=clang++-21 cargo build --release --locked --manifest-path services/call_engine/Cargo.toml
           built=services/call_engine/target/release/call-engine
           strip "$built"; ls -l "$built"
           cp "$built" target/release/

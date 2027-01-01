@@ -16,6 +16,7 @@ Status: accepted (2027-01-01). No DNA hash change, no reset, no new design. Chan
 ## Decision
 - **Linux is built on `ubuntu-24.04`**, named, not "latest". `tests/desktop/oldest-linux.mjs` reads what every program and
   library in the AppImage needs and fails above 2.39 (Ubuntu 24.04, Mint 22, Debian 13, Fedora 40). GitHub's cache is kept by system.
+  The call engine (ADR 0212) needs clang 21, which comes from LLVM's own packages (`scripts/call-engine-clang.sh`).
 - **The window opens first.** The plugin is there from the start (`init_deferred`) and the node starts beside the window once a server is
   chosen (`start_node` in `native/src/lib.rs`), on computers and phones. What a page asks of the node waits for it, as since ADR 0207.
 - **The first server in the list that answers is taken at once** (`servers::first_healthy`). One further up is still waited for, 4 s at most.
