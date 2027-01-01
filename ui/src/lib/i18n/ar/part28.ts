@@ -187,4 +187,6 @@ export const part28: Record<string, Entry> = {
     'الرسائل الجديدة في دردشاتك المباشرة والجماعية. الدردشات المكتومة تبقى صامتة.',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     'يحتاج هاتفك إلى موافقتك مرة واحدة. وحتى ذلك الحين يرن الهاتف المقفل، لكنه يعرض رسالة صغيرة فقط بدلاً من المكالمة.',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'لا يمكن إجراء المكالمات من هذا التطبيق بعد. افتح Social Production في متصفحك للاتصال.',
 };

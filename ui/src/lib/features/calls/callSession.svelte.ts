@@ -1,7 +1,8 @@
 import { t } from '#lib/i18n/index.ts';
 import { CallerRing, CONNECT_MS, INVITE_REPEAT_MS, RING_MAX_MS } from '#lib/domain/callTiming.ts';
-import { micReady, micWorked } from './micPrimer.svelte.ts';
+import { micReady, micWorked, whyNot } from './micPrimer.svelte.ts';
 import {
+  canCall,
   idleView,
   type CallChannel,
   type CallEnvelope,
@@ -182,7 +183,7 @@ export class CallSession {
     if (peer) rememberPeer(conversationId, peer);
     this.connect();
     if (isLive(this.view.phase)) return;
-    if (!(await micReady())) return;
+    if (canCall() && !(await micReady())) return;
     const callId = crypto.randomUUID();
     const attempt = this.attempt;
     this.role = 'caller';
@@ -191,7 +192,7 @@ export class CallSession {
       await this.ensureMedia();
     } catch {
       // Nothing rang, so this isn't a missed call; leave no call line in the chat.
-      this.reset('ended', t('Microphone unavailable. Allow microphone access to call.'), false);
+      this.reset('ended', whyNot(), false);
       return;
     }
     if (attempt !== this.attempt) return;

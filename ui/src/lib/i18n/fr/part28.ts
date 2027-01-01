@@ -168,4 +168,6 @@ export const part28: Record<string, Entry> = {
     'Nouveaux messages dans vos conversations directes et de groupe. Les conversations en sourdine restent silencieuses.',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     'Votre téléphone a besoin de votre accord une fois. En attendant, un téléphone verrouillé sonne, mais n’affiche qu’un petit message au lieu de l’appel.',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'Cette application ne permet pas encore d’appeler. Ouvrez Social Production dans votre navigateur pour appeler.',
 };

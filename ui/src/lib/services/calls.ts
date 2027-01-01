@@ -1,4 +1,5 @@
 import {
+  canCall,
   CALL_PAYLOAD_MAX,
   CALL_SIGNAL_TYPES,
   maySignal,
@@ -120,8 +121,11 @@ async function deliver(envelope: CallEnvelope): Promise<void> {
 
 /** Start taking calls: grant other nodes the right to signal this inbox, then listen. */
 export function openCallChannel(onEnvelope: (envelope: CallEnvelope) => void): CallChannel {
-  void acceptSignals().catch(() => undefined);
-  const stop = onSignal((from, data) => void receive(from, data, onEnvelope).catch(() => {}));
+  // A device that can't call doesn't ring: answering there would end the call for the person's phone.
+  if (canCall()) void acceptSignals().catch(() => undefined);
+  const stop = !canCall()
+    ? () => undefined
+    : onSignal((from, data) => void receive(from, data, onEnvelope).catch(() => {}));
   return {
     send(envelope) {
       void deliver(envelope).catch(() => undefined);

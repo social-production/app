@@ -1350,7 +1350,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Messages tabs |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte |
 | Messages you sent stay with the people you sent them to. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Microphone unavailable |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
-| Microphone unavailable. Allow microphone access to call. |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
+| Microphone unavailable. Allow microphone access to call. |  | ar bn es fr hi id pt ru zh | features/calls/micPrimer.svelte.ts |
 | Mine |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
 | Missed call |  | ar bn es fr hi id pt ru zh | domain/callText.ts, services/callNotices.ts, services/callers.ts |
 | Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
@@ -2658,6 +2658,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This account was deactivated, so it can no longer sign in. |  | ar bn es fr hi id pt ru zh | services/errors.ts |
 | This account was deleted. Its votes, and projects others are in, stay. |  | ar bn es fr hi id pt ru zh | components/people/standing.ts |
 | This activity was scheduled directly on the project calendar. |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
+| This app can't make calls yet. Open Social Production in your browser to call. |  | ar bn es fr hi id pt ru zh | features/calls/micPrimer.svelte.ts |
 | This browser can't share your location. Search for a place instead. |  | ar bn es fr hi id pt ru zh | domain/defaultLocation.ts |
 | This browser cannot crop images. |  | ar bn es fr hi id pt ru zh | components/overlay/cropMath.ts |
 | This browser cannot resize images. |  | ar bn es fr hi id pt ru zh | components/people/avatar.ts |

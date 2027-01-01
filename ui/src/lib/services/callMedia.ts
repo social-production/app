@@ -89,6 +89,8 @@ class PeerAudio implements CallMedia {
   private steps: number[] = [];
   private readonly recorder: PathRecorder;
   private stopped = false;
+  /** The next try is the first through a relay. */
+  private relayNew = false;
   /** The Android app: what the Speaker button says. */
   private loud = false;
 
@@ -175,7 +177,9 @@ class PeerAudio implements CallMedia {
   private newTry(caller: boolean, round: number): void {
     this.mine = [];
     this.theirs = new Map();
-    this.steps = guesses(caller, round);
+    // Beside a hundred guessed ways, the relay waited seconds for its turn.
+    this.steps = this.relayNew ? [] : guesses(caller, round);
+    this.relayNew = false;
   }
 
   async createOffer(round = 0): Promise<RTCSessionDescriptionInit> {
@@ -218,6 +222,7 @@ class PeerAudio implements CallMedia {
   }
 
   useRelay(relay: RTCIceServer): void {
+    this.relayNew = true;
     const iceServers = [...this.iceServers, relay];
     this.peer.setConfiguration({ ...this.peer.getConfiguration(), iceServers });
   }

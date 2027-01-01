@@ -104,6 +104,15 @@ await bob.goBack();
 await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 1500 });
 log('Home again: its cards at once');
 
+// The tabs still switch on a feed that was left and came back (a real phone, 1 Jan 2027: stuck on Home).
+for (const scope of ['Region', 'Global', 'Home']) {
+  const tab = bob.locator('.feed-tablist').getByRole('tab', { name: scope });
+  await tab.click();
+  assert.equal(await tab.getAttribute('aria-selected'), 'true', `${scope} shows once tapped`);
+}
+await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 20_000 });
+log('Region, Global and Home switch after coming back');
+
 // Reloading asks for the newest posts: no button.
 await post(ann, `Even fresher ${stamp}`);
 for (let i = 0; ; i++) {
@@ -114,17 +123,29 @@ for (let i = 0; ; i++) {
 }
 log('a reload brings the newest posts');
 
+/** A signed-in person's bars, on a computer and on a phone: no "Sign in", and the + in its place. */
+async function barsAreTheirs(when) {
+  const size = bob.viewportSize();
+  await bob.setViewportSize({ width: 1400, height: 900 });
+  assert.equal(await bob.getByRole('button', { name: 'Sign in / Sign up' }).count(), 0, `${when}: no Sign in`);
+  await bob.setViewportSize({ width: 390, height: 844 });
+  await bob.locator('.mobile-bottom-nav').getByRole('button', { name: 'Create' }).waitFor({ timeout: 2000 });
+  await bob.setViewportSize(size);
+}
+
 // A fresh start whose server never answers still opens on the last feed.
 await bob.route('**/localhost:8080/**', (route) => route.abort());
 await bob.routeWebSocket(/localhost:8080/, () => {});
 await bob.goto(BASE);
 await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 5000 });
 assert.equal(await bob.locator('.shell[data-signed-in="true"]').count(), 0, 'before the connection');
+await barsAreTheirs('before the connection');
 log('a fresh start opens on the last feed');
 // The app gives up on the server after about 7 s: the feed stays.
 await bob.waitForTimeout(9000);
 assert.ok(await bob.getByText(`Fresh news ${stamp}`).count(), 'offline: the last feed stays');
 assert.equal(await bob.getByText("The feed didn't load").count(), 0);
+await barsAreTheirs('offline');
 log('offline: it stays');
 await bob.unrouteAll();
 

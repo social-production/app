@@ -154,6 +154,9 @@
 <style>
   .rail-ux {
     display: grid;
+    /* Never wider than the column: it got a sideways scrollbar (Linux app, 1 Jan 2027). */
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: 6px;
   }
 
@@ -194,6 +197,7 @@
     color: var(--text-main);
     font: inherit;
     font-size: 14.5px;
+    text-overflow: ellipsis;
   }
 
   .invite-count {

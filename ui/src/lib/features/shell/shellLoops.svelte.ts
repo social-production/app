@@ -20,8 +20,9 @@ import { activityRail, forgetRailCopies, useRailViewer } from '#lib/stores/activ
 import { forgetFeedCopies } from '#lib/stores/feedCopies.ts';
 import { forgetNotificationCopies } from '#lib/stores/notificationCopies.ts';
 import { dropPageCopies } from '#lib/stores/pageCopies.ts';
-import { connection } from '#lib/stores/connection.svelte.ts';
+import { connection, personHere } from '#lib/stores/connection.svelte.ts';
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
+import { knownName } from '#lib/services/nameBook.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
 
 import { refreshActivityRail, startActivityRail } from './activityRailLoop.ts';
@@ -116,7 +117,20 @@ export function startShellLoops(): void {
 
   $effect(() => settleBootSplash(connection.current.status, pageGate.closed));
   $effect(showDeactivatedReason);
-  // Your own name and picture for the top bar and More sheet.
+  showViewer();
+  $effect(() => {
+    const current = connection.current;
+    if (current.status !== 'connected') return;
+    return whole(DEVICES_AFTER_MS, () => watchDeactivated(current.agent));
+  });
+}
+
+/** Your own name and picture for the top bar and More sheet: the name this device kept until then. */
+function showViewer(): void {
+  $effect.pre(() => {
+    const kept = knownName(personHere());
+    if (kept && !untrack(() => viewer.name)) viewer.name = kept;
+  });
   $effect(() => {
     const current = connection.current;
     if (current.status !== 'connected') return;
@@ -126,6 +140,5 @@ export function startShellLoops(): void {
       .then(({ profile: me }) =>
         Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
       );
-    return whole(DEVICES_AFTER_MS, () => watchDeactivated(current.agent));
   });
 }

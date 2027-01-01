@@ -68,6 +68,25 @@ await bubble(ann, hello).waitFor({ timeout: 60_000 });
 assert.equal(await ann.locator('.identity-title').innerText(), bobName, 'the header names Bob');
 await receipt(ann, hello).waitFor({ timeout: 30_000 });
 assert.equal(await receipt(ann, hello).getAttribute('aria-label'), 'Delivered', 'one tick: sent');
+// On a computer the open chat fills its room and no more: the message box stays whole and the page
+// around it doesn't scroll (owner, 1 Jan 2027).
+for (const size of [{ width: 1920, height: 1006 }, { width: 1280, height: 720 }]) {
+  await ann.setViewportSize(size);
+  await ann.waitForTimeout(800);
+  const room = await ann.evaluate(() => {
+    const main = document.querySelector('.main-content');
+    const rail = document.querySelector('.left-rail');
+    return {
+      over: main.scrollHeight - main.clientHeight,
+      below: document.querySelector('.messages-shell').getBoundingClientRect().bottom - innerHeight,
+      rail: rail.scrollWidth - rail.clientWidth,
+    };
+  });
+  await ann.screenshot({ path: `${out}/desktop${size.width}-chat.png` });
+  assert.ok(room.over <= 0 && room.below <= 0, `the chat fits at ${size.width} px: ${JSON.stringify(room)}`);
+  assert.ok(room.rail <= 0, `the side column doesn't scroll sideways: ${JSON.stringify(room)}`);
+}
+await ann.setViewportSize(phone);
 await ann.screenshot({ path: `${out}/phone390-dm.png` });
 log('ann messaged bob from his profile');
 

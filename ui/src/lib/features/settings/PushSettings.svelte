@@ -4,7 +4,7 @@
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
   import {
     allowFullScreenCalls,
-    loadPush,
+    watchPush,
     push,
     setPushDetails,
     setPushOn,
@@ -12,13 +12,7 @@
   } from '#lib/stores/push.svelte.ts';
 
   /** Push notifications on this device (ADR 0108), under the categories they follow. */
-  $effect(() => {
-    void loadPush();
-    // Back from the phone's own settings, where a permission may have changed.
-    const again = (): void => void loadPush();
-    window.addEventListener('focus', again);
-    return () => window.removeEventListener('focus', again);
-  });
+  $effect(watchPush);
 
   const pushNote = $derived(
     push.where === 'browser'

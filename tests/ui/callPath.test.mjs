@@ -47,7 +47,7 @@ fake(
 fake("#lib/services/messages.ts", `export const logChatCall = async () => {};`);
 fake(
   "#lib/features/calls/micPrimer.svelte.ts",
-  `export const micReady = async () => true; export const micWorked = () => {};`,
+  `export const micReady = async () => true; export const micWorked = () => {}; export const whyNot = () => '';`,
 );
 fake(
   "#lib/services/callMedia.ts",
@@ -259,6 +259,17 @@ test("with a relay: direct first, and after a moment both sides try again with i
     [ann.view.callId, ann.view.callId],
     "each asks once, for the same call",
   );
+  assert.equal(sound(), true);
+});
+
+test("the direct way gets two seconds, not until the next time something is said again", async () => {
+  net.relay = () => ({ urls: "turn:x" });
+  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  await talk();
+  await pass(0.75);
+  assert.equal(net.media[0].round, 0, "it may still come");
+  await pass(0.75);
+  assert.equal(count("ann offer"), 2);
   assert.equal(sound(), true);
 });
 

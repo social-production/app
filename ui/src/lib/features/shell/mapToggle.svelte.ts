@@ -23,6 +23,10 @@ export class MapToggle {
       untrack(() => this.close());
     });
     $effect(() => {
+      // Closed from elsewhere: Android's Back (androidBack.ts).
+      if (!mapFocus.open) untrack(() => this.close());
+    });
+    $effect(() => {
       if (mapFocus.request && !route().mapPage) untrack(() => !this.open && this.toggle());
     });
   }

@@ -164,4 +164,6 @@ export const part28: Record<string, Entry> = {
     'Pesan baru di obrolan langsung dan grup Anda. Obrolan yang dibisukan tetap senyap.',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     'Ponsel Anda perlu izin Anda satu kali. Sebelum itu, ponsel yang terkunci berdering, tetapi hanya menampilkan pesan kecil, bukan panggilannya.',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'Aplikasi ini belum bisa melakukan panggilan. Buka Social Production di browser Anda untuk menelepon.',
 };

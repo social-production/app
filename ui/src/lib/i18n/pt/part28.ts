@@ -166,4 +166,6 @@ export const part28: Record<string, Entry> = {
     'Mensagens novas nas suas conversas diretas e em grupo. Conversas silenciadas não avisam.',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     'Seu telefone precisa da sua permissão uma vez. Até lá, com a tela bloqueada, ele toca, mas mostra só uma pequena mensagem em vez da chamada.',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'Este aplicativo ainda não faz chamadas. Abra o Social Production no seu navegador para ligar.',
 };

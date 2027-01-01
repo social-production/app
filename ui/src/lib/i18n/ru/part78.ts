@@ -176,4 +176,6 @@ export const part78: Record<string, Entry> = {
   'Check your connection, then try again.': 'Проверьте подключение и попробуйте ещё раз.',
   'This device already has an account. Close the app and open it again.':
     'На этом устройстве уже есть аккаунт. Закройте приложение и откройте его снова.',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'Это приложение пока не поддерживает звонки. Чтобы позвонить, откройте Social Production в браузере.',
 };

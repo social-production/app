@@ -16,3 +16,10 @@ export function personHere(): string {
   if (current.status === 'connected') return current.agent;
   return current.status === 'connecting' ? (rememberedAccount() ?? '') : '';
 }
+
+/** Somebody is signed in on this device, also while it has no connection: the bars stay theirs and
+ * never offer to sign in (a real computer, 1 Jan 2027: "Sign in" for its first 9 s). */
+export function signedInHere(): boolean {
+  const { status } = connection.current;
+  return status === 'connected' || (status !== 'signed-out' && !!rememberedAccount());
+}

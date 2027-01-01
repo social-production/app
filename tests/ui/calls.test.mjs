@@ -45,7 +45,7 @@ fake(
 );
 fake('#lib/services/callRelay.ts', `export const callRelay = async (id) => globalThis.net.relay?.(id) ?? null; export const memberRelays = async () => []; export const relayAnswers = async () => false; export const relayServer = async () => null;`);
 fake('#lib/services/messages.ts', `export const logChatCall = async (chat, id, outcome) => { globalThis.net.lines.push(outcome); };`);
-fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true; export const micWorked = () => {};`);
+fake('#lib/features/calls/micPrimer.svelte.ts', `export const micReady = async () => true; export const micWorked = () => {}; export const whyNot = () => '';`);
 
 const { CallSession } = await import('../../ui/src/lib/features/calls/callSession.svelte.ts');
 

@@ -27,7 +27,9 @@ const SLANT = 1.5;
 const QUICK_MS = 700;
 
 const OWNS_SWIPES =
-  'input, textarea, select, [contenteditable="true"], .photo-viewer, .map-panel, .map-overlay, [aria-modal="true"], [data-own-swipe]';
+  'input, textarea, select, [contenteditable="true"], .photo-viewer, .map-panel, .map-overlay, [aria-modal="true"]';
+/** Weeks and months turn with a sideways swipe of their own; a pull down on them is the page's. */
+const TURNS = '[data-own-swipe]';
 
 function scrollsSideways(el: Element): boolean {
   if (el.scrollWidth <= el.clientWidth + 1) return false;
@@ -35,7 +37,7 @@ function scrollsSideways(el: Element): boolean {
   return overflow === 'auto' || overflow === 'scroll';
 }
 
-/** Whether a touch starting on `target` belongs to something else. */
+/** Whether a touch starting on `target` belongs to something else, whichever way it goes. */
 export function ownedElsewhere(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return true;
   if (target.closest(OWNS_SWIPES)) return true;
@@ -44,6 +46,9 @@ export function ownedElsewhere(target: EventTarget | null): boolean {
   }
   return document.querySelector('[aria-modal="true"], .photo-viewer') !== null;
 }
+
+const turns = (target: EventTarget | null): boolean =>
+  target instanceof Element && !!target.closest(TURNS);
 
 /** What a finished swipe of `dx` should do, given which rail is open. */
 export function swipeAction(
@@ -62,7 +67,11 @@ export function railSwipe(state: () => RailSwipeState, actions: RailSwipeActions
   const down = (event: TouchEvent): void => {
     const [touch] = event.touches;
     start =
-      event.touches.length === 1 && touch && state().on && !ownedElsewhere(event.target)
+      event.touches.length === 1 &&
+      touch &&
+      state().on &&
+      !turns(event.target) &&
+      !ownedElsewhere(event.target)
         ? { x: touch.clientX, y: touch.clientY, at: event.timeStamp }
         : null;
   };
