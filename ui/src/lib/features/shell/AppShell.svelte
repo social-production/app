@@ -12,7 +12,7 @@
   import { appearance, setAppearance } from '#lib/stores/appearance.svelte.ts';
   import '#lib/stores/displayZone.svelte.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
-  import { connection, personHere } from '#lib/stores/connection.svelte.ts';
+  import { connection, signedInHere } from '#lib/stores/connection.svelte.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
   import { myScopes } from '#lib/stores/myScopes.svelte.ts';
   import { openSearch } from '#lib/stores/searchOverlay.svelte.ts';
@@ -68,8 +68,8 @@
   );
 
   const signedIn = $derived(connection.current.status === 'connected');
-  // Whoever was signed in last, before the connection is made: the bars show theirs from the start.
-  const here = $derived(!!personHere());
+  // The bars are theirs from the start, before the connection is made.
+  const here = $derived(signedInHere());
   // web's isAuthSurface: onboarding shows only the brand (no rails, bottom nav or "+").
   const authSurface = $derived(page.url.pathname === '/onboarding');
   const topbarHeight = $derived(compact ? 52 : 53);

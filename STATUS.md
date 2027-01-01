@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-30; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2027-01-01; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -19,8 +19,12 @@ and continue from Next."
 - **Live** (#664, 31 Dec, 10:05 am Melbourne, no reset): a chat reopened from closed shows about 0.3 to 0.4 s sooner; the calendar shows whole the first time on a device (it said "Loading your plans…" and filled in), doesn't jump when other pages' styles arrive, and a pull on it always asks (in its first 5 s it asked nothing). **No notifications summary after all:** measured as people use it, the page reopens in 1.2 s and opens from the feed in 0.35 s; only the first opening ever on a device is slow (`docs/plans/SPEED.md`, "Reopened from closed").
 - **Next:** a project page's own work on the phone; notifications' first opening for somebody in 64 spaces only if the owner wants it (a large change to the server).
 - **Browser test that can't pass here:** `early-start.mjs` (`vite preview` serves an index without the early script; the live site has it). `message-notices.mjs` needs a debug build of the gateway: only that pushes to localhost.
-- **Needs the owner's PC:** the last three parts of the fake data (borrowing); the merge they waited for is live.
-- **Not tried:** a real phone, Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
+- **The fake data is all in:** its last three parts (borrowing) have been live since 28 Dec; the PC's log says so. Don't run `scripts/demo-data.sh` again for them.
+- **Now (1 Jan): real devices.** A session on the owner's PC tests the Android phone and the Linux app and writes `docs/plans/REAL_DEVICE_TESTS.md` on `claude/real-device-tests`. **Nothing is merged until the owner or that session says testing is done** (a merge restarts the live site). First results: updating keeps you signed in, the phone shows its feed 2 s after opening, the feed's columns, width and cards work. Faults, fixed on `claude/real-device-fixes`, not live:
+  - **Home, Global and Region stopped switching** once you had left the feed and come back, on every device (shown on the live site at 390 px too). The feed outlives its page, and Svelte freezes what it worked out inside a page that is gone; `feedKeep.svelte.ts` makes it outside (`tests/ui/feedKeep.test.mjs`, `coming-back.mjs`).
+  - **"Sign in / Sign up" for somebody signed in**, and the + arriving seconds after the rest of the bar: the bars waited for the connection. They now go by who is signed in on the device, also while it is offline (`signedInHere`).
+  - **Not explained yet:** three starts of the Linux app where the feed wasn't there within 12 s (4.4 to 4.7 s in the four after).
+- **Not tried:** Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
 
 | # | Problem | Cause | Fix | Tested | Live |
