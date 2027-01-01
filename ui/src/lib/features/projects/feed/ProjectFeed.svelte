@@ -103,11 +103,12 @@
   // A fresh start opens on the last feed this device showed, before the connection is made.
   const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
   const reloaded = nav?.type === 'reload';
+  const tab = (): string => `${feed.scope}:${feed.audience}`;
   const keeper = (): string => rememberedAccount() ?? 'guest';
   const plain = $derived(!search && !regionLink(page.url.searchParams));
   untrack(() => {
     if (!plain || feed.rows.length > 0) return;
-    const copy = readFeedCopy<HomeFeedCopy>(keeper());
+    const copy = readFeedCopy<HomeFeedCopy>(keeper(), tab());
     const same = copy?.scope === feed.scope && copy.audience === feed.audience;
     if (copy && same && copy.sort === feed.sort && copy.window === feed.window) {
       showCopy(feed, copy);
@@ -115,8 +116,9 @@
     }
   });
   $effect(() => {
-    if (!plain || !hydrated || !feed.settled || feed.error || feed.rows.length === 0) return;
-    saveFeedCopy(keeper(), copyOf(feed));
+    if (!plain || !hydrated || !feed.settled || feed.error) return;
+    // An empty one too: a start on it has nothing to wait for.
+    saveFeedCopy(keeper(), tab(), copyOf(feed));
   });
 
   $effect(() => {
@@ -133,11 +135,14 @@
       const kept = first && feed.settled && feed.signedIn === viewer && feed.shownFor === feedKey();
       first = false;
       feed.shownFor = feedKey();
-      if ((kept || (fromCopy && feed.signedIn === viewer)) && feed.rows.length > 0) {
+      const copied = fromCopy && feed.signedIn === viewer;
+      const empty = feed.rows.length === 0;
+      if (copied || (kept && !empty)) {
         // After SvelteKit puts back the old scroll position, which would undo this.
         if (back) void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
         // Reloading the page asks for the newest posts; opening the app doesn't.
-        pageGate.whenWhole(() => void (fromCopy && reloaded ? news.renew() : news.check(fromCopy)));
+        const now = fromCopy && (reloaded || empty);
+        pageGate.whenWhole(() => void (now ? news.renew() : news.check(fromCopy)));
         return;
       }
       fromCopy = false;
