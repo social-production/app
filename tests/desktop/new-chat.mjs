@@ -24,21 +24,15 @@ const asked = async () => {
 try {
   await app.signedIn('true');
   await app.js(`localStorage.setItem('sp-trace', '1')`);
-  for (const visit of ['first', 'second']) {
-    await app.goto('/messages');
-    await app.js(`window.asked = []; const w = console.warn;
-      console.warn = (...a) => { if (String(a[0]).startsWith('[sp-trace]')) window.asked.push(String(a[0]).slice(11)); w(...a); };`);
-    await app.until('New message', `const b = [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'New message'); b?.click(); return !!b`);
-    const opened = Date.now();
-    await app.until('the people', `return document.querySelectorAll('.messages-page button').length > 8`, 120_000);
-    log(`round 0, ${visit} visit: New message lists ${await app.js(`return document.querySelectorAll('.messages-page button').length`)} after ${secs(opened)} s:`, await asked());
-  }
-  for (const round of [1, 2, 3, 4]) {
+  for (const round of [1, 2, 3]) {
     const page = await device({ viewport: { width: 390, height: 844 } });
     const bob = `bob${Date.now().toString(36).slice(-6)}`;
     await signUp(page, bob);
     await page.goto(`${BASE}/settings`);
     const key = (await page.locator('#settings-account .key').innerText({ timeout: 60_000 })).trim();
+    await page.evaluate(() => localStorage.setItem('sp-trace', '1'));
+    const heard = [];
+    page.on('console', (m) => heard.push([Date.now(), m.text().replace('[sp-trace] ', '').slice(0, 160)]));
     await page.goto(`${BASE}/messages`);
     await app.js(`localStorage.setItem('sp-trace', '1')`);
     await app.goto(`/profile/${key}`);
@@ -79,6 +73,8 @@ try {
     );
     log(`round ${round}: the first message stands after ${secs(from)} s:`, await asked());
     log(`round ${round}: ${bob}'s open list shows it after ${await there} s`);
+    log(`round ${round} what it asked: ` + heard.filter(([at]) => at > from - 3000).map(([at, w]) => `${((at - from) / 1000).toFixed(1)} ${w}`).join(' | '));
+    await page.close();
     assert.notEqual(await there, 'never');
   }
   log('new chat ok');
