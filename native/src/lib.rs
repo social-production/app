@@ -119,11 +119,7 @@ pub fn run() {
             update::check_update,
             update::install_update,
         ])
-        .on_page_load(|_, page| {
-            if matches!(page.event(), tauri::webview::PageLoadEvent::Started) {
-                call_engine::hang_up();
-            }
-        })
+        .on_page_load(call_engine::page_loads)
         .setup(|app| {
             steps::reached("the window system runs");
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
@@ -138,7 +134,6 @@ pub fn run() {
             #[cfg(desktop)]
             background::on_event(app, &event);
             if matches!(event, tauri::RunEvent::Exit) {
-                call_engine::hang_up();
                 network::leave(app);
             }
         });

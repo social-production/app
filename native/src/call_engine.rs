@@ -157,7 +157,10 @@ pub async fn call_engine(id: u32, ask: serde_json::Value) -> Result<serde_json::
     engine::ask(id, ask).await
 }
 
-/// The page begins again, or the app closes: no microphone stays open behind it.
-pub fn hang_up() {
-    engine::clear();
+/// The page begins again: no microphone stays open behind it. Nor when the app closes: the engine ends
+/// with its input.
+pub fn page_loads(_: &tauri::Webview, page: &tauri::webview::PageLoadPayload<'_>) {
+    if matches!(page.event(), tauri::webview::PageLoadEvent::Started) {
+        engine::clear();
+    }
 }
