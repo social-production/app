@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  call:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -35,13 +35,42 @@ jobs:
           ls -l target/release/call-engine
           ldd target/release/call-engine
           find target -name 'webrtc-*.zip' -o -name libwebrtc.a | xargs -r sha256sum
-      - run: npm ci --ignore-scripts && npx playwright install chromium
+      - uses: actions/upload-artifact@v4
+        with:
+          name: call-engine
+          path: services/call_engine/target/release/call-engine
+          retention-days: 3
+
+  # Echo is learned anew in each call, and not always equally well: several calls, each on its own computer.
+  call:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        says: [beeps, speech]
+        who: [engine, browser]
+        try: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: call-engine
+          path: built
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils ffmpeg espeak-ng
+          npm ci --ignore-scripts && npx playwright install chromium
       - name: Call
         run: |
+          if [ "${{ matrix.says }}" = speech ]; then
+            espeak-ng -s 150 -f docs/plans/LINUX-CALLS.md -w spoken.wav
+            ffmpeg -loglevel error -i spoken.wav -af loudnorm=I=-20 -ar 48000 -ac 1 speech.wav
+            export SAYS=$PWD/speech.wav
+          fi
+          chmod +x built/call-engine
           pulseaudio --start --exit-idle-time=-1
-          timeout 120 node services/call_engine/call.mjs services/call_engine/answer-engine.mjs services/call_engine/target/release/call-engine
-      - name: The same with a browser, to compare
-        if: always()
-        run: |
-          pulseaudio --kill; sleep 1; pulseaudio --start --exit-idle-time=-1
-          timeout 120 node services/call_engine/call.mjs services/call_engine/answer.mjs
+          answer=(services/call_engine/answer-engine.mjs built/call-engine)
+          [ "${{ matrix.who }}" = engine ] || answer=(services/call_engine/answer.mjs)
+          timeout 120 node services/call_engine/call.mjs "${answer[@]}"

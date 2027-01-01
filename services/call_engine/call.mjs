@@ -1,6 +1,6 @@
 // A call of the bare program (or of the Linux app, tests/desktop/answers-call.mjs) with Chromium, on a computer with made-up sound devices (PulseAudio).
 // Says whether each hears the other, and how much of Chromium's own sound comes back to it as an echo.
-//   node services/call_engine/call.mjs <program> [its arguments]
+//   SAYS=<a WAV file> node services/call_engine/call.mjs <program> [its arguments]
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
@@ -51,6 +51,10 @@ const browser = await chromium.launch({
     "--use-fake-device-for-media-stream",
     "--use-fake-ui-for-media-stream",
     "--mute-audio",
+    // What Chromium says: a recording, or its own beep every second.
+    ...(process.env.SAYS
+      ? [`--use-file-for-fake-audio-capture=${process.env.SAYS}`]
+      : []),
   ],
 });
 const page = await browser.newPage();

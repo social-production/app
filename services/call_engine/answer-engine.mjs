@@ -27,7 +27,7 @@ const id = await ask(0, { do: "open", servers: [], relayOnly: false });
 await ask(id, { do: "microphone" });
 void (async () => {
   for (;;) {
-    const news = await ask(id, { do: "next" });
+    const news = await ask(id, { do: "next" }).catch(() => null); // Closed.
     if (!news) return;
     say(news.candidate ?? news);
   }
