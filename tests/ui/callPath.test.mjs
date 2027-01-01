@@ -238,10 +238,57 @@ test("the browser reports one failure twice: one new try, and one record of it o
   );
 });
 
-test("with a relay: direct first, and after a moment both sides try again with it", async () => {
+/** Before 1 Jan 2027 the seed's relay waited until the direct way had failed; such an app never says
+ * `soon`, and a call with it goes as it did then. */
+const notSoon = (lose) => (who, e, nth) => {
+  delete e.payload?.soon;
+  return lose(who, e, nth);
+};
+const relaysUsed = () => net.media.map((m) => [m.round, m.relays.length]);
+
+test("the seed's relay is there from the first moment, on both sides, asked for once by each", async () => {
   const asked = [];
   net.relay = (id) => (asked.push(id), { urls: "turn:x" });
-  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  const { ann } = await talk();
+  assert.deepEqual(relaysUsed(), [
+    [0, 1],
+    [0, 1],
+  ]);
+  assert.deepEqual(asked, [ann.view.callId, ann.view.callId]);
+  assert.equal(sound(), true);
+  await pass(30);
+  assert.deepEqual(relaysUsed(), [
+    [0, 1],
+    [0, 1],
+  ]);
+});
+
+test("nobody asks the seed before the call is accepted", async () => {
+  const asked = [];
+  net.relay = (id) => (asked.push(id), { urls: "turn:x" });
+  const [ann] = [device("ann"), device("bob")];
+  await ann.placeDirectCall("ann.direct.1", "Bob");
+  await pass(5);
+  assert.deepEqual(asked, []);
+});
+
+test("a seed that doesn't answer holds the call up for a second at most", async () => {
+  net.relay = () => new Promise(() => {});
+  await talk();
+  await pass(0.75);
+  assert.equal(sound(), true);
+  assert.deepEqual(relaysUsed(), [
+    [0, 0],
+    [0, 0],
+  ]);
+});
+
+test("with an app from before: direct first, and after a moment both sides try again with the relay", async () => {
+  const asked = [];
+  net.relay = (id) => (asked.push(id), { urls: "turn:x" });
+  net.lose = notSoon(
+    (who, e) => e.type === "ice" && net.media[0].round === 0,
+  );
   const { ann } = await talk();
   assert.deepEqual(
     net.media.map((m) => m.relays.length),
@@ -264,7 +311,9 @@ test("with a relay: direct first, and after a moment both sides try again with i
 
 test("the direct way gets two seconds, not until the next time something is said again", async () => {
   net.relay = () => ({ urls: "turn:x" });
-  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  net.lose = notSoon(
+    (who, e) => e.type === "ice" && net.media[0].round === 0,
+  );
   await talk();
   await pass(0.75);
   assert.equal(net.media[0].round, 0, "it may still come");
@@ -273,8 +322,9 @@ test("the direct way gets two seconds, not until the next time something is said
   assert.equal(sound(), true);
 });
 
-test("a call that goes direct never uses the relay", async () => {
+test("with an app from before, a call that goes direct never uses the relay", async () => {
   net.relay = () => ({ urls: "turn:x" });
+  net.lose = notSoon(() => false);
   await talk();
   await pass(30);
   assert.deepEqual(
@@ -319,9 +369,9 @@ for (const who of ["ann", "bob"])
     assert.equal(hints[who === "ann" ? 1 : 0], null);
   });
 
-test("switched on during a call: the relay that was asked for is not used", async () => {
+test("switched on during a call: the relay that was asked for and not yet used stays unused", async () => {
   net.relay = () => ({ urls: "turn:x" });
-  net.lose = (who, e) => e.type === "ice";
+  net.lose = notSoon((who, e) => e.type === "ice");
   const { ann } = await talk();
   onlyDirect.on = true;
   try {
@@ -338,7 +388,7 @@ test("switched on during a call: the relay that was asked for is not used", asyn
 });
 
 // Members' own relays (ADR 0209). The two devices share this process, so `net.members` answers the
-// caller first: it reads the list as soon as the seed has none, before the other phone has its offer.
+// callee first: it asks on Accept, before the caller has heard of that.
 const [home, shed] = ["home", "shed"].map((agent) => ({ agent, at: agent }));
 const servers = () => net.media.map((m) => m.relays.map((r) => r.urls));
 const noSound = (who, e) => e.type === "ice";
@@ -396,7 +446,7 @@ for (const off of ["home", "shed", "neither"])
   });
 
 test("a relay that the other phone doesn't see as approved is refused by it", async () => {
-  const lists = [[home], [shed], [shed]];
+  const lists = [[shed], [home], [shed]];
   net.members = () => lists.shift() ?? [shed];
   net.lose = noSound;
   await talk();
@@ -405,7 +455,7 @@ test("a relay that the other phone doesn't see as approved is refused by it", as
 });
 
 test("a relay that started during the call is found by the other phone too", async () => {
-  const lists = [[home], [shed]];
+  const lists = [[shed], [home]];
   net.members = () => lists.shift() ?? [home, shed];
   net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
   await talk();
@@ -445,6 +495,8 @@ test("an offer can't send a phone anywhere by itself", async () => {
 const old = (who) => (from, e) => {
   if (from === who)
     for (const word of ["relays", "relay"]) delete e.payload[word];
+  // Neither says it nor reads it.
+  delete e.payload?.soon;
   return false;
 };
 for (const who of ["ann", "bob"])

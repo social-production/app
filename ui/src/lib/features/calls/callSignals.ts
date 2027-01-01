@@ -32,11 +32,13 @@ function invited(session: CallSession, envelope: CallEnvelope): void {
   if (session.hasDeclined(callId)) return session.reply(envelope, 'reject');
   if (session.hasFinished(callId)) return;
   if (callId === session.view.callId) {
+    session.path.relays.hears(envelope.payload);
     if (session.view.phase === 'ringing') session.send('ringing');
     return;
   }
   if (!session.incoming(callId, conversationId, fromUsername || t('Someone')))
-    session.reply(envelope, 'reject');
+    return session.reply(envelope, 'reject');
+  session.path.relays.hears(envelope.payload);
 }
 
 const deviceIn = (envelope: CallEnvelope): string => {
@@ -62,7 +64,10 @@ function accepted(session: CallSession, envelope: CallEnvelope): void {
   session.connectSoon();
   void orHangUp(session, async () => {
     session.path.waiting = true;
-    const offer = await (await session.ensureMedia()).createOffer();
+    const media = await session.ensureMedia();
+    await session.path.relays.first();
+    if (session.media !== media) return;
+    const offer = await media.createOffer();
     session.offer = { type: offer.type, sdp: offer.sdp, device, ...session.path.relays.says() };
     session.send('offer', session.offer);
     session.path.begin();
@@ -89,6 +94,8 @@ function offered(session: CallSession, envelope: CallEnvelope): void {
   path.round = round;
   void orHangUp(session, async () => {
     const media = session.media ?? (await session.ensureMedia());
+    await path.relays.first();
+    if (session.media !== media) return;
     await answerWith(session, media, offer);
     session.patch({ phase: 'active', connectedAt: Date.now(), connecting: false });
   });

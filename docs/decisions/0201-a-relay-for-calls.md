@@ -13,7 +13,7 @@ seed first, and no company's.
   app know how to use.
 - **It only joins the two phones of one call.** The addresses it hands out exist in its own table and nowhere else, so it can't be
   used to reach the computer's network or the internet. It opens no connection for anybody.
-- **Direct first.** The first try goes without it. With no path about 2 s after the answer, both sides try again with it. The browser moves
+- **Direct first** (until 1 Jan 2027, see below). The first try goes without it. With no path about 2 s after the answer, both sides try again with it. The browser moves
   to a direct path by itself if one turns up.
 - **A pass for each call** (`POST /call/relay`): each phone asks with the call's id, which only the two know. It lasts four hours.
 - **Limits:** 400 phones at once, 8 per call, 24 kB a second for each (a call needs about 8), 1,000 passes a day for each internet address.
@@ -41,9 +41,25 @@ way to the seed), from Accept to sound:
 - **The first try through a relay guesses no ports** (ADR 0200's likely next ports). The browser tries its ways one after the other, and
   the relay's waited behind a hundred that had just failed. Later tries guess again. The price: two mobile networks that would have met only at
   the second direct try now stay on the relay.
-- **What is left:** 2 s for the direct way, 0.8 s for the offer and answer, 0.8 s for places at the relay, 1 to 2 s to try it and 0.7 s to
-  agree on keys, all through the seed. Less needs a relay asked before the direct way has failed, which then sees calls that don't need it:
-  the owner's decision.
+
+## From the first moment (owner, 1 Jan 2027)
+"If the relay is usable and they are fine with it, use it straight away; if they don't want relays, obviously not." So the seed's relay is in
+the first try when neither side has "Only call directly" on. The browser still looks for a direct way and takes it when there is one.
+- **Nobody asks before both are known to be fine with it.** The invite, the accept and the offer say `direct` or `soon`. The caller asks the seed after
+  the accept, the other phone on Accept. A seed that doesn't answer within a second doesn't hold the call up.
+- **An app from before this** doesn't say `soon`: with it the call goes as above, direct first.
+- **A member's relay** stays second: the caller first has to find one that answers.
+- **The price:** the relay learns of every such call, also those that end up direct (both addresses and when, never the sound). The privacy page says
+  so. And two mobile networks stay on the relay, since the first try through it guesses no ports.
+- The switch thrown during a call counts from the next one.
+
+From Accept to sound in the lab (95 ms each way to the seed; `tests/net/calls.mjs`, which looks once a second):
+
+| | 31 Dec | direct first, sooner | relay from the first moment |
+|---|---|---|---|
+| A mobile network and a home | 9 s | 6 to 7 s | 4 s |
+| Two mobile networks | 10 to 12 s | 7 to 8 s | 4 s |
+| Two homes (still goes direct) | 2 s | 2 s | 3 s (the offer waits for the pass) |
 
 ## The switch "Only call directly" (30 Dec 2026)
 - The last row of Settings › Privacy, off at first, kept on the device (`stores/onlyDirect.svelte.ts`). The owner approved the drawing.
@@ -54,7 +70,8 @@ way to the seed), from Accept to sound:
 
 ## Rejected
 - **A ready-made TURN server:** it opens a socket for each phone and has to be told which addresses to refuse.
-- **Using the relay from the start:** quicker, but it would then see every call.
+- **Using the relay from the start:** rejected on 28 Dec because it would then see every call; the owner chose it on 1 Jan, for everyone who
+  hasn't turned relays off.
 
 ## Still to do
 Members' computers with approval, UDP, and answering the address question instead of Google.

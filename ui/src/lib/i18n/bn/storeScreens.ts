@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'সেটিংসে ‘অ্যাকাউন্ট’ অংশে ‘অ্যাকাউন্ট মুছুন’ বেছে নিন। আপনার প্রোফাইল খালি করা হয়, আপনার পোস্ট, আলোচনা ও মন্তব্য সরিয়ে ফেলা হয়, এবং অ্যাকাউন্টটি চিরতরে বন্ধ হয়ে যায়। আপনি ওয়েবসাইট ব্যবহার করে থাকলে, এর 30 দিন পরে সিড আপনার ব্যক্তিগত চ্যাট ও সাইন ইনের তথ্য মুছে দেয়।',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'কলের সময় অপর ব্যক্তির ডিভাইস আপনার ইন্টারনেট ঠিকানা দেখতে পারে, আর Google-এর একটি সার্ভার দুটি ডিভাইসকে একে অপরকে খুঁজে পেতে সাহায্য করে।',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'কলে রিলে ব্যবহার হয়। রিলে হলো নেটওয়ার্কের এমন কম্পিউটার, যা শব্দ পৌঁছে দেয়। এটি দুটি ডিভাইসেরই ইন্টারনেট ঠিকানা দেখে, কিন্তু কল শুনতে পারে না। সেটিংসে “শুধু সরাসরি কল করুন” চালু করলে আপনার কল রিলের মাধ্যমে যায় না।',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'অ্যাপে প্রতিটি ডিভাইস নিজের একটি চাবি তৈরি করে নিজের কাছেই রাখে। ওয়েবসাইটে সিড আপনার হয়ে আপনার অ্যাকাউন্টের একটি ডিভাইস চালায় এবং সেটির চাবি রাখে।',
   'It isn’t a real person': 'এটি আসল মানুষ নয়',

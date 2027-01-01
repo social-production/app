@@ -198,7 +198,7 @@ export class CallSession {
     if (attempt !== this.attempt) return;
     this.notices = ringClosedApps(conversationId, callId);
     this.ring = new CallerRing({
-      invite: () => this.send('invite', {}),
+      invite: () => this.send('invite', this.path.relays.says()),
       canWake: this.notices.canWake,
       giveUp: (why) => {
         this.send('hangup', { device: this.device });
@@ -229,6 +229,7 @@ export class CallSession {
     if (phase !== 'ringing' || this.role !== 'callee' || connecting) return;
     this.clearTimers();
     this.patch({ connecting: true });
+    this.path.relays.early();
     try {
       await this.ensureMedia();
     } catch {

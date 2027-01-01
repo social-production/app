@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'Em Configurações, na seção Conta, escolha Excluir conta. Seu perfil é esvaziado, suas publicações, tópicos e comentários são retirados, e a conta é encerrada para sempre. Se você usou o site, a semente apaga seus chats privados e registros de acesso 30 dias depois.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'Em uma chamada, o dispositivo da outra pessoa pode ver seu endereço de internet, e um servidor do Google ajuda os dois dispositivos a se encontrarem.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'As chamadas usam um retransmissor, um computador da rede que repassa o som. Ele vê os endereços de internet dos dois dispositivos, mas não consegue ouvir a chamada. Com “Ligar só diretamente”, em Configurações, suas chamadas não passam por retransmissores.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'Nos aplicativos, cada dispositivo cria sua própria chave e a guarda. No site, a semente mantém funcionando para você um dispositivo da sua conta e guarda a chave dele.',
   'It isn’t a real person': 'Não é uma pessoa real',
