@@ -1597,7 +1597,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Not rated |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Not really |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Not received yet |  | ar bn es fr hi id pt ru zh | components/links/LinkVoteCard.svelte |
-| Not running in the app. |  | ar bn es fr hi id pt ru zh | holo/device.ts, holo/osNotify.ts, holo/servers.ts |
+| Not running in the app. |  | ar bn es fr hi id pt ru zh | holo/callEngine.ts, holo/device.ts, holo/osNotify.ts, holo/servers.ts |
 | Not sent yet. |  | ar bn es fr hi id pt ru zh | features/messages/DraftChatView.svelte |
 | Not signed in. |  | ar bn es fr hi id pt ru zh | holo/connection.ts, holo/devices.ts, holo/letterbox.ts |
 | Not taking requests right now |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |

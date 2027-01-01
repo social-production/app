@@ -1,14 +1,16 @@
 /**
  * Device audio for a one-to-one call, ported from web/src/lib/calls/media.ts (ADR 0050).
  * The call screen never calls getUserMedia or RTCPeerConnection itself; the native app's
- * WebView uses these same APIs, except for picking the loudspeaker (`#lib/holo/callSound.ts`).
+ * WebView uses these same APIs (on Linux the app's own, `#lib/holo/callEngine.ts`), except for picking the loudspeaker (`#lib/holo/callSound.ts`).
  */
 import { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from '#lib/holo/index.ts';
 
 export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
 
 import { atDoor, guesses, likelyAfter, ownSocket } from '#lib/domain/callPorts.ts';
+import { ownEngine } from '#lib/domain/calls.ts';
 import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
+import { callMicrophone } from '#lib/holo/callEngine.ts';
 
 import { PathRecorder, recordLine } from './callPathRecord.ts';
 
@@ -43,6 +45,7 @@ export interface CallMedia {
  */
 export function canSelectAudioOutput(): boolean {
   if (phonePicksSpeaker()) return true;
+  if (ownEngine()) return false; // Its sound isn't the page's.
   return (
     typeof window !== 'undefined' &&
     typeof HTMLMediaElement !== 'undefined' &&
@@ -158,7 +161,7 @@ class PeerAudio implements CallMedia {
   }
 
   async startLocalAudio(): Promise<void> {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    const stream = await callMicrophone(this.peer);
     if (this.stopped) {
       // The call ended while the phone was still asking for the microphone.
       for (const track of stream.getTracks()) track.stop();

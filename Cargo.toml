@@ -25,7 +25,7 @@ members = [
   "tests/mobile-conductor",
 ]
 # Patched upstream crates (vendor/README.md); not workspace members.
-exclude = ["vendor"]
+exclude = ["vendor", "services/call_engine"]
 
 [workspace.package]
 edition = "2021"

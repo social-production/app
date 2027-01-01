@@ -1,5 +1,5 @@
 import { t } from '#lib/i18n/index.ts';
-import { canCall } from '#lib/domain/calls.ts';
+import { canCall, ownEngine } from '#lib/domain/calls.ts';
 
 /**
  * Before the browser asks for the microphone, the app says why (Owner Notes Mockups §8). The
@@ -41,6 +41,7 @@ async function micState(): Promise<PermissionState | 'unknown'> {
 /** Whether to go on and open the microphone. */
 export async function micReady(): Promise<boolean> {
   if (navigator.webdriver) return true; // Browser tests grant a fake microphone.
+  if (ownEngine()) return true; // No browser that would ask.
   const state = await micState();
   if (state === 'granted' || state === 'unknown') return true;
   if (state === 'prompt' && workedBefore()) return true;

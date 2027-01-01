@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod call_doors;
+mod call_engine;
 #[cfg(desktop)]
 mod call_relay_host;
 mod call_relaying;
@@ -88,6 +89,7 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            call_engine::call_engine,
             call_doors::close_call_doors,
             call_doors::open_call_doors,
             call_relaying::call_relay_state,
@@ -117,6 +119,7 @@ pub fn run() {
             update::check_update,
             update::install_update,
         ])
+        .on_page_load(call_engine::page_loads)
         .setup(|app| {
             steps::reached("the window system runs");
             app.handle().listen(EVENT_SETUP_FAILED, |event| {

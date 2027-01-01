@@ -1,0 +1,70 @@
+name: linux-calls
+
+# The Linux app's call engine (ADR 0212) on its own: does it build, and does a call with a browser have sound both
+# ways and no echo? Minutes instead of desktop.yml's hour. By hand, and on branches that work on it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/linux-calls*]
+    paths: [services/call_engine/**, .github/workflows/linux-calls.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils libpulse-dev libasound2-dev libglib2.0-dev \
+            libdrm-dev libgbm-dev libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev \
+            libxext-dev libxtst-dev ffmpeg clang lld
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: services/call_engine
+      - name: Build
+        working-directory: services/call_engine
+        run: |
+          cargo fmt --check
+          cargo clippy --release --all-targets -- -D warnings
+          cargo test --release
+          cargo build --release --locked
+          ls -l target/release/call-engine
+          ldd target/release/call-engine
+          find target -name 'webrtc-*.zip' -o -name libwebrtc.a | xargs -r sha256sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: call-engine
+          path: services/call_engine/target/release/call-engine
+          retention-days: 3
+
+  # Echo is learned anew in each call: several, each on a computer of its own, and a browser's to compare.
+  call:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        who: [engine, browser]
+        try: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: call-engine
+          path: built
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils ffmpeg espeak-ng
+          npm ci --ignore-scripts && npx playwright install chromium
+      - name: Call
+        run: |
+          chmod +x built/call-engine
+          pulseaudio --start --exit-idle-time=-1
+          answer=(services/call_engine/answer-engine.mjs built/call-engine)
+          [ "${{ matrix.who }}" = engine ] || answer=(services/call_engine/answer.mjs)
+          timeout 120 node services/call_engine/call.mjs "${answer[@]}"

@@ -7,6 +7,7 @@ import {
   type CallEnvelope,
 } from '#lib/domain/calls.ts';
 import { t } from '#lib/i18n/index.ts';
+import { bringCallEngine } from '#lib/holo/callEngine.ts';
 import { acceptSignals, onSignal, sendSignal } from '#lib/holo/index.ts';
 
 import { isBlocked } from './blocks.ts';
@@ -19,6 +20,9 @@ import { myAgent, namesOf } from './people.ts';
  * does: a signal counts only from the other person in one of your direct chats, and never from
  * someone you blocked (ADR 0181).
  */
+
+// Before anything asks whether this device can call.
+bringCallEngine();
 
 /** Direct chat seed → the other person, once confirmed. */
 const peers = new Map<string, Promise<string | null>>();
