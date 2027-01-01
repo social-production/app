@@ -24,7 +24,7 @@ and continue from Next."
 
 | Fault | Cause | Fix | Tested |
 |---|---|---|---|
-| The Linux app can't call | Linux's WebKit has no `RTCPeerConnection`, with every setting on (tried in a bare window, 2.52.6), so bundling sound parts doesn't help | the app says so and points to the browser, and no longer rings for a call it can't take (`canCall`); real calls there need a sound engine of our own: **the owner decides** | `micPrimer` |
+| The Linux app can't call | Linux's WebKit has no `RTCPeerConnection`, with every setting on (tried in a bare window, 2.52.6), so bundling sound parts doesn't help | the app says so and points to the browser, and no longer rings for a call it can't take (`canCall`); real calls there need a sound engine of our own: **before the launch** (owner, 1 Jan; `docs/plans/LINUX-CALLS.md`), next after these fixes | `micPrimer` |
 | An account from before 27 Dec never rings | the right to ring is written on the chain once and remembered by person; the reset gave everyone a new chain without it, on any device | remembered by network and person, so it is written again (`holo/signals.ts`) | `mayRing` fails before. That this was the PC's cause is read from the code and the log, not seen on that account |
 | Home, Global and Region stop switching after leaving the feed, everywhere | the feed outlives its page; Svelte freezes what was worked out inside a page that is gone | made outside the page (`feedKeep.svelte.ts`) | `feedKeep` fails before; `coming-back.mjs` |
 | No feed within 12 s in 3 of 8 starts (Linux) | **not known**, didn't come back | none yet | |

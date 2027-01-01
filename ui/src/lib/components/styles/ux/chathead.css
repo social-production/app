@@ -6,7 +6,12 @@
 }
 
 @media (min-width: 1081px) {
+  /* As tall as the room under the top bar, inside the page's own margins (8 and 16 px): a bit more
+     and the page scrolled, with the message box cut off below (owner, 1 Jan 2027). */
   .shell .messages-page .messages-shell.conversation-view {
+    --messages-shell-height: calc(
+      100dvh - var(--topbar-height) - 24px - var(--install-banner-offset, 0px)
+    );
     position: relative;
   }
 }
