@@ -132,7 +132,7 @@ Not tried. There is only a phone hotspot, and no router to open a port on.
 ## Small things
 - Computer: "Find channels and communities" is cut off in the side search, and the side column has a sideways scrollbar.
 - Computer: "Coming…" is cut off in My activity.
-- Computer: with the window maximised, the message box in a chat sits partly below the bottom edge.
+- Computer: in a chat with the window maximised (1920x1006), the whole page scrolls a little and the message box is partly cut off at the bottom. The owner noticed it too. To see it: maximise the app, then open any chat. [Picture](real-device-tests/chat-bar-cut-off.jpg)
 - Computer: the microphone box says "Your phone will ask next".
 - Computer: Settings says the font is Roboto, but the text looks like another font.
 - Dark mode: the page behind a pop-up turns lighter grey instead of darker.
