@@ -13,18 +13,23 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # where the app is built (ADR 0213)
     timeout-minutes: 40
+    env:
+      CC: clang-21
+      CXX: clang++-21
     steps:
       - uses: actions/checkout@v7
       - run: |
           sudo apt-get update
           sudo apt-get install -y pulseaudio pulseaudio-utils libpulse-dev libasound2-dev libglib2.0-dev \
             libdrm-dev libgbm-dev libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev \
-            libxext-dev libxtst-dev ffmpeg clang lld
+            libxext-dev libxtst-dev ffmpeg
+          bash scripts/call-engine-clang.sh
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: services/call_engine
+          shared-key: calls-ubuntu-24.04
       - name: Build
         working-directory: services/call_engine
         run: |
@@ -34,6 +39,7 @@ jobs:
           cargo build --release --locked
           ls -l target/release/call-engine
           ldd target/release/call-engine
+          objdump -T target/release/call-engine | grep -oE 'GLIBC_2\.[0-9]+' | sort -Vu | tail -1
           find target -name 'webrtc-*.zip' -o -name libwebrtc.a | xargs -r sha256sum
       - uses: actions/upload-artifact@v4
         with:
@@ -44,7 +50,7 @@ jobs:
   # Echo is learned anew in each call: several, each on a computer of its own, and a browser's to compare.
   call:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false

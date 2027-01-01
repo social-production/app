@@ -81,7 +81,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Linux: an app runs only where the system's C library is as new as where it was built.
+        # `ubuntu-latest` became 26.04 in December 2026 and shut out everybody on an older one.
+        os: [ubuntu-24.04, windows-latest, macos-latest]
     env:
       # Self-updating builds (LAUNCH.md §4, ADR 0134) need the owner's update key: the private
       # half as a secret, the public half as a variable. Without them nothing below changes.
@@ -115,13 +117,15 @@ jobs:
       - name: The call engine's libraries and a made-up sound card
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get -o Acquire::Retries=5 install -y clang lld libglib2.0-dev libdrm-dev libgbm-dev \
+          sudo apt-get -o Acquire::Retries=5 install -y libglib2.0-dev libdrm-dev libgbm-dev \
             libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev libxext-dev \
             pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg espeak-ng
+          bash scripts/call-engine-clang.sh
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: desktop
+          # By system: what was built on a newer Linux doesn't run on an older one.
+          shared-key: desktop-${{ matrix.os }}
           workspaces: |
             .
             services/call_engine
@@ -174,7 +178,7 @@ jobs:
       - name: The Linux app's call engine (ADR 0212)
         if: runner.os == 'Linux'
         run: |
-          cargo build --release --locked --manifest-path services/call_engine/Cargo.toml
+          CC=clang-21 CXX=clang++-21 cargo build --release --locked --manifest-path services/call_engine/Cargo.toml
           built=services/call_engine/target/release/call-engine
           strip "$built"; ls -l "$built"
           cp "$built" target/release/
@@ -263,6 +267,13 @@ jobs:
       - name: The AppImage, to try it (other builds)
         if: runner.os == 'Linux' && env.UPDATES != 'true'
         run: cd native && npx --yes @tauri-apps/cli@2.12.6 build --bundles appimage --config "$WITH_CALLS" --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: The AppImage runs on Linux from 2024 on
+        if: runner.os == 'Linux'
+        run: |
+          image=$(find "$PWD/target/release/bundle" -name '*.AppImage' | head -1)
+          mkdir -p "$RUNNER_TEMP/look" && cd "$RUNNER_TEMP/look" && "$image" --appimage-extract >/dev/null
+          node "$GITHUB_WORKSPACE/tests/desktop/oldest-linux.mjs" squashfs-root
+          rm -rf "$RUNNER_TEMP/look"
       - name: The same call with the AppImage people download
         if: runner.os == 'Linux'
         timeout-minutes: 10

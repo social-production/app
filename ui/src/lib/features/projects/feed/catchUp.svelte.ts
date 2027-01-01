@@ -84,6 +84,9 @@ export function news(
 ): Pick<Found, 'added' | 'mine'> {
   const have = shown.map((row) => row.key);
   const from = since * 1000 - LAG_MICROS;
-  const fresh = now.filter((row) => row.madeAt > from && !have.includes(row.key));
+  // For an empty feed everything is new, however old.
+  const fresh = now.filter(
+    (row) => (have.length === 0 || row.madeAt > from) && !have.includes(row.key),
+  );
   return { added: fresh.length > 0, mine: !!me && fresh.some((row) => row.by === me) };
 }

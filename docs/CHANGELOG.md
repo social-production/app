@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **The Linux app runs on systems from 2024 on, and its window opens sooner (2 Jan, no reset, ADR 0213).** Since about 22 December the download needed the very newest Linux. Everywhere, the app opens at once on whichever Home tab you left.
 - **A call that can't connect says why (2 Jan, no reset, ADR 0201).** "Couldn't connect", and whether "Only call directly" has to do with it, in place of codes, on both screens.
 - **The Linux app makes and takes calls (1 Jan, no reset, ADR 0212).** With the call engine browsers use, in the app's own download (8 MB more). Relays, "Only call directly" and everything else about calls work as on the other apps. Not tried with a real microphone yet.
 - **Calls use the relay from the first moment (1 Jan, no reset, ADR 0201).** Unless either person has "Only call directly" on. Sound after about 4 s between different networks (9 to 12 on 31 Dec), in the lab; the call still goes direct where it can. The privacy page says what a relay sees.
