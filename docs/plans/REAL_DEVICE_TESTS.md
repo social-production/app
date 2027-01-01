@@ -1,15 +1,15 @@
 # Real device tests, 1 January 2027
 
-Tested on a real computer and a real phone against the live site, 1 Jan 2027, about 3:00 to 4:00 pm Melbourne time. Nothing was fixed or changed in the code.
+Tested on a real computer and a real phone against the live site, 1 Jan 2027, about 3:00 to 4:30 pm Melbourne time. Nothing was fixed or changed in the code.
 
 | | |
 |---|---|
 | Computer | Linux (Fedora 45, KDE), 1920x1080, no microphone. Computer app **0.1.476** (AppImage) |
 | Phone | Samsung SM-S942B, Android 17. Android app **0.1.178, updated to 0.1.197** |
 | Website | version 1798687495299 |
-| Network | The computer was on the phone's own hotspot for every test |
+| Network | The computer was on the phone's own hotspot, except for the two-network calls at 4:20 pm: the computer on another phone's hotspot, this phone on its own mobile data |
 
-**Read this before the call results.** Both devices shared one connection, so none of the calls below prove that a call works between two different networks. Sound was measured (packets and sound level); nobody listened. The phone was driven over a cable, not by hand.
+**Read this before the call results.** Calls marked "same hotspot" shared one connection; calls marked "two networks" did not. Sound was measured (packets and sound level); nobody reported listening. The phone was driven over a cable, not by hand.
 
 ## Failures, worst first
 
@@ -22,6 +22,7 @@ Tested on a real computer and a real phone against the live site, 1 Jan 2027, ab
 | 5 | Back from a project's map skips the project | Phone |
 | 6 | A signed-in person sees "Sign in / Sign up" for the first seconds | Computer |
 | 7 | Start takes about 4.5 s; the goal is 3 s | Computer |
+| 8 | Between two networks, a call is silent for its first 8 to 9 s | Website and phone |
 
 ### 1. The computer app can't make or receive calls
 - **Calling out:** open a chat in the computer app and press Call. It says "Microphone unavailable. Allow microphone access to call." and the phone never rings. This computer has no microphone, so it was repeated with a temporary test microphone: same result. The app's log says the GStreamer parts `appsink`, `appsrc` and `autoaudiosink` were not found, and the app does not bring them along.
@@ -61,6 +62,9 @@ Start the computer app while signed in and look at the top right. It still said 
 
 ### 7. Start time on the computer
 Closed to feed: 4.66, 4.46, about 4.5 and 4.54 s. Start 8 was about 4.1 s, judged by the picture changing only.
+
+### 8. Silence at the start of a call between two networks
+Put the two devices on different connections, call, and answer. The call timer starts after about 1 s, but the first sound arrives when it shows 7 to 8 s (once in each direction). On one shared hotspot it took about 1 s, and 4 to 6 s the other way. Both calls ended up going through a relay at both ends, with a round trip of about 0.38 s, so people would notice a delay when talking.
 
 ## Every step
 
@@ -114,12 +118,16 @@ Odd: signed out, the project that manages these things still lists them under "N
 | Same hotspot: phone to computer app | **Fail** | See 1 |
 | Same hotspot: website on the computer to phone | Pass | Rang after 4.3 s. Sound both ways about 1 s after answering |
 | Same hotspot: phone to website on the computer | Pass | Sound both ways after about 4 to 6 s |
-| Phone on mobile data, computer on wifi | Not tried | There was only the phone's hotspot |
-| "Only call directly" on | Partly tried | The call connected, as expected on one hotspot. The message about the switch was never seen. The switch is off again |
+| Two networks: website on the computer to phone | Pass, slow sound | Rang after 2.3 s. Sound both ways 8 s after the call was answered, then none lost in the 17 s watched. See 8 |
+| Two networks: phone to website on the computer | Pass, slow sound | Rang after about 4 s. Sound both ways after about 9 s. See 8 |
+| Two networks: with the computer app | Not tried | It can't call at all, see 1 |
+| "Only call directly" on, same hotspot | Pass | The call connected |
+| "Only call directly" on, two networks | Pass | No sound, as expected. After about 15 s the phone said "No audio: your networks can't reach each other" and "'Only call directly' is on in Settings." The switch is off again |
 | App closed: message | Pass | Notification after 2.4 s. An earlier first message said only "New message" |
 | App closed: call | Pass | Notification after 1.4 s, then a banner with Decline and Answer. Answering from it connected, with sound both ways |
 | App closed: ringing sound | Pass | The phone started its ringtone player; nobody was there to hear it |
-| Screen off or locked | Not tried | |
+| App closed, screen off and locked: call | Pass | Notification after 1.6 s and the ringtone player started within 4 s. The screen stayed dim with a small "Incoming call" message, which is what the app says happens while "Show calls on the lock screen" is off. It was off on this phone |
+| The same with "Show calls on the lock screen" on | Not tried | |
 
 Hanging up on the phone took about 2 s and about 7 s to show on the website in two earlier calls.
 
@@ -136,6 +144,7 @@ Not tried. There is only a phone hotspot, and no router to open a port on.
 - Computer: the microphone box says "Your phone will ask next".
 - Computer: Settings says the font is Roboto, but the text looks like another font.
 - Dark mode: the page behind a pop-up turns lighter grey instead of darker.
+- Website: in the call without sound, the person on the other side saw a line of technical codes ("> host-hidden 2 srflx6 1 ...") and was not told that the other person's switch was the reason.
 - Phone: search had not found a newly named account after 2 to 3 minutes.
 - Phone: a new chat took over 17 s to show in the open Messages list.
 
