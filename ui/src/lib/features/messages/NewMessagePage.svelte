@@ -27,6 +27,8 @@
     onCreate: (members: Contact[], title: string) => Promise<void>;
   }
 
+  const AGAIN_MS = 5_000;
+
   let { group, people, onBack, onPerson, onGroup, onCreate }: Props = $props();
 
   let everyone = $state<Contact[] | null>(null);
@@ -52,6 +54,12 @@
     );
   }
   $effect(load);
+  // Nobody of that name: they may have joined just now, so keep looking.
+  $effect(() => {
+    if (!everyone || !query.trim() || shown.length > 0) return;
+    const again = setTimeout(load, AGAIN_MS);
+    return () => clearTimeout(again);
+  });
 
   // Leaving New group forgets its choices.
   $effect(() => {

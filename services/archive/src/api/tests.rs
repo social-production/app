@@ -42,6 +42,10 @@ async fn refuses_with_the_gateways_codes() {
         (refusal.status, refusal.error)
     };
     assert_eq!(
+        code(ask("people", "all=true").await),
+        (503, "people_not_ready".to_string())
+    );
+    assert_eq!(
         code(ask("region", "lat=91&lon=0").await),
         (422, "region_coordinates_out_of_range".into())
     );

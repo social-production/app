@@ -40,7 +40,7 @@ fake(
    export const myChats = async () => Object.keys(net.chats).map((seed) => ({ seed, at: 1 }));
    export const chatSummary = (seed) => net.chats[seed];
    export const listChatMessages = async (seed) => (net.listed.push(seed), []);
-   export const addGroupMember = ${none}, contacts = async () => net.people, leaveGroup = ${none}, removeGroupMember = ${none}, renameGroup = ${none}, setChatPrefs = ${none};`,
+   export const addGroupMember = ${none}, contacts = async () => ((net.readAll = true), net.people), leaveGroup = ${none}, removeGroupMember = ${none}, renameGroup = ${none}, setChatPrefs = ${none};`,
 );
 fake('#lib/services/groupAdmin.ts', `export const setGroupManager = ${none}, setGroupPicture = ${none};`);
 fake('#lib/services/chatList.ts', 'export const noteChats = () => {};');
@@ -154,4 +154,10 @@ test('somebody who joined since is found under New message', async (t) => {
   net.people = [...net.people, { agent: 'bob', name: 'bob' }];
   t.mock.timers.tick(30_001);
   assert.equal((await inbox.search('bob')).length, 1);
+});
+
+test('a chat with somebody new reads that person, not everybody', async () => {
+  net.readAll = false;
+  assert.deepEqual(await new InboxState().person('bob'), { agent: 'bob', name: 'BOB' });
+  assert.equal(net.readAll, false);
 });

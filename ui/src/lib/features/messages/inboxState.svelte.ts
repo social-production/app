@@ -26,7 +26,7 @@ import { chatTurnedAway } from '#lib/domain/blocks.ts';
 import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { namesFor } from '#lib/services/names.ts';
-import { myAgent } from '#lib/services/people.ts';
+import { myAgent, namesOf } from '#lib/services/people.ts';
 import { pageLists } from '#lib/services/priority.ts';
 
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
@@ -38,7 +38,7 @@ const INBOX_REFRESH_MS = 8_000;
 /** A notice can be here before the message it is about. */
 const NOTICE_AGAIN_MS = 2_500;
 /** New message's list of people is read again after this long: somebody may have joined. */
-const PEOPLE_MS = 30_000;
+const PEOPLE_MS = 4_000;
 
 type ReadInbox = Pick<InboxState, 'all' | 'names' | 'me'> & { read: ChatSummary[] };
 
@@ -258,6 +258,12 @@ export class InboxState {
       this.people = undefined; // read the directory again next time
       throw e;
     }
+  }
+
+  /** One person, for a chat with them: reading everybody for one name took an app 4 to 9 s. */
+  async person(agent: string): Promise<Contact | null> {
+    const name = (await namesOf([agent]))[agent];
+    return name ? { agent, name } : null;
   }
 
   /** People matching `query` by name, not yourself (web's getMessageContacts, 8 at most). */

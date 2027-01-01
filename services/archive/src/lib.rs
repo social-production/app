@@ -46,7 +46,7 @@ pub use joining::{can_move, deleted_chats, invite_again, joined_with, rejoins_wi
 pub use markers::{Marker, MarkerQuery};
 pub use migrate::{migrate_cell, CellReport};
 pub use network::{network_round, NetworkIndex, NetworkSummary};
-pub use people::{people_round, PeopleIndex, PersonCard};
+pub use people::{newcomers_round, people_round, PeopleIndex, PersonCard};
 pub use region::{RegionItem, RegionQuery};
 pub use round::{archive_round, Cells};
 pub use spaces::{space_of_seed, Scoped};

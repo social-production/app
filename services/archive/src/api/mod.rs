@@ -61,7 +61,7 @@ pub async fn answer(
 ) -> Result<serde_json::Value, Refusal> {
     match route {
         "projects" => json(projects(index, &parse(query)?).await),
-        "people" => json(people(people_index, &parse(query)?).await),
+        "people" => json(people(people_index, &parse(query)?).await?),
         "scopes" => json(scopes(index, &parse(query)?).await),
         "paused" => json(paused(people_index).await),
         "map-markers" => json(map_markers(index, &parse(query)?).await?),

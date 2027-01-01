@@ -184,11 +184,12 @@ async fn background(node: node::Node, store: store::Store, happ: std::path::Path
         }
         // Right after the index dropped them (ADR 0184).
         erase_removed(&node, &happ).await;
-        // People change less often than project counts: every fourth round (a minute).
+        // People change less often than project counts: everybody every fourth round (a minute),
+        // in between only who is new.
+        if let Err(e) = Box::pin(node.people_round(&happ, round % 4 == 0)).await {
+            tracing::warn!(error = %e, "people index round failed");
+        }
         if round % 4 == 0 {
-            if let Err(e) = Box::pin(node.people_round(&happ)).await {
-                tracing::warn!(error = %e, "people index round failed");
-            }
             // The Network page's numbers; the seed says what it is once an hour (ADR 0132).
             if let Err(e) = Box::pin(node.network_round(&happ, round % 240 == 0)).await {
                 tracing::warn!(error = %e, "network round failed");

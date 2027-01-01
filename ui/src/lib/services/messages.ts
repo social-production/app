@@ -8,6 +8,7 @@ import {
   conversationCell,
   hashToString,
   newChatSeed,
+  peopleIndex,
   stringToHash,
   type ActionHash,
   type AgentPubKey,
@@ -237,8 +238,11 @@ export async function logChatCall(
   });
 }
 
-/** Everyone with a profile, by name, for the compose sheet's suggestions. */
+/** Everyone with a profile, by name, for the compose sheet's suggestions. A node's index has them
+ * all; reading each person from the directory took an app 15 s for 200. */
 export async function contacts(): Promise<Contact[]> {
+  const listed = await peopleIndex<Contact[]>({ all: 'true' }).catch(() => []);
+  if (listed.length > 0) return listed.map(({ agent, name }) => ({ agent, name }));
   const agents = await listPeople();
   const names = await namesOf(agents);
   return agents.map((agent) => ({ agent, name: names[agent] ?? t('Unnamed') }));
