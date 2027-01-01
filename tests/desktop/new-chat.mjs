@@ -23,7 +23,17 @@ const asked = async () => {
 };
 try {
   await app.signedIn('true');
-  for (const round of [1, 2]) {
+  await app.js(`localStorage.setItem('sp-trace', '1')`);
+  for (const visit of ['first', 'second']) {
+    await app.goto('/messages');
+    await app.js(`window.asked = []; const w = console.warn;
+      console.warn = (...a) => { if (String(a[0]).startsWith('[sp-trace]')) window.asked.push(String(a[0]).slice(11)); w(...a); };`);
+    await app.until('New message', `const b = [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'New message'); b?.click(); return !!b`);
+    const opened = Date.now();
+    await app.until('the people', `return document.querySelectorAll('.messages-page button').length > 8`, 120_000);
+    log(`round 0, ${visit} visit: New message lists ${await app.js(`return document.querySelectorAll('.messages-page button').length`)} after ${secs(opened)} s:`, await asked());
+  }
+  for (const round of [1, 2, 3, 4]) {
     const page = await device({ viewport: { width: 390, height: 844 } });
     const bob = `bob${Date.now().toString(36).slice(-6)}`;
     await signUp(page, bob);
