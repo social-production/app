@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'En Ajustes, en Cuenta, elige Eliminar cuenta. Tu perfil se vacía, tus publicaciones, hilos y comentarios se retiran, y la cuenta se cierra para siempre. Si usaste el sitio web, la semilla borra tus chats privados y registros de acceso 30 días después.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'En una llamada, el dispositivo de la otra persona puede ver tu dirección de internet, y un servidor de Google ayuda a los dos dispositivos a encontrarse.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'Las llamadas usan un relé, un ordenador de la red que transmite el sonido. Ve las direcciones de internet de los dos dispositivos, pero no puede oír la llamada. Con «Llamar solo directamente», en Ajustes, tus llamadas no pasan por relés.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'En las apps, cada dispositivo crea su propia clave y la guarda. En el sitio web, la semilla mantiene en marcha por ti un dispositivo de tu cuenta y guarda su clave.',
   'It isn’t a real person': 'No es una persona real',

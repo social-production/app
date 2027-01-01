@@ -52,6 +52,8 @@ export const storeScreens: Record<string, Entry> = {
     'في الإعدادات، ضمن «الحساب»، اختر «حذف الحساب». يُفرَّغ ملفك الشخصي، وتُزال منشوراتك ونقاشاتك وتعليقاتك، ويُغلق الحساب نهائيًا. وإذا كنت قد استخدمت الموقع، فستحذف عقدة البذرة دردشاتك الخاصة وسجلات تسجيل الدخول بعد 30 يومًا من ذلك.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'أثناء المكالمة، يمكن لجهاز الطرف الآخر رؤية عنوان الإنترنت الخاص بك، ويساعد خادم من Google الجهازين على العثور أحدهما على الآخر.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'تستخدم المكالمات مُرحِّلًا، وهو حاسوب في الشبكة ينقل الصوت. يرى عنوانَي الإنترنت للجهازين، لكنه لا يستطيع سماع المكالمة. مع تفعيل «الاتصال المباشر فقط» في الإعدادات لا تمر مكالماتك عبر أي مُرحِّل.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'في التطبيقات، ينشئ كل جهاز مفتاحًا خاصًا به ويحتفظ به. أما على الموقع، فتشغّل عقدة البذرة جهازًا واحدًا من أجهزة حسابك نيابةً عنك وتحتفظ بمفتاحه.',
   'It isn’t a real person': 'ليس شخصًا حقيقيًا',

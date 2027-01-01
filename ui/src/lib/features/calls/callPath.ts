@@ -17,7 +17,8 @@ const TRIES = 5;
 /** Networks that can meet do so within seconds. The browser takes 15 to give up, and what helps
  * then is another try, so the caller starts it sooner. */
 const TRY_MS = 6_000;
-/** With a relay ready, the first try gets only this long: a direct way is found by then, or rarely. */
+/** With a relay that isn't used yet, the first try gets only this long: a direct way is found by then,
+ * or rarely. */
 const DIRECT_MS = 2_000;
 
 export class CallPath {
@@ -35,8 +36,7 @@ export class CallPath {
   private timer: ReturnType<typeof setInterval> | null = null;
   private late: ReturnType<typeof setTimeout> | undefined;
 
-  /** Who passes the sound on when the two can't reach each other: used from the second try on, so a
-   * call that can go direct never touches one. */
+  /** Who passes the sound on when the two can't reach each other. */
   readonly relays: CallRelays;
 
   constructor(private readonly session: CallSession) {
@@ -126,7 +126,7 @@ export class CallPath {
 
   /** Caller: this way has had its time, so the next one starts. */
   private tooSlow(): boolean {
-    const enough = this.relays.ready && this.round === 0 ? DIRECT_MS : TRY_MS;
+    const enough = this.relays.inReserve && this.round === 0 ? DIRECT_MS : TRY_MS;
     const slow = !this.waiting && Date.now() - this.answeredAt > enough;
     if (!slow || this.session.role !== 'caller' || this.triesLeft === 0) return false;
     // The first time it is only slow; the second is worth telling.

@@ -370,6 +370,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Call ended |  | ar bn es fr hi id pt ru zh | domain/calls.ts |
 | Call the police first. In Australia the number is 000. |  | ar bn es fr hi id pt ru zh | features/legal/childSafety.ts |
 | Call {name} | `{name}` | ar bn es fr hi id pt ru zh | features/messages/ChatHeader.svelte |
+| Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays. |  | ar bn es fr hi id pt ru zh | features/legal/privacy.ts |
 | Camera access was refused. Allow it in your browser's settings, or read a code from a photo. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | Camera, microphone and files |  | ar bn es fr hi id pt ru zh | features/legal/privacy.ts |
 | Can vouch for people and mark bots. |  | ar bn es fr hi id pt ru zh | components/people/standing.ts |
