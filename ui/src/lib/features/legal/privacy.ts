@@ -83,10 +83,6 @@ const seen = (): LegalSection[] => [
       ),
     ],
   },
-];
-
-/** What the app uses, and who else hears of it. */
-const used = (): LegalSection[] => [
   {
     title: t('What other computers can see'),
     text: [
@@ -101,6 +97,10 @@ const used = (): LegalSection[] => [
       ),
     ],
   },
+];
+
+/** What the app uses, and who else hears of it. */
+const used = (): LegalSection[] => [
   {
     title: t('Location'),
     text: [
