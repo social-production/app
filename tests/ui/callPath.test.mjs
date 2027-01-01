@@ -47,7 +47,7 @@ fake(
 fake("#lib/services/messages.ts", `export const logChatCall = async () => {};`);
 fake(
   "#lib/features/calls/micPrimer.svelte.ts",
-  `export const micReady = async () => true; export const micWorked = () => {};`,
+  `export const micReady = async () => true; export const micWorked = () => {}; export const whyNot = () => '';`,
 );
 fake(
   "#lib/services/callMedia.ts",

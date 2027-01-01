@@ -164,4 +164,6 @@ export const part28: Record<string, Entry> = {
     'আপনার সরাসরি ও গ্রুপ চ্যাটের নতুন বার্তা। মিউট করা চ্যাট চুপ থাকে।',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     'আপনার ফোনের একবার আপনার অনুমতি দরকার। তার আগে লক করা ফোন বাজে, কিন্তু কলের বদলে শুধু একটি ছোট বার্তা দেখায়।',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    'এই অ্যাপ থেকে এখনো কল করা যায় না। কল করতে আপনার ব্রাউজারে Social Production খুলুন।',
 };

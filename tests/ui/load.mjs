@@ -9,6 +9,8 @@ import { compileModule } from 'svelte/compiler';
 
 const LIB = new URL('../../ui/src/lib/', import.meta.url);
 const fakes = new Map();
+/** Browsers have calls (`canCall`); a test that makes one brings its own. */
+globalThis.RTCPeerConnection ??= class {};
 
 export function fake(name, source) {
   fakes.set(new URL(name.replace('#lib/', ''), LIB).href, source);

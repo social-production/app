@@ -1,3 +1,6 @@
+import { t } from '#lib/i18n/index.ts';
+import { canCall } from '#lib/domain/calls.ts';
+
 /**
  * Before the browser asks for the microphone, the app says why (Owner Notes Mockups §8). The
  * sheet shows only while the browser hasn't decided; once refused, it says how to allow it.
@@ -52,3 +55,9 @@ export function micAnswer(go: boolean): void {
   answer?.(go && !micAsk.blocked);
   answer = null;
 }
+
+/** Why no call could start. */
+export const whyNot = (): string =>
+  canCall()
+    ? t('Microphone unavailable. Allow microphone access to call.')
+    : t("This app can't make calls yet. Open Social Production in your browser to call.");

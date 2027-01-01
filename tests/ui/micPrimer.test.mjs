@@ -15,7 +15,7 @@ let state;
 Object.defineProperty(globalThis, 'navigator', {
   value: { permissions: { query: async () => ({ state }) } },
 });
-const { micAnswer, micAsk, micReady, micWorked } = await import('#lib/features/calls/micPrimer.svelte.ts');
+const { micAnswer, micAsk, micReady, micWorked, whyNot } = await import('#lib/features/calls/micPrimer.svelte.ts');
 
 beforeEach(() => {
   store.clear();
@@ -46,4 +46,12 @@ test('refused since then: it explains again, and says so when it is blocked', as
   void micReady();
   await new Promise(setImmediate);
   assert.deepEqual([micAsk.open, micAsk.blocked], [true, true]);
+});
+
+test('an app whose web view has no calls says so, and not that the microphone is missing', async () => {
+  const { RTCPeerConnection } = globalThis;
+  assert.match(whyNot(), /Microphone/);
+  delete globalThis.RTCPeerConnection;
+  assert.match(whyNot(), /in your browser/);
+  globalThis.RTCPeerConnection = RTCPeerConnection;
 });

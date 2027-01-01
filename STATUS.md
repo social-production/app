@@ -20,10 +20,20 @@ and continue from Next."
 - **Next:** a project page's own work on the phone; notifications' first opening for somebody in 64 spaces only if the owner wants it (a large change to the server).
 - **Browser test that can't pass here:** `early-start.mjs` (`vite preview` serves an index without the early script; the live site has it). `message-notices.mjs` needs a debug build of the gateway: only that pushes to localhost.
 - **The fake data is all in:** its last three parts (borrowing) have been live since 28 Dec; the PC's log says so. Don't run `scripts/demo-data.sh` again for them.
-- **Now (1 Jan): real devices.** A session on the owner's PC tests the Android phone and the Linux app and writes `docs/plans/REAL_DEVICE_TESTS.md` on `claude/real-device-tests`. **Nothing is merged until the owner or that session says testing is done** (a merge restarts the live site). First results: updating keeps you signed in, the phone shows its feed 2 s after opening, the feed's columns, width and cards work. Faults, fixed on `claude/real-device-fixes`, not live:
-  - **Home, Global and Region stopped switching** once you had left the feed and come back, on every device (shown on the live site at 390 px too). The feed outlives its page, and Svelte freezes what it worked out inside a page that is gone; `feedKeep.svelte.ts` makes it outside (`tests/ui/feedKeep.test.mjs`, `coming-back.mjs`).
-  - **"Sign in / Sign up" for somebody signed in**, and the + arriving seconds after the rest of the bar: the bars waited for the connection. They now go by who is signed in on the device, also while it is offline (`signedInHere`).
-  - **Not explained yet:** three starts of the Linux app where the feed wasn't there within 12 s (4.4 to 4.7 s in the four after).
+- **Real devices, 1 Jan:** tested by a session on the owner's PC (Android phone, Linux app, one shared hotspot). Report with pictures: `docs/plans/REAL_DEVICE_TESTS.md` on `claude/real-device-tests`. Worked: updating keeps you signed in, the phone shows its feed in 2 s, directions, project chat, calls between the website and the phone both ways, and answering a call with the app closed. What failed, fixed on `claude/real-device-fixes` (no reset) unless it says otherwise:
+
+| Fault | Cause | Fix | Tested |
+|---|---|---|---|
+| The Linux app can't call | Linux's WebKit has no `RTCPeerConnection`, with every setting on (tried in a bare window, 2.52.6), so bundling sound parts doesn't help | the app says so and points to the browser, and no longer rings for a call it can't take (`canCall`); real calls there need a sound engine of our own: **the owner decides** | `micPrimer` |
+| An account from before 27 Dec never rings | the right to ring is written on the chain once and remembered by person; the reset gave everyone a new chain without it, on any device | remembered by network and person, so it is written again (`holo/signals.ts`) | `mayRing` fails before. That this was the PC's cause is read from the code and the log, not seen on that account |
+| Home, Global and Region stop switching after leaving the feed, everywhere | the feed outlives its page; Svelte freezes what was worked out inside a page that is gone | made outside the page (`feedKeep.svelte.ts`) | `feedKeep` fails before; `coming-back.mjs` |
+| No feed within 12 s in 3 of 8 starts (Linux) | **not known**, didn't come back | none yet | |
+| Pulling the calendar down does nothing | its month and week count as owning every swipe, but only turn sideways | only the side panels leave them alone (`railSwipe.ts`) | `pull-to-reload.mjs`, "month" |
+| Android's Back from the map skips the page | the map isn't a page of its own and Back didn't know it was open | Back closes the map first (`androidBack.ts`) | `phone-back.mjs` |
+| "Sign in / Sign up" for somebody signed in, and the + arriving late | the bars waited for the connection | they go by who is signed in on the device (`signedInHere`) | `coming-back.mjs` |
+| The Linux app opens in 4.5 s, goal 3 | not looked at yet | none yet | |
+
+  Also added, from reading and not tried on a Mac: the Mac app never said why it wants the microphone, which macOS requires (`native/Info.plist`).
 - **Not tried:** Safari. iOS builds are sometimes cancelled after 15 min without starting: GitHub had no Mac free.
 - `my_blocks` stays on the device until sign-out (owner, 30 Dec).
 

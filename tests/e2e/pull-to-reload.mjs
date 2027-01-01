@@ -27,6 +27,11 @@ mkdirSync(out, { recursive: true });
 const slow = { timeout: 60_000 };
 
 const failed = [];
+async function middleOfMonth(page) {
+  const box = await page.locator(".cal-month, .cal-week").first().boundingBox();
+  return box && [box.x + box.width / 2, box.y + Math.min(box.height / 2, 120)];
+}
+
 for (const width of [360, 390]) {
   const { page, touch, drag } = await phone(width);
   await onboarding(page);
@@ -54,6 +59,8 @@ for (const width of [360, 390]) {
     people: `${BASE}/people`,
     settings: `${BASE}/settings`,
     calendar: `${BASE}/calendar`,
+    // Begun on its month or week, which turn sideways (a real phone, 1 Jan 2027: nothing happened).
+    month: `${BASE}/calendar`,
   };
   for (const [name, url] of Object.entries(pages)) {
     await page.goto(url);
@@ -61,7 +68,7 @@ for (const width of [360, 390]) {
     await page.waitForTimeout(2500);
     await page.evaluate(() => (window.sameApp = true));
     sent = 0;
-    const from = await pullPoint(page);
+    const from = name === "month" ? await middleOfMonth(page) : await pullPoint(page);
     if (!from) {
       failed.push(`${width} px, ${name}: nowhere to pull`);
       continue;

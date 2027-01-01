@@ -22,12 +22,14 @@ async function inboxCell(): Promise<CellId> {
 
 /**
  * Let other people's nodes signal this person's inbox. The grant is a private entry on their
- * own chain; once per agent per device is enough (a repeat is harmless). Who may ring is
- * checked on arrival (services/calls.ts): only the other person in a direct chat.
+ * own chain; once per agent and network on a device is enough (a repeat is harmless). After a
+ * network reset the same person starts on a new chain that holds no grant: remembered by person
+ * alone, accounts from before 27 Dec 2026 never rang again. Who may ring is checked on arrival
+ * (services/calls.ts): only the other person in a direct chat.
  */
 export async function acceptSignals(): Promise<void> {
   const cellId = await inboxCell();
-  const key = GRANTED + encodeHashToBase64(cellId[1]);
+  const key = GRANTED + cellId.map(encodeHashToBase64).join('.');
   if (stored(key)) return;
   const { ws } = await connection();
   await ws.grantDirectSignalCapability({

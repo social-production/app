@@ -154,4 +154,6 @@ export const part28: Record<string, Entry> = {
     '你的私聊和群聊中的新消息。已静音的聊天不会提醒。',
   'Your phone needs your OK once. Until then a locked phone rings, but shows only a small message instead of the call.':
     '手机需要你允许一次。在此之前，锁屏的手机会响铃，但只显示一条小消息，而不是来电画面。',
+  "This app can't make calls yet. Open Social Production in your browser to call.":
+    '此应用暂时还不能通话。请在浏览器中打开 Social Production 进行通话。',
 };

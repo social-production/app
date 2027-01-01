@@ -125,3 +125,7 @@ export function callStatusLine(view: CallView, elapsed: string): string {
         : t('Call ended');
   }
 }
+
+/** Linux's WebKit, which the computer app runs in there, has no calls at all (checked with 2.52 and
+ * every setting on, 1 Jan 2027). Browsers have. */
+export const canCall = (): boolean => typeof RTCPeerConnection !== 'undefined';
