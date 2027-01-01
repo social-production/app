@@ -104,6 +104,15 @@ await bob.goBack();
 await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 1500 });
 log('Home again: its cards at once');
 
+// The tabs still switch on a feed that was left and came back (a real phone, 1 Jan 2027: stuck on Home).
+for (const scope of ['Region', 'Global', 'Home']) {
+  const tab = bob.locator('.feed-tablist').getByRole('tab', { name: scope });
+  await tab.click();
+  assert.equal(await tab.getAttribute('aria-selected'), 'true', `${scope} shows once tapped`);
+}
+await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 20_000 });
+log('Region, Global and Home switch after coming back');
+
 // Reloading asks for the newest posts: no button.
 await post(ann, `Even fresher ${stamp}`);
 for (let i = 0; ; i++) {

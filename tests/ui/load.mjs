@@ -22,13 +22,18 @@ registerHooks({
     return next(name, context);
   },
   load(url, context, next) {
-    if (fakes.has(url)) return { format: 'module', source: fakes.get(url), shortCircuit: true };
+    const compiled = (source) =>
+      // `server` output has no effects to schedule: state is plain values. A test about effects sets
+      // `globalThis.liveState` first and gets what the browser runs.
+      compileModule(source, { filename: fileURLToPath(url), generate: globalThis.liveState ? 'client' : 'server' }).js.code;
+    if (fakes.has(url)) {
+      const source = fakes.get(url);
+      return { format: 'module', source: source.includes('$state(') ? compiled(source) : source, shortCircuit: true };
+    }
     if (!url.startsWith(LIB.href)) return next(url, context);
     const filename = fileURLToPath(url);
     let source = stripTypeScriptTypes(readFileSync(filename, 'utf8'), { mode: 'transform' });
-    // `server` output has no effects to schedule: state is plain values.
-    if (filename.endsWith('.svelte.ts'))
-      source = compileModule(source, { filename, generate: 'server' }).js.code;
+    if (filename.endsWith('.svelte.ts')) source = compiled(source);
     return { format: 'module', source, shortCircuit: true };
   },
 });

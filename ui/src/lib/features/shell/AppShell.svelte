@@ -12,7 +12,7 @@
   import { appearance, setAppearance } from '#lib/stores/appearance.svelte.ts';
   import '#lib/stores/displayZone.svelte.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
+  import { connection, personHere } from '#lib/stores/connection.svelte.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
   import { myScopes } from '#lib/stores/myScopes.svelte.ts';
   import { openSearch } from '#lib/stores/searchOverlay.svelte.ts';
@@ -68,6 +68,8 @@
   );
 
   const signedIn = $derived(connection.current.status === 'connected');
+  // Whoever was signed in last, before the connection is made: the bars show theirs from the start.
+  const here = $derived(!!personHere());
   // web's isAuthSurface: onboarding shows only the brand (no rails, bottom nav or "+").
   const authSurface = $derived(page.url.pathname === '/onboarding');
   const topbarHeight = $derived(compact ? 52 : 53);
@@ -118,7 +120,7 @@
   const feed = $derived(!authSurface && !map.open && isFeedSurface(page.url.pathname));
   const showCreateFab = $derived(feed && !compact && !page.url.pathname.startsWith('/profile')); // not on profiles (mockups §2)
   // Phones: + lives in the bottom nav (ADR 0125), so the floating one only shows on wider screens.
-  const docksCreate = $derived(compact && signedIn && !immersive && !authSurface);
+  const docksCreate = $derived(compact && here && !immersive && !authSurface);
   let createOpen = $state(false);
   const toggleCreate = (): void => void ((moreOpen = false), (createOpen = !createOpen));
   // Scrolling down slides the bars away on phones, and a page's own floating bar everywhere
@@ -185,7 +187,7 @@
   <Topbar
     {compact}
     collapsed={immersive || authSurface || slid}
-    {signedIn}
+    signedIn={here}
     {guest}
     viewerName={viewer.name}
     notificationCount={bell.notifications.unread}
@@ -242,7 +244,7 @@
       </div>
       {#if showCreateFab || docksCreate}
         <CreateFab
-          {signedIn}
+          signedIn={here}
           links={createLinks}
           surfaces={surfaceLinks}
           signInHref={resolve('/onboarding')}
@@ -277,7 +279,7 @@
     />
     <MobileMoreSheet
       open={moreOpen}
-      viewer={signedIn ? { ...viewer, href: resolve('/profile') } : null}
+      viewer={here ? { ...viewer, href: resolve('/profile') } : null}
       signInHref={resolve('/onboarding')}
       settingsHref={resolve('/settings')}
       aboutHref={resolve('/about')}

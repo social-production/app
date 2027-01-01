@@ -6,10 +6,18 @@
 import { HomeFeedState } from './homeFeedState.svelte.ts';
 
 const box = $state({ search: '' });
-let feed: HomeFeedState | null = null;
+let feed: HomeFeedState | undefined;
+
+/** Made outside the page that asks first: what is worked out from its state ($derived) would stop
+ * changing for good once that page is left, and Home, Global and Region no longer switched. */
+function made(): HomeFeedState {
+  let one: HomeFeedState | undefined;
+  $effect.root(() => void (one = new HomeFeedState(() => box.search)));
+  return one as unknown as HomeFeedState;
+}
 
 /** The one home feed, searching for whatever the page last set. */
 export function homeFeed(): { feed: HomeFeedState; box: { search: string } } {
-  feed ??= new HomeFeedState(() => box.search);
+  feed ??= made();
   return { feed, box };
 }
