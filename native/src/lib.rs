@@ -44,9 +44,12 @@ mod storage;
 mod stripe;
 mod update;
 
+use std::path::PathBuf;
+
 use tauri::{AppHandle, Listener, Manager};
 use tauri_plugin_hc::{
-    HolochainExt, HolochainPluginConfig, WindowOptions, EVENT_READY, EVENT_SETUP_FAILED,
+    HolochainExt, HolochainPluginConfig, NetworkConfig, SharedLockedArray, WindowOptions,
+    EVENT_READY, EVENT_SETUP_FAILED,
 };
 
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
@@ -162,24 +165,41 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     });
 
     let passphrase = keystore::passphrase(&data_dir)?;
-    let own = helping::start(&data_dir);
-    let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
-    steps::reached("a server was chosen");
-    let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-    // On Android a job may have started the node already (ADR 0183).
-    if cfg!(target_os = "android") {
-        app.plugin(tauri_plugin_hc::init_deferred(config.clone()))?;
-        engine::start_for_window(app, passphrase, config);
-    } else {
-        app.plugin(tauri_plugin_hc::init(passphrase, config))?;
-    }
+    // Its real network follows in `start_node`; this one is never used.
+    let unused = HolochainPluginConfig::new(data_dir.clone(), NetworkConfig::default());
+    app.plugin(tauri_plugin_hc::init_deferred(unused))?;
+    start_node(app.clone(), data_dir, passphrase);
     #[cfg(desktop)]
     if !background::ready() {
         return Ok(());
     }
     open_window(app.clone());
     Ok(())
+}
+
+/// Pick a server and start the node with it, on a thread of its own: asking the servers takes a
+/// second far away from them, and the window must not wait for that.
+fn start_node(app: AppHandle, data_dir: PathBuf, passphrase: SharedLockedArray) {
+    std::thread::spawn(move || {
+        let own = helping::start(&data_dir);
+        let server = servers::choose(&data_dir, own);
+        steps::reached("a server was chosen");
+        let config = HolochainPluginConfig::new(data_dir, network::config(&server));
+        // On Android a job may have started the node already (ADR 0183).
+        if cfg!(target_os = "android") {
+            return engine::start_for_window(&app, passphrase, config);
+        }
+        tauri::async_runtime::block_on(Box::pin(async {
+            match app.holochain() {
+                // It says itself when it can't start (`EVENT_SETUP_FAILED`).
+                Ok(plugin) => {
+                    let _ = plugin.start_with_config(passphrase, config).await;
+                }
+                Err(e) => steps::failed(&e.to_string()),
+            }
+        }));
+    });
 }
 
 /// The plugins every build has, plus the self-updater on desktops only: phones get updates
