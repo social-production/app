@@ -1,6 +1,6 @@
 # Real device tests, 1 January 2027
 
-Tested on a real computer and a real phone against the live site, 1 Jan 2027, about 3:00 to 4:30 pm Melbourne time. Nothing was fixed or changed in the code.
+Tested on a real computer and a real phone against the live site, 1 Jan 2027, about 3:00 to 4:35 pm Melbourne time. Nothing was fixed or changed in the code.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@ Tested on a real computer and a real phone against the live site, 1 Jan 2027, ab
 | Website | version 1798687495299 |
 | Network | The computer was on the phone's own hotspot, except for the two-network calls at 4:20 pm: the computer on another phone's hotspot, this phone on its own mobile data |
 
-**Read this before the call results.** Calls marked "same hotspot" shared one connection; calls marked "two networks" did not. Sound was measured (packets and sound level); nobody reported listening. The phone was driven over a cable, not by hand.
+**Read this before the call results.** Calls marked "same hotspot" shared one connection; calls marked "two networks" did not. Sound was measured (packets and sound level). One two-network call was also listened to: the owner heard the test beeps on the phone, after about 8 s. The phone was driven over a cable, not by hand.
 
 ## Failures, worst first
 
@@ -23,6 +23,7 @@ Tested on a real computer and a real phone against the live site, 1 Jan 2027, ab
 | 6 | A signed-in person sees "Sign in / Sign up" for the first seconds | Computer |
 | 7 | Start takes about 4.5 s; the goal is 3 s | Computer |
 | 8 | Between two networks, a call is silent for its first 8 to 9 s | Website and phone |
+| 9 | "Show calls on the lock screen" still says Off after it was turned on | Phone |
 
 ### 1. The computer app can't make or receive calls
 - **Calling out:** open a chat in the computer app and press Call. It says "Microphone unavailable. Allow microphone access to call." and the phone never rings. This computer has no microphone, so it was repeated with a temporary test microphone: same result. The app's log says the GStreamer parts `appsink`, `appsrc` and `autoaudiosink` were not found, and the app does not bring them along.
@@ -65,6 +66,9 @@ Closed to feed: 4.66, 4.46, about 4.5 and 4.54 s. Start 8 was about 4.1 s, judge
 
 ### 8. Silence at the start of a call between two networks
 Put the two devices on different connections, call, and answer. The call timer starts after about 1 s, but the first sound arrives when it shows 7 to 8 s (once in each direction). On one shared hotspot it took about 1 s, and 4 to 6 s the other way. Both calls ended up going through a relay at both ends, with a round trip of about 0.38 s, so people would notice a delay when talking.
+
+### 9. "Show calls on the lock screen" still says Off
+Settings > Notifications > "Show calls on the lock screen", allow it on Android's page, and go back. Android has saved it, but the row still says Off. Leaving the app and coming back does not help; a full restart does (the row then disappears, as it should). From reading the code only: `PushSettings.svelte` asks again on the window's `focus` event, which may not fire in the Android app.
 
 ## Every step
 
@@ -127,7 +131,7 @@ Odd: signed out, the project that manages these things still lists them under "N
 | App closed: call | Pass | Notification after 1.4 s, then a banner with Decline and Answer. Answering from it connected, with sound both ways |
 | App closed: ringing sound | Pass | The phone started its ringtone player; nobody was there to hear it |
 | App closed, screen off and locked: call | Pass | Notification after 1.6 s and the ringtone player started within 4 s. The screen stayed dim with a small "Incoming call" message, which is what the app says happens while "Show calls on the lock screen" is off. It was off on this phone |
-| The same with "Show calls on the lock screen" on | Not tried | |
+| The same with "Show calls on the lock screen" on | Pass | The locked phone lit up with the full call screen about 3 s after calling, and the call could be accepted from there. That call ended after 7 s, before any sound; who or what ended it is not known. The next call worked, and the owner heard it |
 
 Hanging up on the phone took about 2 s and about 7 s to show on the website in two earlier calls.
 
