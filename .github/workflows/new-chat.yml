@@ -5,7 +5,7 @@ on:
 jobs:
   time:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -13,13 +13,13 @@ jobs:
           cargo install tauri-driver --locked 2>&1 | tail -1 &
           npm ci --ignore-scripts >/dev/null && npx playwright install --with-deps chromium >/dev/null & wait
           U=$(curl -sL https://github.com/social-production/app/releases/download/desktop-latest/latest.json | jq -r '.platforms["linux-x86_64"].url')
-          echo "$U"; curl -sL -o app.AppImage "$U"; chmod +x app.AppImage; ./app.AppImage --appimage-extract >/dev/null; ls squashfs-root/usr/bin
+          echo "$U"; curl -sL -o app.AppImage "$U"; chmod +x app.AppImage; ./app.AppImage --appimage-extract >/dev/null; mkdir bare; cp squashfs-root/usr/bin/social-production bare/; rm -rf squashfs-root/usr/lib; ls -R squashfs-root/usr | head -20; ldd bare/social-production | grep "not found"; true
       - run: |
           export XDG_DATA_HOME=$RUNNER_TEMP/new-here; mkdir -p "$XDG_DATA_HOME"
           dbus-run-session xvfb-run -a bash -c '
             tauri-driver & driver=$!
             sleep 2
-            APP=squashfs-root/usr/bin/social-production
-            node tests/desktop/first-feed.mjs $APP && sleep 4 &&
-              node tests/desktop/new-chat.mjs $APP https://ui-production-333c.up.railway.app; status=$?
+            APP=bare/social-production
+            timeout 200 node tests/desktop/first-feed.mjs $APP && sleep 4 &&
+              timeout 300 node tests/desktop/new-chat.mjs $APP https://ui-production-333c.up.railway.app; status=$?
             kill $driver; exit $status'
