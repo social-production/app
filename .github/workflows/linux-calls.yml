@@ -1,0 +1,39 @@
+name: linux-calls
+
+# A trial (docs/plans/LINUX-CALLS.md): does Google's call engine build into a Linux program, and does a call
+# with a browser have sound both ways? By hand, and on the branch it is worked out on.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/linux-calls]
+    paths: [tests/linux-calls/**, .github/workflows/linux-calls.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils libpulse-dev libasound2-dev libglib2.0-dev \
+            libdrm-dev libgbm-dev libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev \
+            libxext-dev libxtst-dev ffmpeg clang lld
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tests/linux-calls
+      - name: Build
+        working-directory: tests/linux-calls
+        run: |
+          time cargo build --release
+          ls -l target/release/linux-calls
+          ldd target/release/linux-calls
+          find target -name 'webrtc-*.zip' -o -name libwebrtc.a | xargs -r sha256sum
+      - run: npm ci --ignore-scripts && npx playwright install chromium
+      - name: Call
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          timeout 120 node tests/linux-calls/call.mjs tests/linux-calls/target/release/linux-calls
