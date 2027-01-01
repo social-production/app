@@ -12,7 +12,7 @@ import { ownEngine } from '#lib/domain/calls.ts';
 import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
 import { callMicrophone } from '#lib/holo/callEngine.ts';
 
-import { PathRecorder, recordLine } from './callPathRecord.ts';
+import { PathRecorder } from './callPathRecord.ts';
 
 /** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once
  * it is (re)connected. */
@@ -31,8 +31,7 @@ export interface CallMedia {
   localCandidates(): RTCIceCandidateInit[];
   /** For the record of why there was no path (ADR 0200): look during a try, keep when it fails. */
   look(): void;
-  /** The same record as one line for the call screen. */
-  keep(): Promise<string>;
+  keep(): Promise<void>;
   setMuted(muted: boolean): void;
   /** Route the other person's voice to the loudspeaker (true) or the default output. */
   setSpeaker(on: boolean): Promise<boolean>;
@@ -238,8 +237,8 @@ class PeerAudio implements CallMedia {
     void this.recorder.look().catch(() => undefined);
   }
 
-  async keep(): Promise<string> {
-    return recordLine(await this.recorder.keep(this.mine, this.theirs.values()));
+  async keep(): Promise<void> {
+    await this.recorder.keep(this.mine, this.theirs.values());
   }
 
   setMuted(muted: boolean): void {

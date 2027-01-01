@@ -20,10 +20,10 @@ export const part15: Record<string, Entry> = {
   'Only call directly': 'Appeler uniquement en direct',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'Sur cet appareil. Vos appels ne passent jamais par un relais, un ordinateur qui transmet le son quand deux téléphones n’arrivent pas à se joindre. Plus d’appels échoueront.',
-  '“Only call directly” is on in Settings.':
-    '« Appeler uniquement en direct » est activé dans les Réglages.',
-  "No audio: your networks can't reach each other":
-    'Pas de son : vos réseaux n’arrivent pas à se joindre',
+  "Couldn't connect": 'Connexion impossible',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'Vos réseaux n’ont pas pu se joindre directement, et l’un de vous a activé « Appeler uniquement en direct ». Le désactiver permet à plus d’appels d’aboutir.',
+  'Try again in a moment.': 'Réessayez dans un instant.',
   'Microphone unavailable. Allow microphone access to call.':
     'Micro indisponible. Autorisez l’accès au micro pour appeler.',
   'Microphone unavailable': 'Micro indisponible',

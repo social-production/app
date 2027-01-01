@@ -1,7 +1,7 @@
 // "Only call directly" (Settings, Privacy; ADR 0201) at phone width. Two new accounts whose networks
 // never meet (each page drops what it hears of the other's addresses). Without the switch both
-// phones ask for a relay. With it on Ann's phone neither does, whoever calls; Ann's screen says why
-// there is no sound and Bob's doesn't. The switch survives a reload.
+// phones ask for a relay. With it on Ann's phone neither does, whoever calls; both screens say that one of
+// them has it on, not who. The switch survives a reload.
 //   node tests/e2e/calls-direct.mjs http://localhost:4174 [screens dir]
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -30,8 +30,8 @@ const chat = await startChat(ann, annName, bob, bobName, bobKey, `Hello ${stamp}
 await bob.goto(chat);
 log('two accounts with a chat');
 
-const reason = (page) => screen(page).getByText('“Only call directly” is on in Settings.');
-const noAudio = /^No audio/;
+const reason = (page) => screen(page).getByText('one of you has “Only call directly” on');
+const noAudio = /^Couldn't connect/;
 
 /** `from` calls `to`, who accepts; both wait until they are told that there is no sound. */
 async function silentCall(from, to, toName) {
@@ -49,6 +49,8 @@ async function hangUp(page, other) {
 await silentCall(ann, bob, bobName);
 assert.deepEqual([...new Set(asked)].sort(), [annName, bobName].sort(), 'both ask for a relay');
 assert.equal(await reason(ann).count(), 0);
+await screen(ann).getByText('Try again in a moment.').waitFor();
+await ann.screenshot({ path: `${out}/phone390-no-way-call.png` });
 await hangUp(ann, bob);
 log('switch off: both phones ask for a relay');
 
@@ -65,15 +67,15 @@ await ann.goto(chat);
 await silentCall(ann, bob, bobName);
 assert.deepEqual(asked, [], 'neither asks for a relay');
 await reason(ann).waitFor();
-assert.equal(await reason(bob).count(), 0, 'Bob is not told about her setting');
+await reason(bob).waitFor();
 await ann.screenshot({ path: `${out}/phone390-only-direct-call.png` });
 await hangUp(ann, bob);
-log('switch on, she calls: no relay on either side, and her screen says why');
+log('switch on, she calls: no relay on either side, and both screens say why');
 
 await silentCall(bob, ann, annName);
 assert.deepEqual(asked, [], 'neither asks for a relay');
 await reason(ann).waitFor();
-assert.equal(await reason(bob).count(), 0);
+await reason(bob).waitFor();
 log('switch on, she is called: the same');
 
 assert.deepEqual(errors, [], 'no page errors');

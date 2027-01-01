@@ -7,7 +7,7 @@ import './load.mjs';
 const store = new Map();
 globalThis.localStorage = { setItem: (k, v) => store.set(k, v) };
 globalThis.window = { SpNearby: { state: () => 'refused', ask() {} } };
-const { PATH_RECORD, PathRecorder, recordLine } = await import('#lib/services/callPathRecord.ts');
+const { PATH_RECORD, PathRecorder } = await import('#lib/services/callPathRecord.ts');
 
 const line = (ip, type, port = 5000) => ({
   candidate: `candidate:1 1 udp 1 ${ip} ${port} typ ${type} raddr 10.0.0.2 rport 5000 ufrag secret`,
@@ -24,7 +24,7 @@ test('kinds, pair states and counts of checks; no address, port or name', async 
   const recorder = new PathRecorder(peer);
   await recorder.look();
   stats = new Map(); // Chrome forgets the pairs once all have failed.
-  const record = await recorder.keep(
+  await recorder.keep(
     [line('10.0.0.2', 'host'), line('203.0.113.7', 'srflx')],
     [line('2001:db8::1', 'host'), line('abc.local', 'host')],
   );
@@ -38,10 +38,6 @@ test('kinds, pair states and counts of checks; no address, port or name', async 
     moved: [],
     nearby: 'refused',
   });
-  assert.equal(
-    recordLine(record),
-    '> host 1 srflx 1 | < host6 1 host-hidden 1 | 80/0/0 | near=refused',
-  );
   assert.doesNotMatch(kept, /\d+\.\d+|:db8|local|secret|5000/);
 });
 

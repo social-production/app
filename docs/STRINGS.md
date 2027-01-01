@@ -586,6 +586,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Could not update that stance. |  | ar bn es fr hi id pt ru zh | features/people/trustState.svelte.ts |
 | Could not update the chat |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Could not update the pin |  | ar bn es fr hi id pt ru zh | components/chat/chatState.svelte.ts |
+| Couldn't connect |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | Couldn't find your location. Check location access, or move the map yourself. |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |
 | Couldn’t share it as a post. |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Counted |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
@@ -1474,7 +1475,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No additional message was provided. |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte |
 | No always-on computer heard this week |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | No answer |  | ar bn es fr hi id pt ru zh | domain/callText.ts, features/calls/callSession.svelte.ts |
-| No audio: your networks can't reach each other |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | No bot marks yet. |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | No bugs reported yet |  | ar bn es fr hi id pt ru zh | domain/feedback.ts |
 | No camera here. Read a code from a photo instead. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
@@ -2773,6 +2773,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Try a longer time. |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Try a wider distance, or start something nearby. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
 | Try again |  | ar bn es fr hi id pt ru zh | components/account/DeletingScreen.svelte, components/board/BoardActivity.svelte, components/board/PlatformBoardPanel.svelte, components/chat/ChatTop.svelte, components/governance/HeldVoteBar.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/qr/QrScan.svelte |
+| Try again in a moment. |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | Try again later, or turn it on without a test. |  | ar bn es fr hi id pt ru zh | components/network/ReachResult.svelte |
 | Try another code |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
 | Try {things}. | `{things}` | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -3198,6 +3199,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your members and {keeper}’s members vote on the fund and its deadline. | `{keeper}` | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | Your microphone is blocked |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
 | Your name, pictures, bio and area. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
+| Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through. |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | Your own data and spaces you joined are always kept, whatever the limit. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your own things, plus a share of what’s public. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
@@ -3604,7 +3606,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | · Private |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | · you manage it |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
 | “Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off. | `{goal}` | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
-| “Only call directly” is on in Settings. |  | ar bn es fr hi id pt ru zh | features/calls/callPath.ts |
 | ⚑ Past use-by |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockRow.svelte |
 
 ## Sent to other people

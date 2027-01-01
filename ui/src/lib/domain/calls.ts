@@ -68,10 +68,8 @@ export interface CallView {
   muted: boolean;
   connectedAt: number | null;
   notice: string | null;
-  /** A second line under the notice: a setting here that has to do with it. */
+  /** A second line under the notice: why, or what may help. */
   hint: string | null;
-  /** What this device saw of a path that failed, in codes (services/callPathRecord.ts). */
-  detail: string | null;
   /** True between Accept and audio flowing. */
   connecting: boolean;
   speaker: boolean;
@@ -89,7 +87,6 @@ export const idleView: CallView = {
   connectedAt: null,
   notice: null,
   hint: null,
-  detail: null,
   connecting: false,
   speaker: false,
   lastDurationMs: null,

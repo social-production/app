@@ -222,7 +222,7 @@ for (const s of plan) {
     await accept.click();
     const on = (p) =>
       p
-        .locator('.call-screen .call-status', { hasText: /^\d\d:\d\d$|No audio/ })
+        .locator('.call-screen .call-status', { hasText: /^\d\d:\d\d$|Couldn't connect/ })
         .waitFor({ timeout: 25000 })
         .then(
           () => Date.now() - t1,

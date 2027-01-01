@@ -77,16 +77,20 @@ export class CallPath {
     this.over = false;
     this.relays.works();
     this.triesLeft = TRIES;
-    if (this.session.view.phase === 'active')
-      this.session.patch({ notice: null, hint: null, detail: null });
+    if (this.session.view.phase === 'active') this.session.patch({ notice: null, hint: null });
   }
 
   /** Signalling got through but no audio route did (owner, 2026-11-23: "calls connecting but not
-   * actually allowing talking"): say so instead of a silent timer. */
+   * actually allowing talking"): say so instead of a silent timer. Both are told the same, and not
+   * whose setting it is (owner, 1 Jan 2027). */
   tell(): void {
     this.session.patch({
-      notice: t("No audio: your networks can't reach each other"),
-      hint: this.session.onlyDirect ? t('“Only call directly” is on in Settings.') : null,
+      notice: t("Couldn't connect"),
+      hint: this.relays.none
+        ? t(
+            "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.",
+          )
+        : t('Try again in a moment.'),
     });
   }
 
@@ -95,11 +99,7 @@ export class CallPath {
     if (this.over || this.waiting) return;
     this.over = true;
     this.stop();
-    // For the owner to photograph: what each phone saw of a call without sound.
-    void this.session.media?.keep().then(
-      (detail) => this.session.view.phase === 'active' && this.session.patch({ detail }),
-      () => undefined,
-    );
+    void this.session.media?.keep().catch(() => undefined);
     if (!quietly) this.tell();
     if (this.session.role !== 'caller' || this.triesLeft === 0) return;
     this.triesLeft -= 1;

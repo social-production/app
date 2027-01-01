@@ -20,9 +20,10 @@ export const part15: Record<string, Entry> = {
   'Only call directly': 'Hanya telepon langsung',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'Di perangkat ini. Panggilanmu tidak pernah melewati relay, yaitu komputer yang meneruskan suara saat dua ponsel tidak bisa saling terhubung. Lebih banyak panggilan akan gagal.',
-  '“Only call directly” is on in Settings.': '“Hanya telepon langsung” aktif di Pengaturan.',
-  "No audio: your networks can't reach each other":
-    'Tidak ada suara: jaringan kalian tidak bisa saling terhubung',
+  "Couldn't connect": 'Tidak bisa terhubung',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'Jaringan kalian tidak bisa terhubung langsung, dan salah satu dari kalian mengaktifkan “Hanya telepon langsung”. Jika dimatikan, lebih banyak panggilan bisa tersambung.',
+  'Try again in a moment.': 'Coba lagi sebentar lagi.',
   'Microphone unavailable. Allow microphone access to call.':
     'Mikrofon tidak tersedia. Izinkan akses mikrofon untuk menelepon.',
   'Microphone unavailable': 'Mikrofon tidak tersedia',

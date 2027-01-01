@@ -97,7 +97,7 @@ Each cell is one call unless it says otherwise.
 Two calls with the new version, neither with Wi-Fi: the other phone on the hotspot of the phone that has the app, and then
 both on their own mobile data (hotspot off).
 
-## Showing the record (needs a design, not built)
+## Showing the record (not built; since 1 Jan 2027 the call screen shows words instead of codes)
 After a silent call the device keeps the kinds and states under `sp.call.last-no-path`. Proposal: on the call
 screen, tapping "No audio" opens a small sheet with three plain lines ("Your phone offered 1 local and 33 outside addresses",
 "The other phone's arrived: yes", "Answers to 81 tries: none") and Copy.

@@ -25,23 +25,6 @@ export interface PathRecord {
   nearby: string;
 }
 
-const list = (counts: Counts): string =>
-  Object.entries(counts)
-    .map(([kind, n]) => `${kind} ${n}`)
-    .join(' ') || '0';
-
-/** The record in one line, to read out or photograph. Codes, not sentences: for whoever repairs it. */
-export function recordLine({ sent, received, checks, moved, nearby }: PathRecord): string {
-  const parts = [
-    `> ${list(sent)}`,
-    `< ${list(received)}`,
-    `${checks.sent}/${checks.answered}/${checks.received}`,
-  ];
-  if (moved.length > 0) parts.push(`+ ${moved.join(' ')}`);
-  if (nearby) parts.push(`near=${nearby}`);
-  return parts.join(' | ');
-}
-
 const tally = (words: string[]): Counts => {
   const counts: Counts = {};
   for (const word of words) counts[word] = (counts[word] ?? 0) + 1;
