@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'Di Pengaturan, di bagian Akun, pilih Hapus akun. Profilmu dikosongkan, postingan, utas, dan komentarmu diturunkan, dan akunnya ditutup selamanya. Jika kamu memakai situs web, server seed menghapus obrolan privat dan catatan masukmu 30 hari kemudian.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'Dalam panggilan, perangkat orang lain itu bisa melihat alamat internetmu, dan sebuah server Google membantu kedua perangkat saling menemukan.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'Panggilan memakai relay, yaitu komputer di jaringan yang meneruskan suara. Relay melihat alamat internet kedua perangkat, tetapi tidak bisa mendengar panggilannya. Dengan “Hanya telepon langsung” di Pengaturan, panggilanmu tidak melewati relay.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'Di aplikasi, tiap perangkat membuat kuncinya sendiri dan menyimpannya. Di situs web, server seed menjalankan satu perangkat akunmu untukmu dan memegang kuncinya.',
   'It isn’t a real person': 'Ini bukan orang asli',

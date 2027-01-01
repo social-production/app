@@ -83,10 +83,6 @@ const seen = (): LegalSection[] => [
       ),
     ],
   },
-];
-
-/** What the app uses, and who else hears of it. */
-const used = (): LegalSection[] => [
   {
     title: t('What other computers can see'),
     text: [
@@ -96,8 +92,15 @@ const used = (): LegalSection[] => [
       t(
         'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.',
       ),
+      t(
+        'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.',
+      ),
     ],
   },
+];
+
+/** What the app uses, and who else hears of it. */
+const used = (): LegalSection[] => [
   {
     title: t('Location'),
     text: [

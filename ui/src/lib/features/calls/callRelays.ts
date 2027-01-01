@@ -10,6 +10,8 @@ import type { CallSession } from './callSession.svelte.ts';
 
 /** Members' relays tried for one new way: a few may be switched off, but a call can't wait long. */
 const MOST_TRIED = 3;
+/** How long after asking the first offer or answer waits for the seed's pass; then the call starts directly. */
+const FIRST_MS = 1_000;
 /** An agent's key as text is 53 characters. */
 const KEY_MAX = 64;
 
@@ -25,14 +27,16 @@ const shuffled = <T>(list: T[]): T[] =>
  * must use the same one. For the seed they need no words; a member's relay is picked by the caller,
  * who names it in the offer, and the other phone looks it up by itself.
  *
- * A call that can go direct touches none: the seed is asked for a pass at the start, a member's relay
- * hears nothing before the direct way has failed.
+ * The seed's is there from the first moment when both are fine with relays (owner, 1 Jan 2027): the call
+ * starts there and the browser moves it to a direct way when there is one. A member's relay hears
+ * nothing before that has failed.
  */
 export class CallRelays {
-  /** There is somebody to pass the sound on, so the direct way gets less time. */
-  ready = false;
+  /** There is somebody to pass the sound on. */
+  private ready = false;
   private seed: Promise<RTCIceServer | null> | null = null;
   private seedUsed = false;
+  private askedAt = 0;
   private members: Promise<MemberRelay[]> | null = null;
   /** The member's relay this call uses now. */
   private named: string | null = null;
@@ -47,6 +51,8 @@ export class CallRelays {
   private theyDirect = false;
   /** Their app knows members' relays; one from before asks only the seed. */
   private theyKnow = false;
+  /** Their app uses the seed's from the first moment; one from before this waits for a second try. */
+  private theySoon = false;
 
   constructor(private readonly session: CallSession) {}
 
@@ -55,16 +61,17 @@ export class CallRelays {
   }
 
   /** For the accept and for each offer, which come before either side asks for a relay. */
-  says(): { direct?: true; relays?: true; relay?: string } {
+  says(): { direct?: true; relays?: true; soon?: true; relay?: string } {
     if (this.session.onlyDirect) return { direct: true };
     const relay = this.session.role === 'caller' ? this.named : null;
-    return { relays: true, ...(relay ? { relay } : {}) };
+    return { relays: true, soon: true, ...(relay ? { relay } : {}) };
   }
 
   /** What the other side's accept or offer says about that. */
   hears(payload: Record<string, unknown> | null | undefined): void {
     if (payload?.['direct'] === true) this.theyDirect = true;
     if (payload?.['relays'] === true) this.theyKnow = true;
+    if (payload?.['soon'] === true) this.theySoon = true;
     const relay = payload?.['relay'];
     this.told = typeof relay === 'string' && relay.length <= KEY_MAX ? relay : null;
   }
@@ -74,10 +81,33 @@ export class CallRelays {
     this.good = true;
   }
 
+  /** There is a relay that this call hasn't tried yet, so the direct way gets less time. */
+  get inReserve(): boolean {
+    return this.ready && !this.seedUsed;
+  }
+
+  /** Callee, on Accept: the seed's pass is here by the time of the offer. */
+  early(): void {
+    if (this.theySoon) this.ask();
+  }
+
+  /** Before the first offer or answer: the seed's relay with it, when both are fine with that. */
+  async first(): Promise<void> {
+    if (this.none || !this.theySoon) return;
+    this.ask();
+    const left = Math.max(0, this.askedAt + FIRST_MS - Date.now());
+    const late = new Promise<null>((done) => setTimeout(() => done(null), left));
+    const seed = await Promise.race([this.seed, late]);
+    if (!seed || this.seedUsed || this.over()) return;
+    this.seedUsed = true;
+    this.session.media?.useRelay(seed);
+  }
+
   /** The call is being set up: have the seed's pass at hand, or know who else there is. */
   ask(): void {
     const { callId } = this.session.view;
     if (this.seed || !callId || this.none) return;
+    this.askedAt = Date.now();
     this.seed = callRelay(callId);
     void this.seed.then(async (seed) => {
       if (!seed && (this.none || !this.theyKnow)) return;

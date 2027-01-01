@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'सेटिंग में, “अकाउंट” के तहत, “अकाउंट डिलीट करें” चुनें। आपकी प्रोफ़ाइल खाली कर दी जाती है, आपकी पोस्ट, चर्चाएँ और कमेंट हटा दिए जाते हैं, और अकाउंट हमेशा के लिए बंद हो जाता है। अगर आपने वेबसाइट इस्तेमाल की है, तो इसके 30 दिन बाद सीड आपकी निजी चैट और साइन इन के रिकॉर्ड डिलीट कर देता है।',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'कॉल में दूसरे व्यक्ति का डिवाइस आपका इंटरनेट पता देख सकता है, और Google का एक सर्वर दोनों डिवाइस को एक-दूसरे को ढूँढने में मदद करता है।',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'कॉल में रिले का इस्तेमाल होता है। रिले नेटवर्क का वह कंप्यूटर है जो आवाज़ आगे भेजता है। वह दोनों डिवाइस के इंटरनेट पते देखता है, लेकिन कॉल नहीं सुन सकता। सेटिंग में “सिर्फ़ सीधे कॉल करें” चालू करने पर आपकी कॉल रिले से होकर नहीं जातीं।',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'ऐप में हर डिवाइस अपनी एक कुंजी बनाता है और उसे अपने पास रखता है। वेबसाइट पर सीड आपके लिए आपके अकाउंट का एक डिवाइस चलाता है और उसकी कुंजी रखता है।',
   'It isn’t a real person': 'यह असली व्यक्ति नहीं है',

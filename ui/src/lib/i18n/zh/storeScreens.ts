@@ -52,6 +52,8 @@ export const storeScreens: Record<string, Entry> = {
     '在“设置”的“账户”下，选择“删除账户”。你的个人资料会被清空，你的帖子、讨论帖和评论会被撤下，账户会永久关闭。如果你用过网站，种子节点会在 30 天后删除你的私密聊天和登录记录。',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     '通话时，对方的设备能看到你的网络地址，并有一台 Google 服务器帮助两台设备找到彼此。',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    '通话会使用中继，也就是网络中转送声音的电脑。它能看到两台设备的网络地址，但听不到通话内容。在设置中开启“仅直接通话”后，你的通话不会经过中继。',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     '在应用中，每台设备都会生成并保管自己的密钥。在网站上，种子节点替你运行你账户的一台设备，并持有它的密钥。',
   'It isn’t a real person': '这不是真人',

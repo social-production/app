@@ -54,6 +54,8 @@ export const storeScreens: Record<string, Entry> = {
     'Dans les Réglages, sous Compte, choisissez Supprimer le compte. Votre profil est vidé, vos publications, discussions et commentaires sont retirés, et le compte est fermé définitivement. Si vous avez utilisé le site web, le nœud de départ supprime vos conversations privées et vos données de connexion 30 jours plus tard.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'Lors d’un appel, l’appareil de l’autre personne peut voir votre adresse internet, et un serveur de Google aide les deux appareils à se trouver.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'Les appels utilisent un relais, un ordinateur du réseau qui transmet le son. Il voit les adresses internet des deux appareils, mais ne peut pas entendre l’appel. Avec « Appeler uniquement en direct », dans les Réglages, vos appels ne passent par aucun relais.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'Dans les applications, chaque appareil crée sa propre clé et la garde. Sur le site web, le nœud de départ fait fonctionner pour vous un appareil de votre compte et détient sa clé.',
   'It isn’t a real person': 'Ce n’est pas une vraie personne',

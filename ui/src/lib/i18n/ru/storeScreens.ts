@@ -53,6 +53,8 @@ export const storeScreens: Record<string, Entry> = {
     'В настройках, в разделе «Аккаунт», выберите «Удалить аккаунт». Ваш профиль очистится, ваши посты, обсуждения и комментарии будут убраны, а аккаунт закроется навсегда. Если вы пользовались сайтом, seed-узел удалит ваши личные чаты и данные для входа через 30 дней.',
   'In a call, the other person’s device can see your internet address, and a Google server helps the two devices find each other.':
     'Во время звонка устройство собеседника видит ваш интернет-адрес, а сервер Google помогает двум устройствам найти друг друга.',
+  'Calls use a relay, a computer in the network that passes the sound on. It sees the internet addresses of both devices but can’t hear the call. “Only call directly” in Settings keeps your calls away from relays.':
+    'Звонки идут через ретранслятор — компьютер сети, который передаёт звук. Он видит интернет-адреса обоих устройств, но не может слышать разговор. Если включить «Звонить только напрямую» в настройках, ваши звонки не будут идти через ретрансляторы.',
   'In the apps, each device makes a key of its own and keeps it. On the website, the seed runs one device of your account for you and holds its key.':
     'В приложениях каждое устройство создаёт собственный ключ и хранит его у себя. На сайте seed-узел держит для вас одно устройство вашего аккаунта и хранит его ключ.',
   'It isn’t a real person': 'Это не реальный человек',
