@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/linux-calls]
-    paths: [tests/linux-calls/**, .github/workflows/linux-calls.yml]
+    paths: [services/call_engine/**, .github/workflows/linux-calls.yml]
 
 permissions:
   contents: read
@@ -24,21 +24,24 @@ jobs:
             libxext-dev libxtst-dev ffmpeg clang lld
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: tests/linux-calls
+          workspaces: services/call_engine
       - name: Build
-        working-directory: tests/linux-calls
+        working-directory: services/call_engine
         run: |
-          time cargo build --release
-          ls -l target/release/linux-calls
-          ldd target/release/linux-calls
+          cargo fmt --check
+          cargo clippy --release --all-targets -- -D warnings
+          cargo test --release --lib
+          cargo build --release --example answer
+          ls -l target/release/examples/answer
+          ldd target/release/examples/answer
           find target -name 'webrtc-*.zip' -o -name libwebrtc.a | xargs -r sha256sum
       - run: npm ci --ignore-scripts && npx playwright install chromium
       - name: Call
         run: |
           pulseaudio --start --exit-idle-time=-1
-          timeout 120 node tests/linux-calls/call.mjs tests/linux-calls/target/release/linux-calls
+          timeout 120 node services/call_engine/call.mjs services/call_engine/target/release/examples/answer
       - name: The same with a browser, to compare
         if: always()
         run: |
           pulseaudio --kill; sleep 1; pulseaudio --start --exit-idle-time=-1
-          timeout 120 node tests/linux-calls/call.mjs tests/linux-calls/answer.mjs
+          timeout 120 node services/call_engine/call.mjs services/call_engine/answer.mjs

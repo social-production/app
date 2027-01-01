@@ -1,6 +1,6 @@
 // The trial's call: the bare program with Chromium, on a computer with made-up sound devices (PulseAudio).
 // Says whether each hears the other, and how much of Chromium's own sound comes back to it as an echo.
-//   node tests/linux-calls/call.mjs <program>
+//   node services/call_engine/call.mjs <program>
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
