@@ -118,11 +118,13 @@ jobs:
           sudo apt-get -o Acquire::Retries=5 install -y clang lld libglib2.0-dev libdrm-dev libgbm-dev \
             libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev libxext-dev \
             pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg
-          echo "CALLS=--features calls" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: desktop
+          workspaces: |
+            .
+            services/call_engine
       - name: Number this build (self-updating builds only)
         if: env.UPDATES == 'true'
         shell: bash
@@ -166,8 +168,18 @@ jobs:
           # tauri-plugin-hc's build script writes permission files into its registry source,
           # which the cache doesn't keep (as in ci.yml): rerun it.
           cargo clean --release -p tauri-plugin-hc
-          cargo build --release -p native $CALLS
+          cargo build --release -p native
       # They were made on Linux: this computer's own compiler has to make the same, byte for byte.
+      # A program of its own beside the app, in the AppImage too (Tauri's `externalBin`).
+      - name: The Linux app's call engine (ADR 0212)
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked --manifest-path services/call_engine/Cargo.toml
+          built=services/call_engine/target/release/call-engine
+          strip "$built"; ls -l "$built"
+          cp "$built" target/release/
+          cp "$built" native/call-engine-x86_64-unknown-linux-gnu
+          echo 'WITH_CALLS={"bundle":{"externalBin":["call-engine"]}}' >> "$GITHUB_ENV"
       - name: The compiled zomes are what this computer makes (ADR 0208)
         shell: bash
         env:
@@ -239,13 +251,31 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           if [ "$RUNNER_OS" = Windows ]; then export OPENSSL_SRC_PERL=C:/Strawberry/perl/bin/perl.exe; fi
+          beside=(); [ "$RUNNER_OS" != Linux ] || beside=(--config "$WITH_CALLS")
           case "$RUNNER_OS" in Linux) b=appimage ;; macOS) b=app ;; Windows) b=nsis ;; esac
-          (cd native && npx --yes @tauri-apps/cli@2.12.6 build $CALLS --bundles "$b")
+          (cd native && npx --yes @tauri-apps/cli@2.12.6 build --bundles "$b" "${beside[@]}")
           mkdir -p update
           find target/release/bundle -type f \( -name '*.AppImage' -o -name '*.AppImage.sig' \
             -o -name '*.app.tar.gz' -o -name '*.app.tar.gz.sig' -o -name '*-setup.exe' -o -name '*-setup.exe.sig' \) \
             -exec cp {} update/ \;
           ls -l update
+      - name: The AppImage, to try it (other builds)
+        if: runner.os == 'Linux' && env.UPDATES != 'true'
+        run: cd native && npx --yes @tauri-apps/cli@2.12.6 build --bundles appimage --config "$WITH_CALLS" --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: The same call with the AppImage people download
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        run: |
+          image=$(find "$PWD/target/release/bundle" -name '*.AppImage' | head -1); ls -l "$image"
+          mkdir -p "$RUNNER_TEMP/image" && (cd "$RUNNER_TEMP/image" && "$image" --appimage-extract >/dev/null)
+          ls -l "$RUNNER_TEMP/image/squashfs-root/usr/bin"
+          APP="$RUNNER_TEMP/image/squashfs-root/AppRun" dbus-run-session xvfb-run -a bash -c '
+            pulseaudio --kill; sleep 1; pulseaudio --start --exit-idle-time=-1
+            tauri-driver & driver=$!
+            sleep 2
+            timeout 240 node services/call_engine/call.mjs tests/desktop/answers-call.mjs "$APP"; status=$?
+            kill $driver
+            exit $status'
       - uses: actions/upload-artifact@v4
         if: env.UPDATES == 'true'
         with:
@@ -258,6 +288,7 @@ jobs:
           path: |
             target/release/social-production
             target/release/social-production.exe
+            target/release/call-engine
           if-no-files-found: error
           retention-days: 7
 
@@ -310,8 +341,8 @@ jobs:
             cp social-production-Windows/social-production.exe out/social-production-windows.exe
           for os in Linux macOS; do
             [ -f "social-production-$os/social-production" ] || continue
-            chmod +x "social-production-$os/social-production"
-            tar -czf "out/social-production-${os,,}.tar.gz" -C "social-production-$os" social-production
+            chmod +x "social-production-$os"/*
+            tar -czf "out/social-production-${os,,}.tar.gz" -C "social-production-$os" $(ls "social-production-$os")
           done
           ls out
           [ -n "$(ls out)" ] || exit 0

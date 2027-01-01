@@ -9,7 +9,7 @@ use serde::Deserialize;
 
 /// `RTCIceServer`: its addresses may be one or a list.
 #[derive(Debug, Clone, Deserialize)]
-pub struct Server {
+pub(crate) struct Server {
     urls: Urls,
     #[serde(default)]
     username: String,
@@ -26,7 +26,7 @@ enum Urls {
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "do", rename_all = "camelCase", rename_all_fields = "camelCase")]
-pub enum Ask {
+pub(crate) enum Ask {
     /// A new connection; the answer is its number.
     Open {
         servers: Vec<Server>,

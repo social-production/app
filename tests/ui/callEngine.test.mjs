@@ -120,6 +120,19 @@ test('answering a call', async () => {
   await settled();
 });
 
+test('the engine stops in the middle of a call: the call hears that it failed', async () => {
+  const path = [];
+  const media = createCallMedia([], () => {}, (state) => path.push(state));
+  await media.startLocalAudio();
+  await media.createOffer();
+  tell(last, Promise.reject(new Error('the call engine stopped')));
+  await settled();
+  assert.equal(path.at(-1), 'failed');
+  media.stop();
+  await settled();
+  did();
+});
+
 test('a computer without a microphone: the call ends with a reason, and nothing stays open', async () => {
   answers.microphone = () => Promise.reject(new Error('no microphone'));
   const media = createCallMedia([], () => {});

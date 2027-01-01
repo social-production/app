@@ -1,6 +1,6 @@
 /**
  * Calls in the Linux app (ADR 0212): its WebKit has none, so the app brings Google's engine, the one
- * browsers use (services/call_engine, native/src/call_engine.rs). Here it looks like the browser's
+ * browsers use, as a program beside it (services/call_engine, native/src/call_engine.rs). Here it looks like the browser's
  * `RTCPeerConnection`, as far as a call needs it, so that nothing else has to know. The sound stays in the
  * app: the page never gets the microphone, nor what the other person says.
  */
@@ -53,7 +53,7 @@ export class EnginePeer {
   constructor(private config: RTCConfiguration = {}) {
     this.id = ask<number>(0, { do: 'open', ...servers(config) });
     this.last = this.id.catch(() => undefined);
-    void this.listen().catch(() => undefined);
+    void this.listen().catch(() => this.gone());
   }
 
   private do<T>(what: Record<string, unknown>): Promise<T> {
@@ -77,6 +77,14 @@ export class EnginePeer {
         this.onconnectionstatechange?.();
       }
     }
+  }
+
+  /** The engine stopped, or never started: the call hears it as a browser's that failed. */
+  private gone(): void {
+    if (this.closed) return;
+    this.iceConnectionState = this.connectionState = 'failed';
+    this.oniceconnectionstatechange?.();
+    this.onconnectionstatechange?.();
   }
 
   private found(candidate: RTCIceCandidateInit): void {

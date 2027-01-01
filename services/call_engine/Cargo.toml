@@ -1,8 +1,8 @@
-# The Linux app's calls (docs/plans/LINUX-CALLS.md, ADR 0212): its WebKit has none. Google's engine, the
-# one browsers use, through LiveKit's `libwebrtc`. Not a member of the workspace: its build downloads
-# the engine, which only the Linux app needs (native's feature `calls`).
+# The Linux app's calls (docs/plans/LINUX-CALLS.md, ADR 0212): its WebKit has none. Google's engine, the one
+# browsers use, through LiveKit's `libwebrtc`. Not a member of the workspace: its build downloads the
+# engine, and its encryption library doesn't fit beside Holochain's.
 [package]
-name = "call_engine"
+name = "call-engine"
 version = "0.0.1"
 edition = "2021"
 license = "AGPL-3.0-or-later"
@@ -12,10 +12,7 @@ publish = false
 libwebrtc = "=0.5.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["sync"] }
-
-[dev-dependencies]
-tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt-multi-thread"] }
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt-multi-thread", "sync"] }
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
