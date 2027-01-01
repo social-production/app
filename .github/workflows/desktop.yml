@@ -117,7 +117,7 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=5 install -y clang lld libglib2.0-dev libdrm-dev libgbm-dev \
             libx11-dev libxfixes-dev libxdamage-dev libxrandr-dev libxcomposite-dev libxext-dev \
-            pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg
+            pulseaudio pulseaudio-utils libpulse-dev libasound2-dev ffmpeg espeak-ng
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -232,14 +232,15 @@ jobs:
             exit $status'
       - name: A call between the app and a browser, with sound both ways (ADR 0212)
         if: runner.os == 'Linux'
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: |
           npm ci --ignore-scripts && npx playwright install --with-deps chromium
           dbus-run-session xvfb-run -a bash -c '
             pulseaudio --start --exit-idle-time=-1
             tauri-driver & driver=$!
             sleep 2
-            timeout 240 node services/call_engine/call.mjs tests/desktop/answers-call.mjs target/release/social-production; status=$?
+            timeout 240 node services/call_engine/call.mjs tests/desktop/answers-call.mjs target/release/social-production &&
+              sleep 5 && timeout 420 node tests/desktop/calls.mjs target/release/social-production https://ui-production-333c.up.railway.app; status=$?
             kill $driver
             exit $status'
       - name: Signed update bundle (self-updating builds only)

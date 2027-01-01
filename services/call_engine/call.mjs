@@ -1,47 +1,14 @@
 // A call of the bare program (or of the Linux app, tests/desktop/answers-call.mjs) with Chromium, on a computer with made-up sound devices (PulseAudio).
 // Says whether each hears the other, and how much of Chromium's own sound comes back to it as an echo.
-//   SAYS=<a WAV file> node services/call_engine/call.mjs <program> [its arguments]
-import { execFileSync, spawn } from "node:child_process";
+//   node services/call_engine/call.mjs <program> [its arguments]
+import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
 import { chromium } from "playwright";
 
-const pactl = (...a) => execFileSync("pactl", a, { encoding: "utf8" }).trim();
-const sink = (name) =>
-  pactl("load-module", "module-null-sink", `sink_name=${name}`, "rate=48000");
-sink("speaker");
-sink("voice");
-pactl(
-  "load-module",
-  "module-remap-source",
-  "source_name=microphone",
-  "master=voice.monitor",
-);
-pactl("set-default-sink", "speaker");
-pactl("set-default-source", "microphone");
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+import { loud, sameRoom, soundDevices, speech, talk, wait } from "./sound.mjs";
 
-/** How loud `source` is over two seconds: 0 to 1 (RMS). */
-async function loud(source) {
-  const rec = spawn("parec", [
-    "-d",
-    source,
-    "--format=s16le",
-    "--rate=48000",
-    "--channels=1",
-  ]);
-  const all = [];
-  rec.stdout.on("data", (d) => all.push(d));
-  await wait(2000);
-  rec.kill();
-  const sound = Buffer.concat(all);
-  let sum = 0;
-  const count = Math.floor(sound.length / 2);
-  for (let i = 0; i < count; i++)
-    sum += (sound.readInt16LE(i * 2) / 32768) ** 2;
-  return Math.sqrt(sum / Math.max(count, 1));
-}
-
+soundDevices();
 const site = createServer((_, r) =>
   r.setHeader("content-type", "text/html").end("<title>call</title>"),
 );
@@ -51,10 +18,7 @@ const browser = await chromium.launch({
     "--use-fake-device-for-media-stream",
     "--use-fake-ui-for-media-stream",
     "--mute-audio",
-    // What Chromium says: a recording, or its own beep every second.
-    ...(process.env.SAYS
-      ? [`--use-file-for-fake-audio-capture=${process.env.SAYS}`]
-      : []),
+    `--use-file-for-fake-audio-capture=${speech()}`,
   ],
 });
 const page = await browser.newPage();
@@ -119,31 +83,17 @@ await wait(3000);
 const out = {};
 out.speaker = await loud("speaker.monitor");
 out.quiet = await heard();
-// Speech-like noise, in bursts: a steady tone counts as noise and is filtered away.
-const voice = spawn(
-  "bash",
-  [
-    "-c",
-    'ffmpeg -loglevel error -f lavfi -i "anoisesrc=color=pink:amplitude=0.6:r=48000,tremolo=f=3:d=0.9" -f s16le -ac 1 - | pacat -d voice --format=s16le --rate=48000 --channels=1',
-  ],
-  { detached: true },
-);
+const silent = talk();
 await wait(2500);
 out.microphone = await heard();
-process.kill(-voice.pid);
+silent();
 // The speaker right beside the microphone: what Chromium says must not come back to it.
-const echo = pactl(
-  "load-module",
-  "module-loopback",
-  "source=speaker.monitor",
-  "sink=voice",
-  "latency_msec=40",
-);
+const apart = sameRoom();
 out.echoInTheRoom = await loud("microphone");
 // It learns the room as it goes.
 out.echoHeard = [];
 for (let i = 0; i < 8; i++) out.echoHeard.push(await heard());
-pactl("unload-module", echo);
+apart();
 console.log(JSON.stringify(out, null, 1));
 tell({});
 program.stdin.end();
@@ -152,6 +102,6 @@ site.close();
 const ok =
   out.speaker > 0.005 &&
   out.microphone > 0.01 &&
-  out.echoHeard.at(-1) < out.echoInTheRoom / 5;
+  Math.max(...out.echoHeard.slice(-4)) < out.echoInTheRoom / 20;
 console.log(ok ? "linux call ok" : "linux call FAILED");
 process.exit(ok ? 0 : 1);

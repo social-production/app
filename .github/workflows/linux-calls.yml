@@ -1,11 +1,11 @@
 name: linux-calls
 
-# A trial (docs/plans/LINUX-CALLS.md): does Google's call engine build into a Linux program, and does a call
-# with a browser have sound both ways? By hand, and on the branch it is worked out on.
+# The Linux app's call engine (ADR 0212) on its own: does it build, and does a call with a browser have sound both
+# ways and no echo? Minutes instead of desktop.yml's hour. By hand, and on branches that work on it.
 on:
   workflow_dispatch:
   push:
-    branches: [claude/linux-calls]
+    branches: [claude/linux-calls*]
     paths: [services/call_engine/**, .github/workflows/linux-calls.yml]
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
           path: services/call_engine/target/release/call-engine
           retention-days: 3
 
-  # Echo is learned anew in each call, and not always equally well: several calls, each on its own computer.
+  # Echo is learned anew in each call: several, each on a computer of its own, and a browser's to compare.
   call:
     needs: build
     runs-on: ubuntu-latest
@@ -49,9 +49,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        says: [beeps, speech]
         who: [engine, browser]
-        try: [1, 2, 3, 4]
+        try: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
@@ -64,11 +63,6 @@ jobs:
           npm ci --ignore-scripts && npx playwright install chromium
       - name: Call
         run: |
-          if [ "${{ matrix.says }}" = speech ]; then
-            espeak-ng -s 150 -f docs/plans/LINUX-CALLS.md -w spoken.wav
-            ffmpeg -loglevel error -i spoken.wav -af loudnorm=I=-20 -ar 48000 -ac 1 speech.wav
-            export SAYS=$PWD/speech.wav
-          fi
           chmod +x built/call-engine
           pulseaudio --start --exit-idle-time=-1
           answer=(services/call_engine/answer-engine.mjs built/call-engine)
