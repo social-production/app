@@ -262,6 +262,17 @@ test("with a relay: direct first, and after a moment both sides try again with i
   assert.equal(sound(), true);
 });
 
+test("the direct way gets two seconds, not until the next time something is said again", async () => {
+  net.relay = () => ({ urls: "turn:x" });
+  net.lose = (who, e) => e.type === "ice" && net.media[0].round === 0;
+  await talk();
+  await pass(0.75);
+  assert.equal(net.media[0].round, 0, "it may still come");
+  await pass(0.75);
+  assert.equal(count("ann offer"), 2);
+  assert.equal(sound(), true);
+});
+
 test("a call that goes direct never uses the relay", async () => {
   net.relay = () => ({ urls: "turn:x" });
   await talk();

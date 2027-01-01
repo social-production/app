@@ -27,6 +27,24 @@ seed first, and no company's.
 - **A pass doesn't ask for an account yet.** Anyone can get one, but only to talk to somebody else who has the same call id.
 - A restart of the seed ends relayed calls; the app then tries again.
 
+## Sooner (1 Jan 2027)
+On real devices on two networks the owner heard nothing for the first 8 to 9 s. Measured in the lab (`tests/net/calls.mjs`, 95 ms each
+way to the seed), from Accept to sound:
+
+| | before | after |
+|---|---|---|
+| A mobile network and a home | 9 s | 6 to 7 s |
+| Two mobile networks | 10 to 12 s | 7 to 8 s |
+| A direct way (two homes) | 2 s | 2 s |
+
+- **The 2 s for the direct way are 2 s.** They were looked at only when something was said again, every 2.5 s.
+- **The first try through a relay guesses no ports** (ADR 0200's likely next ports). The browser tries its ways one after the other, and
+  the relay's waited behind a hundred that had just failed. Later tries guess again. The price: two mobile networks that would have met only at
+  the second direct try now stay on the relay.
+- **What is left:** 2 s for the direct way, 0.8 s for the offer and answer, 0.8 s for places at the relay, 1 to 2 s to try it and 0.7 s to
+  agree on keys, all through the seed. Less needs a relay asked before the direct way has failed, which then sees calls that don't need it:
+  the owner's decision.
+
 ## The switch "Only call directly" (30 Dec 2026)
 - The last row of Settings › Privacy, off at first, kept on the device (`stores/onlyDirect.svelte.ts`). The owner approved the drawing.
 - **Neither side uses a relay then.** A phone with a relay names the other's address to it, so the phone with the switch says

@@ -97,3 +97,27 @@ test("a phone that refuses the loudspeaker stays at the ear", async () => {
   ice("connected");
   assert.deepEqual([...globalThis.phone], ["loud", "ear"]);
 });
+
+test("the first try through a relay guesses no ports, so the relay doesn't wait behind them", async () => {
+  Object.assign(peer, {
+    localDescription: null,
+    createOffer: async () => ({ type: "offer", sdp: "" }),
+    setLocalDescription: async () => {},
+    getConfiguration: () => ({}),
+    setConfiguration: (c) => (peer.servers = c.iceServers),
+  });
+  const offered = async (round) => {
+    await media.createOffer(round);
+    const candidate =
+      "candidate:1 1 udp 1677729535 203.0.113.7 40000 typ srflx raddr 10.0.0.2 rport 5000 generation 0";
+    peer.onicecandidate({
+      candidate: { toJSON: () => ({ candidate, sdpMid: "0", sdpMLineIndex: 0 }) },
+    });
+    return media.localCandidates().length;
+  };
+  assert.ok((await offered(0)) > 1, "directly: the likely next ports too");
+  media.useRelay({ urls: "turn:x" });
+  assert.equal(await offered(1), 1);
+  assert.deepEqual(peer.servers, [{ urls: "turn:x" }]);
+  assert.ok((await offered(2)) > 1, "and again after that");
+});
