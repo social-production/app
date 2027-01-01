@@ -7,7 +7,7 @@
 //! retries it. `SP_BOOTSTRAP_URL` replaces the whole list (local dev, CI).
 
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{mpsc, OnceLock};
 use std::time::Duration;
 
 use serde::Serialize;
@@ -76,7 +76,7 @@ pub fn managed_path(data_dir: &Path) -> UserNetworkConfigPath {
 /// desktop's bootstrap when it helps the network (`helping::start`).
 pub fn choose(data_dir: &Path, own: Option<Server>) -> Server {
     let (candidates, saved, fixed) = candidates(data_dir, own);
-    let healthy = first_healthy(&candidates);
+    let healthy = first_healthy(&candidates, healthy);
     let answered = healthy.is_some();
     let current = healthy.unwrap_or_else(|| candidates[0].clone());
     log::info!(
@@ -152,23 +152,23 @@ pub fn ordered(saved: Option<Server>, shipped: Vec<Server>) -> Vec<Server> {
     list
 }
 
-/// The first server, in order, whose bootstrap answers `/health`. All are asked at once, so
-/// a dead server costs at most one timeout.
-fn first_healthy(list: &[Server]) -> Option<Server> {
-    let answers: Vec<bool> = std::thread::scope(|scope| {
-        let probes: Vec<_> = list
-            .iter()
-            .map(|s| scope.spawn(move || healthy(&s.bootstrap)))
-            .collect();
-        probes
-            .into_iter()
-            .map(|p| p.join().unwrap_or(false))
-            .collect()
-    });
-    list.iter()
-        .zip(answers)
-        .find(|(_, ok)| *ok)
-        .map(|(s, _)| s.clone())
+/// The first server, in order, whose bootstrap answers `/health`. All are asked at once, so a dead
+/// server costs at most one timeout, and nobody waits for the ones after the first that answers
+/// (the last resort is far away: it cost every start half a second, and 4 s when it was down).
+fn first_healthy(list: &[Server], ask: fn(&str) -> bool) -> Option<Server> {
+    let asked: Vec<_> = list
+        .iter()
+        .map(|server| {
+            let (tell, answer) = mpsc::channel();
+            let bootstrap = server.bootstrap.clone();
+            std::thread::spawn(move || tell.send(ask(&bootstrap)));
+            (server, answer)
+        })
+        .collect();
+    asked
+        .into_iter()
+        .find(|(_, answer)| answer.recv().unwrap_or(false))
+        .map(|(server, _)| server.clone())
 }
 
 fn healthy(bootstrap: &str) -> bool {
@@ -217,6 +217,28 @@ pub fn reset_network_servers(app: tauri::AppHandle) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_first_that_answers_is_taken_without_waiting_for_the_rest() {
+        fn ask(url: &str) -> bool {
+            if url.contains("slow") {
+                std::thread::sleep(Duration::from_secs(2));
+            }
+            !url.contains("down")
+        }
+        let list = |urls: &[&str]| urls.iter().map(|u| Server::same(u)).collect::<Vec<_>>();
+        let began = std::time::Instant::now();
+        let taken = first_healthy(&list(&["down", "first", "slow"]), ask);
+        assert_eq!(taken, Some(Server::same("first")));
+        assert!(
+            began.elapsed() < Duration::from_secs(1),
+            "waited for the last one"
+        );
+        // One further up the list is waited for, however quick the others are.
+        let taken = first_healthy(&list(&["slow", "first"]), ask);
+        assert_eq!(taken, Some(Server::same("slow")));
+        assert_eq!(first_healthy(&list(&["down"]), ask), None);
+    }
 
     #[test]
     fn saved_comes_first_without_repeats() {
