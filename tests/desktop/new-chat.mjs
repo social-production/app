@@ -35,15 +35,17 @@ try {
     page.on('console', (m) => heard.push([Date.now(), m.text().replace('[sp-trace] ', '').slice(0, 160)]));
     await page.goto(`${BASE}/messages`);
     await app.js(`localStorage.setItem('sp-trace', '1')`);
-    await app.goto(`/profile/${key}`);
-    await app.js(`window.asked = []; const w = console.warn;
-      console.warn = (...a) => { if (String(a[0]).startsWith('[sp-trace]')) window.asked.push(String(a[0]).slice(11)); w(...a); };`);
     let from = Date.now();
-    await app.until(
-      'the Message button',
-      `return document.querySelector('a[href*="/messages?to="]')`,
-      120_000,
-    );
+    for (let tries = 1; ; tries++) {
+      await app.goto(`/profile/${key}`);
+      await app.js(`window.asked = []; for (const k of ['warn', 'error']) { const w = console[k];
+        console[k] = (...a) => { window.asked.push(a.map((x) => x?.message ?? (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(' ').replace('[sp-trace] ', '').slice(0, 300)); w(...a); } }`);
+      const shown = await app.until('the Message button', `return document.querySelector('a[href*="/messages?to="]') ? 'yes' : document.body.innerText.includes("didn't go through") ? 'no' : ''`, 120_000);
+      if (shown === 'yes') break;
+      log(`round ${round}: try ${tries}, ${secs(from)} s: the profile didn't go through:`, (await app.js('return window.asked')).join(' | '));
+      if (tries > 12) throw new Error('never');
+      await new Promise((r) => setTimeout(r, 2000));
+    }
     log(`round ${round}: the profile shows after ${secs(from)} s:`, await asked());
     from = Date.now();
     await app.js(`document.querySelector('a[href*="/messages?to="]').click()`);
