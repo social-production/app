@@ -56,7 +56,8 @@ export class CallRelays {
 
   constructor(private readonly session: CallSession) {}
 
-  private get none(): boolean {
+  /** One of the two calls only directly. */
+  get none(): boolean {
     return this.theyDirect || this.session.onlyDirect;
   }
 

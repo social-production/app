@@ -66,7 +66,10 @@ From Accept to sound in the lab (95 ms each way to the seed; `tests/net/calls.mj
 - **Neither side uses a relay then.** A phone with a relay names the other's address to it, so the phone with the switch says
   `direct: true` in its accept and its offers, before either side asks for a pass. An app from before this doesn't know the word and still asks;
   with nobody to meet at the relay, that brings no sound.
-- When no way is found, the call screen says that the switch is on, only on the phone that has it.
+- **A call that finds no way says so the same on both screens (owner, 1 Jan 2027):** "Couldn't connect", and under it: "Your networks wouldn't
+  connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through." It doesn't say who, though somebody who has it off
+  can tell. When neither has it on: "Try again in a moment." Before, only the one who had it on was told, and the codes of ADR 0200 stood below;
+  the device keeps those without showing them.
 
 ## Rejected
 - **A ready-made TURN server:** it opens a socket for each phone and has to be told which addresses to refuse.

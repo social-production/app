@@ -20,10 +20,10 @@ export const part15: Record<string, Entry> = {
   'Only call directly': 'Ligar só diretamente',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'Neste dispositivo. Suas chamadas nunca passam por um retransmissor, um computador que repassa o som quando dois celulares não conseguem se conectar. Mais chamadas vão falhar.',
-  '“Only call directly” is on in Settings.':
-    '“Ligar só diretamente” está ativado em Configurações.',
-  "No audio: your networks can't reach each other":
-    'Sem áudio: as redes de vocês não conseguem se conectar',
+  "Couldn't connect": 'Não foi possível conectar',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'As redes de vocês não conseguiram se conectar diretamente, e um de vocês está com “Ligar só diretamente” ativado. Desativar essa opção permite que mais chamadas funcionem.',
+  'Try again in a moment.': 'Tente de novo daqui a pouco.',
   'Microphone unavailable. Allow microphone access to call.':
     'Microfone indisponível. Permita o acesso ao microfone para ligar.',
   'Microphone unavailable': 'Microfone indisponível',

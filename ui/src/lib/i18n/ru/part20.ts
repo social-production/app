@@ -16,7 +16,8 @@ export const part20: Record<string, Entry> = {
   'Only call directly': 'Звонить только напрямую',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'На этом устройстве. Ваши звонки никогда не идут через ретранслятор — компьютер, который передаёт звук, когда два телефона не могут связаться друг с другом. Больше звонков не состоится.',
-  '“Only call directly” is on in Settings.': 'В настройках включено «Звонить только напрямую».',
-  "No audio: your networks can't reach each other":
-    'Нет звука: ваши сети не могут соединиться друг с другом',
+  "Couldn't connect": 'Не удалось соединиться',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'Ваши сети не смогли соединиться напрямую, и у одного из вас включено «Звонить только напрямую». Если это выключить, будет проходить больше звонков.',
+  'Try again in a moment.': 'Попробуйте ещё раз чуть позже.',
 };

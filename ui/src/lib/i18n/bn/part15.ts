@@ -20,9 +20,10 @@ export const part15: Record<string, Entry> = {
   'Only call directly': 'শুধু সরাসরি কল করুন',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'এই ডিভাইসে। আপনার কল কখনো রিলের মাধ্যমে যায় না। রিলে হলো এমন কম্পিউটার, যা দুটি ফোন একে অপরের কাছে পৌঁছাতে না পারলে শব্দ পৌঁছে দেয়। আরও বেশি কল ব্যর্থ হবে।',
-  '“Only call directly” is on in Settings.': 'সেটিংসে “শুধু সরাসরি কল করুন” চালু আছে।',
-  "No audio: your networks can't reach each other":
-    'শব্দ নেই: আপনাদের নেটওয়ার্ক একে অপরের কাছে পৌঁছাতে পারছে না',
+  "Couldn't connect": 'সংযোগ করা যায়নি',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'আপনাদের নেটওয়ার্ক সরাসরি সংযুক্ত হতে পারেনি, আর আপনাদের একজনের “শুধু সরাসরি কল করুন” চালু আছে। এটি বন্ধ করলে আরও বেশি কল সংযুক্ত হবে।',
+  'Try again in a moment.': 'একটু পরে আবার চেষ্টা করুন।',
   'Microphone unavailable. Allow microphone access to call.':
     'মাইক্রোফোন পাওয়া যাচ্ছে না। কল করতে মাইক্রোফোনের অনুমতি দিন।',
   'Microphone unavailable': 'মাইক্রোফোন পাওয়া যাচ্ছে না',

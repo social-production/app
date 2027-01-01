@@ -36,7 +36,7 @@ and continue from Next."
 | "Show calls on the lock screen" stays Off after allowing it on Android's page | Settings looked again only when the page got the focus, which Android's page doesn't always send | also when it comes into view (`watchPush`) | `pushAgain` fails before; not on a phone |
 | A chat in a large window scrolls, with the message box cut off (also seen by the owner) | its height left out the top bar and the page's margins | as tall as the room (`ux/chathead.css`); the side column's sideways scrollbar went too | `messages.mjs` at 1920 and 1280 px |
 | Calls between two networks are silent for the first 8 to 9 s, heard by the owner too (both on the seed's relay, 0.38 s round trip) | measured in the lab: the 2 s for the direct way were looked at every 2.5 s, and the relay waited behind a hundred guessed ports | both fixed: 6 to 8 s instead of 9 to 12 (`calls.mjs`, 95 ms each way); then the owner (1 Jan): the relay from the first moment unless either has "Only call directly" on, 4 s (ADR 0201) | `callPath`, `callSound` tests |
-| A call that finds no way shows raw codes on the website, and nothing about the other side's "Only call directly" | the codes were for the owner's photographs | none yet, with the one above | |
+| A call that finds no way shows raw codes on the website, and nothing about the other side's "Only call directly" | the codes were for the owner's photographs | "Couldn't connect" and why, the same on both screens, no codes (wording by the owner; ADR 0201, end) | `callPath`, `calls-direct.mjs` |
 | The Linux app opens in 4.5 s, goal 3 | not looked at yet | none yet | |
 
   Also added, from reading and not tried on a Mac: the Mac app never said why it wants the microphone, which macOS requires (`native/Info.plist`).

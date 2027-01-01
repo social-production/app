@@ -161,7 +161,7 @@ test("a path that fails is tried again with new candidates, and the call goes on
   await pass(5);
   for (const m of net.media) m.theirs.clear();
   for (const m of [...net.media]) m.onPath("failed");
-  assert.match(ann.view.notice, /No audio/);
+  assert.match(ann.view.notice, /Couldn't connect/);
   await pass(1);
   assert.equal(net.media[0].round, 1);
   assert.equal(sound(), true);
@@ -182,7 +182,7 @@ test("networks that never reach each other: a few tries, the notice stays, then 
     ["active", "active"],
     "nobody is hung up on",
   );
-  assert.match(ann.view.notice, /No audio/);
+  assert.match(ann.view.notice, /Couldn't connect/);
   const said = net.sent.length;
   await pass(60);
   assert.equal(net.sent.length, said);
@@ -360,13 +360,12 @@ async function directFor(who) {
 }
 
 for (const who of ["ann", "bob"])
-  test(`only direct on ${who}'s phone: neither side asks a relay, and only ${who} is told why`, async () => {
+  test(`only direct on ${who}'s phone: neither side asks a relay, and both are told the same`, async () => {
     const { ann, bob, asked, relays } = await directFor(who);
     assert.deepEqual([asked, relays], [[], [0, 0]]);
-    assert.match(ann.view.notice, /No audio/);
-    const hints = [ann.view.hint, bob.view.hint];
-    assert.match(hints[who === "ann" ? 0 : 1], /Only call directly/);
-    assert.equal(hints[who === "ann" ? 1 : 0], null);
+    assert.match(ann.view.notice, /Couldn't connect/);
+    assert.match(ann.view.hint, /one of you has “Only call directly” on/);
+    assert.equal(bob.view.hint, ann.view.hint);
   });
 
 test("switched on during a call: the relay that was asked for and not yet used stays unused", async () => {

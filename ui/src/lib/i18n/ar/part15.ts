@@ -20,9 +20,10 @@ export const part15: Record<string, Entry> = {
   'Only call directly': 'الاتصال المباشر فقط',
   'On this device. Your calls never go through a relay, a computer that passes the sound on when two phones can’t reach each other. More calls will fail.':
     'على هذا الجهاز. لا تمر مكالماتك أبدًا عبر مُرحِّل، وهو حاسوب ينقل الصوت حين لا يستطيع هاتفان الوصول أحدهما إلى الآخر. ستفشل مكالمات أكثر.',
-  '“Only call directly” is on in Settings.': '«الاتصال المباشر فقط» مفعّل في الإعدادات.',
-  "No audio: your networks can't reach each other":
-    'لا صوت: لا تستطيع شبكتاكما الوصول إحداهما إلى الأخرى',
+  "Couldn't connect": 'تعذّر الاتصال',
+  "Your networks wouldn't connect directly, and one of you has “Only call directly” on. Turning it off lets more calls through.":
+    'لم تتمكن شبكتاكما من الاتصال مباشرة، وأحدكما فعّل «الاتصال المباشر فقط». إيقافه يتيح نجاح مكالمات أكثر.',
+  'Try again in a moment.': 'أعد المحاولة بعد قليل.',
   'Microphone unavailable. Allow microphone access to call.':
     'الميكروفون غير متاح. يُرجى السماح باستخدام الميكروفون للاتصال.',
   'Microphone unavailable': 'الميكروفون غير متاح',
