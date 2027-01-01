@@ -37,3 +37,8 @@ jobs:
         run: |
           pulseaudio --start --exit-idle-time=-1
           timeout 120 node tests/linux-calls/call.mjs tests/linux-calls/target/release/linux-calls
+      - name: The same with a browser, to compare
+        if: always()
+        run: |
+          pulseaudio --kill; sleep 1; pulseaudio --start --exit-idle-time=-1
+          timeout 120 node tests/linux-calls/call.mjs tests/linux-calls/answer.mjs

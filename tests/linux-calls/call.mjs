@@ -127,9 +127,10 @@ const echo = pactl(
   "sink=voice",
   "latency_msec=40",
 );
-await wait(6000);
 out.echoInTheRoom = await loud("microphone");
-out.echoHeard = await heard();
+// It learns the room as it goes.
+out.echoHeard = [];
+for (let i = 0; i < 8; i++) out.echoHeard.push(await heard());
 pactl("unload-module", echo);
 console.log(JSON.stringify(out, null, 1));
 tell({});
@@ -139,6 +140,6 @@ site.close();
 const ok =
   out.speaker > 0.005 &&
   out.microphone > 0.01 &&
-  out.echoHeard < out.echoInTheRoom / 5;
+  out.echoHeard.at(-1) < out.echoInTheRoom / 5;
 console.log(ok ? "linux call ok" : "linux call FAILED");
 process.exit(ok ? 0 : 1);
