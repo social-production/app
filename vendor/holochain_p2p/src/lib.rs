@@ -23,6 +23,7 @@ pub use peer_meta_store::*;
 
 mod peer_latency_store;
 
+mod back_again;
 mod keeping;
 mod listed;
 mod strangers;
