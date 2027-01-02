@@ -166,8 +166,25 @@ pub async fn open_db<I: DatabaseIdentifier>(
 
     // Run migrations for this database kind
     migrator_for(database_id.db_kind()).run(&pool).await?;
+    index_locations(database_id.db_kind(), &pool).await?;
 
     Ok(DbWrite::new(pool, database_id))
+}
+
+/// Social Production patch (ADR 0217): gossip asks about one sector of the circle at a time, and
+/// without these every such question reads every operation. Not a migration: a later Holochain,
+/// which wouldn't know it, would refuse to open the database.
+async fn index_locations(kind: kind::DbKind, pool: &Pool<Sqlite>) -> sqlx::Result<()> {
+    if kind != kind::DbKind::Dht {
+        return Ok(());
+    }
+    for sql in [
+        "CREATE INDEX IF NOT EXISTS SpChainOpLocation ON ChainOp(storage_center_loc)",
+        "CREATE INDEX IF NOT EXISTS SpWarrantOpLocation ON WarrantOp(storage_center_loc)",
+    ] {
+        sqlx::query(sql).execute(pool).await?;
+    }
+    Ok(())
 }
 
 #[cfg(feature = "test-utils")]
@@ -176,6 +193,7 @@ pub async fn test_open_db<I: DatabaseIdentifier>(database_id: I) -> sqlx::Result
 
     // Run migrations for this database kind
     migrator_for(database_id.db_kind()).run(&pool).await?;
+    index_locations(database_id.db_kind(), &pool).await?;
 
     Ok(DbWrite::new(pool, database_id))
 }

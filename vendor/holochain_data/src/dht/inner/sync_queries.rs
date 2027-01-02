@@ -63,6 +63,16 @@ impl ArcBounds {
     fn end_i64(self) -> i64 {
         self.end as i64
     }
+    /// Social Production patch (ADR 0217): every location in the arc lies from the first to the
+    /// second. SQLite can look this up in an index, which it can't do for the exact condition.
+    /// For an arc around the end of the circle it is everything.
+    fn span_i64(self) -> (i64, i64) {
+        if self.start <= self.end {
+            (self.start_i64(), self.end_i64())
+        } else {
+            (0, i64::from(u32::MAX))
+        }
+    }
 }
 
 /// Return `(hash, basis, size)` for every integrated, locally-validated op
@@ -100,6 +110,7 @@ where
                     (? >  ? AND (ChainOp.storage_center_loc <= ?
                               OR ChainOp.storage_center_loc >= ?))
                 )
+                AND ChainOp.storage_center_loc BETWEEN ? AND ?
                 AND Action.timestamp >= ?
                 AND Action.timestamp <  ?
                 AND ChainOp.locally_validated = 1
@@ -120,6 +131,7 @@ where
                     (? >  ? AND (WarrantOp.storage_center_loc <= ?
                               OR WarrantOp.storage_center_loc >= ?))
                 )
+                AND WarrantOp.storage_center_loc BETWEEN ? AND ?
                 AND Warrant.timestamp >= ?
                 AND Warrant.timestamp <  ?
         )
@@ -128,6 +140,7 @@ where
 
     let s = arc.start_i64();
     let e = arc.end_i64();
+    let (lowest, highest) = arc.span_i64();
     sqlx::query_as::<_, K2OpHashRow>(sql)
         // chain-op branch
         .bind(s)
@@ -138,6 +151,8 @@ where
         .bind(e)
         .bind(e)
         .bind(s)
+        .bind(lowest)
+        .bind(highest)
         .bind(t_start_micros)
         .bind(t_end_micros)
         // warrant branch
@@ -149,6 +164,8 @@ where
         .bind(e)
         .bind(e)
         .bind(s)
+        .bind(lowest)
+        .bind(highest)
         .bind(t_start_micros)
         .bind(t_end_micros)
         .fetch_all(executor)
@@ -851,6 +868,7 @@ where
                     (? >  ? AND (ChainOp.storage_center_loc <= ?
                               OR ChainOp.storage_center_loc >= ?))
                 )
+                AND ChainOp.storage_center_loc BETWEEN ? AND ?
                 AND ChainOp.locally_validated = 1
                 AND (ChainOp.op_type != 2 OR Action.private_entry = 0)
             UNION ALL
@@ -865,10 +883,12 @@ where
                     (? >  ? AND (WarrantOp.storage_center_loc <= ?
                               OR WarrantOp.storage_center_loc >= ?))
                 )
+                AND WarrantOp.storage_center_loc BETWEEN ? AND ?
         )
     ";
     let s = arc.start_i64();
     let e = arc.end_i64();
+    let (lowest, highest) = arc.span_i64();
     let row: Option<(Option<i64>,)> = sqlx::query_as(sql)
         // chain-op branch
         .bind(s)
@@ -879,6 +899,8 @@ where
         .bind(e)
         .bind(e)
         .bind(s)
+        .bind(lowest)
+        .bind(highest)
         // warrant branch
         .bind(s)
         .bind(e)
@@ -888,6 +910,8 @@ where
         .bind(e)
         .bind(e)
         .bind(s)
+        .bind(lowest)
+        .bind(highest)
         .fetch_optional(executor)
         .await?;
     Ok(row.and_then(|(v,)| v))

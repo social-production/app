@@ -1,6 +1,6 @@
 # 0215: News isn't held up by a broken connection or by what is missing
 
-Date: 2027-01-02. Status: accepted, not live yet.
+Date: 2027-01-02. Status: accepted; live since 2 Jan, 7:37 pm Melbourne.
 
 ## Context
 When a connection breaks, Kitsune notes the peer as unresponsive. While the note stands, what that
@@ -19,7 +19,8 @@ anything is still missing. Nothing that arrives meanwhile is looked at. One last
 record whose author closed the app before the one ahead of it was sent. In the scenario
 `missing_pieces` an invitation shows after 1 to 2 s, and after 5 to 8 s once the seed holds one
 person's half-sent records. How much the live server holds, and so how much of the 146 s this
-explains, is not known until the first chats are timed again with this live.
+explains, was not known when this was written. (It explained none: timed again they took as long.
+ADR 0217 has the cause.)
 
 ## Decision
 In the vendored `holochain`:
