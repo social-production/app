@@ -192,6 +192,15 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then export OPENSSL_SRC_PERL=C:/Strawberry/perl/bin/perl.exe; fi
           target=$(rustc -vV | sed -n 's/^host: //p')
           cargo run --release -p ready_make -- check happ/social_production.happ happ/ready "$target"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social-production-${{ runner.os }}
+          path: |
+            target/release/social-production
+            target/release/social-production.exe
+            target/release/call-engine
+          if-no-files-found: error
+          retention-days: 7
       - name: Smoke test (sign up, profile, sign out, log in with the words)
         if: runner.os == 'Linux'
         run: |
@@ -293,15 +302,6 @@ jobs:
         with:
           name: update-${{ runner.os }}
           path: update/
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: social-production-${{ runner.os }}
-          path: |
-            target/release/social-production
-            target/release/social-production.exe
-            target/release/call-engine
-          if-no-files-found: error
           retention-days: 7
 
   # The About page's download links (ADR 0115) point at this rolling prerelease. Each
