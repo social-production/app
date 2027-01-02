@@ -2415,6 +2415,9 @@ impl actor::HcP2p for HolochainP2pActor {
             // device held up the others for 22 s, and one to a peer that doesn't know this device
             // yet was dropped and not sent again for five minutes.
             let mut told = false;
+            let asked_at = std::time::Instant::now();
+            let known: Vec<Url> = urls.iter().cloned().collect();
+            let mut who = Vec::new();
             let mut answering: futures::stream::FuturesUnordered<_> = urls
                 .into_iter()
                 .map(|url| self.answers(&dna_hash, space.clone(), url))
@@ -2422,10 +2425,20 @@ impl actor::HcP2p for HolochainP2pActor {
             while let Some(url) = futures::StreamExt::next(&mut answering).await {
                 if let Some(url) = url {
                     let ops = op_hash_list.clone();
+                    who.push(url.clone());
                     space.publish().publish_ops(ops, url).await?;
                     told = true;
                 }
             }
+            let short = |u: &Url| u.as_str().chars().rev().take(6).collect::<String>();
+            tracing::warn!(
+                "DIAG {dna_hash} {:?} ops {} told {:?} silent {:?} in {:?}",
+                space.local_agent_store().get_all().await.map(|a| a.len()).unwrap_or(0),
+                op_hash_list.len(),
+                who.iter().map(short).collect::<Vec<_>>(),
+                known.iter().filter(|u| !who.contains(u)).map(short).collect::<Vec<_>>(),
+                asked_at.elapsed()
+            );
             if !told {
                 return Err(HolochainP2pError::NoPeersForLocation(
                     "publish".into(),
