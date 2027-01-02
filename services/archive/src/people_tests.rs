@@ -80,7 +80,12 @@ async fn a_newcomer_is_found_before_everybody_has_been_read_again() {
         found_early: AtomicBool::new(false),
     };
     let cell = CellId::new(DnaHash::from_raw_36(vec![0; 36]), key(9));
-    assert_eq!(people_round(&directory, &cell, &index).await.unwrap(), 2);
+    assert_eq!(
+        people_round(&directory, &cell, &index)
+            .await
+            .expect("a round"),
+        2
+    );
     assert!(directory.found_early.load(Ordering::Acquire));
     assert_eq!(index.search("bob", 5).await.len(), 1, "listed once");
 }
@@ -123,7 +128,7 @@ async fn between_rounds_only_newcomers_are_read() {
     };
     let cell = CellId::new(DnaHash::from_raw_36(vec![0; 36]), key(9));
     let round = || newcomers_round(&directory, &cell, &index);
-    assert_eq!(round().await.unwrap(), 1);
-    assert_eq!(round().await.unwrap(), 0);
+    assert_eq!(round().await.expect("a round"), 1);
+    assert_eq!(round().await.expect("a round"), 0);
     assert_eq!(index.search("bob", 5).await.len(), 1);
 }
