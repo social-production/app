@@ -1,5 +1,6 @@
 //! The relay runs while members say yes, and no longer.
 
+use std::sync::atomic::{AtomicU16, Ordering};
 use std::sync::Mutex;
 
 use holochain::prelude::{ExternIO, HoloHash};
@@ -73,9 +74,16 @@ impl Directory {
     }
 }
 
+/// A port of this test alone. One the system gives out (`:0`) may go to another test as soon as it
+/// is let go here, and the relay then finds it taken; those are all above 32767.
 fn free_port() -> u16 {
-    let free = std::net::TcpListener::bind("127.0.0.1:0").expect("a port");
-    free.local_addr().expect("bound").port()
+    static NEXT: AtomicU16 = AtomicU16::new(21_000);
+    loop {
+        let port = NEXT.fetch_add(1, Ordering::SeqCst);
+        if std::net::TcpListener::bind(("0.0.0.0", port)).is_ok() {
+            return port;
+        }
+    }
 }
 
 fn on(port: u16) -> Settings {
