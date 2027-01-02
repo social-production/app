@@ -116,7 +116,10 @@ impl<I: DatabaseIdentifier> DbWrite<I> {
     /// [`TxWrite::rollback`] to discard them; dropping without
     /// committing rolls back.
     pub async fn begin(&self) -> sqlx::Result<TxWrite<I>> {
-        let tx = self.pool().begin().await?;
+        // Social Production patch (ADR 0216): take the turn to write at once. Upstream it is taken
+        // at the first write, and SQLite refuses it when somebody else wrote since this
+        // transaction's first read: the whole round is lost, the more often the busier it is.
+        let tx = self.pool().begin_with("BEGIN IMMEDIATE").await?;
         Ok(TxWrite {
             inner: TxRead::new(tx, self.0.identifier.clone()),
             start: std::time::Instant::now(),

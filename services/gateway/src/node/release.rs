@@ -89,7 +89,8 @@ impl Node {
             }
         }
         Ok(serde_json::json!({
-            "apps": apps.len(), "enabled": enabled, "cells": cells, "dnas": dnas
+            "apps": apps.len(), "enabled": enabled, "cells": cells,
+            "queues": super::queues::queues(&dnas), "dnas": dnas
         }))
     }
 

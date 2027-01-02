@@ -15,6 +15,7 @@ mod migrating;
 mod moving_tests;
 mod network;
 mod public;
+mod queues;
 mod read_cache;
 mod relaying;
 mod release;

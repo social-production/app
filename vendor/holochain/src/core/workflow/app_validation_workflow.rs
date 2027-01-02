@@ -137,6 +137,7 @@ mod get_zomes_to_invoke_tests;
 #[cfg(test)]
 mod run_validation_callback_tests;
 
+mod beside;
 mod error;
 mod types;
 
@@ -146,6 +147,7 @@ mod types;
         workspace,
         trigger_integration,
         trigger_publish,
+        trigger_self,
         conductor_handle,
         network,
     ))
@@ -156,16 +158,18 @@ pub async fn app_validation_workflow(
     workspace: Arc<AppValidationWorkspace>,
     trigger_integration: TriggerSender,
     trigger_publish: TriggerSender,
+    trigger_self: TriggerSender,
     conductor_handle: ConductorHandle,
     network: DynHolochainP2pDna,
     representative_agent: AgentPubKey,
 ) -> WorkflowResult<WorkComplete> {
     let outcome_summary = app_validation_workflow_inner(
-        dna_hash,
-        workspace,
+        dna_hash.clone(),
+        workspace.clone(),
         conductor_handle,
         network,
         representative_agent,
+        trigger_self.clone(),
     )
     .await?;
     // --- END OF WORKFLOW, BEGIN FINISHER BOILERPLATE ---
@@ -180,16 +184,17 @@ pub async fn app_validation_workflow(
         trigger_publish.trigger(&"app_validation_workflow");
     }
 
-    Ok(
-        // If not all ops have been validated, trigger app validation workflow again.
-        if outcome_summary.validated < outcome_summary.ops_to_validate {
-            // Trigger app validation workflow again in 100-3000 milliseconds.
-            let interval = 2900u64.saturating_sub(outcome_summary.missing as u64 * 100) + 100;
-            WorkComplete::Incomplete(Some(Duration::from_millis(interval)))
-        } else {
-            WorkComplete::Complete
-        },
-    )
+    crate::core::queue_consumer::figures::waiting(
+        &dna_hash,
+        "app_validation_consumer",
+        outcome_summary.ops_to_validate - outcome_summary.validated,
+    );
+    // If not all ops have been validated, trigger app validation workflow again in a while. Social
+    // Production patch (ADR 0216): upstream it sleeps here, and looks at nothing new meanwhile.
+    if outcome_summary.validated < outcome_summary.ops_to_validate {
+        workspace.look_again(trigger_self);
+    }
+    Ok(WorkComplete::Complete)
 }
 
 async fn app_validation_workflow_inner(
@@ -198,6 +203,7 @@ async fn app_validation_workflow_inner(
     conductor: ConductorHandle,
     network: DynHolochainP2pDna,
     _representative_agent: AgentPubKey,
+    trigger_self: TriggerSender,
 ) -> WorkflowResult<OutcomeSummary> {
     let sorted_dht_ops = workspace
         .dht_store
@@ -206,6 +212,7 @@ async fn app_validation_workflow_inner(
         .await?;
     let num_ops_to_validate = sorted_dht_ops.len();
 
+    let here = CascadeImpl::empty(workspace.dht_store.clone());
     let cascade = Arc::new(workspace.full_cascade(network.clone()));
     let accepted_ops = Arc::new(AtomicUsize::new(0));
     let awaiting_ops = Arc::new(AtomicUsize::new(0));
@@ -244,6 +251,21 @@ async fn app_validation_workflow_inner(
         // If this is agent activity, track it for the cache.
         let agent_activity_op = matches!(op_type, ChainOpType::AgentActivity)
             .then(|| (action.author().clone(), action.action_seq()));
+
+        // Social Production patch (ADR 0216): never wait for the network in here.
+        match beside::missing_for(&chain_op, &here).await {
+            Ok(None) => {}
+            Ok(Some(hash)) => {
+                workspace.look_for(hash, network.clone(), trigger_self.clone());
+                awaiting_ops.fetch_add(1, Ordering::SeqCst);
+                continue;
+            }
+            Err(err) => {
+                error!(?chain_op, ?err, "could not look up what an op needs");
+                failed_ops.lock().insert(dht_op_hash);
+                continue;
+            }
+        }
 
         // Validate this op
         let validation_outcome = match chain_op_to_op(*chain_op.clone(), cascade.clone()).await {
@@ -949,6 +971,7 @@ impl Default for OutcomeSummary {
 pub struct AppValidationWorkspace {
     dht_store: DhtStore,
     keystore: MetaLairClient,
+    beside: beside::Beside,
 }
 
 impl AppValidationWorkspace {
@@ -956,6 +979,7 @@ impl AppValidationWorkspace {
         Self {
             dht_store,
             keystore,
+            beside: beside::Beside::default(),
         }
     }
 

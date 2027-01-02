@@ -197,6 +197,11 @@ pub async fn sys_validation_workflow(
 
     // Now go to the network to try to fetch missing dependencies
     let missing = outcome_summary.missing;
+    crate::core::queue_consumer::figures::waiting(
+        &Arc::new(workspace.dna_hash.clone()),
+        "sys_validation_consumer",
+        missing,
+    );
     look_for_missing_dependencies(
         &workspace,
         network,

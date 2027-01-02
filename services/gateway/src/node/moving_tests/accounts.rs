@@ -57,7 +57,10 @@ async fn nobody_falls_asleep_while_their_records_move() {
     let done = Box::pin(seed.after.migrate_hosted(&seed.store, &seed.next))
         .await
         .expect("move");
+    // Not halfway through putting her to sleep: her cells would be stopped and her app still on.
+    let between_checks = crate::node::sleeping::STAY_AWAKE.lock().await;
     checks.abort();
+    drop(between_checks);
     println!("{done:?}");
     assert_eq!(done.cells.refused, 0, "asleep, her app refuses its records");
     let new = Box::pin(

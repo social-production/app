@@ -49,6 +49,8 @@ use std::time::{Duration, Instant};
 use tokio::sync::broadcast;
 use witnessing_consumer::*;
 
+pub mod figures;
+
 // MAYBE: move these to workflow mod
 mod integrate_dht_ops_consumer;
 use integrate_dht_ops_consumer::*;
@@ -758,17 +760,25 @@ async fn queue_consumer_main_task_impl<
 >(
     name: String,
     dna_hash: Arc<DnaHash>,
-    _agent: Option<AgentPubKey>,
+    agent: Option<AgentPubKey>,
     (tx, rx): (TriggerSender, TriggerReceiver),
     stop: StopReceiver,
     mut fut: impl 'static + Send + FnMut() -> Fut,
 ) -> ManagedTaskResult {
     let mut triggers = trigger_stream(rx, stop);
-    let duration_metric = create_workflow_duration_metric(name.clone(), dna_hash);
+    let duration_metric = create_workflow_duration_metric(name.clone(), dna_hash.clone());
+    let shared = agent.is_none();
     loop {
         if let Some(()) = triggers.next().await {
             let start = Instant::now();
-            match fut().await {
+            if shared {
+                figures::began(&dna_hash, &name);
+            }
+            let outcome = fut().await;
+            if shared {
+                figures::ended(&dna_hash, &name, outcome.is_err());
+            }
+            match outcome {
                 Ok(WorkComplete::Incomplete(delay)) => {
                     tracing::debug!("Work incomplete, re-triggering workflow - {}.", name);
                     if let Some(dly) = delay {
