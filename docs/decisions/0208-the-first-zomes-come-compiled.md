@@ -25,6 +25,9 @@ signing up.
   only for the position in a crash report. Each zome is packed against `health`, whose code they mostly share: 16 MB
   for sixteen, against about 85 MB as wasmer writes them, compressed the ordinary way.
 
+- **Seventeen since 2 Jan 2027:** `holding` too. The app's own index (`services/archive/src/round.rs`) reads it in its first
+  rounds, which on a slow computer came before the first feed: no page waited, but `first-feed.mjs` failed once.
+
 ## When it can't be used
 Then the device compiles, as it always did. It never runs code that isn't for it:
 - **An older processor.** The code is made for SSE4.2 and POPCNT (PCs since about 2011) or NEON (every 64-bit ARM), not for what the

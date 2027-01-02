@@ -15,7 +15,7 @@ use ready::{Pack, HASH};
 /// What signing up and the first feed with its rail call, besides every network's rules (seen in a
 /// trace of a sign-up). `health` is first: the others are packed against it. The rest is compiled on
 /// the device behind the page (`native/src/compiling.rs`): it would make the app 5 MB larger still.
-const FIRST_FEED: [&str; 9] = [
+const FIRST_FEED: [&str; 10] = [
     "health",
     "identity",
     "project",
@@ -25,6 +25,8 @@ const FIRST_FEED: [&str; 9] = [
     "messages",
     "assets",
     "index_relay",
+    // The app's own index reads it in its first rounds, which can come before the feed shows.
+    "holding",
 ];
 
 struct Zome {

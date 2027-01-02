@@ -118,6 +118,7 @@ use holochain_keystore::{MetaLairClient, WarrantOpExt};
 use holochain_p2p::DynHolochainP2pDna;
 use holochain_state::dht_store::{author_sends, DhtStore};
 use holochain_state::prelude::*;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 use types::Outcome;
@@ -188,37 +189,74 @@ pub async fn sys_validation_workflow(
         trigger_integration.trigger(&"sys_validation_workflow");
     }
 
-    // Now go to the network to try to fetch missing dependencies
-    let num_fetched =
-        fetch_missing_dependencies(&workspace, network, current_validation_dependencies).await;
-
-    if outcome_summary.missing > 0 {
-        tracing::debug!(
-            "Fetched {}/{} missing dependencies from the network",
-            num_fetched,
-            outcome_summary.missing
-        );
-    }
-
-    if num_fetched > 0 || outcome_summary.warrant_deps_copied > 0 {
-        // - If we fetched anything, then we can re-run sys validation
-        // - If any warrant dependencies were copied, the workflow could attempt validation for those
-        //   right away, so trigger it again.
+    if outcome_summary.warrant_deps_copied > 0 {
+        // If any warrant dependencies were copied, the workflow could attempt validation for those
+        // right away, so trigger it again.
         trigger_self.trigger(&"sys_validation_workflow");
     }
 
-    if num_fetched < outcome_summary.missing {
-        tracing::info!(
-            "Sys validation sleeping for {:?}, with {num_fetched} fetched of {} missing dependencies",
-            workspace.sys_validation_retry_delay,
-            outcome_summary.missing
-        );
-        Ok(WorkComplete::Incomplete(Some(
-            workspace.sys_validation_retry_delay,
-        )))
-    } else {
-        Ok(WorkComplete::Complete)
+    // Now go to the network to try to fetch missing dependencies
+    let missing = outcome_summary.missing;
+    look_for_missing_dependencies(
+        &workspace,
+        network,
+        current_validation_dependencies,
+        missing,
+        trigger_self,
+    );
+    Ok(WorkComplete::Complete)
+}
+
+/// Social Production patch (ADR 0215): whoever holds this is looking for what is missing.
+struct Looking(std::sync::Weak<SysValidationWorkspace>);
+
+impl Drop for Looking {
+    fn drop(&mut self) {
+        if let Some(workspace) = self.0.upgrade() {
+            workspace.looking.store(false, Ordering::SeqCst);
+        }
     }
+}
+
+/// Social Production patch (ADR 0215): look for what ops are waiting for beside the workflow, one
+/// search at a time, and run the workflow again when there is something new or it is time to ask
+/// again. Upstream the workflow itself waits for the answers and then for the retry delay, and
+/// whatever arrives meanwhile isn't looked at. A seed always waits for something: a record whose
+/// author closed the app before the one ahead of it was sent.
+fn look_for_missing_dependencies(
+    workspace: &Arc<SysValidationWorkspace>,
+    network: DynHolochainP2pDna,
+    dependencies: SysValDeps,
+    missing: usize,
+    trigger_self: TriggerSender,
+) {
+    let nothing = dependencies
+        .lock()
+        .expect("poisoned")
+        .get_missing_dependencies()
+        .is_empty();
+    if (nothing && missing == 0) || workspace.looking.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let looking = Looking(Arc::downgrade(workspace));
+    let retry_delay = workspace.sys_validation_retry_delay;
+    let workspace = workspace.clone();
+    tokio::spawn(async move {
+        let fetched = fetch_missing_dependencies(&workspace, network, dependencies).await;
+        // The network may be closed before it is time to ask again.
+        drop(workspace);
+        tracing::debug!("Fetched {fetched}/{missing} missing dependencies from the network");
+        if fetched < missing {
+            if fetched > 0 {
+                trigger_self.trigger(&"sys_validation_workflow");
+            }
+            tokio::time::sleep(retry_delay).await;
+        }
+        drop(looking);
+        if fetched > 0 || missing > 0 {
+            trigger_self.trigger(&"sys_validation_workflow");
+        }
+    });
 }
 
 /// Evidence of a chain fork: two actions at the same sequence number with a common predecessor.
@@ -1558,6 +1596,8 @@ pub struct SysValidationWorkspace {
     dht_store: DhtStore,
     dna_hash: DnaHash,
     sys_validation_retry_delay: Duration,
+    /// Social Production patch (ADR 0215): something that is missing is being looked for.
+    looking: AtomicBool,
 }
 
 impl SysValidationWorkspace {
@@ -1571,6 +1611,7 @@ impl SysValidationWorkspace {
             dht_store,
             dna_hash,
             sys_validation_retry_delay,
+            looking: AtomicBool::new(false),
         }
     }
 

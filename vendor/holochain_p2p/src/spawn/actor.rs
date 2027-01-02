@@ -335,7 +335,9 @@ const SIGNED_WITHIN: Duration = Duration::from_secs(1);
 const MOST_IN_LINE: usize = 512;
 const IN_LINE_FOR: Duration = Duration::from_secs(3);
 /// Social Production patch (ADR 0182): how long `answers` remembers.
-const ANSWERED_FOR: Duration = Duration::from_secs(30);
+/// Short (ADR 0215): the ping is also how the other side learns that this node is there again, and
+/// news to somebody who thinks it gone is lost. One ping covers everything written in that time.
+const ANSWERED_FOR: Duration = Duration::from_secs(3);
 const SILENT_FOR: Duration = Duration::from_secs(4);
 /// Social Production patch (ADR 0182): how long listing what is in a private network waits for a
 /// member, and for how long one that said nothing isn't asked for a list again.
@@ -376,6 +378,12 @@ impl SpaceHandler for HolochainP2pActor {
 }
 
 impl kitsune2_api::KitsuneHandler for HolochainP2pActor {
+    /// Social Production patch (ADR 0215): a broken connection is no answer, so it is asked again.
+    fn peer_disconnect(&self, peer: Url, _reason: Option<String>) {
+        let mut answered = self.answered.lock().expect("poisoned");
+        answered.retain(|(_, url), _| *url != peer);
+    }
+
     fn create_space(
         &self,
         _space: kitsune2_api::SpaceId,
@@ -402,7 +410,7 @@ impl kitsune2_api::KitsuneHandler for HolochainP2pActor {
 
     fn preflight_validate_incoming(
         &self,
-        _peer_url: Url,
+        peer_url: Url,
         data: bytes::Bytes,
     ) -> BoxFut<'_, K2Result<()>> {
         Box::pin(async move {
@@ -441,6 +449,13 @@ impl kitsune2_api::KitsuneHandler for HolochainP2pActor {
                     if let Some(url) = agent.url.clone() {
                         self.latency_service.touch(url, space.clone());
                     }
+                }
+            }
+
+            // Social Production patch (ADR 0215): whoever connects is there.
+            for space_id in self.kitsune.list_spaces() {
+                if let Some(space) = self.kitsune.space_if_exists(space_id).await {
+                    crate::back_again::is_there(&space, &peer_url).await;
                 }
             }
 
@@ -1736,13 +1751,13 @@ impl HolochainP2pActor {
                 PingReq { msg_id } => {
                     let resp = crate::wire::WireMessage::ping_res(msg_id);
                     let resp = crate::wire::WireMessage::encode_batch(&[&resp])?;
-                    if let Err(err) = kitsune
+                    let space = kitsune
                         .space_if_exists(space_id)
                         .await
-                        .ok_or_else(|| HolochainP2pError::other("no such space"))?
-                        .send_notify(from_peer, resp)
-                        .await
-                    {
+                        .ok_or_else(|| HolochainP2pError::other("no such space"))?;
+                    // Social Production patch (ADR 0215): before the answer, for the news follows it.
+                    crate::back_again::is_there(&space, &from_peer).await;
+                    if let Err(err) = space.send_notify(from_peer, resp).await {
                         tracing::debug!(?err, "Error sending ping response");
                     }
                     record_incoming_request_duration(&[]);
