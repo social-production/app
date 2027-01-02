@@ -34,6 +34,7 @@ function statusOf(status: Proposal['status']): HistoryStatus {
 /** web-backend's phase decision label: Return to …, Close project, Advance to …. */
 function proposalKindLabel(p: Proposal, stageLabel: (id: string) => string): string | null {
   const kind = p.kind;
+  if ('Software' in kind) return kind.Software.title;
   if ('Update' in kind) return t('Update decision');
   if ('Edit' in kind) return t('Edit decision');
   if ('Return' in kind) return t('Return to {phase}', { phase: stageLabel(kind.Return.to) });
