@@ -33,3 +33,4 @@ On a copy of the tables ten thousand questions took 84 s with 20,000 operations 
 - Reading everything at once takes about a third longer. That happens some twenty times while a
   network opens.
 - The lock is still there: a comparison holds up filing, now for seconds at most.
+- Live (3 Jan): first chats after 4.9-8.0 s, filing held up 8.3 s at most.

@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **A first chat from a computer arrives in 5 to 8 seconds, not up to 3 minutes (3 Jan, 12:11 am Melbourne, no reset, ADR 0217).** When somebody new joined, the server filed nothing for minutes, so everyone's news waited.
 - **The server waits for nobody while it checks what people write (2 Jan, no reset, ADR 0215 and 0216).** Half-sent records, deletes and a busy database no longer hold up everyone else's news.
 - **History shows decisions about commons (2 Jan, no reset).** Gifts, funds, loans and requests were left out of it, for everyone.
 - **The rest of what the real phone and computer showed (2 Jan, no reset, ADR 0214).** Hanging up shows at once on the other side. New message lists everybody in one go (15 s before in the Linux app), a chat with somebody new opens straight away, it shows sooner in the other person's list, and who has just joined can be found. Signed out, the server hands over what was decided. Darker backdrop behind pop-ups in dark mode, side panel words no longer cut off in most cases, and the microphone box no longer says "phone" on a computer.
