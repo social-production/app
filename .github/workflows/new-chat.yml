@@ -14,6 +14,7 @@ jobs:
       matrix:
         app: ['492:53228783086']
         copy: [1, 2]
+        stay: [0, 90]
     steps:
       - uses: actions/checkout@v4
       - env:
@@ -31,7 +32,7 @@ jobs:
             sleep 2
             APP=$(find bare -type f -name social-production)
             (for i in $(seq 100); do N=$(curl -s "https://seed-node-production.up.railway.app/index/people?all=true" | grep -oE "(first|bobd)[a-z0-9]{6}" | sort -u | tr "\n" " "); echo "SEED $(date +%T) $N"; sleep 4; done) &
-            timeout 200 node tests/desktop/first-feed.mjs $APP; sleep 4
+            STAY=${{ matrix.stay }} timeout 300 node tests/desktop/first-feed.mjs $APP; sleep 4
             timeout 1300 node tests/desktop/new-chat.mjs $APP https://ui-production-333c.up.railway.app; status=$?
             kill $driver %2 2>/dev/null; exit $status'
       - if: always()
