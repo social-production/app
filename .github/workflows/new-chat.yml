@@ -12,9 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: ['492:53228783086']
-        copy: [1, 2]
-        stay: [0, 90]
+        app: ['diag:53245148848']
+        copy: [1]
+        stay: [0, 60]
     steps:
       - uses: actions/checkout@v4
       - env:
