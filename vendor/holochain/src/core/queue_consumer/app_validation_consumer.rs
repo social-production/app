@@ -26,6 +26,7 @@ pub fn spawn_app_validation_consumer(
 ) -> TriggerSender {
     let (tx, rx) = TriggerSender::new();
     let workspace = Arc::new(workspace);
+    let trigger_self = tx.clone();
 
     queue_consumer_dna_bound(
         "app_validation_consumer",
@@ -41,6 +42,7 @@ pub fn spawn_app_validation_consumer(
                     workspace.clone(),
                     trigger_integration.clone(),
                     trigger_publish.clone(),
+                    trigger_self.clone(),
                     conductor.clone(),
                     network.clone(),
                     representative_agent,
