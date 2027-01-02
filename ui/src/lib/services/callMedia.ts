@@ -1,22 +1,21 @@
 /**
  * Device audio for a one-to-one call, ported from web/src/lib/calls/media.ts (ADR 0050).
- * The call screen never calls getUserMedia or RTCPeerConnection itself; the native app's
- * WebView uses these same APIs (on Linux the app's own, `#lib/holo/callEngine.ts`), except for picking the loudspeaker (`#lib/holo/callSound.ts`).
+ * The native app's WebView uses these same APIs (on Linux the app's own, `#lib/holo/callEngine.ts`),
+ * except for picking the loudspeaker (`#lib/holo/callSound.ts`).
  */
-import { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from '#lib/holo/index.ts';
-
-export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
-
 import { atDoor, guesses, likelyAfter, ownSocket } from '#lib/domain/callPorts.ts';
 import { ownEngine } from '#lib/domain/calls.ts';
+import { phonePicksSpeaker, phoneSoundDone, phoneSpeaker } from '#lib/holo/index.ts';
 import { closeCallDoors, openCallDoors } from '#lib/holo/callDoors.ts';
 import { callMicrophone } from '#lib/holo/callEngine.ts';
 
+import { onHungUp } from './callEnd.ts';
 import { PathRecorder } from './callPathRecord.ts';
 
-/** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once
- * it is (re)connected. */
-export type AudioPathHandler = (state: 'ok' | 'failed') => void;
+export type IceCandidateHandler = (candidate: RTCIceCandidateInit) => void;
+/** The audio path: `failed` once ICE gives up (no route between the two networks), `ok` once it is
+ * (re)connected, `over` when the other side has hung up. */
+export type AudioPathHandler = (state: 'ok' | 'failed' | 'over') => void;
 
 export interface CallMedia {
   startLocalAudio(): Promise<void>;
@@ -91,6 +90,7 @@ class PeerAudio implements CallMedia {
   private steps: number[] = [];
   private readonly recorder: PathRecorder;
   private stopped = false;
+  private deaf: (() => void) | null = null;
   /** The next try is the first through a relay. */
   private relayNew = false;
   /** The Android app: what the Speaker button says. */
@@ -116,6 +116,7 @@ class PeerAudio implements CallMedia {
       else if (ice === 'connected' || ice === 'completed') {
         // The page's own sound starts here and may move to the loudspeaker: put it back.
         if (phonePicksSpeaker()) phoneSpeaker(this.loud);
+        this.deaf ??= onHungUp(this.peer, () => onPath?.('over'));
         onPath?.('ok');
       }
     };
@@ -171,9 +172,8 @@ class PeerAudio implements CallMedia {
     for (const track of stream.getTracks()) {
       this.peer.addTrack(track, stream);
     }
-    void this.remoteAudio.play().catch(() => {
-      /* No remote stream yet. ontrack retries playback. */
-    });
+    // No remote stream yet: ontrack retries playback.
+    void this.remoteAudio.play().catch(() => undefined);
   }
 
   private newTry(caller: boolean, round: number): void {
@@ -274,6 +274,7 @@ class PeerAudio implements CallMedia {
 
   stop(): void {
     this.stopped = true;
+    this.deaf?.();
     closeCallDoors();
     this.peer.onicecandidate = null;
     this.peer.ontrack = null;

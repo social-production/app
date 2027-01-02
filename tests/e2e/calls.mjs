@@ -52,8 +52,11 @@ await ann.getByRole('button', { name: 'Back to the app' }).click();
 await ann.locator('.call-pill').waitFor();
 await ann.screenshot({ path: `${out}/phone390-call-pill.png` });
 await ann.locator('.call-pill').click();
+const ending = Date.now();
 await ann.getByRole('button', { name: 'End call' }).click();
 await statusIs(bob, /^Call ended/);
+log(`bob's call ended ${Date.now() - ending} ms after ann's`);
+assert.ok(Date.now() - ending < 2000, 'hanging up shows at once on the other side');
 log('bob accepted the second call; ann ended it');
 
 await line(ann, 'Call declined').waitFor({ timeout: 60_000 });

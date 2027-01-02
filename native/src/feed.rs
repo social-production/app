@@ -79,7 +79,8 @@ async fn one_round(
         round,
     ))
     .await?;
-    // People change less often than project counts: every fourth round (a minute).
+    // People change less often than project counts: everybody every fourth round (a minute), in
+    // between only who is new.
     if round.is_multiple_of(4) {
         Box::pin(archive::people_round(
             &calls,
@@ -109,6 +110,13 @@ async fn one_round(
         {
             log::warn!("network round failed: {e:#}");
         }
+    } else {
+        Box::pin(archive::newcomers_round(
+            &calls,
+            &cells.directory,
+            &indexes.people,
+        ))
+        .await?;
     }
     Ok(count)
 }

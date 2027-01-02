@@ -4,10 +4,12 @@
 use serde::{Deserialize, Serialize};
 use sp_index::{FeedQuery, Sort, Window};
 
-use super::now_micros;
+use super::{now_micros, Refusal};
 use crate::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex, Who};
 
 const PAGE_MAX: usize = 50;
+/// The most people one answer lists.
+const ALL_MAX: usize = 2_000;
 /// The most creators one feed request may filter by (a Home feed of everyone someone follows).
 const CREATORS_MAX: usize = 500;
 /// Joined channels and communities Home asks for at once.
@@ -95,13 +97,23 @@ pub struct SearchParams {
     #[serde(default)]
     q: String,
     limit: Option<usize>,
+    /// People only: everybody, for New message's list.
+    #[serde(default)]
+    all: bool,
 }
 
-/// `GET /index/people?q=`: people whose name or bio matches, for web's Search page.
-pub async fn people(people: &PeopleIndex, p: &SearchParams) -> Vec<PersonCard> {
-    people
-        .search(&p.q, p.limit.unwrap_or(20).min(PAGE_MAX))
-        .await
+/// `GET /index/people?q=`: people whose name or bio matches, for web's Search page; `?all=true`:
+/// everybody, by name.
+///
+/// # Errors
+/// 503 `people_not_ready` for everybody, until they have been read once.
+pub async fn people(people: &PeopleIndex, p: &SearchParams) -> Result<Vec<PersonCard>, Refusal> {
+    if p.all {
+        let not_yet = || Refusal::new(Refusal::UNAVAILABLE, "people_not_ready");
+        return people.by_name(ALL_MAX).await.ok_or_else(not_yet);
+    }
+    let limit = p.limit.unwrap_or(20).min(PAGE_MAX);
+    Ok(people.search(&p.q, limit).await)
 }
 
 /// `GET /index/paused`: agents a bot review paused (web's `bootstrap.pausedUsernames`).

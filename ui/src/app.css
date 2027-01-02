@@ -136,6 +136,8 @@
 html[data-theme='dark'],
 body[data-theme='dark'] {
   color-scheme: dark;
+  /* Of the text's colour it made the page lighter behind a pop-up. */
+  --shell-scrim: rgb(0 0 0 / 0.6);
 }
 
 html[data-theme='light'],

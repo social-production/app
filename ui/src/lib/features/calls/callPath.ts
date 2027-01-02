@@ -68,7 +68,12 @@ export class CallPath {
   }
 
   /** What the browser says about the path. */
-  heard(state: 'ok' | 'failed'): void {
+  heard(state: 'ok' | 'failed' | 'over'): void {
+    // They hung up; their signal that says so may still be on its way.
+    if (state === 'over') {
+      if (this.session.view.phase === 'active') this.session.reset('ended');
+      return;
+    }
     if (state === 'failed') {
       if (this.session.view.phase === 'active') this.failed();
       return;

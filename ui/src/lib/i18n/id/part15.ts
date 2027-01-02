@@ -13,8 +13,8 @@ export const part15: Record<string, Entry> = {
   'Allow your microphone for calls': 'Izinkan mikrofon untuk panggilan',
   "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.":
     'Izinkan mikrofon untuk situs ini di pengaturan browsermu (ikon di dekat alamat, atau pengaturan situs), lalu telepon lagi.',
-  'Your phone will ask next. Calls go straight between you and the other person.':
-    'Setelah ini HP-mu akan meminta izin. Panggilan berjalan langsung antara kamu dan lawan bicaramu.',
+  "You'll be asked next. Only you and the other person can hear the call.":
+    'Setelah ini izinmu akan diminta. Hanya kamu dan lawan bicaramu yang bisa mendengar panggilan.',
   OK: 'Oke',
   'Allow microphone': 'Izinkan mikrofon',
   'Only call directly': 'Hanya telepon langsung',

@@ -85,14 +85,18 @@ impl Node {
         self.data_root.join("feed-index.json")
     }
 
-    /// Re-read every profile in the directory into the people index. Returns how many.
-    pub async fn people_round(&self, happ: &Path) -> anyhow::Result<usize> {
+    /// Re-read every profile in the directory into the people index, or only who has joined since.
+    /// Returns how many.
+    pub async fn people_round(&self, happ: &Path, everybody: bool) -> anyhow::Result<usize> {
         let app = self.archivist_app(happ).await?;
         let directory = provisioned(&app, "directory")?;
         let calls = AsArchivist {
             node: self,
             agent: app.agent_pub_key.clone(),
         };
+        if !everybody {
+            return archive::newcomers_round(&calls, &directory, &self.people).await;
+        }
         archive::people_round(&calls, &directory, &self.people).await
     }
 

@@ -67,6 +67,28 @@ test("a short drop is not called a failure, and coming back is ok", () => {
   assert.deepEqual(said, ["ok", "ok"]);
 });
 
+test("the other side hanging up is heard at once, and only once the call has a way", () => {
+  const line = new EventTarget();
+  const turn = (state) => {
+    line.state = state;
+    line.dispatchEvent(new Event("statechange"));
+  };
+  peer.getSenders = () => [{ transport: line }];
+  ice("checking");
+  turn("connecting");
+  ice("connected");
+  turn("connected");
+  // A new way in the same call is no end.
+  ice("disconnected");
+  ice("connected");
+  assert.deepEqual(said, ["ok", "ok"]);
+  turn("closed");
+  assert.deepEqual(said, ["ok", "ok", "over"]);
+  media.stop();
+  turn("closed");
+  assert.equal(said.length, 3, "a call that is over doesn't listen");
+});
+
 test("a call that is over says nothing more", () => {
   media.stop();
   whole("failed");
@@ -111,7 +133,9 @@ test("the first try through a relay guesses no ports, so the relay doesn't wait 
     const candidate =
       "candidate:1 1 udp 1677729535 203.0.113.7 40000 typ srflx raddr 10.0.0.2 rport 5000 generation 0";
     peer.onicecandidate({
-      candidate: { toJSON: () => ({ candidate, sdpMid: "0", sdpMLineIndex: 0 }) },
+      candidate: {
+        toJSON: () => ({ candidate, sdpMid: "0", sdpMLineIndex: 0 }),
+      },
     });
     return media.localCandidates().length;
   };

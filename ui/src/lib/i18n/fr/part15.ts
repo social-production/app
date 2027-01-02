@@ -13,8 +13,8 @@ export const part15: Record<string, Entry> = {
   'Allow your microphone for calls': 'Autorisez votre micro pour les appels',
   "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.":
     'Autorisez le micro pour ce site dans les réglages de votre navigateur (l’icône près de l’adresse, ou les réglages du site), puis rappelez.',
-  'Your phone will ask next. Calls go straight between you and the other person.':
-    'Votre téléphone va vous demander. Les appels passent directement entre vous et l’autre personne.',
+  "You'll be asked next. Only you and the other person can hear the call.":
+    'On va vous demander l’autorisation. Seuls vous et l’autre personne entendez l’appel.',
   OK: 'OK',
   'Allow microphone': 'Autoriser le micro',
   'Only call directly': 'Appeler uniquement en direct',

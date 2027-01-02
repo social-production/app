@@ -169,6 +169,21 @@ test("a path that fails is tried again with new candidates, and the call goes on
   assert.equal(ann.view.connectedAt, since, "the timer is not started again");
 });
 
+test("hanging up ends the other side's call at once, its signal lost or late", async () => {
+  const { ann, bob } = await talk();
+  net.lose = (who, e) => e.type === "hangup";
+  const [, bobs] = net.media;
+  ann.hangUpCall();
+  await pass(1);
+  assert.equal(bob.view.phase, "active", "the signal got lost");
+  bobs.onPath("over");
+  assert.equal(bob.view.phase, "ended");
+  assert.equal(bob.media, null);
+  // While it still rings there is no such connection, and nothing to end.
+  bob.path.heard("over");
+  assert.equal(bob.view.phase, "ended");
+});
+
 test("networks that never reach each other: a few tries, the notice stays, then quiet", async () => {
   net.lose = (who, e) => e.type === "ice";
   const { ann, bob } = await talk();
@@ -286,9 +301,7 @@ test("a seed that doesn't answer holds the call up for a second at most", async 
 test("with an app from before: direct first, and after a moment both sides try again with the relay", async () => {
   const asked = [];
   net.relay = (id) => (asked.push(id), { urls: "turn:x" });
-  net.lose = notSoon(
-    (who, e) => e.type === "ice" && net.media[0].round === 0,
-  );
+  net.lose = notSoon((who, e) => e.type === "ice" && net.media[0].round === 0);
   const { ann } = await talk();
   assert.deepEqual(
     net.media.map((m) => m.relays.length),
@@ -311,9 +324,7 @@ test("with an app from before: direct first, and after a moment both sides try a
 
 test("the direct way gets two seconds, not until the next time something is said again", async () => {
   net.relay = () => ({ urls: "turn:x" });
-  net.lose = notSoon(
-    (who, e) => e.type === "ice" && net.media[0].round === 0,
-  );
+  net.lose = notSoon((who, e) => e.type === "ice" && net.media[0].round === 0);
   await talk();
   await pass(0.75);
   assert.equal(net.media[0].round, 0, "it may still come");

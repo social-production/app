@@ -28,7 +28,7 @@
       ? t(
           "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.",
         )
-      : t('Your phone will ask next. Calls go straight between you and the other person.')}
+      : t("You'll be asked next. Only you and the other person can hear the call.")}
   </p>
   {#snippet footer()}
     <div class="sheet-actions">

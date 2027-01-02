@@ -13,8 +13,8 @@ export const part15: Record<string, Entry> = {
   'Allow your microphone for calls': 'कॉल के लिए माइक्रोफ़ोन की अनुमति दें',
   "Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.":
     'अपने ब्राउज़र की सेटिंग में (पते के पास वाला आइकन, या साइट सेटिंग) इस साइट के लिए माइक्रोफ़ोन की अनुमति दें, फिर दोबारा कॉल करें।',
-  'Your phone will ask next. Calls go straight between you and the other person.':
-    'अब आपका फ़ोन पूछेगा। कॉल सीधे आपके और दूसरे व्यक्ति के बीच होती है।',
+  "You'll be asked next. Only you and the other person can hear the call.":
+    'अब आपसे अनुमति माँगी जाएगी। कॉल सिर्फ़ आप और दूसरा व्यक्ति सुन सकते हैं।',
   OK: 'ठीक है',
   'Allow microphone': 'माइक्रोफ़ोन की अनुमति दें',
   'Only call directly': 'सिर्फ़ सीधे कॉल करें',

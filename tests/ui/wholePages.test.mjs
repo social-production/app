@@ -40,10 +40,11 @@ fake(
    export const myChats = async () => Object.keys(net.chats).map((seed) => ({ seed, at: 1 }));
    export const chatSummary = (seed) => net.chats[seed];
    export const listChatMessages = async (seed) => (net.listed.push(seed), []);
-   export const addGroupMember = ${none}, contacts = async () => [], leaveGroup = ${none}, removeGroupMember = ${none}, renameGroup = ${none}, setChatPrefs = ${none};`,
+   export const addGroupMember = ${none}, contacts = async () => ((net.readAll = true), net.people), leaveGroup = ${none}, removeGroupMember = ${none}, renameGroup = ${none}, setChatPrefs = ${none};`,
 );
 fake('#lib/services/groupAdmin.ts', `export const setGroupManager = ${none}, setGroupPicture = ${none};`);
 fake('#lib/services/chatList.ts', 'export const noteChats = () => {};');
+fake('#lib/services/notices.ts', `${N} export const onNotice = (hear) => ((net.hear = hear), () => (net.hear = null));`);
 fake('#lib/services/newChat.ts', `export const sendNewChat = ${none};`);
 fake('#lib/services/deletedChats.ts', `export const deleteChat = ${none}, deleteLeftGroup = ${none};`);
 fake('#lib/services/lateMessages.ts', `export const moveLateMessages = ${none};`);
@@ -123,4 +124,40 @@ test('the chat a page opens on asks for its messages beside its summary, and no 
   await opening;
   await inbox.refresh();
   assert.deepEqual(net.listed, ['one']);
+});
+
+test('told of a message, the open list looks at once, and again in case the notice came first', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const settle = () => new Promise((done) => setImmediate(done));
+  net.chats = { a: Promise.resolve(chat('a', 'ann')) };
+  const inbox = new InboxState();
+  inbox.start();
+  await settle();
+  assert.deepEqual(inbox.chats.map((c) => c.id), ['a']);
+  net.hear({ kind: 'vote', link: '/projects/x' });
+  net.hear({ kind: 'message', link: '/messages?conversation=b' });
+  await settle();
+  assert.equal(inbox.chats.length, 1, 'the chat itself is not here yet');
+  net.chats.b = Promise.resolve(chat('b', 'bob'));
+  t.mock.timers.tick(2_500);
+  await settle();
+  assert.equal(inbox.chats.length, 2);
+  inbox.dispose();
+  assert.equal(net.hear, null);
+});
+
+test('somebody who joined since is found under New message', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'] });
+  const inbox = new InboxState();
+  net.people = [{ agent: 'ann', name: 'ann' }];
+  assert.equal((await inbox.search('bob')).length, 0);
+  net.people = [...net.people, { agent: 'bob', name: 'bob' }];
+  t.mock.timers.tick(30_001);
+  assert.equal((await inbox.search('bob')).length, 1);
+});
+
+test('a chat with somebody new reads that person, not everybody', async () => {
+  net.readAll = false;
+  assert.deepEqual(await new InboxState().person('bob'), { agent: 'bob', name: 'BOB' });
+  assert.equal(net.readAll, false);
 });

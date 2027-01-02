@@ -14,7 +14,9 @@ import {
   renameGroup,
   setChatPrefs,
 } from '#lib/services/messages.ts';
+import { isChatNotice } from '#lib/domain/chatNotices.ts';
 import { noteChats } from '#lib/services/chatList.ts';
+import { onNotice } from '#lib/services/notices.ts';
 import { sendNewChat } from '#lib/services/newChat.ts';
 import { deleteChat, deleteLeftGroup } from '#lib/services/deletedChats.ts';
 import { moveLateMessages } from '#lib/services/lateMessages.ts';
@@ -24,7 +26,7 @@ import { chatTurnedAway } from '#lib/domain/blocks.ts';
 import { nameIn } from '#lib/domain/people.ts';
 import { explain } from '#lib/services/errors.ts';
 import { namesFor } from '#lib/services/names.ts';
-import { myAgent } from '#lib/services/people.ts';
+import { myAgent, namesOf } from '#lib/services/people.ts';
 import { pageLists } from '#lib/services/priority.ts';
 
 import { pageGate } from '#lib/stores/pageGate.svelte.ts';
@@ -33,6 +35,10 @@ import { inTurn } from './writes.ts';
 
 /** web's INBOX_REFRESH_MS. */
 const INBOX_REFRESH_MS = 8_000;
+/** A notice can be here before the message it is about. */
+const NOTICE_AGAIN_MS = 2_500;
+/** New message's list of people is read again after this long: somebody may have joined. */
+const PEOPLE_MS = 4_000;
 
 type ReadInbox = Pick<InboxState, 'all' | 'names' | 'me'> & { read: ChatSummary[] };
 
@@ -64,6 +70,7 @@ export class InboxState {
   // eslint-disable-next-line svelte/prefer-svelte-reactivity -- bookkeeping, never rendered
   private asked = new Set<string>();
   private people: Promise<Contact[]> | undefined;
+  private peopleAt = 0;
   private stop: (() => void) | undefined;
 
   /** Opened again: the list as it was last read shows at once, and the fresh one replaces it. */
@@ -77,7 +84,16 @@ export class InboxState {
    * on screen; they are read once it is whole. */
   start(only: string | null = null): void {
     if (this.stop) return;
-    this.stop = startVisibilityPoll(() => this.refresh(), { activeMs: INBOX_REFRESH_MS });
+    const poll = startVisibilityPoll(() => this.refresh(), { activeMs: INBOX_REFRESH_MS });
+    // Told of a message: look now, not at the next turn.
+    let again: ReturnType<typeof setTimeout> | undefined;
+    const quiet = onNotice((notice) => {
+      if (!isChatNotice(notice)) return;
+      void this.refresh();
+      clearTimeout(again);
+      again = setTimeout(() => void this.refresh(), NOTICE_AGAIN_MS);
+    });
+    this.stop = () => (poll(), quiet(), clearTimeout(again));
     // The list as last read shows whole at once; the fresh one follows it (ADR 0205).
     if (this.loaded) pageGate.whenWhole(() => void this.refresh());
     else if (only)
@@ -231,7 +247,10 @@ export class InboxState {
 
   /** Everyone with a profile but yourself, for New message's list and group members. */
   async everyone(): Promise<Contact[]> {
-    this.people ??= contacts();
+    if (!this.people || Date.now() - this.peopleAt > PEOPLE_MS) {
+      this.people = contacts();
+      this.peopleAt = Date.now();
+    }
     try {
       this.me ||= await myAgent();
       return (await this.people).filter((c) => c.agent !== this.me);
@@ -239,6 +258,12 @@ export class InboxState {
       this.people = undefined; // read the directory again next time
       throw e;
     }
+  }
+
+  /** One person, for a chat with them: reading everybody for one name took an app 4 to 9 s. */
+  async person(agent: string): Promise<Contact | null> {
+    const name = (await namesOf([agent]))[agent];
+    return name ? { agent, name } : null;
   }
 
   /** People matching `query` by name, not yourself (web's getMessageContacts, 8 at most). */

@@ -55,6 +55,10 @@ const PROJECT: &[(&str, &[&str])] = &[
             // A software space's repository and pull requests: #platform's Source code link
             // and the Network software's page (ADR 0126).
             "software",
+            // Votes on requests and funds, and on what was made (ADR 0136, 0141): without them the
+            // History tab told a guest that nothing had been decided.
+            "asset_decisions",
+            "batch_decisions",
         ],
     ),
     ("activities", &["list_activities"]),
@@ -252,6 +256,9 @@ mod tests {
         assert!(allowed(DIRECTORY, "holding", "list_holding"));
         assert!(!allowed(DIRECTORY, "holding", "open_payment_key"));
         assert!(allowed(PROJECT, "assets", "funds"));
+        assert!(allowed(PROJECT, "governance", "asset_decisions"));
+        assert!(allowed(PROJECT, "governance", "batch_decisions"));
+        assert!(!allowed(PROJECT, "governance", "vote"));
         assert!(!allowed(PROJECT, "assets", "my_loans"));
         assert!(!allowed(PROJECT, "assets", "record_payment"));
     }

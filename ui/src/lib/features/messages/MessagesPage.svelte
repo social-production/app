@@ -63,13 +63,9 @@
     if (existing) return open(existing.id, 'conversation', true);
     if (draft?.agent === agent) return;
     draft = { agent, name: nameIn(inbox.names, agent) };
-    void inbox.everyone().then(
-      (all) => {
-        const found = all.find((c) => c.agent === agent);
-        if (found && toAgent === agent) draft = found;
-      },
-      () => undefined,
-    );
+    void inbox.person(agent).then((found) => {
+      if (found && toAgent === agent) draft = found;
+    });
   });
 
   $effect(() => onPull(() => Promise.all([inbox.refresh(), publicChats.refresh()])));

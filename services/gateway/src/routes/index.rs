@@ -34,7 +34,8 @@ pub async fn people(
     State(state): State<AppState>,
     Query(p): Query<SearchParams>,
 ) -> ApiResult<Vec<PersonCard>> {
-    Ok(Json(api::people(&state.node.people, &p).await))
+    let found = api::people(&state.node.people, &p).await;
+    Ok(Json(found?))
 }
 
 /// `GET /index/paused`: agents a bot review paused (web's `bootstrap.pausedUsernames`).
