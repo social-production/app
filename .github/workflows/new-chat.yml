@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: ['diag:53245148848']
+        app: ['diag:53256212030']
         copy: [1]
         stay: [0, 60]
     steps:
