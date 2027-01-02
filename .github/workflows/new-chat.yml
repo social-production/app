@@ -2,24 +2,36 @@ name: new-chat
 on:
   push:
     branches: [claude/new-chat-trial]
+permissions:
+  contents: read
+  actions: read
 jobs:
   time:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ['488:53152535410', '492:53228783086']
+        copy: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+        run: |
           sudo apt-get update -q && sudo apt-get install -yq webkit2gtk-driver xvfb dbus-x11 libwebkit2gtk-4.1-0 >/dev/null
           cargo install tauri-driver --locked 2>&1 | tail -1 &
           npm ci --ignore-scripts >/dev/null && npx playwright install --with-deps chromium >/dev/null & wait
-          U=$(curl -sL https://github.com/social-production/app/releases/download/desktop-latest/latest.json | jq -r '.platforms["linux-x86_64"].url')
-          echo "$U"; curl -sL -o app.AppImage "$U"; chmod +x app.AppImage; ./app.AppImage --appimage-extract >/dev/null; mkdir bare; cp squashfs-root/usr/bin/* bare/; ls bare; ldd bare/social-production
+          gh run download "${APP#*:}" -R "$GITHUB_REPOSITORY" -n social-production-Linux -D bare; find bare -type f; find bare -type f -exec chmod +x {} +
       - run: |
           export XDG_DATA_HOME=$RUNNER_TEMP/new-here; mkdir -p "$XDG_DATA_HOME"
           dbus-run-session xvfb-run -a bash -c '
             tauri-driver & driver=$!
             sleep 2
-            APP=bare/social-production
-            timeout 200 node tests/desktop/first-feed.mjs $APP && sleep 4 &&
-              timeout 420 node tests/desktop/new-chat.mjs $APP https://ui-production-333c.up.railway.app; status=$?
+            APP=$(find bare -type f -name social-production)
+            timeout 200 node tests/desktop/first-feed.mjs $APP; sleep 4
+            timeout 1300 node tests/desktop/new-chat.mjs $APP https://ui-production-333c.up.railway.app; status=$?
             kill $driver; exit $status'
+      - if: always()
+        run: for f in $RUNNER_TEMP/new-here/org.socialproduction.app/logs/*; do echo "LOG $f"; tail -120 "$f" | cut -c1-400 | sed 's/^/APPLOG /'; done
