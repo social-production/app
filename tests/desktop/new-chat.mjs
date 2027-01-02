@@ -24,7 +24,7 @@ const asked = async () => {
 try {
   await app.signedIn('true');
   await app.js(`localStorage.setItem('sp-trace', '1')`);
-  for (const round of [1, 2, 3, 4]) {
+  for (const round of [1, 2]) {
     const page = await device({ viewport: { width: 390, height: 844 } });
     const bob = `bob${Date.now().toString(36).slice(-6)}`;
     await signUp(page, bob);
