@@ -29,7 +29,7 @@ declare -A minutes=(
   [helping_phone]=20 [helping_own_things]=15 [devices]=15 [chat_devices]=15 [device_adding]=6
   [changed_votes]=15 [forged_votes]=15 [late_votes]=7 [voting_devices]=10 [vote_speed]=0
   [takedowns]=30 [takedown_spaces]=20 [takedown_hiding]=10
-  [many_spaces]=4 [feedback_comments]=6 [migrate_devices]=8 [notes]=6 [receipts]=6 [scale]=0
+  [many_spaces]=4 [feedback_comments]=6 [missing_pieces]=7 [news_gets_through]=9 [migrate_devices]=8 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15
 

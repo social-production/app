@@ -1,4 +1,4 @@
-# 0215: News arrives after a broken connection
+# 0215: News isn't held up by a broken connection or by what is missing
 
 Date: 2027-01-02. Status: accepted, not live yet.
 
@@ -10,10 +10,23 @@ minutes. So both can be connected again after a second, and what the one writes 
 the other. The scenario `news_gets_through` notes a computer as gone on the seed: without this
 change its next project was not there after four minutes, with it after 0.07 s.
 
-The notes were found while looking for why a first chat from a new Linux app reaches the other
-person after 1 to 4 minutes. Whether they are the cause there has not been shown yet.
+A first chat from a new Linux app reached the other person after 50 to 146 s (four chats timed
+against the live site, 2 Jan). The app's log shows the server fetching the invitation within a
+second each time, and the other person's inbox still empty long after: the time goes on the server,
+between arriving and being judged. Holochain's `sys_validation_workflow` judges what arrived, then
+looks on the network for what some of it lacks, waits for the answers, and sleeps another 10 s while
+anything is still missing. Nothing that arrives meanwhile is looked at. One lasting gap is enough: a
+record whose author closed the app before the one ahead of it was sent. In the scenario
+`missing_pieces` an invitation shows after 1 to 2 s, and after 5 to 8 s once the seed holds one
+person's half-sent records. How much the live server holds, and so how much of the 146 s this
+explains, is not known until the first chats are timed again with this live.
 
 ## Decision
+In the vendored `holochain`:
+- What is missing is looked for beside the workflow, one search at a time, and the workflow runs
+  again when something was found or after the same 10 s (`look_for_missing_dependencies`). With it
+  the invitations of the scenario take 2 to 3 s.
+
 In the vendored `holochain_p2p`:
 - Whoever connects, or asks with a ping, is there: the note goes (`src/back_again.rs`). The ping
   comes just before the news (ADR 0182), so the note is gone when the news is announced.

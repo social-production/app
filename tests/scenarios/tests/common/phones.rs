@@ -78,7 +78,9 @@ impl World {
 
     /// A node that keeps everything, up long enough to say so.
     pub async fn seed(&self) -> Device {
-        let config = config(&self.rendezvous, 1, Some(SEED_ASKS_EVERY_MS));
+        let config = config(&self.rendezvous, 1, Some(SEED_ASKS_EVERY_MS))
+            // As on the server: sweettest looks every second for what it lacks.
+            .tune_conductor(|tune| tune.sys_validation_retry_delay = None);
         let seed = self.device(config).await;
         for (_, dna) in &self.dnas {
             seed.conductors[0]
