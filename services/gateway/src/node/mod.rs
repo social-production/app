@@ -16,6 +16,8 @@ mod moving_tests;
 mod network;
 mod public;
 mod queues;
+#[cfg(test)]
+mod queues_gossip_tests;
 mod read_cache;
 mod relaying;
 mod release;

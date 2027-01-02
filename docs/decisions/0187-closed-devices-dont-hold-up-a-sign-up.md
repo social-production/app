@@ -64,5 +64,6 @@ account has none. Holochain's own error text is never shown (`services/errors.ts
 - Two more vendored crates move with Holochain upgrades (`vendor/README.md` has how to test them).
 - The same slow reading happens in small every 15 minutes while a network is open. An index would fix
   both, but it changes Holochain's database, so it belongs upstream.
+  (Since ADR 0217 there is one, made beside the migrations.)
 - Accounts left half-made by earlier versions have no such file. They open on the next start,
   without a name, which can be set in the profile.
