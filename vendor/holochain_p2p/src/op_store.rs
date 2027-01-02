@@ -223,10 +223,12 @@ impl OpStore for HolochainOpStore {
             })
             .collect();
 
+        let dna = self.dna_hash.clone();
         Box::pin(async move {
             if raw_hashes.is_empty() {
                 return Ok(Vec::new());
             }
+            tracing::warn!("DIAG {dna} 0 ops {} told [\"FETCHED\"] silent [] in 0s", raw_hashes.len());
             // Chain ops and warrants live in disjoint tables, so fetch both
             // sets concurrently.
             let (chain_rows, warrant_rows) = futures::future::try_join(
